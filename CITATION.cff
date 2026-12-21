@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this preprint, Lean 4 formalization, or certificate verifiers, please cite it as below."
+title: "Online Calibration Across Games and Dimensions"
+version: "v1.0-preprint-20261221"
+date-released: "2026-12-21"
+url: "https://github.com/treerobin06/online-calibration-across-games"
+repository-code: "https://github.com/treerobin06/online-calibration-across-games"
+license: "MIT"
+authors:
+  - family-names: "Jiang"
+    given-names: "Bowen"
+    affiliation: "Shanghai Jiao Tong University"
+    orcid: "https://orcid.org/0009-0009-0292-2846"
+    email: "bowenjiang@sjtu.edu.cn"
+  - family-names: "Wang"
+    given-names: "Xue"
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0009-0004-2296-9688"
+    email: "wxie91@gmail.com"
+  - family-names: "Yao"
+    given-names: "Tao"
+    affiliation: "Shanghai Jiao Tong University"
+    orcid: "https://orcid.org/0000-0002-2124-5678"
+    email: "taoyao@sjtu.edu.cn"
+keywords:
+  - sequential calibration
+  - online learning
+  - minimax theory
+  - formal verification
+  - Lean 4

@@ -1,0 +1,449 @@
+\section{From the potential to a prior-free rule}\label{app:algorithm}
+In this appendix \(g=g_0=\GFgHiFrac,\ \rho_0=2g-1,\ s=\GFsHiFrac\).
+The strict board uses two fixed positive rational sign prices \(c_+,c_-\).
+On a write at \(j\) it deletes the previous occupant, plus marks to the
+right and minus marks to the left. This leaves a common pivot at \(j\)
+for both candidate signs. Prices of existing marks stay fixed.
+\subsection{Exact concavity after integration}
+Use the exact integer \(W=NJ\), \(J=1+\lceil\log_2 N\rceil\), including \(N=1\). Integrate over \(w\in[1/4,W]\) with measure \(dw/w\). At each scale, average over a uniformly shifted grid of width-\(4w\) parents with four width-\(w\) children. Let \(\mathcal P\) be the integrated shift-average of the sum of the parent potentials \(P\). The board objective uses \(\mathcal B=g\mathcal H+\mathcal P/\ln4\), where \(\mathcal H\) is symbol entropy with signs forgotten.
+
+Write \((a,b,d)=(\mathtt{theta},\mathtt{posterior}_0,\mathtt{posterior}_1)/S\). The effective posterior weights by interval length are
+\[
+ d_2=a+b/2,\quad d_3=3d/2,\quad d_4=g-a/2-b/4-3d\ln3/(2\ln4).
+\]
+The coefficients of \(\ln2,\ln3\) give \(\sum_m d_m\ln m=g\ln4\) identically. Write \(B(u)\) for the expected entropy of the masses grouped in mesh-\(u\) cells. A designated interval of \(m\) consecutive children contributes \((m/4)[B(w)-B(mw)]\): averaging its starting point gives the factor \(m/4\), and partition refinement gives the entropy difference. For \(u\le1\), \(B(u)=\mathcal H\). Changing scale in the integral gives the exact identity
+\[
+ (\ln4)\mathcal B=\int_{1/4}^W\mathbb E\sum(P+H_{\mathrm{post}})\,dw/w
+       +\int_W^{4W}B(u)\sum_{m:u<mW}d_m\,du/u .
+\]
+The three intervals \((W,2W)\), \((2W,3W)\) and \((3W,4W)\)
+have strictly positive residual densities. Before division by \(\ln4\),
+their respective enclosures in units of \(10^{-8}\) are
+\[
+ [36783961,36783962],\qquad
+ [73138486,73138487],\qquad [100017386,100017387].
+\]
+Thus the second integral is a positive mixture of concave entropies,
+despite the signed local coefficients. Both one-sided values at a join
+are positive and isolated endpoints have zero measure. This proves
+concavity on a common-pivot cone. Homogeneity precludes strict
+concavity along rays.
+
+Here \(H_{\mathrm{post}}=H_{g,\beta}\) from Appendix~\ref{app:entropy}.
+Its terminal comparison gives \(\mathcal B\ge\mathcal H-D_N m\),
+\(D_N=O(\ln(2+J))\), on compatible arrays of mass \(m\).
+
+\subsection{A lower insertion price with unchanged curvature}\label{app:rho}
+For the binary retuning and the multiclass rule use \(\rho=\GFSharpRho=0.210781432<2g_0-1\). The local \(P,R,U,Z\) tables and all entropy coefficients remain unchanged. For a unit balanced insertion with half its mass in each sign, the local inequalities compare its directional derivative plus outgoing scalar/pair/triple prices against \(\rho\ln4\) plus incoming scalar and pair prices. The four covered boxes arise from the two pivot cones (one box in the first and three in the second). After multiplying by \(4S\), the verifier rounds the right-hand constant \textbf{down} to \(\lfloor8S\rho L_{16}\rfloor\), with
+\[
+ L_M=2\sum_{k=0}^{M-1}\frac{3^{-(2k+1)}}{2k+1}<\ln2 .
+\]
+The factors cleared in the interior are positive, canceled monomials are checked exactly, and the entire closed boxes are included. Downward-rounded Bernstein control subdivisions prove all four inequalities. 
+
+At price \(\rho\) the four complete covers have
+\(3{,}774,\ 1{,}528,\ 1{,}317,\ 2{,}289\) leaves respectively.
+The price in the fixed-point statement remains \(\rho_0\).
+The change is confined to the constant on the right of (F.5).
+For the global insertion charge, average over the four offsets of the requested child after conditioning on its child grid. The incoming/outgoing scalar prices have widths \(4w,w\); the pair prices have widths \(4w,2w\); the directed triples cancel between neighboring offsets and their reflections. Integration against \(dw/w\) leaves only bounded log-length endpoint intervals of bounded prices. Integrating the derivative along the balanced insertion path, with zero initial mass handled by continuity, proves an increase in \(\mathcal P/\ln4\) of at most \(A_N t\) for total added mass \(t\), where \(A_N=\rho\ln(4W)+O(1)\).
+
+\subsection{Exact slab geometry and outward logs}
+
+Write \(x=1/w\), and use a shift \(s\in[0,4)\). The child of \(j\) is \(\lfloor jx-s\rfloor\). Sort and deduplicate \(0,4\) and \((jx-h)\bmod4\) for \(h=0,1,2,3\). On each open slab evaluate at the rational midpoint and weight by its length divided by four. There are at most \(4N\) \textbf{interior events}, not necessarily only \(4N\) operations. Ties have zero measure.
+
+As \(x\) varies in \([1/W,4]\), the order changes only at \(k/|j-j'|\) with \(j,j'\) among the labels and zero (zero accounts for seams). There are \(O(N^2)\) candidate crossings because each distinct positive denominator is at most \(N\). On an interval between crossings every grouped shift weight is affine in \(x\); its endpoint limits agree by vanishing slab length. The exact integral of \(A+Bz\) against \(dz/z\) from \(x\) to \(y\) is \(A\ln(y/x)+B(y-x)\). Thus the algorithm encloses the original concave functional, not a surrogate assumed concave. Rational chart evaluations do not make the final logs rational.
+
+For rational \(q>0\) choose \(j\) with \(1\le v=q/2^j<2\). In the odd series for \(\ln v\), use \(u=(v-1)/(v+1)\in[0,1/3]\). If the first omitted power is \(u^h\), the upper remainder is \(2u^h/[h(1-u^2)]\). Treat \(\ln2\) identically and recombine with the signed integer \(j\). The guard \(4+\mathrm{bitlength}(|j|)\), followed by outward dyadic rounding, bounds width by \(3\cdot2^{-b}\) at \(b\) bits. Interval multiplication uses all four endpoint products; division by the enclosure of \(\ln4\) is safe because its lower endpoint exceeds one.
+
+For all integrated weights let \(a_*=\sum |A|\) and \(M=4Wa_*+\sum|c|\), where \(c=B(y-x)\). Endpoint log arguments satisfy \(1\le y/x\le4W\); even including the enclosure at \(b\ge8\), their absolute log is at most \(4W\). Consequently the sum of the widths of all integrated weights after normalization by \(\ln4\) is at most \(3(a_*+M)2^{-b}\) (bound numerator and reciprocal variations separately). If \(C_1\) bounds a local partial, choosing \(b\) with
+\[
+ [8+3C_1(a_*+M)]2^{-b}\le\eta
+\]
+controls every final gradient width. The extra eight units cover \(g\ln(1/x_i)\), log price, and outward rounding. Euler's identity gives the value interval from the gradient. Cut denominators are at most \(\max(W,N)\), so consecutive distinct endpoints differ by at least \(\max(W,N)^{-2}\). Endpoint group weights are at most \(k\) for \(k\) marks. Hence the interpolation coefficients, \(a_*,M\), and required precision are polynomially bounded. The series requires polynomially many bit operations in precision and input length.
+
+\subsection{Branch selection, running time, and prefix guarantee}
+
+For a nonempty live board \(S\), maximize \(F(x)=\mathcal B(x)+\sum_i x_i\ln c_i\) on the simplex, and denote its maximum by \(V(S)\). Use the contraction \((1-\delta)\Delta+\delta{\bf1}/k\), \(k=|S|\). Put \(C_0=\max |W_{ip}|/S_{\mathrm{scale}}\), \(n=13,f=40\). On the normalized simplex the Bernstein numerator has ambient first/second derivative bounds \(nC_0,n(n-1)C_0\). The corresponding bounds for its reciprocal denominator are \(f,2f^2\), since a coordinate belongs to one child. Thus the perspective has active partials bounded by \(C_1=C_0[1+2(n+f)]\) and mixed partials bounded by \(C_2/m\), \(C_2=4C_0[n(n-1)+2nf+2f^2]\). The perspective Hessian applies the normalized Hessian to two vectors \(e_i-z/m\) of \(\ell_1\)-norm at most two. Choose compatible charts from the allowed support before optimizing and never differentiate a structurally empty entropy coordinate. Every occupied parent on the contraction has mass \(\ge\delta/k\).
+
+For \(\epsilon=1/T\), use
+\[
+ \begin{split}
+ B&=1+k+4WC_0+\max_s[\mathrm{bits}(\operatorname{num}c_s)+\mathrm{bits}(\operatorname{den}c_s)],\\
+ \delta&=\min(1/2,\epsilon/(16B)),\qquad\eta=\epsilon/32,\qquad
+ L=(1+4WC_2)k/\delta+1 .
+ \end{split}
+\]
+Here \(B\) bounds \(|F|\) and \(2B\delta\) bounds the contraction loss by concavity. The entropy is at most \(\ln k\), total parent mass per shift is one, and \(\ln(4W)/\ln4<4W\). Disjoint parent groups and the entropy Hessian bound show that \(L\) bounds the entrywise Hessian on the contraction. Using gradient intervals of width \(\le\eta\), choose the largest midpoint component (fixed index ties), then take a Frank--Wolfe step \(\gamma=2/(t+2)\) toward its contracted vertex. The \(\ell_1\)-diameter is at most two, giving the contracted suboptimality recurrence
+\[
+ h_{t+1}\le(1-\gamma)h_t+2\eta\gamma+2L\gamma^2 .
+\]
+The initial unit step and induction give \(h_t\le2\eta+8L/(t+2)\) for \(t\ge1\). At \(t+2\ge64(L+1)/\epsilon\), adding the certified value width \(\epsilon/8\) and the contraction loss leaves less than \(\epsilon\). Full- and contracted-simplex tangent upper bounds permit earlier certified termination. Compare two branch upper endpoints, breaking ties plus; the selected true value is at most \(\epsilon\) above the smaller true maximum.
+
+At fixed certificate degree and for \(N\le\operatorname{poly}(T)\), prices with polynomial-bit encodings give polynomial bit complexity. The rational iterates have denominator lengths bounded by the sum of the step and vertex representation lengths; there are polynomially many steps, rational crossings and arithmetic operations. No modulus across a moving shift collision is assumed. The worst-case iteration bound is conservative, not a practical large-\(T\) speed claim.
+
+For the online comparison, testing masses proportional to surviving prices gives \(\sum_i c_i\le e^{V(S)+D_N}\). Delete to the common old set \(S_0\). If both branch optimizers have positive new-coordinate masses \(t_+,t_-\), mix the plus optimizer with weight \(t_-/(t_++t_-)\), so their weighted inserted plus/minus masses match. Concavity holds on their common cone. Removing the balanced total \(t\) and splitting symbol entropy bounds the smaller branch by
+\[
+ (1-t)V(S_0)+g h_2(t)+t(A_N+\ln\sqrt{c_+c_-}) .
+\]
+A branch with zero optimum insertion mass already has value \(\le V(S_0)\); at \(t=1\) omit the old term. Take \(e^{V(\varnothing)/g}=0\) at the initial state. Maximizing over \(t\) gives a two-term log-sum-exp; deletion restricts the simplex. The additive error per choice multiplies the final price by at most \(e^{v\epsilon}\le e\) after \(v\le T\) writes, giving at every nonempty prefix
+\[
+ \sum_{\mathrm{surviving}}c_i\le\widetilde O\!\left(N^\rho\sqrt{c_+c_-}\,v^g\right).
+\]
+No prior is an input. The singleton objective is not presumed zero; the verifier checks both its pure and half-balanced contributions. Equal prices and repeated writes use the same erasure and deterministic tie rule.
+
+Explicitly, exponentiating the two-term bound after division by \(g\)
+adds at most \(e^{A_N/g}(c_+c_-)^{1/(2g)}\) to \(e^{V/g}\)
+before numerical loss. Unrolling from zero and raising to \(g\)
+yields the displayed estimate since \(A_N=\rho\ln N+O(\ln(2+J))\).
+The same estimate with \(\rho_0\) follows by monotonicity.
+
+\subsection{One simultaneous round}\label{app:lp}
+A preview \(q\) specifies a deterministic price, account and action for
+the current state without modifying it. For each possible account,
+action type, coordinate and deterministic time interval prescribe
+a zero-one mask \(m_t(q)\). Include masks for the unions used below.
+For both signs of every dyadic rate \(1/T\lesssim|\eta|\le1/2\),
+including rates comparable to \(h/16\) for each width \(h\),
+start a unit weight and at commitment multiply it by
+\(1+\eta m_t(q)(Y_i-q_i)\), where \(Y_i\) is the class indicator.
+The increment of the total \(U\) is \(a(q)\cdot(Y-q)\),
+\(\|a(q)\|_\infty\le U/2\).
+
+Use the smallest dyadic denominator \(M\ge8KT^3\).
+Against each distribution over labels some mesh preview has
+\(\ell_1\) error at most \(2K/M\) and hence expected increment at
+most \(KU/M\). Finite minimax gives a single mixture with this
+upper bound against every pure label. With \(P=|\mathcal M_t|=\binom{M+K-1}{K-1}\), solve the rational
+linear program
+\[
+ \min_{\lambda\ge0,d}\ d
+ \quad\text{subject to}\quad
+ \sum_{q\in\mathcal M_t}\lambda_q=1,\qquad
+ \sum_{q\in\mathcal M_t}\lambda_q\,a(q)\cdot(e_i-q)\le d
+ \quad (i\in[K]).
+\]
+These are \(K+1\) constraints besides nonnegativity. Use a polynomial-time
+interior-point method with exact rational recovery \citep{karmarkar}.
+An optimal vertex has at most \(K\) positive weights, since those
+coordinates and the free scalar must be determined by the active
+constraints. Round all but one positive weight down to multiples of
+\(1/M\), assigning the remainder to the last. The change in
+\(\ell_1\) is at most \(2K/M\), and each pure increment has magnitude
+at most \(U\), giving at most \(2KU/M\) extra expected cost.
+Draw privately once and commit just the sampled
+preview. All candidate computations precede the outcome.
+
+Thus \(\E U_T\le U_0(1+3K/M)^T\). For polynomially many masks,
+Markov gives \(\ln U_T=O_A(\ln(2T))\) outside probability \(T^{-A}\)
+for any fixed \(A\). Since \(\ln(1+x)\ge x-x^2\) for \(|x|\le1/2\),
+every monitored sum over \(v\) uses satisfies
+\[
+ \left|\sum m_t(Y_i-q_i)\right|
+ \le |\eta|v+O_A(\ln(2T))/|\eta|
+ =O_A(\sqrt{v\ln(2T)})
+\]
+where the last bound selects the best available rate or uses the
+trivial bound \(v\) (zero if unused). Declaring every interval allows
+selection of a final excursion after the fact. 
+\paragraph{A conservative bit bound.}
+Here \(K\) and the outer power \(r\) are fixed. Each rate and mesh
+coordinate is dyadic with \(O_K(\log(2T))\) bits. All monitoring
+products therefore have a common power-of-two denominator with
+\(O_K(T\log(2T))\) bits. Each is at most \((3/2)^T\), so their sums
+and the LP entries have \(\widetilde O_K(T)\) bits too. After splitting
+the free scalar and adding slacks, the input has length
+\(b=\widetilde O_K(PT)\). The \(O_K(P^{7/2}b)\) arithmetic bound on
+\(O(b)\)-bit words \citep{karmarkar} suffices. To recover a vertex,
+fix the optimum and maximize each coordinate in turn, substituting
+its attained value in later programs. At most \(K\) nonzero vertex
+coordinates enter the right-hand side during this sequential maximization.
+Each face contains a vertex
+of the initial polyhedron. Its nonzero entries are ratios of
+determinants of order at most \(K+1\) and have
+\(\widetilde O_K(T)\) bits, so substitution preserves the input bound.
+At most \(P+1\) solves with quadratic-cost arithmetic thus use
+\(\widetilde O_K(P^8T^3)\) bit operations per round.
+
+For completeness, in the hierarchies below \(N,k=O(T)\), sign prices
+use \(O_r(\log(2T))\) bits, and \(W,B=\widetilde O_r(T)\) in the
+branch comparison. Thus \(\delta^{-1}=\widetilde O_r(T^2)\) and
+\(L=\widetilde O_r(T^4)\), allowing \(\widetilde O_r(T^5)\) steps.
+After \(j\) steps the iterate is
+\(\delta{\bf1}/k+(1-\delta)\sum_{i=1}^j 2i e_{\ell_i}/[j(j+1)]\)
+for the chosen vertex indices \(\ell_i\). Its coordinates have
+\(O_r(\log(2T))\) bits. Each of \(O(T^2)\) crossing intervals has
+\(O(T)\) shift slabs, each evaluable by sorting and scanning \(O(T)\)
+marks. Degree is fixed. The log enclosures above allow outward
+rounding of each contribution on a common dyadic grid with
+\(O_r(\log(2T))\) fractional bits, dividing the precision budget among
+polynomially many terms. Each local evaluation costs only
+polylogarithmically many bit operations.
+
+Each preview requests at most logarithmically many sign comparisons.
+There are \(O_K(T)\) possible rows, at most \(\widetilde O_K(T^2)\)
+candidate accounts per row including epochs, and
+\(\widetilde O_K(T^2)\) interval and rate choices per account.
+Scanning these and updating weights by quadratic-cost arithmetic
+fits within \(\widetilde O_{K,r}(T^{10})\) bits of work per preview,
+including the board computations. Since \(P=\Theta_K(T^{3(K-1)})\)
+and \(K\ge2\), the total for \(T\) rounds is bounded by
+\[
+ \widetilde O_{K,r}\big(T(PT^{10}+P^8T^3)\big)
+ =\widetilde O_{K,r}\big(T^{24K-20}\big).
+\]
+This loose degree describes an implementation, with no optimality claim.
+
+\subsection{A weighted word with a descent option}
+On each of \(v\) requests among \(n\) ordered cells, choose a sign or
+descend. Charge \(\ell\) per sign placement if all later cells are
+weakly on that side, and \(Q\) once per cell and direction if any
+descent there survives weakly in that direction. For
+\(0<\ell\le Q\) the board ensures cost
+\(\widetilde O(n^\rho\ell^gQ^{1-g}v^g)\).
+
+Compress equal runs for the purpose of assigning tags. At each run
+head count the ages since the last strictly smaller and strictly
+larger head respectively, using index zero if absent. Tag the run
+by the two floored binary logarithms. One age is one, so there are
+\(O(\log(2T))\) tags. In the subsequence with a fixed tag a weak
+right survivor cannot appear in a later unequal run and return.
+Indeed for equal heads at indices \(i<j\) with no intervening smaller
+head the lower ages differ by \(j-i\). If in the same bin
+\([2^k,2^{k+1})\), then \(j-i<2^k\). Any intervening larger
+head has lower age at most \(j-i\), excluding it from this tag.
+Reflect for left survival.
+
+Within a filtered run number requests starting at one. Put
+\(M_0=\lceil Q/\ell\rceil\). Below rank \(M_0\) use a board indexed
+by the serial position in the filtered word modulo \(M_0\), with
+both prices \(\ell\). Each run hits such a board at most once,
+so weak charges survive strictly. For filtered length \(v'\) the
+cost by concavity is
+\(\widetilde O(n^\rho\ell M_0^{1-g}(v')^g)\).
+In each band \([k,2k)\), \(k=M_0 2^j\), write once at rank \(k\)
+on two boards with respective price pairs \((k\ell,Q),(Q,k\ell)\).
+Hold the action over the band. Choose plus if the first gives plus,
+else minus if the second gives minus, else descend. A charged sign
+pays for at most \(k\) placements. For a left-surviving descent
+use the first board's minus and for a right survivor the second's
+plus, choosing one witnessing band per fee. Each board sees at
+most \(v'/k\) writes. The costs
+\(\widetilde O(n^\rho\sqrt{k\ell Q}(v'/k)^g)\)
+sum geometrically since \(g>1/2\). Summing over tags proves the claim.
+
+\subsection{Binary lists and a reserve price}
+Take dyadic widths from \(1/\tau\) to \(H\le1/8\) with
+\(\tau H^2=O(1)\). Write \(p\ge1\) for the outer power, and \(z\)
+for a physical price. On a placement request \(q\), advance the
+word for its cell at every width, separated by cell index modulo
+eight, even at levels the action will not reach. Set
+\(\ell_h=\tau^{p-1}h^p,\ Q_h=h^{-p}\), rounding prices up dyadically
+and increasing \(Q_h\) by a bounded factor if needed.
+From \(H\) descend until a sign is selected. At \(1/\tau\) force
+a sign, with total placement fee at most \(T/\tau\). A legal reuse
+anywhere takes priority over all placements and advances no words.
+
+For a positive list of an interior cell \([l,l+h]\) use main prices
+within \(h/8\) of \(l-h\), tracking \(b=\sum(y-z)\), and a reserve
+within \(h/8\) of \(l+2h\) with balance \(c=\sum(z-y)\).
+Reflect outcomes, requests and prices for negative lists.
+For \(q\le l-2h\) (low) reuse a main maximum above one or the reserve
+if \(c<-1\). For \(q\ge l+3h\) (high) reuse the reserve if \(c>1\)
+in preference to a main minimum below minus one. Break all remaining
+ties deterministically. Initialize a counter at \(h^{-2}\) and reset
+it at each negative main reuse. On a placement use the reserve and
+decrement while the counter is positive. Otherwise use a main
+minimum, opening a new price if none exists or the minimum exceeds
+\(D_h=\tau h\). Greedily preassign \(T\) candidates and one reserve per
+label on one dyadic lattice of denominator between \(1000(T+1)^7\)
+and twice that value. There are \(O(T\tau)\) assignments with windows
+of length \(\Omega(1/\tau)\), and \(\tau=O(\sqrt T)\).
+Exclude all earlier physical prices, including reflected ones.
+This distinctness is essential for the outer norm.
+
+Declare interval masks per price and for the aggregate main list,
+separated by placements, positive reuses and negative reuses.
+Placement drift in the account orientation is in \([h/2,3h]\).
+At reuse the drift toward zero is at least \(h/2\), and the realized
+step cannot cross zero. The rate comparable to \(h/16\) therefore
+gives the following bounds on any interval, with \(A_h=C\ln(2T)/h\).
+Placements and negative reuses together increase the signed sum by at
+least \(-A_h\), positive reuses by at most \(A_h\), and placements
+with positive reuses by at most \(4h\) times their placement count
+plus \(A_h\).
+
+A last excursion below minus one bounds every negative magnitude
+by \(1+O(A_h)\). During the reserve's last stretch above one, priority
+prevents a reset, so at most \(h^{-2}\) reserve placements after the
+crossing give \(c=O(1+A_h)\). Since placements to a main price
+start at most at \(D_h\), its positive maximum is
+\(O(D_h+A_h)=O(A_h)\). Only a minimum receives placements, so at
+most one main balance is negative.
+
+Group negative main reuses between main placements. Each group
+touches one negative price with net increase \(O(1+A_h)\).
+Between consecutive groups at least \(h^{-2}\) reserve placements
+are needed. On any interval with \(n'\) placements in this label,
+the aggregate main increase is thus
+\(O(\ln(2T)(hn'+1/h))\).
+Immediately before the last opening the \(u-1\) old prices exceed
+\(D_h\). Hence
+\(u\le1+O(\ln(2T))(n/\tau+1/(\tau h^2))\)
+for \(n\) label placements. For interior lists the last term is
+absorbed by \(n/\tau\) whenever a main price opens.
+
+Count as \(n_s\) label placements with no later global placement
+in the adverse low region. Let \(I\) indicate some placement with
+no later low or no later high. A terminal absolute balance above
+one must have crossed by placement, with no later adverse placement,
+since some reuse would have preempted it. Thus \(I=1\) in that case.
+At the start of the final uninterrupted stretch with some main maximum
+above one all balances previously were at most one. Throughout the
+stretch no placement can be low. Including the crossing, the interval
+bound and single negative minimum give total main positive mass
+\(W\le u+O(\ln(2T))(hn_s+1/h)\).
+
+In sorted order the middle entries excluding both extremes have
+diameter at most one and are at most \(D_h+1\). Updating an extreme
+by at most one leaves it extreme or inserts it within one of the
+previous second extreme. A minimum placement starts at most at
+\(D_h\), and a negative reuse cannot cross zero. At an opening
+all previous nonmaxima are in \((D_h,D_h+1]\) and the new balance
+is at most one. These observations prove both assertions inductively.
+If \(u\ge4\) and \(hn_s\le u+1/h\), each positive middle entry
+is at most \(1+W/(u-2)\), giving total middle power
+\(\widetilde O_p(u+h^{-p})\). Otherwise for \(u\ge4\) use
+\((D_h+1)^{p-1}W=\widetilde O_p(\tau^{p-1}h^p n_s)\).
+For \(u\le3\) use the extreme bound directly. The reserve and extremes
+cost \(O_p((1+A_h)^p)\) if \(I=1\), and every individual balance
+costs at most one if \(I=0\). Consequently
+\[
+ \sum_{z\text{ in label}}|B_z|^p
+ \le\widetilde O_p(1+n/\tau+h^{-p}I+\tau^{p-1}h^p n_s).
+\]
+
+At \(l\le h\) low is empty. Use only main prices near \(l+2h\)
+in the opposite orientation, with no reuses and \(n_s=n\).
+At \(l+2h\ge1\) high is empty, so \(I=1\) whenever used.
+Use only main prices near \(l-h\) and allow just positive-maximum
+low reuses. The interval bound now needs no negative reuse groups.
+The extra opening term \(1/(\tau h^2)\le h^{-p}\) is paid in the
+first case by \(n/\tau+\tau^{p-1}h^pn\) when sufficiently many
+placements occur, or by the indicator whenever used, since low
+is empty. All other estimates hold by the same excursion argument.
+
+\subsection{Choosing the binary scales}\label{app:retune}
+A charged sign survives weakly in its residue word. A charged child
+indicator witnesses a descent at its parent. A strictly adverse
+parent in that residue would be at least eight parent cells away,
+outside the child's buffer. Each parent and direction pays for at
+most two cells times two signs with fee ratio \(2^p\).
+The coarsest indicators cost \(O(H^{-p-1})\), the unconditional
+terms \(O(\tau)\) and the placement counts at most \(T/\tau\).
+At each scale the weighted bound contributes
+\(\widetilde O(T^g\tau^{(p-1)g}h^z)\), \(z=p(2g-1)-\rho\ge0\).
+Thus the unrooted power budget is
+\[
+ \widetilde O_p(H^{-(p+1)}+\tau+T/\tau+T^g\tau^{(p-1)g}H^z).
+\]
+Choose \(G=p f,\ \alpha=1-G,\ \kappa=G/(p+1)\), \(\tau\asymp T^\alpha,\ H\asymp T^{-\kappa}\). Equating the fourth power to \(G\) gives \(f=g/[1+(p-1)g+z/(p+1)]\). The legally rounded grid hierarchy requires \(\kappa\le\alpha\le2\kappa\), \(\alpha\le1/2\), \((p-1)\alpha\le2p\kappa\); the second endpoint cost additionally needs \(\alpha\le G\). The following rational choices satisfy these inequalities and balance the powers.
+
+\[
+\begin{array}{c|ccc}
+ p&\alpha&\kappa&f\\ \hline
+ 1&32884107/83333357&25224625/83333357&\GFPolyBinRetunedFrac\\
+ 2&29054366/104728241&25224625/104728241&75673875/209456482
+\end{array}
+\]
+Using the uniform price \(\rho_0\) instead gives
+\(f(p)=g/[1+(p-1)g+(p-1)\rho_0/(p+1)]\).
+Then \(\alpha/\kappa=1+(1-s)/(p(1+s))\), and \(G>1/2\),
+so the same conditions hold. This includes \(f(1)=g\) and
+\(f(2)=\GFPolyLTwoFrac\). All estimates hold directly at \(p=1\).
+Take \(A>p+1\) to absorb the exceptional \(T^p\) loss before
+taking roots. Jensen gives the expected norm bound.
+Rational fixed powers allow dyadic scale selection by integer
+comparisons. More generally polynomial-time approximations to
+\(p\) within \(O_p(1/\ln(2T))\) suffice for bounded-factor rounding.
+
+\paragraph{Binary precision.}
+At \(p=1\) the sharper insertion constant \(\rho=\GFSharpRho<2g_0-1\)
+on the same potential (Appendix~\ref{app:rho}) gives
+\[
+ f(1)=\frac{g_0}{1+(\rho_0-\rho)/2}
+ =\GFPolyBinRetunedFrac\approx\GFRetunedDec .
+\]
+By Theorem~\ref{thm:common}, the gain of about \(\GFRetunedGain\) in the
+adaptive upper power also tightens the bound on \(g_*\). Both this
+bound and \(\GFgHiFrac\) round to \(\GFgHiDec\) at five decimals.
+
+
+\subsection{Paying for every account in a simplex}\label{app:grid}
+\paragraph{Classical comparison.}
+Use a fixed set of \(P=O_K(h^{1-K})\) prices within \(\ell_1\)
+distance \(h\) of every label law. A one-step payoff is the vector in
+\(\mathbb R^{KP}\) with the reported block equal to \(e_y-p\) and
+all other blocks zero. For any law, a nearest price has mean payoff
+in the closed \(\ell_1\) ball \(D\) of radius \(h\). If \(z\) projects
+the past average \(x\) onto \(D\) in Euclidean distance, minimax
+therefore gives a price mixture with
+\(\mathbb E\langle x-z,X-z\rangle\le0\) against any next label,
+where \(X\) is the next payoff. Comparing the new average with \(z\)
+and expanding the square gives
+\(t^2\mathbb E\,\mathrm{dist}_2(x_t,D)^2
+ \le(t-1)^2\mathbb E\,\mathrm{dist}_2(x_{t-1},D)^2+O(1)\).
+Only the distance to \(D\) incurs the factor \(\sqrt{KP}\) on conversion
+to \(\ell_1\). Thus the expected total loss is at most
+\(Th+O(\sqrt{KPT})\), giving the classical power \(K/(K+1)\).
+
+\paragraph{Strict-board comparison.}
+Use the smaller \(\rho\) and let
+\[
+ b=(2-g-\rho)^{-1}=\GFPolyKGenOffset,\quad
+ \lambda=(1+b)/(2+b),\quad d=2\lambda-1,\quad c=1-d .
+\]
+For a line of requests \(x\in[0,1]\) use epochs of doubling capacities
+\(m\). In an epoch start with \(n_0=2^{\lfloor d\log_2 m\rfloor}\)
+cells, refining by twos to \(N=2^{\lceil(1-\lambda)\log_2 m\rceil}\).
+A nonbottom cell \(i\) at resolution \(n\) has signed prices
+\(\max(0,(i-1/2)/n)\), \(\min(1,(i+3/2)/n)\).
+At placements \(0\le\sigma(x-p)\le2/n\).
+Keep virtual account balances \(Z=\sum(x-p)\).
+First correct any account with \(\sigma Z>1,\ \sigma(x-p)<0\).
+This changes no quota or word. Otherwise descend through saturated
+cells to the first with fewer than \(C=\lceil m^c\rceil\) direct
+placements. At direct placement \(j\) there use the board indexed
+by \((n,i\bmod4,j)\) with both prices \(1/n\).
+At the bottom just use the midpoint.
+
+The \(C\) direct placements paying for each split are disjoint.
+At time \(t\le m\) at most \(2n_0+4t/C=O(m^d)\) accounts
+have ever been used. Corrections cannot cross zero. In an account's
+last stretch above one, its placements including the crossing
+survive strictly on their boards. Equality cannot recur at a fixed
+ordinal, and a different adverse cell would be at least four cells
+away, forcing some correction before any placement.
+Pay one per account, twice the surviving prices and at most
+\(t/(2N)\) for bottom bias. At resolution \(n\), concavity over the
+\(4C\) boards bounds the survivor term by
+\(\widetilde O(n^{\rho-1}C^{1-g}m^g)\).
+Sum geometrically from \(n_0\). Since
+\(g+(\rho-1)d+(1-g)c=\lambda\), total bias is
+\(\widetilde O(m^\lambda)\). This counts even erased and zero accounts.
+
+Floor preview coordinates \(2,\ldots,K-1\) to mesh \(\Delta\),
+obtaining row \(z\) and free mass \(u=1-\sum z_i\ge q_1\).
+Preview \(x=q_1/u\) and report \((up,z,u(1-p))\).
+When \(u=0\) use the singleton \(q\).
+There are \(B=O_K(\Delta^{-(K-2)})\) rows. Over doubling epochs and
+then rows, concavity bounds virtual vector cost by
+\(\widetilde O_K(T\Delta+B^{1-\lambda}T^\lambda)\)
+since the first residual is \(uZ\) and the last is minus the others'
+sum. There are \(D=O_K(B^{1-d}T^d)\) used accounts.
+The preview estimate and Cauchy--Schwarz bound the noise by
+\(O_K(\sqrt{DT\ln(2T)})\), with the same second exponent since
+\(d=2\lambda-1\). Merging identical prices decreases vector cost.
+The exceptional score is at most \(2T\). Balancing with
+\(\Delta\asymp T^{-1/(K-2+1/(1-\lambda))}\) gives
+\(1-1/(K+b)\), equal to \(\GFPolyKThreeFrac\) for three labels.
+All candidate accounts and masks form a polynomial-size family
+for fixed \(K\). Uniform polynomial complexity in \(K\) is not asserted.

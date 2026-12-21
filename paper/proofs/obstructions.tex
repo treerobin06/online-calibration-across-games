@@ -1,0 +1,494 @@
+\section{Local inequalities and the half threshold}\label{app:obstructions}
+Here \(g\) denotes the power certified by a proposed potential and
+\(r=2g-1\) its normalized insertion charge. A constraint on this power
+applies only to the specified family.
+
+\begin{proposition}[Local potentials and finite alphabets]\label{prop:walls}
+The fixed six-child profile in Section~\ref{app:cycle} requires \(g>3027177/5000000\).
+The degree-free two-level four-child family requires \(g>\GFWallTwoLevelOSixteen\).
+For three children retaining a sign fraction and a pivot-independent unmarked
+share, \(g>\GFWallMOneTernary\).
+Separately, every unrestricted word law satisfies
+\(D_{1/2}(N)<\sqrt N\) for \(2\le N\le\GFHalfObstructionNMax\).
+\end{proposition}
+The first three claims follow from incompatible local inequalities.
+The last follows from the envelope in Section~\ref{app:envelope}, without a
+restriction on the potential used to study the game.
+
+\subsection{A scalar channel and a cycle test}\label{app:cycle}
+Fix the shape of a local potential and all costs other than a scalar
+transfer. Write \(X\) for the fraction of positive mass. When a
+parent and its child have fractions \(x,y\), let \(c(x,y)\) be
+the supremum of the unpaid insertion cost over allowed configurations
+with these fractions, using only allowed edges. When an orientation
+is averaged, the outgoing prices being eliminated here must be a
+single difference \(f(y)-f(x)\). The price condition is the
+Ma\~n\'e inequality
+\[
+ c(x,y)+f(y)-f(x)\le r\ln k .
+\]
+Any bounded solution bounds the excess sum along a finite path by
+\(2\|f\|_\infty\). Conversely if the path excesses are uniformly
+bounded above, take \(f(x)\) to be the supremum over paths starting at
+\(x\), including the zero-length path. Prepending an edge proves the
+inequality. On a finite graph this is equivalent to nonpositive
+excess on each cycle, by deleting cycles. On a general graph the
+bounded-path condition is needed for this converse.
+The argument specifies the information retained by one scalar.
+It gives no universal numerical bound for richer channels.
+
+Here is the precise scope of the numerical obstruction near \(0.6054\).
+Take six children and the fixed degree-twelve four-window pure
+profile \(P^\circ=P_0-\Phi\) specified by the primitive block of
+\texttt{cyclic/certificate.json}, interpreted as in
+Appendix~\ref{app:entropy}. Allow real location weights summing to
+one, arbitrary centered terminal interval-entropy coefficients,
+translation differences at the same width and all two-variable
+scale prices of Bernstein degree 16 vanishing at endpoints.
+For each cyclic mass list \(a\) in the six-child part of
+\texttt{cyclic/extra\_certificates.json}, form every cyclic six-tuple
+\(y\) divided by \(6\sum_i a_i\). Sum the homogeneous inequalities
+before any further normalization. Translation terms cancel and all
+positions of the four-window have the same sum. Put
+\[
+ H=\sum_y h(y),\quad P=\sum_y P^\circ(y_0,\ldots,y_3),\quad
+ G_m=\frac{m\ln m}{6\ln 6}.
+\]
+For each list form a column of four sums
+\(\sum_y[h(y_0,\ldots,y_{m-1})-G_m h(y)]\) for \(2\le m\le5\),
+fifteen sums
+\[
+ \sum_y\big[B_j(y_0,y_1)-B_j(y_0+y_1,y_2+y_3)/2\big],
+ \quad B_j(x,z)=\binom{16}j x^jz^{16-j}/(x+z)^{15}
+\]
+with the zero perspective convention, and a final one.
+For the resulting square matrix \(M\) and rational inverse proposal
+\(R\), outward log bounds give
+\(\delta=\|I-RM\|_\infty\le412171/10^{15}\).
+Thus the true weights \(M^{-1}e_{20}\) are within
+\(\delta\|Re_{20}\|_\infty/(1-\delta)\) of the proposed weights
+and each is at least \(454938175/10^{12}\).
+They annihilate every free column exactly. At \(g=3027177/5000000\)
+their weighted sum of \(G_4(1-g)H-P\) is at least
+\(4438971/10^{14}>0\), contradicting terminal domination.
+This fixed-profile test remains valid even if the scalar insertion
+prices are completely free. Changing the underlying window profile
+can invalidate it.
+
+\subsection{Four children without a degree bound}\label{app:cone}
+Retain precisely the charts, joins, interval lists and incoming and
+outgoing transfers of (F.3)--(F.5). Permit arbitrary homogeneous
+potentials and prices with those arguments. Write
+\(F_j=\sum_{I\in\mathcal I_j}h(Y_I)-\gamma_jh(Y)\),
+\(G=P+gh+\beta\cdot F\) and \(\sigma=\alpha+\beta\).
+On a balanced segment increase both pivot coordinates by \(b>0\).
+Let \(\mathcal U_{\mathrm{out}},\mathcal U_{\mathrm{in}}\) denote the primitives of the price
+terms on the left and right of (F.5), respectively, with the same
+signs and orientation as there. Integrate twice each price from
+the first axis along the balanced characteristic. For example, for
+the fine pair with sibling \(c\) this means
+\[
+ \mathcal U(a,d,c)=\int_0^{\min(a,d)}
+ 2U\left(\frac{a_0+t}{a_0+d_0+2t},
+         \frac{a_0+d_0+2t}{a_0+d_0+2t+c}\right)\,dt,
+\]
+where \(a_0,d_0\) subtract \(\min(a,d)\) from both coordinates.
+The coarse pair uses the two signs in the marked half and the
+other half's total. The coarse scalar uses both full sign totals.
+The factors are \(1/2\) for each coarse pair and \(1/4\) for each
+oriented scalar. Fixed zero starting totals do not affect the integral.
+Necessary rows, written with left sides at most zero, are
+\begin{align*}
+ -G(0,Y)+h(Y)+\sigma\cdot F(Y)+\Phi(Y)&\le0,\\
+ \sum_i t_iG(z_i)-G(\textstyle\sum_i t_i z_i)&\le0,\qquad t_i\ge0,\\
+ \Delta G+\Delta \mathcal U_{\mathrm{out}}-\Delta \mathcal U_{\mathrm{in}}
+ -2br\ln4-g\Delta h-\beta\cdot\Delta F&\le0 .
+\end{align*}
+For nonsmooth functions these integrated inequalities are the
+hypotheses. On integer arguments use one variable per primitive
+ray times its gcd, identifying the reflected and joined faces.
+Generate every state of positive integral mass at most 32, its pure
+and unit-insertion rows including multiples, and every nonnegative
+decomposition of each state into independent rays of the same chart.
+It suffices to use up to five independent rays. A linearly dependent
+representation can be split along a null direction to reduce support
+without changing the represented state, with bounded coefficients
+by positivity of total masses. This gives a finite test even without
+enumerating arbitrary real coefficients of the potential.
+
+For clarity we give the arithmetic conditions of the mass-32 dual.
+For either choice of sign of each of \(\sigma_2,\beta_2\), sum rows
+with nonnegative weights. Every potential and every price coefficient
+must vanish. Multiply by \(\ln4\), factor integer arguments of logs
+into primes and cancel the coefficient maps of the first two entropy
+directions identically. The other two coefficients must have the
+signs of the chosen orthant. Bound the remaining constant from
+below by interval arithmetic using the log series in
+Appendix~\ref{app:entropy}. Normalize by total weight.
+The recorded dual uses \(8{,}029\) positive event weights in each
+orthant. In order \(--,-+,+-,++\), its lower margins at
+\(g=\GFWallTwoLevelOSixteen\) are
+\[
+ 397899/8000000000000,\quad
+ 49718037/10^{15},\quad 49719161/10^{15},\quad
+ 310673/6250000000000 .
+\]
+A positive constant contradicts the sum of the necessary inequalities.
+The insertion right side is increasing in \(r\) since
+\(\Delta h\ge0\). The four cases therefore exclude this rate and
+all smaller ones. This argument does not assert convergence of the
+finite optima.
+
+\paragraph{Independent replay.}
+The compressed dual \path{certificates/cone/proof/M32.lower.json.gz}
+contains all \(8{,}029\) events and a full weight vector for each of
+the four sign orthants. Run \path{certificates/cone/verify_o16_4.py}
+with \texttt{--lower-only --only-mass 32 --negative} to regenerate
+the cancellations and margins in \path{certificates/cone/M32.improved.json}
+and reject all 20 tampering tests. The companion
+\path{certificates/cone/proof/M32.template.json.gz} supplies the
+finite primal template. The bundled index and \path{proof/reference_upper.json}
+also permit a joint replay with \texttt{--negative} alone.
+The strict lower bound uses only the dual.
+
+\subsection{An unmarked share in three children}
+Now use three ordered children. Keep the two signs \(a,b\) in
+the pivot and the two pure sibling masses. An additional coordinate
+\(u\in[0,a+b]\) is the subpivot mass, so the outgoing price can use
+\(X=a/(a+b)\) and \(t=u/(a+b)\). The child chosen as pivot is
+not a persistent mark. With a split between the first and second
+grandchildren, mass \(a\) and any mass in \([0,b]\) can label the
+same ordered configuration. With a split after the second,
+any mass in \([0,a]\) and mass \(b\) are eligible. Thus the
+potential is constant for \(0\le u\le\max(a,b)\) at fixed signed
+state. Reflection and eligible outer-pivot joins are also imposed.
+
+Let \(G\) be homogeneous and concave on each chart. Require
+\(G\ge h\) on pure states. For an insertion of \(b_0\) of each
+sign increase \(u\) by \(2b_0\). For the total plus and minus masses
+\(A,B\), the integrated condition on oriented prices is
+\[
+ \Delta G+\Delta \mathcal U_i(a,b,u)
+ -\tfrac13\sum_{j=0}^2\Delta \mathcal U_j(A,B,a+b)
+ \le 2b_0 r\ln3+\tfrac{1+r}2\Delta h .
+\]
+Take the price primitive zero at the first boundary reached when
+removing equal signed masses from the subpivot. Its normalization
+along a characteristic cancels in the difference.
+
+The file \texttt{share/convex\_wall\_50.json} specifies 46 pure
+tests, 493 insertions, 211 binary splits and 226 nonnegative
+combinations of two to five rays. Each combination conserves all
+five coordinates. To realize the scalar submass choose any feasible
+signed split at a common middle grandchild in each summand and sum
+the splits. Homogeneity permits coefficients whose sum differs from
+one. Canonicalize the physical signed masses by reversal and use
+the flat slice above. Summing the 976 rows with their positive
+integer multipliers cancels all 556 price coordinates.
+The only remaining potential coefficient is positive. The
+corresponding value of \(G\) is nonnegative by decomposing a state
+into signed atoms, distributing \(u\) between its two pivot signs,
+then using the pure bounds, physical joins and superadditivity.
+At \(r=1001823/5000000\) the normalized right side is at most
+\(-118385977/625000000000000\). As before it cannot increase when
+\(r\) decreases. Thus \(g>\GFWallMOneTernary\).
+Keeping a persistent pivot mark or two separate signed shares changes
+the identities and this proof no longer applies.
+
+\subsection{A depth-independent root correction}
+Suppose a \(k\)-ary hierarchy of depth \(J\) uses just its root
+value \(\Gamma_J\) as the total potential,
+\(\left|\Gamma_J-\lambda Jm\right|\le C m\) at mass \(m\)
+with \(C\) independent of \(J\). Use bits here. Retain the insertion
+budget \((\sigma\log_2 N+o(J))m\) from zero and the pointwise
+terminal lower bound of symbol entropy minus \(o(J)m\).
+With \(N=k^{J-1}\), a first insertion forces
+\(\lambda\le\sigma\log_2 k\). Consider the increasing word that
+stops independently with probability \(p\in(0,1)\) after each
+letter and is forced to stop at \(N\). On the positive-probability
+full path each nonfinal marker has the same surviving mass.
+Indeed its directional probabilities were one and \(p\), with
+only the increasing direction surviving. Dividing by physical
+reach removes the prefix factor. The last mass is a fixed multiple.
+Normalized entropy is \(\log_2 N-O(1)\), so the terminal inequality
+forces \(\lambda\ge\log_2 k\). Consequently \(\sigma\ge1\),
+equivalently \(g\ge2/3\) in this scheme.
+A sum of potentials over the hierarchy need not satisfy the root
+hypothesis.
+
+\subsection{Two-position tail integrals}
+Take a unit pair of atomic measures of the two signs and write
+\(u(x)=H^+([x,1])\), \(v(x)=H^-([0,x])\).
+For \(l<r\) clamp positive positions to \(x\wedge l\) and negative
+ones to \(x\vee r\) by \(T_{l,r}\).
+For \(M=qA+(1-q)D\) assume the Bellman inequality
+\[
+ B(T_{l,r}M)-q B(A)-(1-q)B(D)
+ \ge(r-l)^w\big(4q(1-q)u_A(r)v_D(l)\big)^{5/4}.
+\]
+Assume \(0<w<1\), \(0\le B\le1\), concavity on the whole unit slice,
+and a representation by an affine position term and finitely many
+signed integrals of two-position profiles against
+\(h^{w-2}\,dx\,dh\). Each profile reads both tails at \(x,x+kh\)
+for fixed \(k>0\), may depend on total sign masses and vanishes
+on flat arrays. Use extended tails on the line up to unit scale,
+or integrate inside the unit interval up to \(1/k\).
+
+Freeze sign totals at \(b=1/2\). Localize active masses
+\(p,n\le b\) by \(x\mapsto1/2+\epsilon x\), putting unused mass
+at the left and right endpoints respectively. Subtract the same
+configuration with active atoms collapsed at the center, and
+divide by \(\epsilon^w\). After rescaling, the absolute shift
+integral of the difference is \(O(\min(1,h))\), by flat vanishing
+at small scales and bounded displacement strips at large ones.
+For fixed atoms only finitely many arrays occur. Dominated convergence
+gives an all-scale limit \(B_*\) independent of translation,
+concave at fixed active totals and inheriting deterministic clamps.
+The affine differences vanish. For one active sign the limit is
+zero by concavity from point masses and the reverse bound obtained
+by clamping to a single favorable extreme.
+For an ordered active pair one unit apart, mix equally two
+configurations, both active signs at the right endpoint in the
+first and both at the left in the second. Clamping opens the
+full gap and yields \(C_{\mathrm{o}}(p,n)\ge(pn)^{5/4}\).
+In what follows \(a=5/4\).
+With only two positions per summand, even local concavity can be dropped. Rescale offsets to 0 and 1 in each interior-limit integral, absorbing the positive width factor into its profile. Subtract the pure positive and pure negative restrictions. The total subtracted contribution to \(B_*\) is zero by the pure-sign argument above. For separated active measures on the two sides of zero, the remaining integrand can occur only on a straddling interval \([-x,y]\) with \(x,y>0\). It depends only on the outer positive and negative tails, since the inner opposite tails vanish. Write \(P(x)=u(-x), N(y)=v(y)\). Summing the profiles and absorbing the factor \(w(1-w)\) defines a function \(C\) such that
+\[
+ B_* = \int_{x,y>0} \kappa(x+y)[C(p,n)-C(P(x),N(y))]\,dx\,dy,
+ \qquad \kappa(h)=w(1-w)h^{w-2}. \tag{J.4}
+\]
+The sign in \(C\) is chosen to give this formula, with \(C(p,0)=C(0,n)=0\). A positive atom at 0 and a negative atom at 1 identify \(C(p,n)=C_{\mathrm{o}}(p,n)\), since \(\int_{x>0,0<y<1}\kappa(x+y)dx\,dy=1\). All subtractions in this argument are at fixed height before integration, with the same absolute strip bounds as above.
+
+Keep total masses \(p,n\) fixed. Put positive mass \(u\) at 0, the rest at \(-1\), negative mass \(v\) at 0, the rest at 1. Let \(k_0=2-2^w\). The square \(0<x,y<1\) has kernel mass \(k_0\), and each adjacent unbounded strip has mass \(1-k_0\). Concavity in \((u,v)\) requires
+\[
+  k_0 C(u,v)+(1-k_0)[C(u,n)+C(p,v)]\quad
+       \text{convex on } [0,p]\times[0,n]. \tag{J.5}
+\]
+Setting one of the variables equal to its total shows separate convexity of \(C\) on the whole square. The zero axes and the ordered-pair bound imply
+\[
+              (uv)^a\le C(u,v)\le C(b,b)uv/b^2. \tag{J.6}
+\]
+The upper bound follows by the two successive endpoint chords. Finite separately convex functions bounded on the square are locally Lipschitz in the interior, by bounding secants along each coordinate on compact subrectangles.
+
+\textbf{No differentiability assumption.} Convolve with a smooth nonnegative unit-mass mollifier supported in a ball of radius \(\epsilon\). Write \(C_\epsilon\) in the interior at distance greater than \(\epsilon\) from the boundary. In (J.5) translate both \(u,p\) by the same first shift and both \(v,n\) by the same second shift, and average. This proves the corresponding convexity with \(C_\epsilon\) on any interior rectangle below \(p,n\) with room for the shifts. The Hessian is positive semidefinite. At each fixed interior point let \(p\downarrow u,n\downarrow v\) after forming this Hessian. Smoothness gives the positive semidefinite matrix with diagonal \(C_{\epsilon,uu},C_{\epsilon,vv}\) and off-diagonal \(k_0 C_{\epsilon,uv}\). Its form on \((u,-v)\) gives
+\[
+ \mathcal L C_\epsilon\ge0,\qquad
+ \mathcal L=u^2\partial_{uu}+v^2\partial_{vv}-2k_0uv\partial_{uv}. \tag{J.7}
+\]
+
+Choose any \(3/2<\gamma<1+2k_0\) when \(k_0>1/4\). For \(g=u^\gamma v+uv^\gamma\),
+\[
+ \mathcal Lg=\gamma(\gamma-1-2k_0)g<0 .
+\]
+Fix \(B\in(0,b)\), for example \(1/4\). By (J.6), the function \(C-Mg\) is nonpositive on the two outer edges of \([0,B]^2\) for \(M=C(b,b)/(b^2 B^{\gamma-1})\), and is zero on the axes. Yet (J.6) makes it strictly positive at sufficiently small \((s,s)\), since \(1+\gamma>2a\). Choose one such point. By the product upper bound, the two edges with coordinate \(\delta>0\) of the smaller square \([\delta,B]^2\) have values less than half the positive value for small enough \(\delta\). Uniform convergence of \(C_\epsilon\) on that fixed compact square now forces a positive interior maximum of \(C_\epsilon-Mg\). At a maximum its Hessian is negative semidefinite and the coefficient matrix of \(\mathcal L\) is positive semidefinite since \(0<k_0<1\). This gives \(\mathcal L(C_\epsilon-Mg)\le0\), contradicting (J.7) and the strict sign.
+
+In particular \(2^w<7/4\) is impossible in this entire two-position class.  The same proof applies to sums on a larger stencil when each summand reduces to a two-position interaction in the separated interior limit with zero pure restrictions. It does not extend automatically to a genuinely coupled third position.
+
+\subsection{Two bounded information costs}
+In the marker construction of Appendix~\ref{app:entropy}, write \(P\)
+for the physical law, \(R_v=(p_v^+p_v^-)^a,\ m_v=R_v/Z\) and
+\(W=Q(Y)/P(Y)\). With \(J(x)=x\ln x,\ J(0)=0\), terminal divergence
+is \(D=\E_P J(W)\). Let \(A_v\) be total earlier marker density just
+before insertion and \(A'\) the density after the next edge.
+Define active divergence \(D^{\mathrm{act}}=\sum q_v(\E[J(A')\mid v]-J(A_v+m_v))\)
+and \(I_\delta=I_Q(\delta;I,Y)\). Jensen gives nonnegativity of
+each active term. The chain rule sharpens the information bound to
+\(\ln Z=H_Q(I\mid Y)-I_\delta-D-(1+s)c\).
+\paragraph{Bounded costs under substitution.} Fix any finite physical tree of pressure \(Z>1\) with \(a\ge1\). In its independent lexicographic substitutions, score the conjunction of the designated directional successes at all levels. This restricted pressure is \(Z^j\) at depth \(j\). Both \(D_j\) and \(D^{\mathrm{act}}_j\) for the associated Gibbs markers are bounded uniformly in \(j\), with constants depending on the base tree. Also \(I_{\delta,j}\le\ln2\).
+
+The conjunction is sufficient for strict success. The proposition applies to actual strict successes as well when the conjunction is exact, for example for words with no repeated symbol on a physical path. In general the claim concerns the restricted marker law, which suffices for the tensor lower construction. 
+
+Let \(E_i^d\) denote directional success at arrival \(i\)
+for sign \(d\). At one level write
+\[
+ t_i^d=R_i/p_i^d\le1,\qquad
+ b_i^d=1_{\{i\text{ reached and }E_i^d\}} t_i^d,
+\]
+using zero for zero pressure. For that sign the normalized terminal density of the depth-\(j\) construction obeys
+\[
+ X_j^d=Z^{-1}\sum_i b_i^d X_{j-1,i}^d,\qquad X_0^d=1.
+\]
+Conditional on the outer history the inner copies are independent with mean 1. Each reached outer arrival gets a fresh copy, with outer randomness independent of the inner copies and no outer advance before that copy ends. This gives the product pressure and the recursion, including when an inner word is empty. In the second-moment recurrence the diagonal coefficient satisfies
+\[
+ \rho=Z^{-2} E\sum_i(b_i^d)^2\le 1/Z<1 .
+\]
+The cross term is finite and independent of depth. Thus for both signs \(E(X_j^d)^2\le C\) uniformly, and \(W_j=(X_j^++X_j^-)/2\) gives \(D_j\le\ln E W_j^2\le\ln C\) by Jensen under the tilted law. Cauchy–Schwarz also gives \(P(X_j^d\ge1/2)\ge1/(4C)\).
+
+The active cost has a different telescope,
+\[
+ D^{\mathrm{act}}_j=D_j-\sum_v q_v[J(A_v+m_v)-J(A_v)]
+       \ \le\ D_j+E_{\nu_j}[-\ln(A_I+m_I)] .                        \tag{J.8}
+\]
+The inequality uses \(J(A+m)-J(A)\ge m\ln(A+m)\). To control the last expectation, let \(\pi_i\) be the probability of immediate stopping at \(i\) in the base tree. Since \(\sum q_i\pi_i\le1<Z\), some positive-pressure arrival \(h\) has \(R_h>\pi_h\). There is a sign \(d\) and a nonempty successful suffix of positive probability from \(h\). Choose a last arrival \(i\) of such a path. It has positive stopping probability, so \(R_i>0\) and \(P(E_h^d\mid i)>0\).
+
+Under the depth-\(j\) marker law the chain of chosen arrivals has independent one-level marginals \(\nu_i=q_iR_i/Z\). Indeed the product marker's conditional success probability factors at each arrival, and all inner copies that finished before that arrival are sampled from their original physical laws. This follows by summing those independent copies out of the product measure. Test the chosen levels from the outside in. At level \(l\), if the selected arrival is this particular \(i\), the inner word substituted at its earlier \(h\) has already ended. A hit means its \(X_{j-l,h}^d\) is at least \(1/2\). Given the preceding failed tests the probability of a hit is at least \(\nu_i/(4C)\), because those tests inspect only ancestor choices and their disjoint completed copies.
+
+Let \(b=\min_{R_v>0}R_v/Z>0\). At the first hit, the directional contribution of the completed \(h\)-copy to the pre-insertion density at the chosen marker is at least
+\[
+ b^{l-1}\, \frac{t_h^d P(E_h^d\mid i)}{4Z}.
+\]
+Indeed each outer chosen arrival is still paused, so its success probability conditional on the observed prefix equals its entry probability. Its factor in this conditional density is \(R_v/Z\). At the hit level one uses the conditional success from \(h\) through the observed \(i\), the factor \(1/2\) for the sign and the lower bound on the completed inner density. All these markers are strictly earlier. If no hit occurs, \(m_I\ge b^j\). The waiting time truncated at \(j\) has bounded expectation by the geometric tail, and the displayed bounds imply \(E_{\nu_j}[-\ln(A_I+m_I)]\le O(1)\). Equation (J.8) finishes the bound.
+For a base alphabet of size \(n>1\), every fixed linear combination
+of the two divergences and the sign information is thus \(O(1)\).
+It cannot supply a positive multiple of \(j\ln n\) uniformly over
+these substitutions. Depth-dependent inequalities remain possible.
+
+\subsection{An unrestricted finite-alphabet envelope}\label{app:envelope}
+Here \(a=5/4,\ k=2a=5/2\), and logs and entropy use bits.
+We prove the last assertion of Proposition~\ref{prop:walls}.
+
+\paragraph{Normalization.}
+Reveal stopping at entry. With stop probability \(c\), the unexposed
+product is at most \(c+(1-c)pq\) where \(p,q\) are continuing
+success probabilities, so convexity makes the exposure harmless.
+There is at most one stopping contribution of one. Separate equal
+next letters and remove any current hit of zero score in such a
+branch. Earlier strict events can only increase. For left and right
+continuations preselect one successor tree from each side independently,
+revealing the pair but hiding the direction. Separate convexity
+of the powered product in the two probabilities makes this harmless.
+For the remaining binary choice the concave envelope of
+\([b(1-b)]^{5/4}\) agrees with it on \([1/6,5/6]\) and uses
+the endpoint tangent segments outside, by differentiation.
+Realize the segments by an entry signal and remove one-sided hits.
+Working backwards with the original history retained as signals
+bounds the original by a tree with two distinct, oppositely ordered
+successors at each continuing vertex and conditional next-side
+probabilities in this interval.
+
+\paragraph{A record and an information charge.}
+Condition in the calculation on the final letter \(J=j\).
+At a continuing letter \(x>j\) let \(e\) be the conditional probability
+that the next letter is smaller and \(\beta\) its probability before
+learning \(J\). Write \(u,Q\) for the probabilities that the whole
+remaining suffix is strictly or weakly smaller. Then
+\(0\le u\le Q\le e\). Reflect at \(x<j\), and ignore \(x=j\)
+for strict successes. The reach-weighted sum of the conditional
+Bernoulli divergences \(\mathrm{KL}(e\Vert\beta)\) is at most
+\(H(J)\) by the information chain rule.
+
+Let \(M'\) be the suffix maximum excluding the current letter,
+\(M=\max(x,M')\), and \(G=x-M'\) on strict success. For binary
+entropy \(h\), the available charge is
+\[
+ H(M)-\E H(M_{\mathrm{child}})+uH(G\mid M'<x)
+ \ge F=h(Q)-e h(Q/e)-Qh(u/Q).
+\]
+Indeed the first direction reveals at least
+\(h(e)-(1-Q)h((e-Q)/(1-Q))\) bits about \(M'\), and
+\(H(M')-H(M)=Qh(u/Q)+uH(G\mid M'<x)\).
+The reflected inequality uses minima. For the direction without
+strict success the entropy drop is nonnegative. Use continuous
+limits for zero denominators.
+
+Put \(t=\log_2(51/10), R=893/125,\lambda=13/10\).
+The weights \(2^t R^{-g}2^{\lambda 1_{g\ge2}}\) over positive integer
+gaps \(g\) sum to at most one, by
+\(2^t(R-1+2^\lambda)\le R(R-1)\).
+Relative entropy bounds gap entropy by the expected negative log
+of these weights. Summing in both directions, gaps total the
+whole range \(M_0-m_0\). If \(N_{\ge2}\) counts gaps at least two,
+the available total for \(tu+F\) plus \(\lambda\E N_{\ge2}\) is at most
+\[
+ H(M_0\mid J)+H(m_0\mid J)+(\log_2R)\E(M_0-m_0).
+\]
+
+\paragraph{A charge for a first return.}
+For \(T_\theta(x)=\min(x,\theta(1-x)/(1-\theta))\) set
+\(\psi=\lambda(2T_{3/5}+3T_{21/25})/5\). The local cost
+\[
+ C_0=tu+F+\psi(Q)-e\psi(u/e)-e\psi((Q-u)/e)
+\]
+adds at most \(\lambda\E N_{\ge2}+2\lambda\) in expectation.
+Look back to the most recent \(y\ge x\). If \(y\ge x+2\), weak success
+at \(x\) certifies a long strict drop at \(y\), used only once, so
+apply \(\psi(Q)\le\lambda Q\).
+If \(y=x+1\), condition on a left departure from \(y\) and stop at
+the first return to \(\ge x\). The conditional strict-success probability
+at \(y\) is \(Q\) on equality, zero on overshoot and one on no return.
+Jensen pays via \(e_y\psi(u_y/e_y)\).
+If \(y=x\), weak but nonstrict success has probability \(Q\) on equality
+and zero otherwise, so the second subtraction pays.
+With no preceding \(y\), weak success marks the first whole-word
+maximum, costing at most \(\lambda\). Reflect for the other endpoint.
+
+\paragraph{A finite check on the continuous channel.}
+Put \(d=25,\ z=u/e\). For each interval of \(\beta\) of width
+\(1/6144\) between \(1/6\) and \(5/6\), bound
+\(u^k\le F_\beta(C_0+d\,\mathrm{KL}(e\Vert\beta))\).
+Here are the covering details for \texttt{envelope/dual\_B6144.json}.
+Divide \(e\) into 384 equal intervals and cut \(z\) at multiples of
+\(1/80\), tent knots and \(2^{-i},1-2^{-i}\) for \(7\le i\le15\).
+On disjoint \(e,\beta\) intervals use a tangent in \(e\) to KL at
+their nearest endpoints, evaluating the prior at its nearest endpoint.
+Use zero for overlapping intervals. This affine lower bound is common
+to both \(e\) endpoints.
+
+With \(v=Q-u\), any \(A,B\in(0,1)\) give by cross entropy
+\[
+ F\ge h(e)+(e-u)\log_2 A+(1-e)\log_2(1-A)
+        +u\log_2 B+v\log_2((1-B)/A).
+\]
+For each affine piece of the minimum defining \(\psi(Q)\), bound
+\(\psi(v/e)\le m v/e+n\) with
+\(n=\max_{\mathrm{knots}}(\psi(x)-mx)\). Minimize the remaining linear
+term in \(v\) over \([0,e-u]\). The file supplies the two predictor
+numerators on grid \(2^{-25}\) and the slope numerator on grid
+\(1/4096\). A second allowed plane uses
+\(F\ge h(e)-h(e-u)\), by entropy concavity, the entropy tangent at
+the midpoint of the \(e-u\) interval, \(\psi(Q)\ge0\), and
+\(e\psi(v/e)\le\lambda(e-u)\).
+For \(z\le1/64,\ u\le(1-e)3/5\), the tent contribution is
+nonnegative by direct substitution. Use
+\(F\ge u\log_2((1-e)/e)+(72/25)u^2\)
+from \( -h''\ge4/\ln 2\) and a common lower tangent to the square.
+The \(e=0\) case is immediate.
+
+Use one affine minorant throughout each \(z\) interval. Convexity
+of \(u^k\) in \(z\) reduces the check to endpoints. For fixed \(z,v/e\),
+both \(F=h(e(z+v/e))-eH_3(z,v/e,1-z-v/e)\) and \(\psi(Q)\) are
+concave in \(e\). After the KL minorization the remaining terms are
+affine, so the two \(e\) endpoints suffice too.
+
+Round ratios upward on the \(2^{-32}\) grid using upper square roots
+and lower denominators. For a lower binary log normalize to \([1,2)\)
+and extract 32 bits by repeated squaring rounded down at 88 fractional
+bits. Monotonicity certifies the bound. Negate the lower log of the
+reciprocal for an upper bound. Over all \(155{,}713{,}536\) closed boxes,
+\[
+ \max_\beta\frac{\sqrt{F_\beta F_{1-\beta}}}{2^k}
+ \le C=\frac{55157955}{4294967296}.
+\]
+For terminal-letter groups of masses \(w_\pm\), the unnormalized
+expectations satisfy \((\E_\pm u)^k\le w_\pm^{k-1}\E_\pm u^k\).
+Multiply, take square roots and apply \(w_-w_+\le1/4\) and the
+arithmetic-geometric mean inequality to obtain the coefficient \(C\).
+
+\paragraph{Boundary prices.}
+Put \(a_i=\Pr(m_0=i)\), \(e_i=\Pr(J=i)\). At the first visit to
+\(\le i\) that lands at \(i\), stopping contributes at most \(e_i\).
+On continuation the next letter is lower with probability at least
+\(1/6\), so the complementary mass is at most five times as large.
+Hence \(a_i\le e_i+5\sum_{h<i}a_h\). Reflect for the maximum.
+At each end weight the first three inequalities by
+\((L_1,L_2,L_3)=(77,12,1)\), yielding coefficients
+\(L_i-5\sum_{h>i}L_h\).
+Apply \(H(p)+\sum p_i c_i\le\log_2\sum 2^{c_i}\) to each extremum
+with the geometric range penalty and these subtractions to get
+\[
+ A_R=2^{-L_1+5(L_2+L_3)}+2^{-L_2+5L_3}/R+
+       2^{-L_3}/R^2+1/[R^2(R-1)] .
+\]
+Dropping conditioning increases the entropy bound. Applying the same
+inequality to \(J\) with all six prices for \(N\ge6\) gives
+\[
+ D_{1/2}(N)\le
+ 1+C\left[(N-1)\log_2R+2\lambda+
+ 2\log_2 A_R+d\log_2\left(N-6+2\sum_{i=1}^3 2^{L_i/d}\right)\right].
+\]
+For any \(N\), zero prices replace the last two terms by
+\(2\log_2(R/(R-1))+d\log_2 N\). Round radicals up by integer power
+comparisons and square the smaller available bound. Every comparison
+for \(2\le N\le527\) is strict, ending at \(423447651908761668469/2^{64}\).
+At 528 the envelope gives \(424135406425470558589/2^{64}>\sqrt{528}\).
+This crossing leaves the sign of \(s_*-1/2\) open.

@@ -1,0 +1,73 @@
+Table~\ref{tab:scope} covers \path{lean4/} and \path{certificates/}. The supplement gives commands and input hashes.
+
+\begin{table}[!ht]
+\centering
+\caption{\textbf{Verification roadmap.} Wall times include startup and loading. Binary continuum, return, cyclic, cone and envelope checks use Linux Python~3.14. Other scripts use Python~3.12. Daggers mark recorded native runs. Shading marks the uniform binary upper bound.}\label{tab:scope}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}P{.127\linewidth}P{.300\linewidth}P{.247\linewidth}Y@{}}
+\toprule
+\textbf{Result, folder} & \textbf{Certificate or proof} & \textbf{Verifier} & \textbf{Replay Scope \& Runtime}\\
+\midrule
+Lean~4.19.0 & \path{OneExponent/} & \path{VerifyAxioms.lean} & \GFLeanTheoremCount{} indexed entries (408 binary core, 266 v2 extensions).\\
+Thm.~\ref{thm:common} & Appendices A--C, \path{CleanRatio.lean} & Analysis and Lean & Transfers in the paper, asymptotic ratio in Lean given both bounds.\\
+Thm.~\ref{thm:enclosure} & Appendix~\ref{app:compute} and following sections & Analytic & Computability by finite search.\\
+Prop.~\ref{prop:finite}\newline\path{games} & \path{RESULT.json} & \path{verify_finite_sep.py} & $B_3,B_5$ and algebra, 1.03 s.\\
+Prop.~\ref{prop:finite}\newline\path{binary} & \path{certlib/certificates/} with \path{F3.json}, \path{F3_EXACT.json}, \path{A5.json} & \path{verify_f3v5.py} & $F_3,V_5$ including continuum and 17 mutations, 67.69 s.\\
+Prop.~\ref{prop:finite}\newline\path{binary} & Nine prices in Appendix~\ref{app:vfive} & \path{verify_grid.py} & Separate $V_5$ upper check, 0.74 s.\\
+Prop.~\ref{prop:finite}\newline\path{ternary} & \path{finite.json} and rational inputs in Appendix D & \path{finite_verify.py} & $V_3(3)=214/75$ and $B_3(3)=36/13$, 1.78 s.\\
+\midrule
+Thm.~\ref{thm:enclosure}\newline\path{returns} & \path{lower_cert.json} & \path{verify_lower.py} & 192 states, strict rows and finite extraction, 109.15 s.\\
+\rowhl Thm.~\ref{thm:enclosure}\newline\path{board} & \path{inputs/best.json} & \path{inputs/verify_upper.py} & Seven covers, \GFUpperLeaves{} leaves, 555.03 s$^\dagger$.\\
+Thm.~\ref{thm:construct}(a)\newline\path{board} & \path{compiler_certificate.json}, \path{inputs/best.json}, \path{inputs/census13.json} & \path{verify_c16_1.py} & Seven covers plus four at the sharper price, 492.66 s$^\dagger$. Transfer alone, 3.19 s.\\
+Thm.~\ref{thm:construct}(a)\newline\path{board} & \path{board_api.py} and the inputs listed above & \path{test_board_api.py} & Board decisions and invalid inputs, 1.48 s.\\
+Thms.~\ref{thm:enclosure}--\ref{thm:construct}\newline\path{board} & Rates in the verifier & \path{verify_rebalance.py} & Two scale balances, 0.05 s.\\
+Sec.~\ref{sec:algorithm}\newline\path{powers} & \path{word_rows_r10_1b.json}, \path{RESULT.json} & \path{verify_r10_1b.py} & Outer word inequalities and rates, 0.15 s.\\
+Thm.~\ref{thm:construct}(b) & \path{MulticlassSeparation.lean} & Lean kernel & $F_3(T)\ge 2^{-19}T^{5/8}$ for all $T\ge1$.\\
+Thm.~\ref{thm:construct}(b)\newline\path{ternary} & \path{sweep.json} & \path{sweep_verify.py} & Square constants and finite guard tests, 0.68 s.\\
+Thm.~\ref{thm:construct}(b)\newline\path{multiclass} & \path{RESULT.json}, \path{certificates/zou_left_knot.txt} & \path{verify_k15.py} with \path{certificates/}\newline\path{zou_table_check.py} & Dimension arithmetic and optional table, 19.26 s.\\
+\midrule
+Prop.~\ref{prop:walls}\newline\path{cyclic} & \path{certificate.json}, \path{extra_certificates.json} & \path{verify_extra.py} & Fixed profiles, 26.62 s.\\
+Prop.~\ref{prop:walls}\newline\path{cone} & \path{PROOF_INDEX.json}, \path{proof/M32.lower.json.gz}, \path{proof/reference_upper.json}, \path{M32.improved.json} & \path{verify_o16_4.py} & Four duals at mass 32 and 20 mutations, 11.39 s. See Appendix~\ref{app:cone} for the template.\\
+Prop.~\ref{prop:walls}\newline\path{share} & \path{convex_wall_50.json} & \path{verify_o16_1b.py} & Unmarked share, 0.34 s.\\
+Prop.~\ref{prop:walls}\newline\path{envelope} & \path{dual_B6144.json} & \path{dual_gap.py} (\path{rangecheck}) & $155{,}713{,}536$ boxes through $N=527$, 134.84 s.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Trust boundary.}
+Lean~4.19.0 checks Theorem~\ref{thm:construct}(b)'s elementary bound end to end via
+\texttt{ternary\_\allowbreak five\_\allowbreak eighths\_\allowbreak lower (T : Nat) (hT : 1 <= T) : 2\^{}(-19) * T\^{}(5/8) <= F3 T}
+and derives $V_T=o(F_3(T))$ via \texttt{binary\_\allowbreak vs\_\allowbreak ternary\_\allowbreak separation} from the explicit premises
+\texttt{UpperBound sStar} and $g(s_*)\le\GFgHiFrac$.
+The paper supplies these premises, both transfers for Theorem~\ref{thm:common},
+and the lower violation and upper pass for the enclosure.
+
+The \GFLeanTheoremCount{} indexed declarations include one trace predicate.
+With two additional trace lemmas, the kernel checks 675 public theorems without admissions or custom axioms.
+The binary core covers $B_T=O_T$, the game ordering, pressure fixed point,
+request rounding and separated blocks.
+
+The extensions cover simplex comparisons, outer-$\ell_r$ scaling, bisection,
+the Ma\~n\'e and M2 obstructions, the strict-board Frank--Wolfe recurrence,
+log-sum-exp bounds and geometric sums.
+They check the rational endpoints, retuning, rate comparisons and the ratio
+$\GFBThreeVThreeRatio$ of the two ternary values.
+
+Standalone Python verifiers check every branch for $V_3(3)\le 214/75$ and
+$B_3(3)\le 36/13$, the matching lower bounds and the large certificates
+\path{lower_cert.json}, \path{best.json}, \path{A5.json}, \path{M32.lower.json.gz}
+and \path{dual_B6144.json} outside Lean. They use integer or rational arithmetic
+and rigorous transcendental enclosures. The two native runs use C++20 for integer
+subdivision. The second repeats all seven tests of the first.
+The LP complexity and general dimension transfers remain analytic.
+
+\input{proofs/threshold}
+\input{proofs/upper}
+\input{proofs/lower}
+\input{proofs/finite}
+\input{proofs/witness}
+\input{proofs/entropy}
+\input{proofs/algorithm}
+\input{proofs/outer}
+\input{proofs/dimension}
+\input{proofs/obstructions}

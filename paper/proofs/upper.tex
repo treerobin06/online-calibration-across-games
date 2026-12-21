@@ -1,0 +1,91 @@
+\section{Upper implication at the critical exponent}\label{app:upper}
+
+
+Here $s=s_*$, $a>1$. This proof uses only bounded request words; it needs no infinite-length comparison theorem.
+
+Table~\ref{tab:upper-clock} distinguishes the information in the comparison law from the information a forecasting policy can use.
+
+\begin{table}[ht]
+\caption{\textbf{Information timeline for the upper transfer.}
+Shading marks the rank signal available only in the comparison law.
+The request policy sees the prefix, and the forecaster acts before the outcome.}\label{tab:upper-clock}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{P{.14\textwidth}YYY}
+\toprule
+\textbf{Stage} & \textbf{Known at entry} & \textbf{Fixed before child reports} & \textbf{Revealed at exit}\\
+\midrule
+Request & Visible prefix and conditional costs under the word law & Width, residue and finer failing sign, with fixed ties & A change of selected index or termination ends the run. Coupons stay hidden.\\
+Weak record & Letter, pre-update coordinate and earlier marks & Marking rule and emission rule. The mark hides the sampled departure. & The next hit resolves the step. Termination uses a fresh fair sign.\\
+\rowhl Exit rank & Entry history and both conditional orderings of exit atoms & Independent fair direction and common partition. Only the rank cell is signaled at entry. & The exit atom determines both maxima and both conditional success probabilities.\\
+Forecast & Public history and next mean under the prior & Reuse or placement, label and mask for each sign & The new outcome updates the actual balance.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Balanced one-step censoring.} In a word of length at most $m$ without equal neighbors let $w_i^\pm$ be weak suffix probabilities. At a hit let $D$ be the direction of the next step, fair on termination, with probabilities $r_d$ and $b=\min r_d$. If $b=0$ the product vanishes. Otherwise mark with probability $b/r_D$, using an independent coin. Expose the mark and original arrival information, but \textbf{hide the next direction and the coin}. Only one step is consulted, so previous lookaheads are known by this entry and old coins give no additional future information. This operation constructs a comparison law and is not a forecasting action. The mark has probability $2b$, the next direction is fair conditional on it, and conditional weak success on side $d$ is at least $w_i^d/(4r_d)$: only termination can lose a factor two before selection.
+
+For each letter maintain the signed length of the latest same-sign run of its marked departures, starting at zero. Emit the pair of the letter and this coordinate \textbf{before} updating it. For a positive departure the update is $c\leftarrow+1>0\ge c_0$ if the old coordinate $c_0\le0$, and $c\leftarrow c_0+1$ otherwise. For a negative departure it is $c\leftarrow-1<0\le c_0$ if $c_0\ge0$, and $c\leftarrow c_0-1$ otherwise. Even on termination we emit before updating. On weak success all subsequent marked returns of that letter move strictly in the desired direction, because every intervening same-letter departure leading to a return is on that side. Stop output before a coordinate exceeds range $[-J,J]$, $J=1+\lceil\log_2(4m^2)\rceil$. A chain of $J$ specified marked directions has probability at most $2^{-J}$ conditional on its first marked arrival, even if later returns depend on prior signs. A union bound costs at most $2m^2 2^{-J}\le1$ in expected input score. Since $r_+r_-=b(1-b)\le b$, each eligible hit produces expected pressure at least $16^{-a}(w_i^+w_i^-)^a$. Therefore
+\[
+ \mathbb E\sum_i(w_i^+w_i^-)^a\le16^a D_s(n(2J+1))+1.                       \tag{U1}\label{eq:U1}
+\]
+
+\textbf{A priced coupon game.} Use dyadic cells of widths $1,\ldots,\Delta=2^{-\lceil(\log_2T)/2\rceil}$, half open except at the right edge. On each of at most $T$ requests for a finest cell, choose fractional masses $\lambda$ on containing intervals and signs. For interval index $j$ at width $h$, positive survival requires all later indices at this scale to be at least $j-3$, negative survival at most $j+3$. Pay $h\lambda$ for directional survival and for each signed label $\gamma/h$ times the maximum mass placed when either sign survives. The maximum is equivalent to placing \textbf{at most one coupon per signed label}, hidden with the complete future request word. Finite minimax (marginals of mixed prefix policies are allowed) reduces the bound to arbitrary laws on decorated words. With information only through the current request, the cheapest unit cost is
+\[
+ r=\min_{I,d}\{h\,\Pr(S_d\mid{\mathrm{prefix}})+\gamma\Pr(\text{coupon now}\mid{\mathrm{prefix}})/h\}.
+\]
+Put $R=\min(1,r)$. The coarsest two coupons bound the expected total excess above 1 by $2\gamma$. Requests with $R<4\Delta$ cost at most $4T\Delta$ after truncation. Else take the finest $h$ where both survival probabilities are at least $R/(2h)$. The coarsest qualifies, the finest cannot. A predictably chosen finer sign has coupon probability at least $Rh/(4\gamma)$.
+
+At each $h$ and each index residue \textbf{modulo eight}, retain these requests and compress successive equal indices into runs. At a hit $i$ in a run let $P_{i,d}$ be its weak directional probabilities in this run sequence, given the full request prefix. For distinct indices of one residue the half-cell indices differ by at least $2|j_1-j_2|-1\ge15>3$. Thus even the finer buffer cannot hide a move to the wrong side, and $P_{i,d}\ge R_i/(2h)$. Any actual finer coupon in that run implies weak survival in at least one direction. There are at most four such coupons (two half-cells, two signs), not four per return or cost bin. With $E_d$ the run weak success event and $M_d=\max_i P_{i,d}$, conditioning on run entry and multiplying the coupon bound by $4\gamma R_i^{1+s}/h$ before taking expectations proves
+\[
+ \mathbb E\sum_{i\text{ in run}}R_i^{2+s}
+ \le C\gamma h^s\,\mathbb E[(1_{E_+}+1_{E_-})\min(M_+,M_-)^{1+s}].                \tag{U2}\label{eq:U2}
+\]
+All expectations here are conditional at the entry, never at an unobserved last return.
+
+\subsection{Hidden rank and maximal bound} At exit (first differing selected hit, or learning there is none), write $U_d=\Pr(E_d\mid{\mathrm{exit}})$. The run maxima are then known. For the decreasing rearrangements $f_d$ of $U_d$ conditional on entry, $M_d^*(x)\le\mathcal H f_d(x)=x^{-1}\int_0^x f_d$. Indeed stop at the first threshold crossing of probability $y\ge x$; the conditional mean on that event cannot exceed the mean over the largest $y$ fraction. Products are bounded by integrals of products of decreasing rearrangements, by integrating intersection probabilities of level sets. Replacing indicators by $U_d$ in \eqref{eq:U2} gives an upper bound for the last expectation:
+\[
+ \int_0^1(f_++f_-)\min(\mathcal H f_+,\mathcal H f_-)^{1+s}
+ \le2\int_0^1(\mathcal H f_+\mathcal H f_-)^a
+ \le2(a/(a-1))^a\int_0^1(f_+f_-)^a . \tag{U3}\label{eq:U3}
+\]
+For the first step in \eqref{eq:U3} use $f_d\le\mathcal H f_d$ by monotonicity and then $u v^{1+s}\le(uv)^a$ if $u\ge v$. For the second, averages of two decreasing functions have product at most the average of their product (integrate paired differences); the Hardy inequality follows by integration by parts on $(\int_0^x f)^a x^{-a}$ and H\"older. The boundary at zero vanishes for bounded $f$.
+
+To realize this integral in a weak run word, independently choose a fair direction. Rank the actual exit atom according to its conditional $U_d$ in that direction, breaking ties by fixed atom order. Draw uniformly in its probability interval and expose only the cell of the common refinement of the two sorts, not the direction. This is a finite randomized signal. Write $X$ for the rank and $S$ for the hidden direction. Conditional on entry, every refinement cell $I$ has $\Pr(X\in I\mid S=+)=|I|=\Pr(X\in I\mid S=-)$. The direction therefore remains fair, and conditional success on each side is at least $f_d/2$. Earlier ranks depend on exits no later than this entry. No later exit is exposed. Equation \eqref{eq:U1} with $m\le T$ and $n=1/h$ thus bounds the sum of the integrals in expectation by $O(h^{-s}L^s)$. Summing \eqref{eq:U2} over colors and depths and applying H\"older gives a deterministic fractional request policy with worst charge
+\[
+ J_\gamma\le4T\Delta+2\gamma+C T^g(\gamma L^{1+s})^{1/(2+s)}. \tag{U4}\label{eq:U4}
+\]
+
+\subsection{Pure request policy} To round \eqref{eq:U4}, let $D$ be twice the number of levels, $M<4/\Delta$ the number of labels. Set $\Gamma=8L,\gamma=2D\Gamma$. At each hit discard coordinates below $1/(2D)$ and normalize, so selection probabilities are at most twice the original masses. For every label update debt $d\leftarrow\max(0,d+1_{\mathrm{chosen}}-4\lambda)$, starting at zero. Under the normalized lottery the expected pre-reflection exponential multiplier is at most $e^{-4\lambda}(1+2\lambda(e-1))\le1$. Reflection adds at most one. Choose a supported option minimizing the sum of exponentials. The sum is at most $M(T+1)$, so every interval count for this label is at most four times its fractional mass plus $\log(M(T+1))$. For a fixed signed label surviving placements form a suffix of its hits. At width $h$ the $2/h$ signed labels pay $(2/h)\cdot h\cdot O(L)=O(L)$ in total surcharge. Summing over $O(L)$ widths costs $O(L^2)$. An opening in the pure policy has fractional mass at least $1/(2D)$. Hence $J_\Gamma^{\mathrm{pure}}\le4J_\gamma+O(L^2)=O(T^g L^{2-g})$.
+
+\subsection{Real forecasts}
+Against any prior on pure adaptive opponents use its conditional mean \(e\).
+The interval \([x,x+h)\) offers separately labeled prices
+\(p_+=\max(0,x-h)\) and \(p_-=\min(1,x+2h)\).
+First reuse any label with signed balance \(\sigma B>1\) and
+\(\sigma(e-p)\le-h\), by fixed priority, without issuing a request.
+Otherwise request the finest cell of \(e\) and use the pure table.
+For a label and sign let \(X=\sigma(y-p)\) when used, zero otherwise.
+Charge \(c=3h\) on matching placements and zero otherwise.
+\textbf{Predictably set both variables to zero on opposite-sign removals.}
+
+On a matching placement the drift is at most \(2h\), since clipping
+moves the price toward the cell. On an opposing placement the drift is
+at most \(-h\) for an unclipped price.
+If \(x-h<0\), then \(p_+=0\) and the opposing increment is \(-y\le0\)
+pointwise. If \(x+2h>1\), then \(p_-=1\) and the opposing increment
+is \(y-1\le0\) pointwise.
+Correctly signed removals have drift at most \(-h\) by definition.
+Thus the range-one exponential bound, or pointwise nonpositivity in
+the two clipped cases, gives
+\(\mathbb E[\exp(h(X-c))\mid\mathrm{past}]\le1\).
+
+Union over deterministic intervals, labels and signs bounds the signed sum by the charge sum plus $\log(4MT^3)/h$, except with probability $1/T$. A final stretch with signed balance above one starts with a placement, cannot contain a masked removal and all its placements survive for the terminal sign by the reuse rule. Indeed both prices still satisfy \(x-h\le p\le x+2h\).
+For \(\sigma=+\) and \(e_{t'}<x-3h\) we have \(e_{t'}-p\le-2h\).
+For \(\sigma=-\) and \(e_{t'}\ge x+4h\) we have \(p-e_{t'}\le-2h\).
+At \(p_+=0\) the first adverse event is empty and a negative balance
+is impossible. At \(p_-=1\) the second adverse event is empty and a
+positive balance is impossible. Thus every possible adverse departure
+has \(\sigma(e_{t'}-p)\le-h\), forcing reuse before the request.
+Its crossing pays the one opening. Summing, the cost is $O(M+J_\Gamma^{\mathrm{pure}})$ in expectation, including failures. The public grid is independent of the prior. Finite minimax over full policies removes the prior; opponent randomization is a mixture of pure policies on the finite histories. This proves the asserted upper bound without a practical preprocessing claim.
+

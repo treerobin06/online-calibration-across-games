@@ -1,0 +1,278 @@
+\section{Expected outer norms}\label{app:outer}
+For \(r>1\) let \(B_p\) be the binary ledger and take
+\(\|B\|_r=(\sum_p|B_p|^r)^{1/r}\) before averaging.
+For this loss equality of the two oblivious point values follows by
+taking the closed convex hull of the bounded payoff vectors indexed by
+the finitely many strings. Its elements are approximable by lotteries
+on trees, so finite-dimensional minimax and continuity suffice.
+Merging prices could increase this norm.
+
+Write \(e_r(x)=(r+x)/[r(r+1+x)]\). Let \(s_V,s_I\) be the respective
+roots of \(s=d_a\) for \(a=(r+1+s)/2\) and
+\(a=(r+1)(1+s)/2\), where
+\[
+ \mathcal D_a(n)=\sup\sum_{v\in\mathcal E}q_v(p_v^+p_v^-)^a,
+ \qquad d_a=\sup_{n>1}\log_n\mathcal D_a(n).
+\]
+Here \(\mathcal D_a=D_{2a-2}\) in the notation of Section~\ref{sec:word}
+for \(1\le a\le3/2\). The record count, convexity in \(a\) and
+the hidden coin on three letters in Figure~\ref{fig:transfer}
+give continuity, monotonicity and positivity at finite \(a>1/2\).
+The upper certificate and interpolation from \(d_{1/2}\le1\)
+give \(d_a<1\) here. Thus the roots are unique and interior.
+We prove lower powers \(e_r(s_V)\) in adaptive play
+and \(e_r(s_I/(1+s_I))\) in presampled play, up to logarithms.
+
+\subsection{The uniform word used in both transfers}
+Repeat the scale argument of Appendix~\ref{app:lower} for
+\(a>1,\ s=d_a>0\) and any fixed \(c>0\), replacing the budget
+\(n^2R\) by \(n^cR\). Here are details of the changes.
+Use \(U=\sqrt Y/C_0\) and stop when
+\(2^{(c+s)(j+1)}/(P_{j+1}^+P_{j+1}^-)^a\ge U\).
+With \(P=AB,\ R=n^s/P^a,\ H=n^cR\), the parent has \(H\le4^a U\)
+and the child bins satisfy \(xy\le(2^{c+s}H/U)^{1/a}\).
+Thus the dyadic sum still costs \(O((H/U)^{(a-1)/a})\).
+Even the unweighted pigeonhole bound over the \(O(L^4)\)
+groups suffices, for \(L=1+\lceil\log_2 Y\rceil\).
+Some group with expected count \(M_0\) and rare-direction lower end
+\(v\) satisfies
+\[
+ (H/U)^{(a-1)/a} M_0/R\gtrsim L^{-4},\qquad
+ M_0\lesssim R v^{a-1}.
+\]
+The second inequality is the fair marking bound on \(7n\) letters.
+Both \(v\) and \(H/U\) are at least inverse powers of \(L\).
+Write \(R'=Rv^a\). Reflection and substitution after marking give
+\(m=(7n)^2,\ \xi=P/(32v)\) and expected length
+\(\gtrsim (R')^2/L^8\). Since \(A\le4v\) in the reflected
+orientation, \(R'\gtrsim n^s\) and \(n^cR'\gtrsim U/L^{O(1)}\),
+so \(R'\) grows polynomially. The same conditional second-moment
+truncation at \(N=\lfloor (R')^2\rfloor\) now gives
+\[
+ Y/L^{O(1)}\le m^cN\le Y,\qquad N\asymp m^s/\xi^{2a},\qquad
+ \E\,\#\mathrm{hits}\ge c_0 N,\qquad c_0\gtrsim L^{-8}. \tag{H.1}
+\]
+Indeed \(m^cN\le 7^{2c}(4^aU)^2\) for sufficiently large \(C_0\).
+The strict record count implies \(c_0 N\xi\le m\).
+Substitution shows that \(m\), and then \(N\xi\), grow polynomially.
+\subsection{A tail bound valid before the word ends}
+
+For later use, any finite strict word with entry guarantees $\xi$ on both sides satisfies a useful maximum estimate. At a prefix call a previous hit live on one side if it is still a strict record in that direction through this prefix. Put $R=m^s/\xi^{2a}$. Conditional on any completed history, for any stopping time on the remaining word, the expected number of new hits live at that cut on one side is at most $R\xi$. Indeed the stopped word retains both strict probability lower bounds. With $p$ the success probability on the counted side, its pressure bounds $\mathbb E\sum p^a\le m^s/\xi^a$ and the expected length is at most $R$. Hölder in the counting measure gives $\mathbb E\sum p\le R\xi$. This works at a cut decided after observing its final hit, with no inspection of any unrevealed continuation.
+
+Stop on collecting $\lceil2R\xi\rceil$ new live records, or at the end. The chance of collecting that many is at most $1/2$. Start the same count of fresh records after a completed crossing. Older live counts cannot increase, so the running maximum is bounded by the number of these phases times $\lceil2R\xi\rceil$. By conditional iteration
+\[
+ \Pr\{\max_{\text{prefix}}\#\text{live on one side}
+             >j\lceil2R\xi\rceil\}\le 2^{-j} .                   \tag{H.2}
+\]
+\subsection{An adaptive restart lemma}
+
+Let $L_t$ be the norm of the ledger after $t$ plays with the binary $\ell_r$ convention, $1\le r\le\infty$, or the multiclass sum of vector $\ell_1$ norms. Prices may be restricted to a fixed grid. Write $A_1=V_T$ for the minimax expected terminal norm and
+\[
+ A_q=\inf_\sigma\sup_{\mathrm{adaptive}}(\mathbb E_\sigma L_T^q)^{1/q},
+ \qquad q\ge1 .
+\]
+For every fixed finite $q$,
+\[
+         A_1\le A_q\lesssim_{q,K} A_1 .                            \tag{A0}
+\]
+In fact one strategy controls even the running maximum, with an exponential tail on the scale $A_1$.
+
+Take a horizon-$T$ strategy guaranteeing $A>A_1$. For the binary game, freeze any partial history and consider two continuations, all ones or all zeros, with equal probabilities. Regardless of subsequent predictions, all ones preserve or increase the norm of the coordinatewise positive part of the current ledger. All zeros preserve the negative part. By the triangle inequality the expected terminal norm is at least half the norm at the cut. For the multiclass convention choose a uniformly random class to repeat. This preserves every positive balance in that class. Since each bucket has coordinate sum zero, the terminal norm is at least twice that preserved positive mass. The conditional expected terminal norm is at least $1/K$ times the norm at the cut.
+
+Set $C=2$ in the binary case or $C=K$ in the multiclass case. Against any adaptive opponent and up to any shorter horizon, the probability that the fresh strategy ever reaches norm $R=2CA$ is at most $1/2$. Indeed an admissible opponent follows the given play through the first completed crossing and then uses the random constant continuation above. On no crossing it can use any extension to time $T$. This proves the tail estimate from the guarantee $A$. The cut depends on realized forecasts but occurs only \textbf{after} their rounds.
+
+Restart a fresh independent copy, with time reset to one and zero local ledger, whenever its local norm reaches $R$. Conditional on any prior history the next epoch completes a crossing with probability at most $1/2$ by the same argument. A fixed prior history and the conditional opponent continuation define a legal opponent against the fresh copy. Thus the number $J$ of completed crossings by time $T$ satisfies $\Pr(J\ge j)\le2^{-j}$. A single update has norm at most two, and all epoch ledgers add in the common space of prices. Therefore
+\[
+                  \max_{t\le T}L_t\le (J+1)(R+2).
+\]
+The last independent fair binary outcome, or a fair choice of two different final classes, implies $A_1\ge1/2$. The overshoot is absorbed. Taking moments and letting $A\downarrow A_1$ proves (A0). For one strategy at once take $A=2A_1$. The reverse inequality is Jensen. No assumption about disjoint prices across epochs is needed. This is a comparison of \textbf{values} obtained by changing the policy. The argument does not convert a given expected-norm policy to a power bound on its own paths. For $O$, a cut depending on private past prices need not define a string law independent of the policy's tape.
+
+\subsection{A bounded charge for one block}
+
+A word on means in $[1/4,3/4]$ has at most $N$ arrivals and expected length at least $c_0N$. It comes with two designated success events per visit, each of probability at least $\xi$ on entry. On the specified event all later means are in that direction at distance $\ge1/(2m)$. The events can be smaller than the full suffix events and depend only on the latent word. Write $W$ for the number of designated successes, counting both directions. Block randomness, the fair fill sign and the forecaster's tape are independent of the latent word. Assume $m\ge8$, $n=\lfloor m^{r+1}\rfloor$, $N n\le T$. Each block draws independent Bernoulli trials of its mean $\nu$ until the earlier of a hidden uniform stop in $1,\ldots,n$ and an optional additional cap defined below. With the cap disabled the uniform stop alone is used. At the end repeat the fair fill bit for the remaining time.
+
+Set $u=1/64$, $\lambda=1/64$, $\delta=1/(64m)$. Define
+\[
+ \Phi_d(b)=(db-u/2)_+,\quad
+ \Psi(b)=\min\{4(|b|-u/2)_+,\ |b|+u\}.
+\]
+When $|p-\nu|>\delta$ use $d=\operatorname{sign}(\nu-p)$. If $b'=b+y-p$ then
+\[
+ \mathbb E[\Phi_d(b')-\Phi_d(b)-\lambda(\Psi(b')-\Psi(b))]
+     \ \ge\ \lambda\delta.                                         \tag{A2}
+\]
+Indeed in coordinate $z=db$, the function $G=(z-u/2)_+-\lambda\Psi(z)$ dominates the two lines $\lambda(z-u)$ and $(1-\lambda)z-(1/2+\lambda)u$. It equals the first for $z\le-u$ and the second for $z\ge u$. For the first line use $\Psi(z)\le|z|+u$ when $z\le0$, $\Psi(z)\le4(z-u/2)_+$ when $0\le z\le u$, and the exterior affine formula when $z\ge u$. For the second line use $\Psi(z)\le|z|+u$ and the positive-part bound, considering $z\le0$ and $z\ge0$ separately. For $|z|<u$, a signed step at least $1/4$ occurs with probability at least $1/4$ as $d$ is aligned with the drift and the mean is interior. The expected increase of $\Phi_d$ is at least $(1/4-3u/2)/4-u/2$ and the increase of $\Psi$ is at most $1+2u$ in this region. This proves (A2). At each such far play let $a_t$ be the conditional expected increment of $\Phi_d$. It is in $[0,1]$ by convexity and the drift direction. Within a block let $A_d$ be the accumulating sum of these predictable increments on side $d$, and $A=A_++A_-$.
+
+At prices with $|p-\nu|\le\delta$ define
+\[
+ C_d=\sum_{p\ {\mathrm{near}}}(\Phi_d(B_p)-\Phi_d(B_p^{\mathrm{start}}))_+,
+ \qquad C=C_++C_- ,
+\]
+where $B$ is the current ledger. In the capped version only, stop the block also at the first completed trial with $A+C\ge m^r$. Each change up is at most one, since the two positive-part functions live on opposite half-lines and the increment magnitude is at most one. In that version $A+C\le m^r+1$ at exit. If a near balance has magnitude at least $m/2$, choose one such price by a fixed rule and add a bonus $D_d=m^r/2$ on its sign. Other bonuses are zero. This cap uses the price only \textbf{after} a trial is finished. The next conditional outcome law never sees the concurrent price.
+
+Write $D=\sum_d D_d$, $F,J$ for expected numbers of far and near plays, $J_>$ for the expected number of near plays starting with $|b|>m-1$, all conditional on entry. Write $\Delta\Psi_{\mathrm{all}}$ for the sum of changes of $\Psi$ over all prices in this block. We claim
+\[
+ \mathbb E(A+C+D)-(\lambda/2)\mathbb E\Delta\Psi_{\mathrm{all}}
+   \ \ge\ c\,m^r .                                                 \tag{A3}
+\]
+For far plays, (A2) pays $\mathbb E A/2+(\lambda/2)\delta F$ after the subtraction. For near prices the change of $\Psi$ is at most $4C$ pathwise, as $\Psi$ is a nondecreasing 4-Lipschitz function of $(|b|-u/2)_+$. Also $C$ dominates the total increase of
+\[
+ \phi_0(b)=(\phi(b)-\phi(u/2))_+,
+\]
+where $\phi$ is the function equal to $b^2/(2m)$ on $|b|\le m$ and $|b|-m/2$ outside. On the quadratic segment the expected increment is at least $(3/16)/(2m)-\delta=5/(64m)$. This follows from monotonicity and the unit Lipschitz bound in the same coordinate. On a near play starting with $|b|\le m-1$, the expected increase of $\phi_0$ is at least $(5/64-u^2/8)/m$ by the quadratic calculation for $\phi$. On every other near play it is at least $-\delta$ by convexity. As before the uniform stop gives $\mathbb E D\ge J_>/(2m)$, since the potential earlier cap can be imposed on the fictitious full trajectory before drawing the uniform stop. More explicitly, the probability of a large pre-balance on trial $k$ and no prior cap on that trajectory is multiplied by $1/n$ for the stop at $k$, versus $(n-k+1)/n$ for a visit. Therefore the near remainder is at least $\mathbb E C/2+c'J/m$ by spending another quarter of $\mathbb E C$ on $\phi_0$ and adding the bonus. The total is at least $\mathbb E(A+C)/2+c''(F+J)/m$. Without a cap this suffices because $F+J=(n+1)/2$. With a cap, if it is hit with probability $\ge1/4$ the first term suffices. Otherwise $\Pr(\text{length}\ge n/2)\ge1/4$ by uniform stopping and a union bound, so the second term suffices. This proves (A3).
+
+\subsection{Spending only successful charges}
+
+Collect $A_d+C_d+D_d$ when the designated event on that side holds and the final fill sign is $d$. Denote total ordinary credits by $X$ and bonuses by $Y$. Conditional on a latent entry and the past, the current policy, outcomes and block duration are independent of the latent future and fill. The opponent simply ignores that future until each new block. The first inequality below holds in both versions. The credits are nonnegative. Sum (A3) and telescope the $\Psi$ terms, including newly opened prices from zero. We get
+\[
+ \mathbb E(X+Y)\gtrsim c_0\,\xi N m^r,\qquad
+ 0\le X+Y\le 2m^r W\quad\text{in the capped version}.                                               \tag{A4}
+\]
+
+Fix the latent word and fill sign $d_0$, also any forecaster tape. At each price every charged far visit is in its final suffix of far visits with direction $d_0$. A charged near visit, if present, precedes that suffix immediately and its ordinary credit is bounded by $\Phi_{d_0}$ just before the suffix. Define a martingale $Z_0$ by summing the actual increments of $\Phi_{d_0}$ minus their conditional expectations at far plays in the indicated suffix of their played price. Suffix membership is predictable \textbf{given the fixed latent word}, even when the duration is chosen adaptively. Use zero increments on the fill. Conditional second moment is at most $N n$ by orthogonality. The uncharged far expectations in these suffixes are nonnegative. Telescoping and the nondecreasing fill thus give pathwise
+\[
+  X+Z_0\le\sum_p\Phi_{d_0}(B_{T,p})\le(2/u)^{r-1}\|B_T\|_r^r .    \tag{A5}
+\]
+This observation is why ordinary credits use a positive-part threshold. 
+\subsection{A presampled lower bound for expected powers}
+
+Use the uncapped version. The latent word, block durations, Bernoulli trials and fill can all be drawn before play. By (A5) and $\mathbb E Z_0=0$,
+$\mathbb E X\le(2/u)^{r-1}\mathbb E\|B_T\|_r^r$.
+Each collected bonus is at most $2^{r-1}(d_0 B_p)_+^r$ at selection. Given the word and fill, selection is known at block end. On subsequent trials the drift at that price is aligned with $d_0$, so the expected continuation of this convex nondecreasing function of $d_0 B_p$ is at least its current value. Collected bonus prices are distinct because the success event places all subsequent means outside the near interval. Thus $\mathbb E Y\le2^{r-1}\mathbb E\|B_T\|_r^r$. The first part of (A4) proves
+\[
+ \inf_{\mathrm{point\ policies}}\mathbb E_{\mathrm{this\ string\ law}}
+                    \|B_T\|_r^r\gtrsim_r c_0 N\xi m^r,
+ \qquad V_T^{(r)}\gtrsim_r m(c_0 N\xi)^{1/r}.                     \tag{A8}
+\]
+For the second conclusion first take the lower bound for the adaptive \textbf{power-sum value}, then apply (A0) with $q=r$. No lower bound on the expected norm under that same law is inferred by taking roots. In particular (A8) applies to any word satisfying the one-sided conditional guarantees on both sides, with no moment hypothesis on the number of successful hits.
+
+
+Set \(c=r+1,\ Y=T\) in (H.1) with \(s=s_V\).
+Then \(m(N\xi)^{1/r}\asymp(m^{r+1}N)^{e_r(s)}\), proving the
+adaptive claim. The capped version also supplies the following
+useful comparison for the second proof.
+Use the capped version. For bonuses the selected prices are distinct across successful visits, and $D_{d_0}\le m^{r-1}(d_0 B_p)_+$ at block end. Subsequent expected changes in that positive part are nonnegative. By conditioning at selection and then applying Hölder, for any $H_0\ge1$,
+\[
+ \mathbb E[Y1_{\{W\le H_0\}}]\le
+      m^{r-1} H_0^{1-1/r}\mathbb E\|B_T\|_r.                       \tag{A6}
+\]
+The truncation event is known under the fixed word. On the same event (A5) gives
+\[
+ X\le |Z_0|+\min\{2m^rH_0,(2/u)^{r-1}\|B_T\|_r^r\}
+      \le |Z_0|+C_r m^{r-1}H_0^{1-1/r}\|B_T\|_r .
+\]
+Consequently
+\[
+ C_r m^{r-1}H_0^{1-1/r}\mathbb E\|B_T\|_r
+ \ \ge\ c c_0 N\xi m^r-\sqrt{N n}-2m^r\,\mathbb E[W1_{\{W>H_0\}}].  \tag{A7}
+\]
+
+\subsection{Presampled expected norms and the entry bound}
+
+Use (H.1) and (H.2) at $s=s_I$, $a=(r+1)(1+s)/2$, $c=1$, with the budget specified below.  Let $N$ be the word cap, $\xi$ the two-sided conditional guarantee, $m$ the alphabet size, $R=N\xi$. Place letters at spacing $1/(2m)$ in $[1/4,3/4]$. With $L=1+\lceil\log_2(2T)\rceil$, the expected number of reached letters is at least $c_0 N$ for $c_0\gtrsim L^{-8}$, and the final number $W$ of successful signs has tail
+$\Pr(W>C jR)\le2^{1-j}$ for integers $j\ge1$, by (H.2) on both sides and $N\asymp m^s/\xi^{2a}$. Here $R\to\infty$ polynomially by that last relation, $a>1$ and (H.1).
+
+Set the new balance scale and maximum block length to
+\[
+                  h=\lceil mR\rceil,\qquad n=\lfloor h^{r+1}\rfloor.
+\]
+Require $Nn\le T$. The main law produces independent Bernoulli blocks at the indicated means with independent hidden uniform lengths in $[n]$, followed by a constant fair fill as above. A second law selects a uniform index in $[N]$ independently, follows the same main play up to entry to that block, and then uses an independent constant fair fill \textbf{instead of} that and all later blocks. If the index is never reached, just use the main law. Use the half-half mixture. This is a single law on outcome strings independent of the policy. In this proof no branch or stop index is revealed to the policy.
+
+Write $\mathcal R$ for the expected terminal norm against this mixture and $L_i$ for the actual norm just before a reached block $i$ of the main law. Expectations below concern the main law unless otherwise indicated. The second branch and the constant-continuation inequality in (A0) imply
+\[
+                           \mathbb E\sum_i L_i\le4N\mathcal R .
+\]
+Let $\eta=2^{-22}$, and let entry be good if $\sum_p\Psi(B_p)\le\eta R h^r$. Since $\Psi(b)\le C_r|b|^r$ by its zero neighborhood and linear growth, every bad entry has $L_i\ge c_r h R^{1/r}$. Either $\mathcal R\gtrsim_r c_0 hR^{1/r}$ already or the expected number of good entries is at least $c_0N/2$. This controls a first moment only. It makes no inference from the expected norm to its higher moment.
+
+\subsection{Credits uniformly bounded without shortening a block}
+
+Fix a good main entry, including the past and the policy tape. Couple the hidden uniform stop to a full $n$-trial continuation with no intervening termination signal. Use three price regions with thresholds $\delta_0=1/(64m)$ and $\delta_1=1/(64h)$. Prices at distance greater than $\delta_0$ from the current mean are far. Those at distance at most $\delta_0$ are called local. Within the local region call distances in $(\delta_1,\delta_0]$ intermediate and the rest small.
+
+On far prices use the predictable compensators $A_d$ of $\Phi_d$ from (A2) with the drift sign. At the hidden end use, for each side,
+\[
+       C_d=\sum_{p\ {\mathrm{local}}}\Phi_d(B'_p),\qquad
+       X_d=\min\{h^r,A_d+C_d\}.
+\]
+Select at most one local price with $|B'_p|\ge h/2$ in a fixed order if available and put $Y_d=h^r/2$ on its sign, zero otherwise. Crucially the local amount is the full terminal positive part. The truncation is applied only to the mathematical credit. The forecasts, outcomes and stopping time are unchanged. We claim
+\[
+             \mathbb E\sum_d(X_d+Y_d)\ \ge\ (\eta/8)h^r           \tag{A10}
+\]
+at every good entry for all sufficiently large $h$.
+
+Here are details controlling all exceptional paths in the claim. At every prefix $t\le n$ put $Q(t)=\sum_{p\ {\mathrm{local}},d}\Phi_d(B_p(t))$, $A(t)=\sum_d A_d(t)$. Use (A2) with $\delta_0$ on far prices. On intermediate prices the same proof with $\delta_1$ works since the drift magnitude exceeds it. On small prices use $\phi_0$ from (A3) at scale $h$. With conditional probability at least $3/4$, simultaneously at every prefix $b$ and interval $(a,b]$,
+\[
+ \begin{aligned}
+ A(b)&\ge\lambda\delta_0 N_f(0,b)-\lambda\Psi_f(0)-\eta h^r,\\
+ Q(b)&\ge\lambda\delta_1 N_i(a,b)-4\lambda Q(a)-\eta h^r,\\
+ Q(b)&\ge [4N_s(a,b)-5N_>(a,b)]/(64h)-\eta h^r .
+ \end{aligned}                                                     \tag{A11}
+\]
+Here $N_f,N_i,N_s$ count far, intermediate and small plays on the indicated interval, $\Psi_f$ sums over far prices and $N_>$ counts small plays beginning above $h-1$ in absolute value. For the first line sum the predictable $\Phi_d$ increases minus $\lambda$ times the actual far $\Psi$ changes, dropping the nonnegative last $\Psi_f$. For the second, use the actual increments of $\Phi_d-\lambda\Psi$ with fixed drift sign per intermediate price. Their total on the interval is at most $Q(b)+4\lambda Q(a)$. For the third use actual increments of $\phi_0$. Their conditional expectations are at least $4/(64h)$ off the large set and $-1/(64h)$ on it, and the total is at most $Q(b)$ since $\phi_0\le\Phi_++\Phi_-$. All three sums differ from their predictable compensators by martingales with increments bounded by four. The intervals in this concentration argument have deterministic endpoints. Azuma and a union bound give failure probability at most $6(n+1)^2\exp(-\eta^2 h^{2r}/(32n))$, tending to zero at every fixed $r>1$.
+
+On (A11) call an endpoint successful if $A(t)+Q(t)\ge\eta h^r$ or some local absolute balance is at least $h/2$. Suppose fewer than $n/4$ endpoints are successful. Let $a,b$ be the first and last unsuccessful endpoints among $1,\ldots,n$. Then $b-a\ge3n/4-1$. Every large small-price play ends at a successful endpoint since $h-2\ge h/2$. Thus $N_>(a,b)<n/4$. The first two lines of (A11) give
+\[
+ \begin{aligned}
+ N_f(a,b)&\le64 m\eta h^r(2/\lambda+R)< n/32,\\
+ N_i(a,b)&\le64 h\eta h^r(2/\lambda+4)<n/32,
+ \end{aligned}
+\]
+using $R\ge1$, $h\ge mR$, $\lambda=1/64$ and $n\ge h^{r+1}/2$. The last line gives $N_s(a,b)\le 5n/16+32\eta h^{r+1}<3n/8$. Their sum contradicts the interval length. Consequently a uniform independent endpoint awards at least $\eta h^r$ with probability at least $(3/4)(1/4)$, proving (A10).
+
+\subsection{Collection and exponent}
+
+Collect $X_d,Y_d$ only on strict success on the indicated side and agreement of the fair fill. Denote the totals by $X,Y$. Conditional on entry, the local and compensator credits depend only on the current block and past. Every reached entry is included, including bad entries at which the credits remain nonnegative. Thus
+\[
+       \mathbb E(X+Y)\gtrsim c_0 R h^r,\qquad X+Y\le2h^r W.
+\]
+Every collected local price is far on the fill side throughout all subsequent blocks since $1/(2m)>2\delta_0$. A collected far price also stays far on that side. At each price the local amount, if collected, is therefore the initial $\Phi_d$ of its final far suffix. Replacing the truncated $X_d$ by its larger untruncated value, the proof of (A5) gives $X+Z_0\le C_r\|B_T\|_r^r$ with $\mathbb E Z_0^2\le Nn$. The selected bonuses are on distinct prices across collected blocks, and the conditional comparison (A6) holds with $h$ in place of $m$. Both comparisons use the main law only.
+
+Take $H_0=C' R L$ with $C'$ large enough. As in (A7),
+\[
+ h^{r-1}H_0^{1-1/r}\,\mathbb E_{\mathrm{main}}\|B_T\|_r
+     \ \gtrsim_r\ c_0 R h^r-O_r(\sqrt{N n}+h^r\mathbb E[W1_{\{W>H_0\}}]).
+\]
+The tail estimate makes its term negligible. The squared ratio of the main term to $\sqrt{Nn}$ is at least $c_0^2 N\xi^2 h^{r-1}$, growing polynomially since $N\xi^2\gtrsim m^s$. Hence the mixture has $\mathcal R\gtrsim c_0 h R^{1/r}/L^{1-1/r}$, also in the earlier case of many bad entries.
+
+Finally write $t=s/(1+s)$. The relation $\xi^{(r+1)(1+s)}\asymp m^s/N$ gives exactly
+\[
+     N h^{r+1}\asymp(mN)^{r+1+t},\qquad
+     hR^{1/r}\asymp(mN)^{1+t/r}.
+\]
+Use budget $Y_0=c_* T^{1/(r+1+t)}$ in (H.1) with $c=1$ and sufficiently small constant $c_*>0$. Then $Nn\le T$, and $mN$ is at least $Y_0$ divided by a polylogarithm. This proves the presampled lower power for the expected norm under a single presampled law. 
+\subsection{Finite witnesses for the powers}
+Use an in-order tree with state \((h,k)\), starting at \((31,96)\).
+A node returns a right bit with probability \(k/192\). At zero depth
+or either boundary simply sample that bit. Otherwise place a child
+word with a fair exit at the pivot, and let that exit select the
+lower or upper subtree with new state \((h-1,k\mp d)\).
+Here \(0\le d\le\min(k,192-k)\) and the mean output probability
+is preserved. Require both strict protection and a final exit in
+the indicated direction. The conditional factors for the latter,
+given the child exit, multiply to \(b=(k+d)(192-k+d)/192^2\).
+Multiplying the pivot's reach probability by \(b^a\) gives its
+weight \(w\). Distinct occurrences have disjoint chambers.
+
+Set \(\gamma=1/(1-s)\). Sum \(w^\gamma\) recursively, returning
+zero at terminal states and
+\(b^{a\gamma}+2^{-\gamma}(Z_-+Z_+)\) otherwise.
+The integer table in the digital appendix gives \(Z_{\mathrm{root}}>1\)
+in each of the following tests. It contains six trees with
+\(8{,}406\) reachable records in total. Round exponents upward to
+multiples of \(2^{-48}\) and square roots downward on the
+\(2^{-96}\) grid for lower bounds on powers of bases in \([0,1]\).
+\[
+\begin{array}{c|ccc}
+ &r&s&\text{strict lower power}\\ \hline
+ B=O&2&12641/100000&\GFOuterLTwoLowerBO\\
+ B=O&3&3481/50000&\GFOuterLThreeLowerBO\\
+ V&3&3977/50000&\GFOuterLThreeLowerV
+\end{array}
+\]
+Indeed give each pivot fraction \(t_v=w_v^\gamma/Z_{\mathrm{root}}\).
+Then \(\sum w_v t_v^s=Z_{\mathrm{root}}^{1-s}>1\).
+The slack persists at a slightly larger exponent and after flooring
+\(nt_v\) for all large \(n\). Every chamber shrinks.
+Use a one-letter fair exit below the cutoff. Induction gives signed
+score \(\gtrsim n^{s+\epsilon}\), hence \(d_a>s\) after forgetting
+the exit test. Monotonicity of the two root equations and strict
+increase of \(e_r\) finish the comparison.

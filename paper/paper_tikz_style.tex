@@ -1,0 +1,133 @@
+% Shared publication TikZ style (SSOT alongside paper_plot_style.py & paper_table_style.tex).
+% Placement: copy alongside main.tex and \input{paper_tikz_style} AFTER all \usepackage, right before \input{paper_table_style}.
+% Theme: default neutral (double-blind safe); for arXiv/CR green, call \usetikztheme{green}\usetbltheme{green} right after \begin{document}.
+% All helpers use \providecommand / tk-prefixed styles so existing paper macros never clash.
+
+\RequirePackage{xcolor}% HTML model + \colorlet; option-free so it never clashes with acmart [prologue]
+\RequirePackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,decorations.pathreplacing}
+
+\DeclareMathSizes{8.0}{8.0}{6.8}{6.8}
+\DeclareMathSizes{7.0}{7.0}{6.8}{6.8}
+\providecommand{\tikzhdr}{\fontsize{8.0pt}{9.4pt}\selectfont}
+\providecommand{\tikzsm}{\fontsize{7.0pt}{8.2pt}\selectfont}
+
+% Dual-theme perceptual palette (hex-locked 1:1 to paper_plot_style.py B1 & paper_table_style.tex T2-B)
+% Neutral theme (double-blind default, B1 DeepMind Cool Analogous: Editorial Blue + Deep Teal + Slate Indigo + sparing Soft Rose)
+\definecolor{tkheroneutral}{HTML}{2A62B6}
+\definecolor{tkherodeepneutral}{HTML}{1E4A8F}
+\definecolor{tkherotintneutral}{HTML}{EEF4FC}
+\definecolor{tkrivalneutral}{HTML}{B8646A}
+\definecolor{tkrivaldeepneutral}{HTML}{8C4248}
+\definecolor{tkrivaltintneutral}{HTML}{FBF1F2}
+\definecolor{tkauxneutral}{HTML}{27869A}
+\definecolor{tkauxdeepneutral}{HTML}{1A6170}
+\definecolor{tkauxtintneutral}{HTML}{ECF6F8}
+\definecolor{tkindigoneutral}{HTML}{6468AD}
+\definecolor{tkindigodeepneutral}{HTML}{484B84}
+\definecolor{tkindigotintneutral}{HTML}{F1F1F9}
+\definecolor{tkamberneutral}{HTML}{B89558}
+\definecolor{tkamberdeepneutral}{HTML}{7A5E2E}
+\definecolor{tkambertintneutral}{HTML}{FBF7EE}
+
+% Green theme (arXiv named / Camera-Ready opt-in: Deep Ocean Teal + Muted Rose + Slate Plum)
+\definecolor{tkherogreen}{HTML}{0F6D72}
+\definecolor{tkherodeepgreen}{HTML}{0A4F53}
+\definecolor{tkherotintgreen}{HTML}{EDF7F7}
+\definecolor{tkrivalgreen}{HTML}{B85D63}
+\definecolor{tkrivaldeepgreen}{HTML}{853C41}
+\definecolor{tkrivaltintgreen}{HTML}{FBF1F2}
+\definecolor{tkauxgreen}{HTML}{5B4B8A}
+\definecolor{tkauxdeepgreen}{HTML}{43346D}
+\definecolor{tkauxtintgreen}{HTML}{F3F1F9}
+\definecolor{tkindigogreen}{HTML}{6468AD}
+\definecolor{tkindigodeepgreen}{HTML}{484B84}
+\definecolor{tkindigotintgreen}{HTML}{F1F1F9}
+\definecolor{tkambergreen}{HTML}{B89558}
+\definecolor{tkamberdeepgreen}{HTML}{7A5E2E}
+\definecolor{tkambertintgreen}{HTML}{FBF7EE}
+
+% Shared neutral ink, border, and M2 pure-white concrete surface tones (tkMuted #646C78 gives WCAG 5.31:1 AA)
+\definecolor{tkInk}{HTML}{242B35}
+\definecolor{tkMuted}{HTML}{646C78}
+\definecolor{tkBorder}{HTML}{CBD2DA}
+\definecolor{tkSlateTint}{HTML}{F6F8FB}
+\definecolor{tkRule}{HTML}{DCE2EA}
+\definecolor{tkGrayFill}{HTML}{EEF1F5}
+\definecolor{tkGrayLine}{HTML}{9AA4B2}
+\definecolor{tkDiskEmpty}{HTML}{F1F4F8}
+\definecolor{tkDiskLine}{HTML}{C7D0DB}
+\definecolor{tkBlueFill}{HTML}{DCE9FA}
+\definecolor{tkRoseFill}{HTML}{F5E1E3}
+
+\providecommand{\usetikztheme}[1]{%
+  \colorlet{tkHero}{tkhero#1}%
+  \colorlet{tkHeroDeep}{tkherodeep#1}%
+  \colorlet{tkHeroTint}{tkherotint#1}%
+  \colorlet{tkRival}{tkrival#1}%
+  \colorlet{tkRivalDeep}{tkrivaldeep#1}%
+  \colorlet{tkRivalTint}{tkrivaltint#1}%
+  \colorlet{tkAux}{tkaux#1}%
+  \colorlet{tkAuxDeep}{tkauxdeep#1}%
+  \colorlet{tkAuxTint}{tkauxtint#1}%
+  \colorlet{tkIndigo}{tkindigo#1}%
+  \colorlet{tkIndigoDeep}{tkindigodeep#1}%
+  \colorlet{tkIndigoTint}{tkindigotint#1}%
+  \colorlet{tkAmber}{tkamber#1}%
+  \colorlet{tkAmberDeep}{tkamberdeep#1}%
+  \colorlet{tkAmberTint}{tkambertint#1}%
+}
+\usetikztheme{neutral}
+
+% Text-figure color binding helpers (use in captions where they aid reading)
+\providecommand{\tkhero}[1]{\textcolor{tkHeroDeep}{\textbf{#1}}}
+\providecommand{\tkrival}[1]{\textcolor{tkRivalDeep}{\textbf{#1}}}
+\providecommand{\tkaux}[1]{\textcolor{tkAuxDeep}{\textbf{#1}}}
+\providecommand{\tkmuted}[1]{\textcolor{tkMuted}{#1}}
+
+% Top-Venue Native Concrete TikZ Primitives (DEFAULT: borderless seamless tinted zones + tkseam dashed divider,
+% OR pure-white open canvas; ZERO outer frames/shadows/badges/banners). Solid hero vs. dashed rival preserves grayscale & CVD.
+\tikzset{
+  % Seamless borderless tinted zones (clip to rounded corners=2.2pt) + vertical dashed seam (0 outer border, 0 white gutter)
+  tkzonebad/.style={fill=tkRivalTint!68, draw=none},
+  tkzoneneutral/.style={fill=tkSlateTint!85, draw=none},
+  tkzonehero/.style={fill=tkHeroTint!74, draw=none},
+  tkseam/.style={draw=tkMuted!58, densely dashed, line width=0.55pt},
+  % Clean hairline panel divider & structural brace
+  tkdiv/.style={draw=tkRule, line width=0.65pt},
+  tkbrace/.style={decorate, decoration={brace, amplitude=2.5pt}, draw=tkMuted, line width=0.55pt},
+  % Concrete flat data / token / memory strips & storage cells (zero rounded SaaS cards or drop shadows)
+  tkstrip/.style={draw=tkHero, fill=tkBlueFill, line width=0.55pt},
+  tkstripbad/.style={draw=tkRival, fill=tkRoseFill, line width=0.55pt},
+  tkstripgray/.style={draw=tkGrayLine, fill=tkGrayFill, line width=0.55pt},
+  tkcell/.style={draw=tkDiskLine, fill=tkDiskEmpty, line width=0.45pt},
+  tkcellhero/.style={draw=tkHero, fill=tkBlueFill, line width=0.60pt},
+  tkcellbad/.style={draw=tkRival, fill=tkRoseFill, line width=0.60pt},
+  % Concrete graph / state nodes (solid ink/hero vs dashed rose)
+  tknode/.style={circle, draw=tkInk, fill=white, line width=0.75pt, inner sep=1.2pt, minimum size=13pt},
+  tknodehero/.style={circle, draw=tkHeroDeep, fill=tkBlueFill, line width=0.75pt, inner sep=1.2pt, minimum size=13pt},
+  tknodebad/.style={circle, draw=tkRival, fill=tkRoseFill, dashed, line width=0.75pt, inner sep=1.2pt, minimum size=13pt},
+  % Crisp lightweight flow arrows
+  tkflow/.style={-{Stealth[length=3.8pt,width=2.7pt]}, line width=0.70pt, color=tkInk},
+  tkflowhero/.style={-{Stealth[length=4.0pt,width=2.8pt]}, line width=0.85pt, color=tkHeroDeep},
+  tkflowbad/.style={-{Stealth[length=3.8pt,width=2.7pt]}, line width=0.70pt, color=tkRivalDeep},
+  tkflowdash/.style={-{Stealth[length=3.6pt,width=2.6pt]}, line width=0.70pt, dashed, color=tkRival!85!black},
+  % Lightweight structural containers & shared arrow helpers (no drop shadows)
+  tkbox/.style={draw=#1!80!black, fill=white, rounded corners=2.0pt, line width=0.65pt, align=center},
+  tkbox/.default=tkHero,
+  tktint/.style 2 args={draw=#1!75!black, fill=#2, rounded corners=2.0pt, line width=0.65pt, align=center},
+  tkpill/.style={rounded corners=1.6pt, inner xsep=3.0pt, inner ysep=1.2pt, font=\tikzsm\bfseries},
+  tkarr/.style={-{Stealth[length=4.0pt,width=2.9pt]}, line width=0.75pt, color=tkInk},
+  tkarrhero/.style={-{Stealth[length=4.2pt,width=3.0pt]}, line width=0.90pt, color=tkHeroDeep},
+  tkarraux/.style={-{Stealth[length=4.0pt,width=2.9pt]}, line width=0.85pt, color=tkAuxDeep},
+  tkarrdash/.style={-{Stealth[length=3.8pt,width=2.8pt]}, line width=0.70pt, dashed, color=tkMuted},
+  tklbl/.style={font=\tikzsm, text=tkInk, inner sep=1.2pt, fill=white, rounded corners=1.2pt},
+  tkexample/.style={draw=tkBorder, fill=white, rounded corners=1.5pt, line width=0.55pt, inner xsep=3.0pt, inner ysep=1.6pt, font=\tikzsm, text=tkInk, align=center},
+  % Legacy S4/S16 compatibility aliases ONLY (DEPRECATED — blocked by pdf-craft-audit --gate on new/revised TikZ)
+  tkcanvas/.style={draw=tkBorder, fill=tkSlateTint, rounded corners=3.5pt, line width=0.6pt},
+  tkshadow/.style={fill=black!6, rounded corners=3pt, draw=none},
+  tkcard/.style={draw=tkHero!75!black, fill=white, rounded corners=2.4pt, line width=0.70pt, align=center},
+  tkrivalcard/.style={draw=tkRival!80!black, fill=tkRivalTint, dashed, rounded corners=2.4pt, line width=0.70pt, align=center},
+  tkbadge/.style={circle, fill=tkHero, text=white, font=\tikzsm\bfseries, inner sep=1.0pt, minimum size=10.5pt},
+  tkfunnel/.style={draw=tkHero!45, fill=tkHeroTint, rounded corners=1.8pt, line width=0.55pt},
+}

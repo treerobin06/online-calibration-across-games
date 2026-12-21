@@ -1,0 +1,917 @@
+\RequirePackage{fix-cm}
+\documentclass{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfobjcompresslevel=0
+\usepackage{microtype,graphicx,booktabs,array,tabularx}
+\usepackage[hyperfootnotes=false]{hyperref}
+\usepackage[preprint]{icml2027}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\input{math-unicode}
+\hypersetup{pdfauthor={Bowen Jiang, Xue Wang, Tao Yao},pdftitle={Online Calibration Across Games and Dimensions},pdfsubject={Preprint}}
+\icmltitlerunning{Online Calibration Across Games and Dimensions}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\lead}[1]{\par\noindent\textbf{#1}\enspace}
+\newtheorem{theorem}{Theorem}
+\input{macros_v2}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\gLower}{\GFgLoFrac}
+\newcommand{\gUpper}{\GFgHiFrac}
+\newcommand{\sLower}{\GFsLoFrac}
+\newcommand{\sUpper}{\GFsHiFrac}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\poly}{\mathrm{poly}}
+\newcommand{\tO}{\widetilde O}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\input{paper_tikz_style}
+\input{paper_table_style}
+\widowpenalty=1000
+\clubpenalty=1000
+\DeclareMathSizes{7.25}{7.25}{7.25}{7.25}
+\DeclareMathSizes{8.0}{8.0}{7.25}{7.25}
+\renewcommand{\tikzsm}{\fontsize{7.25pt}{8.4pt}\selectfont}
+\begin{document}
+\twocolumn[
+\icmltitle{Online Calibration Across Games and Dimensions}
+\begin{icmlauthorlist}
+\icmlauthor{Bowen Jiang}{sjtu}
+\icmlauthor{Xue Wang}{indep}
+\icmlauthor{Tao Yao}{sjtu}
+\end{icmlauthorlist}
+\icmlaffiliation{sjtu}{Shanghai Jiao Tong University, Shanghai, China}
+\icmlaffiliation{indep}{Independent Researcher}
+\icmlcorrespondingauthor{Tao Yao}{taoyao@sjtu.edu.cn}
+\icmlcorrespondingauthor{Bowen Jiang}{bowenjiang@sjtu.edu.cn}
+\icmlkeywords{sequential calibration, online learning, minimax theory}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+Four binary calibration games share one growth exponent.
+A forecaster can split each prediction across prices or know the outcome law in advance and still face the same error power as against an adaptive opponent.
+Concurrent work by \citet{zou} independently characterizes the two point games.
+We unify all four games at every horizon via a conditional suffix-product test on ordered words, proving the common exponent is computable and lies in $(\GFgLoOut,\GFgHiSix]$.
+For a known horizon, one prior-free strict-board rule attains this sharpest binary upper power and improves classical rates for binary outer-$\ell_r$ norms and fixed-$K$ multiclass outer-$\ell_1$ play in polynomial bit time.
+Even split ternary predictions face power at least $5/8$, strictly exceeding the binary adaptive rate.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Suppose it is dry on day one and it rains on day two.
+Predict rain with probability $1/2$ on both days and the cumulative calibration error is zero.
+Raise the second price by $\delta\in(0,1/2)$.
+The error jumps to $1-\delta$, however small the change.
+Can past prices help an opponent prevent cancellation?
+
+The jump comes from keeping a separate balance at each distinct price.
+At time $t$ the forecaster quotes $p_t\in[0,1]$ while the opponent chooses a binary outcome $y_t$.
+Both moves become public together.
+For a known horizon $T$, we study the expectation of
+\[
+ C_T=\sum_{p}\left|\sum_{t:p_t=p}(y_t-p)\right|.
+\]
+A return to the same price can erase an earlier error.
+Quoting a nearby price cannot.
+This sensitivity makes the information available to each player central to the analysis \citep{foster,qv}.
+
+The last visit to a price is hard to recognize when it happens.
+A forecaster counting on one more visit risks leaving an unpaid balance.
+An opponent faces the reverse problem.
+It must choose a balance to protect before seeing the future.
+
+An ordered sequence, or \emph{word}, isolates this timing problem.
+Emit $2$, then draw $1$ or $3$ with equal probability.
+At the first visit, multiply the chances that all later letters are larger and that all are smaller.
+The product is $1/4$ if the coin is hidden and zero if it is revealed.
+The last letter contributes one either way because its suffix is empty.
+In Figure~\ref{fig:transfer} the sum $Z_0$ thus drops from $5/4$ to one without any change in the law of the letters.
+
+\paragraph{Contributions.}
+\textbf{A third outcome changes the exponent.}
+We prove that even split ternary forecasts cost at least $2^{-19}T^{5/8}$ in the worst case.
+This outgrows the error of our binary rule against an opponent who sees every past forecast.
+A third class lets the opponent protect drift in one coordinate while keeping another noisy.
+We prove both $5/8$ and $\GFDimSepElemExp$ from first principles.
+
+\textbf{One binary exponent.}
+Concurrent work by \citet{zou} equates the adaptive and oblivious point exponents and separates their finite values at horizons three through eight.
+We unify all four games at every horizon, including fractional play $F_T$ against a fixed string, and solve short binary and ternary games exactly.
+
+\textbf{Narrowed binary window and one forecasting rule.}
+Our certified binary enclosure $(\GFgLoOut,\GFgHiSix]$ cuts the concurrent interval width of \citet{zou} by more than half.
+This places the common exponent strictly between $4/7$ and $8/13$.
+The underlying strict-board sign rule yields known-horizon, prior-free forecasters for binary $\ell_1$, binary outer-$\ell_r$ ($r>1$), and fixed-$K$ multiclass outer-$\ell_1$ error in $T^{\Theta(K)}$ bit time.
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[x=1mm,y=0.970mm,every node/.style={font=\tikzsm,text=tkInk,inner sep=0.8pt,align=center}]
+\def\W{171.45}
+\def\H{64.5}
+\def\Xa{56.5}
+\def\Xb{125.0}
+
+\begin{scope}
+\clip[rounded corners=2.2pt] (0,0) rectangle (\W,\H);
+\path[tkzonebad] (0,0) rectangle (\Xa,\H);
+\path[tkzoneneutral] (\Xa,0) rectangle (\Xb,\H);
+\path[tkzonehero] (\Xb,0) rectangle (\W,\H);
+\end{scope}
+\draw[tkseam] (\Xa,1.5) -- (\Xa,\H-1.5);
+\draw[tkseam] (\Xb,1.5) -- (\Xb,\H-1.5);
+
+\node[font=\tikzhdr\bfseries,text=tkRivalDeep,anchor=west] at (2.8,60.3) {(a)~Buckets \& entry signals};
+
+\node[font=\tikzsm\bfseries,anchor=west] at (2.8,54.8) {Same price $1/2$};
+\node[font=\tikzsm\bfseries,text=tkRivalDeep,anchor=west] at (27.8,54.8) {Shift by $\delta\in(0,1/2)$};
+
+\draw[draw=tkInk,line width=0.65pt] (4.8,51.2) -- (4.8,41.2) -- (18.2,41.2) -- (18.2,51.2);
+\draw[draw=tkMuted,densely dotted,line width=0.45pt] (5.2,46.2) -- (17.8,46.2);
+\path[tkstripbad] (5.7,41.8) rectangle (13.5,46.2);
+\node[text=tkRivalDeep,font=\tikzsm\bfseries] at (9.6,44.0) {$-1/2$};
+\path[tkstrip] (9.5,46.2) rectangle (17.3,50.6);
+\node[text=tkHeroDeep,font=\tikzsm\bfseries] at (13.4,48.4) {$+1/2$};
+\node at (11.5,38.0) {Cancel $\to\mathbf{0}$};
+
+\draw[tkarr] (19.6,46.2) -- (26.6,46.2);
+\node[text=tkMuted] at (23.1,48.8) {$+\delta$};
+
+\draw[draw=tkRivalDeep,line width=0.65pt] (28.4,51.2) -- (28.4,41.2) -- (39.4,41.2) -- (39.4,51.2);
+\path[tkstripbad] (29.4,42.0) rectangle (38.4,47.6);
+\node[text=tkRivalDeep] at (33.9,44.8) {$-1/2$};
+\node[text=tkMuted] at (33.9,49.5) {Dry};
+
+\draw[draw=tkMuted!70,densely dashed,line width=0.50pt] (41.0,40.8) -- (41.0,51.4);
+
+\draw[draw=tkHeroDeep,line width=0.65pt] (42.16,51.2) -- (42.16,41.2) -- (54.04,41.2) -- (54.04,51.2);
+\path[tkstrip] (43.16,42.0) rectangle (53.04,47.6);
+\node[text=tkHeroDeep] at (48.1,44.8) {$1/2{-}\delta$};
+\node[text=tkMuted] at (48.1,49.5) {Wet};
+
+\node at (41.0,38.0) {Split \textcolor{tkRivalDeep}{$\mathbf{0\to 1-\delta}$}};
+
+\draw[tkdiv] (2.8,34.7) -- (53.7,34.7);
+
+\node[font=\tikzsm\bfseries,anchor=west] at (2.8,31.4) {Emit $2$, next $1$ or $3$ (same word law)};
+
+\node[tknode,minimum size=11.2pt] (troot) at (7.0,17.6) {$2$};
+\node[tknode,minimum size=11.2pt] (tlo) at (20.2,23.9) {$1$};
+\node[tknode,minimum size=11.2pt] (thi) at (20.2,11.3) {$3$};
+\draw[tkarr] (troot) -- (tlo) node[midway,tklbl] {$1/2$};
+\draw[tkarr] (troot) -- (thi) node[midway,tklbl] {$1/2$};
+\node[text=tkMuted] at (13.4,4.6) {Same final draw};
+
+\node[font=\tikzsm\bfseries,anchor=west] at (26.4,26.6) {Hidden coin};
+\node[font=\tikzsm\bfseries,text=tkRivalDeep,anchor=east] at (53.8,26.6) {$Z_0=5/4$};
+\path[tkstripbad] (26.6,20.3) rectangle (31.2,24.4);
+\path[tkstripgray] (31.2,20.3) rectangle (49.6,24.4);
+\foreach \k in {1,2,3}
+  \draw[draw=tkGrayLine,line width=0.40pt] (31.2+4.6*\k,20.3) -- (31.2+4.6*\k,21.4);
+\node[text=tkRivalDeep,font=\tikzsm\bfseries] at (28.9,22.35) {$1/4$};
+\node[text=tkInk] at (40.4,22.35) {Exit $1$};
+\node[text=tkMuted,anchor=west] at (26.4,17.7) {\textcolor{tkRivalDeep}{Entry $1/4$} $+$ empty suffix};
+
+\node[font=\tikzsm\bfseries,anchor=west] at (26.4,13.2) {Revealed coin};
+\node[font=\tikzsm\bfseries,anchor=east] at (53.8,13.2) {$Z_0=1$};
+\draw[draw=tkGrayLine,densely dashed,line width=0.50pt] (26.6,6.9) rectangle (31.2,11.0);
+\node[text=tkMuted] at (28.9,8.95) {$0$};
+\path[tkstripgray] (31.2,6.9) rectangle (49.6,11.0);
+\foreach \k in {1,2,3}
+  \draw[draw=tkGrayLine,line width=0.40pt] (31.2+4.6*\k,6.9) -- (31.2+4.6*\k,8.0);
+\node[text=tkInk] at (40.4,8.95) {Exit $1$};
+\node[text=tkMuted,anchor=west] at (26.4,4.6) {Entry $0$ (coin known)};
+
+\node[font=\tikzhdr\bfseries,text=tkInk,anchor=west] at (58.8,60.3) {(b)~One word test, two non-anticipative transfers};
+
+\node[tkexample,minimum width=63.2mm,minimum height=7.8mm,draw=tkHero!65] (dsbox) at (90.7,53.8)
+  {\textcolor{tkHeroDeep}{$\mathbf{D_s(N)=\sup\sum_v q_v(p_v^+ p_v^-)^{1+s/2}}$}\enspace\textcolor{tkMuted}{on $[N]$}};
+
+\node[align=center,inner xsep=2.0pt,inner ysep=1.2pt] (passblk) at (73.0,39.6)
+  {\textcolor{tkHeroDeep}{\textbf{All laws, every $N$}}\\[1.5pt]
+   $D_s(N)\le N^s$\\[1.0pt]
+   \textcolor{tkMuted}{holds at $s=s_*$}};
+
+\node[align=center,inner xsep=2.0pt,inner ysep=1.2pt] (failblk) at (73.0,14.8)
+  {\textcolor{tkRivalDeep}{\textbf{One violating law}}\\[1.5pt]
+   $Z_s>N^s$\\[1.0pt]
+   \textcolor{tkMuted}{for any $s<s_*$}};
+
+\coordinate (bsplit) at (59.8,39.6);
+\draw[draw=tkInk,line width=0.75pt] (59.8,49.8) -- (bsplit);
+\fill[tkInk] (bsplit) circle (1.0pt);
+\draw[tkarrhero,shorten >=2.5pt] (bsplit) -- (passblk.west);
+\draw[tkflowbad,dashed,shorten >=2.5pt] (bsplit) |- (failblk.west);
+
+\draw[tkflowhero,shorten <=2.5pt] (passblk.east) -- (87.4,39.6);
+
+\node[font=\tikzsm\bfseries,text=tkHeroDeep] at (104.8,46.8) {Hidden exit rank \& Hardy};
+\node[text=tkHeroDeep,font=\tikzsm\bfseries] at (88.7,41.9) {$+$};
+\node[text=tkAuxDeep,font=\tikzsm\bfseries] at (88.7,37.4) {$-$};
+\foreach \k in {0,1,2,4,5}{
+  \path[tkcellhero] (90.4+3.25*\k,40.1) rectangle ++(3.25,3.5);
+  \path[tkcell,draw=tkAux,fill=tkAuxTint] (90.4+3.25*\k,35.6) rectangle ++(3.25,3.5);
+}
+\path[fill=tkHero,draw=tkHeroDeep,line width=0.60pt] (90.4+3.25*3,40.1) rectangle ++(3.25,3.5);
+\node[text=white,font=\tikzsm\bfseries] at (90.4+3.25*3.5,41.85) {$I$};
+\path[fill=tkAux,draw=tkAuxDeep,line width=0.60pt] (90.4+3.25*3,35.6) rectangle ++(3.25,3.5);
+\node[text=white,font=\tikzsm\bfseries] at (90.4+3.25*3.5,37.35) {$I$};
+\foreach \k in {1,2,3,4,5}
+  \draw[draw=tkInk!35,line width=0.35pt] (90.4+3.25*\k,34.9) -- (90.4+3.25*\k,44.3);
+\node[tkexample,draw=tkHeroDeep,inner xsep=2.2pt,inner ysep=1.5pt] (coinS) at (116.8,39.6)
+  {\textcolor{tkHeroDeep}{$S$}\\$\pm 1$};
+\draw[tkflowhero] (110.3,39.6) -- (coinS.west);
+\node[text=tkMuted] at (104.8,32.0) {Reveal only the common cell $I$};
+
+\draw[tkdiv] (61.2,28.9) -- (122.6,28.9);
+
+\draw[tkflowbad,dashed,shorten <=2.5pt] (failblk.east) -- (88.6,14.8);
+
+\node[font=\tikzsm\bfseries,text=tkRivalDeep] at (104.2,26.0) {Reflect on entry};
+\foreach \k/\lbl in {0/1,1/2,2/3}{
+  \path[tkcellbad] (89.25+4.83*\k,16.6) rectangle ++(4.43,3.5);
+  \node[text=tkRivalDeep,font=\tikzsm\bfseries] at (91.465+4.83*\k,18.35) {$\lbl$};
+  \path[tkcellhero] (89.25+4.83*\k,8.8) rectangle ++(4.43,3.5);
+  \node[text=tkHeroDeep,font=\tikzsm\bfseries] at (91.465+4.83*\k,10.55) {$-\lbl$};
+}
+\draw[draw=tkRivalDeep,line width=1.20pt] (104.0,8.2) -- (104.0,20.6);
+\node[font=\tikzsm\bfseries,text=tkRivalDeep] at (104.0,22.4) {cap $N$};
+\foreach \k in {0,1}{
+  \path[tkcell,dashed] (105.0+4.1*\k,16.6) rectangle ++(3.7,3.5);
+  \node[text=tkMuted] at (106.85+4.1*\k,18.35) {$\times$};
+}
+\draw[{Stealth[length=2.8pt,width=2.1pt]}-{Stealth[length=2.8pt,width=2.1pt]},draw=tkRivalDeep,line width=0.72pt]
+  (96.295,12.8) -- (96.295,16.1);
+\node[text=tkRivalDeep,anchor=west] at (105.0,10.55) {Mirror};
+\draw[tkbrace,draw=tkRivalDeep,line width=0.55pt] (114.2,19.9) -- (114.2,8.9);
+\node[text=tkMuted] at (104.2,4.6) {Keep visits in arrival order};
+
+\node[font=\tikzhdr\bfseries,text=tkHeroDeep,anchor=west] at (127.4,60.3) {(c)~Four-game collapse};
+
+\node[tkbox=tkHero,minimum width=35.4mm,minimum height=5.4mm] (uppill) at (148.8,54.2)
+  {\textcolor{tkHeroDeep}{$\mathbf{V_T\le C\,T^g L^{2-g}}$}};
+\draw[tkarrhero] (coinS.east) -- (126.6,39.6) |- (uppill.west);
+
+\draw[tkflowhero] (139.6,51.4) -- (139.6,47.8);
+
+\path[tkstrip] (128.4,44.3) rectangle (150.8,47.7);
+\node[text=tkHeroDeep,font=\tikzsm\bfseries] at (139.6,46.0) {$V_T$\ \ Adaptive};
+\path[draw=tkBorder,fill=white,line width=0.45pt] (128.4,40.9) rectangle (150.8,44.3);
+\node[text=tkInk] at (139.6,42.6) {$O_T$\ \ Oblivious};
+\path[draw=tkBorder,fill=white,line width=0.45pt] (128.4,37.5) rectangle (150.8,40.9);
+\node[text=tkInk] at (139.6,39.2) {$B_T$\ \ Known law};
+\path[tkstripbad] (128.4,34.1) rectangle (150.8,37.5);
+\node[text=tkRivalDeep,font=\tikzsm\bfseries] at (139.6,35.8) {$F_T$\ \ Fractional};
+
+\draw[tkflowbad,dashed] (139.6,30.2) -- (139.6,33.9);
+
+\draw[tkbrace,draw=tkHeroDeep,line width=0.65pt] (151.7,47.5) -- (151.7,34.3);
+\node[font=\tikzhdr\bfseries,text=tkHeroDeep] at (161.6,42.5) {$g=g(s_*)$};
+\node[text=tkMuted] at (161.6,37.9) {same power};
+
+\node[tkbox=tkRival,dashed,minimum width=35.4mm,minimum height=5.4mm] (lopill) at (148.8,27.3)
+  {\textcolor{tkRivalDeep}{$\mathbf{F_T\ge c\,T^{g(s)+\eta}}$}};
+\draw[tkflowbad,dashed] (115.6,14.4) -- (126.6,14.4) |- (lopill.west);
+
+\draw[tkdiv] (127.4,22.4) -- (169.2,22.4);
+
+
+\node[text=tkHeroDeep,font=\tikzsm\bfseries] at (148.4,18.8) {Binary $g\in(\GFgLoOut,\GFgHiOut]$};
+\node[text=tkInk] at (148.4,14.1) {$\poly(T)$-bit upper $\GFgHiSix$};
+\draw[tkdiv] (127.4,11.1) -- (169.2,11.1);
+\node[text=tkAuxDeep,font=\tikzsm\bfseries] at (148.4,8.1) {$K\ge3$\quad $g_K\ge 5/8$};
+\node[text=tkAuxDeep] at (148.4,3.6) {$g_3\approx\GFDimSepFullDec$\quad $g_K\to 1$};
+\end{tikzpicture}
+\caption{\textbf{Entry signals change the score of the same word.}
+(a)~Splitting breaks cancellation. Hiding the coin adds $1/4$.
+(b)~Reveal rank alone to price forecasts. Reflect and cap visits to force error.
+(c)~The uniform binary bound lies below even the direct ternary lower power. The refinement uses Zou's table.}\label{fig:transfer}
+\end{figure*}
+
+\section{A Test on Finite Words}\label{sec:test}
+
+For $K$ outcomes a price $p$ lies in the probability simplex $\Delta_K$.
+A fractional policy deterministically maps past outcomes to a finitely supported distribution on prices,
+\[
+ z_t=z_t(y_{<t})\in\Delta_{\mathrm{fin}}(\Delta_K)\subset\Delta(\Delta_K).
+\]
+For a string $y\in[K]^T$ the loss is
+\[
+ C(z,y)=\sum_p\left\|\sum_{t=1}^T z_t(p)(e_{y_t}-p)\right\|_1 .
+\]
+A point policy $\pi$ privately samples one price $p_t$ and uses $z_t=\delta_{p_t}$.
+Write $C(\pi,y)$ for this random loss.
+Both $\pi$ and the outcome policy can condition on the public history.
+An oblivious opponent fixes a string $y$ or a law $\mu\in\Delta([K]^T)$, keeping the realized string hidden.
+An adaptive opponent $\mathcal A$ may choose its next label using $(p_{<t},y_{<t})$.
+The two players move simultaneously with independent private tapes.
+\[
+\begin{aligned}
+ F_K(T)&=\inf_z\max_y C(z,y),\\
+ B_K(T)&=\sup_\mu\inf_\pi \E_{\mu,\pi} C(\pi,Y),\\
+ O_K(T)&=\inf_\pi\max_y \E_\pi C(\pi,y),\\
+ V_K(T)&=\inf_\pi\sup_{\mathcal A}
+       \E_{\pi,\mathcal A} C(\pi,Y).
+\end{aligned}
+\]
+Only in $B_K(T)$ does the forecaster know the law before play.
+In $F_K(T)$ the fractional masses enter the balance sum directly.
+In all three point games each round contributes one realized price.
+A subscript alone denotes the binary horizon with scalar loss, so $F_3$ means three binary rounds.
+The two residual coordinates are opposites, hence $V_2(T)=2V_T$ and likewise for the other games.
+
+\subsection{What a word reveals}\label{sec:word}
+In sign preservation with reuse (SPR; \citealp{dagan,dai,zou}), a request sequence corresponds to a \emph{word}, surviving marks to directional suffix events, and the online sign rule to our \emph{strict board} (\S\ref{sec:algorithm}).
+Consider a finite probability tree on ordered letters $[N]$.
+At vertex $v$ we learn a letter $x_v$ and an entry signal that can reveal information beyond the letters so far.
+The entry history retains all previous observations.
+Letters may repeat and the word may stop at any time, even before the first letter.
+Fold all non-emitting transitions into the next entry signal or termination.
+Only symbol-emitting vertices $v\in\mathcal E$ contribute, each with reach probability $q_v$.
+Set
+\[
+\begin{aligned}
+ p_v^+&=\Pr(\text{all later letters exceed }x_v\mid v),\\
+ p_v^-&=\Pr(\text{all later letters are below }x_v\mid v).
+\end{aligned}
+\]
+Both events hold for an empty suffix.
+For $s\in[0,1]$ define the pressure and its supremum over all such trees by
+\[
+ Z_s=\sum_{v\in\mathcal E} q_v(p_v^+p_v^-)^{1+s/2},
+ \qquad D_s(N)=\sup Z_s .
+\]
+The test passes at $s$ if $D_s(N)\le N^s$ for all $N\ge2$.
+Put
+\begin{align*}
+ s_*&=\min\{s:\ \forall N\ge2,\ D_s(N)\le N^s\},\\
+ g(s)&=(1+s)/(2+s),\qquad g=g_*=g(s_*).
+\end{align*}
+At most $N$ strict suffix minima occur on any path, so the test passes at one.
+Continuity for each finite tree gives the minimum.
+
+\subsection{Why this exponent appears}\label{sec:common}
+Picture $N=m$ grid points spaced $1/m$ apart.
+At each of $n$ visits both directions survive with probability at least $\xi$.
+A block of $m^2$ tosses gives fluctuations of order $m$.
+Saturating the pressure bound links the scales.
+\begin{align*}
+ \text{Protected error}&\approx \xi mn, \qquad T\approx nm^2,\\
+ \text{Pressure}\quad n\xi^{2+s}&\le m^s,\quad n\approx m^s/\xi^{2+s},\\
+ \xi mn&\approx(m/\xi)^{1+s},\quad T\approx(m/\xi)^{2+s},\\
+ \text{Error}&\approx T^{(1+s)/(2+s)}=T^{g(s)}.
+\end{align*}
+The proof also handles unequal probabilities and random lengths.
+Let $L=1+\lceil\log_2 T\rceil$.
+
+\begin{theorem}[One binary exponent]\label{thm:common}
+For exact binary calibration there are absolute $c,C>0$ such that at every horizon
+\begin{align*}
+ cT^g/L^3&\le F_T\le B_T=O_T\le V_T\\
+          &\le C T^g L^{2-g}.
+\end{align*}
+Thus $V_T/F_T=\GFRatioClean$. For each game $W$ the limit $\lim_{T\to\infty}\log W_T/\log T=g$ is strictly positive.
+\end{theorem}
+
+Equal powers still allow distinct values.
+Splitting a forecast helps in three binary rounds.
+Seeing past quotes helps the opponent in five.
+\citet[Theorem~5]{zou} computes the oblivious values and proves $V_T>O_T$ for $T=3,\ldots,8$.
+We also identify the adaptive value at five rounds.
+
+\begin{proposition}[Short games]\label{prop:finite}
+For binary outcomes,
+\begin{align*}
+ F_3&\approx0.9273 < B_3=17/18,\\
+ V_5&\approx1.4756 > B_5\approx1.3447 .
+\end{align*}
+For three outcomes,
+\begin{align*}
+ B_3(3)&=36/13<V_3(3)=\GFVThreeThree,\\
+ B_3(3)/V_3(3)&=\GFBThreeVThreeRatio .
+\end{align*}
+\end{proposition}
+
+Appendix~\ref{app:finite} gives the radical for $V_5$ and the degree-$32$ root for $F_3$.
+
+\paragraph{Why the middle games agree.}
+Fix the forecaster's random tape.
+Round each distinct price once throughout its tree to neighboring fractions of denominator at most $T$, preserving its mean and keeping the tree for internal decisions.
+Each bucket cost $|k-jp|$ is affine across that gap.
+Merging collisions can only reduce the cost.
+Finite minimax gives $B_T=O_T$, and averaging the price distribution at each prefix gives $F_T\le O_T$ by Jensen.
+A fixed string is an admissible adaptive policy.
+The same proof on simplex cells cut at empirical frequencies works for every $K$ (Appendix~\ref{app:games}).
+
+\paragraph{Why a single threshold suffices.}
+Substitute an independent inner word at each arrival and order the pairs lexicographically.
+Directional guarantees multiply, so $D_s(nm)\ge D_s(n)D_s(m)$.
+Consequently
+\[
+ d(s)=\lim_{N\to\infty}\log_N D_s(N)
+     =\sup_{n\ge2}\log_n D_s(n).
+\]
+Interpolation with the record count makes $d$ continuous and nonincreasing.
+The hidden coin gives $d(0)>0$, hence $d(s_*)=s_*$ at a unique fixed point.
+A finite violation at $s$ is therefore equivalent to $g>g(s)$.
+Lemmas~\ref{lem:upper} and~\ref{lem:lower} give the upper and lower rates.
+
+\subsection{Pricing a last visit}\label{sec:upper}
+\begin{lemma}[Upper transfer]\label{lem:upper}
+If $s>0$ and $D_s(N)\le N^s$ for every $N$, then
+\[
+ V_T\le C_s T^{g(s)}L^{2-g(s)} .
+\]
+\end{lemma}
+Fix a law of adaptive opponents and quote just outside a cell containing the conditional mean.
+Reuse the quote to reduce its balance if the mean moves away.
+Rank the possible exits from a run of visits by each side's chance of later success, revealing only the rank for a secretly chosen fair side.
+Rearrangement and Hardy's inequality \citep{hardy} control the largest chances during the run by the exit ranks, and minimax removes the law (Appendix~\ref{app:upper}).
+
+\subsection{Protecting a balance}\label{sec:lower}
+\begin{lemma}[Lower transfer]\label{lem:lower}
+If some tree has $Z_s>N^s$, then $F_T\ge c_s T^{g(s)+\eta}$ for some $\eta>0$ and all sufficiently large $T$.
+At $s_*$ one has $F_T\ge cT^g/L^3$ for every $T\ge1$.
+\end{lemma}
+Suppose a presampled word visits $M\le N$ means in the middle half of the unit interval, with either specified direction protected by distance $1/(2m)$ with conditional probability at least $\xi$.
+Drawing $m^2$ Bernoulli outcomes per visit forces $F_T\ge\xi m\,\E M/384$ when $T\ge Nm^2$, since forecasts near the mean face noise and distant forecasts pay drift.
+Reflect independent copies to balance the two directions, keeping visits in arrival order and conditioning on each later entry when counting pairs.
+At the threshold, weighting scales by the cost of filling the unused rounds gives the stated logarithmic loss (Appendix~\ref{app:lower}).
+
+\begin{table*}[t]
+\caption{\textbf{Four-game binary unification, narrowed enclosure, and multiclass separation.}
+Concurrent Dec.~2026 preprints: \citet{chen} and \citet{zou} (whose minimax oblivious value equals $B_T$; our scope adds deterministic fractional play $F_T$).
+Displayed intervals outward-round exact rational endpoints to five decimals; widths use exact fractions.
+Ratio uses different denominators ($V_T/O_T$ vs.\ $V_T/F_T$) and is unranked. Bold and underline rank comparable columns.}\label{tab:certificates}
+\centering
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
+\toprule
+Source & Scope & Binary interval & Width & Ratio & Online rule & $K\ge3$ lower\\
+\midrule
+Chen '26 & $O,V$ & $[0.55480,0.65574]$ & 0.10094 & \textendash{} & \textendash{} & \textendash{}\\
+Zou '26 & $B,O,V$ & $(\text{\second{0.57114}},\text{\second{0.63790}}]$ & \second{0.06674} & $O(L^8)$ & \second{\GFZouPolyDec} & \textendash{}\\
+\rowhl This work & \best{\boldmath$F,B,O,V$} & $(\text{\best{\GFgLoOut}},\text{\best{\GFgHiOut}}]$ & \best{\GFWidthDec} & $\GFRatioClean$ & \best{\GFPolyBinDec} (3 tasks) & \best{\boldmath$\GFDimSepElemDec\to 1$}\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\section{Where the Binary Exponent Lies}\label{sec:cert}
+The word test separates two tasks.
+A lower bound needs one generator, however large.
+An upper bound must control every possible entry history, including returns to old letters.
+
+\begin{theorem}[Certified enclosure and computability]\label{thm:enclosure}
+Both $s_*$ and $g$ are computable reals. They satisfy
+\begin{align*}
+ s_* &\in (\sLower,\sUpper],\\
+ g   &\in (\gLower,\gUpper].
+\end{align*}
+The enclosure with uniform upper bound $g_0=\GFgHiSix$ has width $\GFWidthDec$ to five decimals.
+\end{theorem}
+
+On the same potential we certify a sharper insertion price,
+\[
+ \rho=\GFSharpRho<2g_0-1 .
+\]
+Retuning the binary hierarchy at this price (Appendix~\ref{app:retune}) lowers the adaptive bound and hence the bound on $g_*$ (Theorem~\ref{thm:common}) by about $\GFRetunedGain$ to
+\[
+ \GFPolyBinRetunedFrac\approx\GFRetunedDec,
+\]
+which again rounds to $\GFgHiDec$ at five decimals.
+
+The uniform interval clears $4/7$ below and $8/13$ above (Figure~\ref{fig:bracket}).
+It shrinks the concurrent width of \citet{zou} by \GFWidthVsZouPct{} and that of \citet{chen} by \GFWidthVsChenPct{} (Table~\ref{tab:certificates}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig2_exponent_bracket.pdf}
+\caption{\textbf{A third outcome separates the powers.}
+(a)~Cumulative binary bounds. Open circles denote strict lower endpoints and left triangles qualitative savings.
+(b)~Diamonds mark binary polynomial-bit upper bounds. The direct and table-based ternary fractional lower powers (right triangles) exceed our uniform binary upper power.}\label{fig:bracket}
+\end{figure}
+
+\subsection{A return can still be useful}\label{sec:witness}
+A recursive word may reuse the same interval in several calls.
+The difficulty is to protect an earlier letter when the next call returns there.
+Have each call return a bit and a location.
+The bit controls the next branch.
+The location records a boundary beyond which all later intervals must lie for an earlier marker to survive.
+A call can give up an old boundary but cannot later claim its protection.
+
+The certificate specifies $192$ types of calls.
+It propagates conditional moments of the reported location through each branch.
+A polynomial below the required fractional power converts these moments into directional guarantees.
+A positive vector expands under the resulting matrix.
+Iterating gives a finite violation after rounding the interval coordinates.
+This argument is existential in alphabet size.
+The state count measures the description. The witness itself can be much longer.
+Appendix~\ref{app:witness} specifies the construction and the checks on chronological order.
+
+\subsection{An inequality for every tree}\label{sec:entropy}
+Choose an arrival with probability proportional to its contribution to $Z_s$.
+Choose a fair direction and draw the history conditional on suffix success in that direction.
+The resulting marker is ambiguous even after seeing the history.
+Let $c$ be the expected negative log of its directional success probability.
+The information chain rule gives
+\[
+ \log Z_s\le H(\text{marker}\mid\text{history})-(1+s)c .
+\]
+A surviving positive marker lies to the left of every later letter, a negative one to the right.
+At any cut only one child cell can contain both signs.
+This order makes it possible to bound the entropy using four adjacent cells at a time.
+
+The potential must pay for inserting equal mass of each sign, for learning the next edge and for comparing the final array with entropy.
+Averaging over shifts cancels transfers between neighboring cells.
+Integrating over scales cancels transfers between parents and children.
+The remaining error grows only as the logarithm of the number of scales.
+Substituting a fixed word into itself removes it.
+The local proof checks \GFUpperLeaves{} regions by integer subdivision.
+Appendix~\ref{app:entropy} gives the analytic passage from these inequalities to all trees.
+
+\subsection{Can a finite search decide the threshold?}
+A direct enumeration detects violations from below.
+To approach from above, split the alphabet into consecutive blocks and compress each run in one block.
+Reweight the inner law by its two directional success events.
+The hidden rank bounds the resulting sum over outer runs.
+A finite recursion for capped word lengths then encloses the growth rate, with width of order $\log\log n/\log n$ for fixed $s>0$.
+The fixed point inherits computability because $d(s)-s$ decreases at least as fast as $-s$.
+
+\paragraph{Remark on local potentials.}
+The target $g=3/5$ asks whether $D_{1/2}(N)\le\sqrt N$ for all $N$.
+Proposition~\ref{prop:walls} in Appendix~\ref{app:obstructions} separates three method restrictions.
+A \emph{different}, fixed six-child degree-twelve profile requires a power above $0.6054$.
+Our upper certificate uses four children and degree thirteen.
+For the degree-free four-child family the obstruction is about $\GFWallTwoLevelDec$, and for three children with an unmarked scalar share it is about $\GFWallMOneDec>3/5$.
+These restrict proof methods.
+For unrestricted words we certify $D_{1/2}(N)<\sqrt N$ for $2\le N\le\GFHalfObstructionNMax$, leaving the asymptotic question open.
+
+\section{One Rule for Three Forecasting Problems}\label{sec:algorithm}
+
+An existence proof can choose a response to an opponent law and then appeal to minimax over all histories.
+A forecasting algorithm must decide what to do at the current history.
+We use one small decision repeatedly.
+
+\paragraph{The strict board.}
+The board has $N$ ordered cells.
+On a request at $j$, erase the old mark there, all plus signs to its right and all minus signs to its left.
+Write a new sign at $j$.
+A plus survives precisely when every later request lies strictly to its right.
+A minus has the reflected meaning.
+The write rule sees only the board and the request.
+
+Let $u=g_0=\GFgHiSix$ and $s^+=\GFsHiFrac$.
+For binary balances $B_p=\sum_{t:p_t=p}(y_t-p)$ we measure the rooted expected power
+\[
+ R_r=(\E\textstyle\sum_p|B_p|^r)^{1/r}.
+\]
+Jensen gives $\E\|B\|_r\le R_r$. The lower bounds below concern the expectation on the left.
+Use $\tO$ to suppress powers of $\log(2T)$.
+
+\begin{theorem}[One online rule and a dimension gap]\label{thm:construct}
+\emph{(a) Upper bounds.}
+One deterministic, prior-free strict board yields randomized point forecasters in simultaneous play.
+For known $T$ they use $\poly(T)$ bit operations at fixed dimension and fixed rational or polynomial-time approximable $r\ge1$.
+In binary play,
+\begin{align*}
+ R_r\le\tO_r(T^{f_r}),\qquad
+ f_r=\frac{(r+1)(1+s^+)}{1-s^++r(r+2)(1+s^+)} .
+\end{align*}
+The first two powers are
+\begin{align*}
+ f_1&=\GFPolyBinFrac,& f_2&=\GFPolyLTwoFrac.
+\end{align*}
+For every fixed $K\ge3$ the expected outer-$\ell_1$ vector error is $\tO_K(T^{u_K})$ with
+\begin{align*}
+ u_K=1-\frac{1}{K+\GFPolyKGenOffset}.
+\end{align*}
+For three outcomes the power is $\GFPolyKThreeFrac$.
+Thus $u_3<0.74<3/4$.
+
+\emph{(b) Lower bounds.}
+For every integer $T\ge1$ the two self-contained bounds are
+\begin{align*}
+ F_3(T)&\ge \GFDimSepCleanConst T^{\GFDimSepCleanExp},&
+ F_3(T)&\ge \GFDimSepElemConst T^{\GFDimSepElemExp}.
+\end{align*}
+An optional amplification via Zou's public left-knot table gives $F_3(T)\ge c_3 T^{g_3}$ with
+\[
+ g_3=\GFDimSepFullExp\approx\GFDimSepFullDec,
+\]
+plus coordinate powers $g_{\mathrm{coord}}(K)$ for $3\le K\le 65{,}422$.
+Independently of any table, a vertex construction yields explicit $c_K>0$ and strictly increasing $g_{\mathrm{vertex}}(K)\to 1$ for every $K\ge3$.
+Every lower bound transfers to $B_K(T)=O_K(T)$ and $V_K(T)$.
+\end{theorem}
+
+Our binary rule improves the polynomial-bit power $\GFZouPolyFrac$ of \citet[Theorem~3]{zou} by about $0.0365$.
+The sharper insertion price leaves the potential and sign rule unchanged.
+Retuning only the widths gives
+\begin{align*}
+ \rho&=\GFSharpRho<2g_0-1,\\
+ g_*&\le\GFPolyBinRetunedFrac\approx\GFRetunedDec .
+\end{align*}
+By Theorem~\ref{thm:common} the adaptive gain of about $\GFRetunedGain$ applies to the common exponent.
+Both bounds round to $\GFgHiDec$.
+
+\paragraph{A benchmark for fixed dimension.}
+A mesh of spacing $h$ has $O_K(h^{1-K})$ prices.
+The classical approachability argument \citep{foster,abh} balances rounding cost $Th$ against fluctuation $O_K(\sqrt{Th^{1-K}})$.
+Aiming at an $\ell_1$ ball of radius $O_K(h)$ controls the bias without a dimension factor on $Th$.
+Taking $h=T^{-1/(K+1)}$ gives $O_K(T^{K/(K+1)})$.
+Since $\GFPolyKGenOffset<1$, Theorem~\ref{thm:construct}(a) improves this power for every fixed $K\ge3$.
+
+\subsection{From an entropy inequality to a sign}
+Fix positive prices $c_+,c_-$ for the two signs.
+On the simplex of masses over the surviving marks maximize the sum of the entropy potential and the average log price.
+Call the maximum $V(S)$ for live set $S$.
+For each sign, form the set of marks that would survive the write.
+Choose the sign for which this new set has the smaller value of $V$.
+
+Why should the smaller branch be cheap?
+Mix the two optimizing arrays so that the new masses of the two signs agree.
+They now form exactly the balanced insertion used in the upper proof.
+Concavity applies because the old signs lie on the same sides of the requested position in both arrays.
+Exponentiating the resulting inequality gives a bound on the total surviving price after $v$ writes,
+\[
+ \tO\big(N^\rho\sqrt{c_+c_-}\,v^u\big).
+\]
+The uniform price is $2u-1$. The insertion inequality alone also holds at the smaller $\rho$ above.
+
+Sort the rational crossings at which a shifted cell boundary changes the grouping of marks.
+Between crossings, integrate the affine weights exactly and enclose the logarithms by rational intervals.
+To control entropy derivatives near zero, contract the simplex slightly before taking Frank--Wolfe steps with certified gradient intervals.
+A comparison error of $1/T$ per write costs at most a constant factor.
+
+\subsection{How to play without knowing a mean}
+A preview simulates one round as if the next outcome had law $q$, grouping active prices into dyadic rank bands, partitioning the simplex into affine slabs for Frank--Wolfe, and reusing an account when its balance stays within band tolerance.
+It selects an account, a price and the sums of past errors to monitor.
+Each monitoring weight starts at one and is multiplied by one plus a signed residual times a small learning rate.
+Write $U$ for their sum.
+
+\begin{algorithm}[t]
+\caption{Strict-Board Prior-Free Forecaster}\label{alg:strict}
+\small
+\begin{algorithmic}[1]
+\STATE \textbf{Input} $T,K$, widths, sign prices and potential.
+\STATE \textbf{State} Empty ordered boards $S$ by dyadic rank band, zero balances and unit weights with sum $U$.
+\FOR{$t=1,\ldots,T$}
+\STATE Preview each $q\in\mathcal M_t$ on a copy of the state.
+\STATE Reuse if eligible. At a write, erase incompatible marks and test both signs.
+\STATE Use Frank--Wolfe on the exact slab partition to select the cheaper continuation.
+\STATE Record each preview's change in $U$ for each label.
+\STATE Solve the minimax LP over $K$ labels and round the mixture to multiples of $1/M$.
+\STATE Draw privately, quote the price, observe the label and commit only the sampled preview.
+\ENDFOR
+\end{algorithmic}
+\end{algorithm}
+
+In Algorithm~\ref{alg:strict}, $M$ is the least power of two at least $8KT^3$.
+The mesh $\mathcal M_t=\Delta_K\cap M^{-1}\mathbb Z^K$ contains a point within $2K/M$ of every law in $\ell_1$.
+To see why the LP works, let $\Delta_i(q)$ be the change in $U$ for label $i$.
+Because the selected increments are affine in $y-q$ with slopes in $[-U/2,U/2]$, every preview satisfies
+\[
+ \sum_i q_i\Delta_i(q)=0,\qquad |\Delta_i(q)|\le U .
+\]
+Under any law the nearby preview raises $U$ by at most $KU/M$ in expectation.
+Minimax controls all labels with one mixture even if the price jumps with $q$.
+A vertex uses at most $K$ previews, so rounding adds at most $2KU/M$ (total $3KU/M$).
+The opponent cannot see this draw.
+
+There are $\binom{M+K-1}{K-1}=\Theta_K(T^{3(K-1)})$ previews per round.
+A conservative bit bound for the full run is $\tO_{K,r}(T^{24K-20})$ using polynomial-time linear programming (Appendix~\ref{app:lp}).
+This implementation thus scales as $T^{\Theta(K)}$.
+
+In binary play a visit may move to a finer cell instead of taking a sign.
+A coarse cell pays an opening cost when such a move survives.
+For the outer norm we spread large balances over distinct prices and use an opposite-side reserve while an account recovers.
+This controls powers without pretending that a repeated price starts a new account.
+
+For multiple outcomes, we round all but two preview coordinates and use the same board on the resulting line.
+Each split requires a quota of direct placements at its parent.
+These disjoint quotas pay for every account, even those whose signs disappear.
+Transverse noise persists when the line balance vanishes.
+Appendix~\ref{app:algorithm} gives both implementations and the grid comparison.
+
+\paragraph{What must an outer norm cost?}
+Even a forecaster told the law has expected outer norm with lower growth exponent strictly above $1/(r+1)$ for every fixed $r>1$.
+At $r=2$ the lower exponent exceeds $\GFOuterLTwoLowerBO>0.33934$.
+The upper power rounds to $\GFPolyLTwoDec$.
+At $r=3$ the corresponding lower bound is $\GFOuterLThreeLowerBO$.
+An adaptive opponent gives the stronger $\GFOuterLThreeLowerV$.
+For forecast mass $n_p$ and weighted outcome average $\bar y_p$, \citet[Theorem~4]{fullswap} prove a count-weighted squared calibration bound,
+\begin{align*}
+ \sum_{p:n_p>0}n_p|\bar y_p-p|^2
+ =\sum_{p:n_p>0}|B_p|^2/n_p\le\tO(T^{1/3}).
+\end{align*}
+Our sampled balance has no divisor $n_p$ inside the outer norm, so its lower power above one third is compatible with that guarantee.
+Appendix~\ref{app:outer} uses stopped blocks to show that new accounts cannot shield point forecasts.
+
+\section{Why a Third Outcome Costs More}\label{sec:dimension}
+
+Theorem~\ref{thm:construct} separates even the easiest ternary game from the hardest binary one.
+The certified exponent gap is $\GFDimSepCleanGap=0.019609$, whereas Zou's binary ceiling exceeds $5/8$.
+The table-based ternary exponent exceeds $u$ by $\GFDimSepFullGapDec$ and beats Zou's ceiling as well.
+
+\subsection{Two ways to leave an unpaid balance}
+Arrange $b^2$ ordered cells in a square with $b=\lfloor T^{1/8}\rfloor$.
+Read rows in increasing order and cells within rows in decreasing order.
+After each cell a coin stops the row with probability $1/b$.
+After each row another stops the sweep with probability $1/b$.
+The first protects the cell's right side, the second its left.
+Both stay hidden during the block.
+
+Give cell $j$ a block of $b^6$ independent categorical outcomes with mean
+\begin{align*}
+ (x_j,1/2-x_j,1/2),\qquad
+ x_j=1/8+(2j+1)/(8b^2).
+\end{align*}
+Sending much mass far from $x_j$ incurs predictable drift.
+The guard in its direction prevents later means from undoing the drift.
+After paying for the guard, the cost per unit of distant mass is of order $b^{-3}$.
+
+Otherwise much of the mass goes to disjoint neighborhoods of the correct cells.
+The third class remains a fresh fair coin.
+On each neighborhood the centered third-coordinate balance is a martingale.
+Its block fluctuation costs order $b^3$ when the neighborhood receives a constant fraction of the block.
+Later visits to the same prices cannot remove this cost in expectation.
+Summing over order $b^2$ visited cells gives $b^5$ in either case.
+Reports may split arbitrarily among prices.
+With the binary upper bound, this gives
+\[
+ V_T=o(T^{5/8}),\qquad F_3(T)\ge 2^{-19}T^{5/8}.
+\]
+Hence $V_T=o(F_3(T))$. Lean~4 formally checks this ternary lower bound end to end and derives the separation from the binary upper bound.
+
+\begin{table}[t]
+\caption{\textbf{Where the ternary lower bound comes from.}
+The first column describes how the forecaster allocates its mass.
+The last gives the resulting order of expected loss.
+The alternatives exhaust the active rounds.}\label{tab:sweep}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lll}
+\toprule
+Allocation & Cost per unit or cell & Total\\
+\midrule
+Far from the cell & $b^{-3}$ per unit of mass & $b^5$\\
+Near the cell & $b^3$ per visited cell & $b^5$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:sweep} explains the block length.
+Shorter blocks leave too little drift to protect.
+Longer blocks leave fewer opportunities for noise.
+A block fluctuation may oppose the initial balance.
+We bound it by the sum of the absolute endpoint balances, allowing any initial balance.
+Conditional Jensen then compares each endpoint with the final balance.
+This is where keeping the third class fair during padding matters.
+
+\paragraph{Why the last rounds count.}
+The stopping coins can leave a large part of the horizon unused.
+Filling those rounds with zeros could cancel precisely the positive drift that the sweep has protected.
+Instead the law tosses a private coin before play.
+One branch ends with a constant random class and pays for drift whenever its sign agrees with the protected direction.
+The other branch keeps the last coordinate fair until the actual horizon.
+The active part has the same distribution in both branches.
+Even knowing the mixture, a policy must allocate active mass before learning the ending.
+
+\subsection{Improving the lower power}
+Two refinements let both coordinates move.
+First, index independent square sweeps by the letters of a binary search path.
+Stopping the outer path prevents a subsequent sweep from resetting the inner coordinate.
+The resulting lower power is $\GFDimSepElemExp$, with no numerical table.
+
+Second, replace the inner sweep by a word that visits almost as many cells as the size of its alphabet while retaining both directional guarantees.
+We use the public left-knot table of \citet[Appendix~C.1]{zou} and verify each prefix law in Appendix~\ref{app:knot}.
+A sparse outer word moves the noise coordinate slowly enough to absorb the cost of recentering at each new mean.
+The power rounds to $\GFDimSepFullDec$.
+The tiny constant $c_3$ limits its use to large horizons.
+
+\subsection{Lower powers tending to one}
+With more coordinates we can nest sweeps at decreasing resolutions.
+This gives lower powers $\GFKFourDec$, $\GFKFiveDec$ and $\GFKSixDec$ for four through six outcomes, respectively.
+
+A different construction controls large $K$.
+Visit a random subset of the vertices of a simplex and recurse inside a small neighborhood of each visited vertex.
+A coordinate omitted from future visits protects a negative balance.
+A price concentrated near one vertex can follow only that child, so all other visits using it must be paid for.
+A diffuse price pays directly through omitted coordinates.
+
+Put $A=K-1$, $j=\lfloor\log_2 A\rfloor$ and $d_v=j+A/2^j-1$.
+The vertex construction alone gives
+\begin{align*}
+ g_{\mathrm{vertex}}(K)&=\frac{d_v+12}{d_v+26},&
+ c_{\mathrm{vertex}}&=\frac{1}{128 A\cdot8192^2}.
+\end{align*}
+The coordinate powers in Appendix~\ref{app:dimension} satisfy
+\begin{align*}
+ g_{\mathrm{coord}}(K)&=g\big(a(1-\theta^{K-2})\big)
+ <\frac{7999}{11999}<\frac23,\\
+ a&=3999/4000,\qquad\theta=14531/64531 .
+\end{align*}
+The vertex power overtakes them at $K=\GFVertexCross$.
+It reaches two thirds when $d_v=16$. Thus
+\begin{align*}
+ g_{\mathrm{vertex}}(\GFVertexTwoThirds)&=2/3,\\
+ g_{\mathrm{vertex}}(K)&>2/3\quad\Longleftrightarrow\quad K\ge\GFVertexAboveTwoThirds .
+\end{align*}
+Taking the best construction gives $1-g_K=\Theta(1/\log K)$, leaving a gap to $1-u_K=\Theta(1/K)$.
+
+\paragraph{Quantifiers matter.}
+The logarithmic dependence resembles the lower bound of \citet{peng} for accuracy $\epsilon$ with $2^{-K^{1/3}}<\epsilon<1$.
+This range requires growing $K$ as $\epsilon\to0$, so it cannot separate two and three outcomes as $T$ grows.
+Our bounds hold at each fixed $K$ for all $T$.
+Indeed, $F_K(T)/T\le\epsilon$ requires
+\[
+ T\ge(c_K/\epsilon)^{1/(1-g_K)}.
+\]
+For $\epsilon$ sufficiently small relative to $c_K$, this has the same $K^{\Omega(\log(1/\epsilon))}$ shape.
+The constants $2^{-19}$ and $2^{-445}$ come from the two self-contained constructions.
+The optional $\GFDimSepFullDec$ power and the coordinate bounds use Zou's table.
+In particular $c_3=2^{-18702}P^{-7}$ with an enormous alphabet $P$, so the amplification is chiefly asymptotic.
+
+\section{Related Work}\label{sec:related}
+Bayesian forecasts calibrate under their own law \citep{dawid}.
+\citet{oakes} shows how an opponent can defeat deterministic quotes.
+Private randomization permits sublinear error \citep{foster}, via approachability \citep{blackwell,approach} or minimax \citep{hartminimax}.
+
+\paragraph{Binary rates.}
+Sidestepping gave an adaptive lower exponent of $0.528$ \citep{qv}.
+Sign preservation with reuse (SPR) improved both bounds \citep{dagan}, followed by an efficient algorithm \citep{zhang} and an explicit upper power \citep{dai}.
+\paragraph{Concurrent binary work and parameter correspondence.}
+Concurrently, \citet[Theorem~5, Corollary~6, and Theorem~14]{chen} bounds the binary games from opposite sides.
+\citet[Theorems~1 and~5]{zou} proves $V_T>O_T$ at short horizons and equates the $O_T,V_T$ exponent up to $O(L^8)$.
+In \citet[Lemma~15]{zou}, putting $q=2+s$, $\beta=g(s)$, $\alpha=s/(2+s)$, $P_h=q_v$, $r_h=q_vp_v^+$, and $l_h=q_vp_v^-$ turns each prefix test into $Z_s\le N^s$, matching $g(s_*)$.
+Our framework extends this unification to all four games by adding deterministic fractional play $F_T$ alongside $B_T=O_T$ and $V_T$, tightening the ratio from $V_T/O_T=O(L^8)$ to $V_T/F_T=\GFRatioClean$, narrowing the certified binary interval by $\GFWidthVsZouPct$, and resolving short binary and ternary horizons exactly.
+Beyond binary point play, we prove the unconditional ternary separation $V_T=o(F_3(T))$ and certify three local-potential obstructions near $3/5$.
+One prior-free strict-board rule also handles binary $\ell_1$, outer-$\ell_r$, and fixed-$K$ multiclass play, breaking $K/(K+1)$ for all $K\ge3$.
+
+\paragraph{Formal verification.}
+Our Lean~4 library checks 675 public theorems with zero admissions and standard axioms only.
+These proofs cover the four-game inequalities, direct finite bounds, rational identities, and the end-to-end ternary lower bound (deriving $V_T=o(F_3(T))$ from the binary upper bound), while rational scripts check the subdivision certificates (Table~\ref{tab:scope}).
+
+\paragraph{Growing alphabets.}
+For average error $\epsilon$, \citet{peng} gives a $K^{\tO(1/\epsilon^2)}$ round upper bound and reports a $K^{\Omega(\log(1/\epsilon))}$ lower bound, up to logarithmic factors in the exponent.
+For distributional or pseudo-calibration, the fractional objective $F_K(T)$, \citet{fgms} require $\exp(\Omega(\epsilon^{-1/6}))$ rounds when $K\ge\epsilon^{-7/3}$.
+Allowing simplex-valued outcomes gives the same fractional value by averaging over simulated labels.
+For this criterion \citet{harmonic} give a $K^{O(1/\epsilon)}$ round upper bound and extend it to sampled forecasts in expectation.
+Pseudo-calibration credits all weights, while sampled calibration credits just the realized price \citep{fullswap,fgms}.
+
+\paragraph{Other criteria.}
+Distance to calibration measures the cost of moving forecasts \citep{blasiok,qiaozheng}.
+Smooth tests vary little across nearby quotes \citep{smooth,ji}.
+In our opening example any bounded unit-Lipschitz test changes the total by at most $3\delta/2$.
+Exact prices can carry opposite signs.
+\citet{collina} use three prediction-dependent groups.
+The dimension-dependent lower bound of \citet[Theorem~2]{huang} uses a chosen family of groups.
+We pool all forecasts in one ungrouped tally.
+
+\section*{Limitations}
+We leave $3/5$ open. Computability gives no practical search budget.
+The known-horizon algorithm uses private randomness and $T^{\Theta(K)}$ work, with conservative degree $24K-20$ up to logarithms.
+The lottery uses at most $K$ previews, yet each round tests the entire mesh.
+The bit bound says little about practical running time.
+For $K\ge3$ we do not know whether the growth exponents exist.
+The deficits $1-u_K=\Theta(1/K)$ and $1-g_K=\Theta(1/\log K)$ leave a substantial gap.
+The coordinate bound remains strictly below two thirds for every dimension, and the vertex bound overtakes it only at $K=\GFVertexCross$.
+In particular, the vertex exponent reaches two thirds at $K=\GFVertexTwoThirds$ and exceeds it for $K\ge\GFVertexAboveTwoThirds$.
+Our self-contained ternary proofs carry explicit constants $2^{-19}$ and $2^{-445}$.
+By contrast, the optional $\GFDimSepFullDec$ bound inherits a tiny prefactor from Zou's table and yields no practical crossover.
+
+\section*{Conclusion}
+Seeing past forecasts changes the value of a short calibration game.
+It does not change the power of cumulative binary error.
+The reason is that both players face the same timing problem.
+A forecaster would like to recognize the last chance to cancel a balance.
+An opponent would like to select a visit that later outcomes will protect.
+The two conditional chances of protection capture what each player knows at entry.
+Hiding the direction of an exit rank preserves both chances for the upper bound.
+Committing to visits in order preserves them for the lower bound.
+
+The forecaster can use this comparison online.
+It tests both signs on an ordered board and keeps the cheaper continuation.
+The same entropy inequality controls the price of this choice and the upper exponent for all four games.
+
+With a third outcome, an opponent can vary one probability while keeping another coordinate noisy.
+This separates even the most permissive ternary game from the hardest binary one, while our certified bounds enclose the common binary exponent inside $(\GFgLoOut,\GFgHiSix]$.
+How fast the optimal power approaches one as the number of classes grows remains an open question.
+
+\clearpage
+\section*{Impact Statement}
+These results concern worst-case errors grouped by identical probability reports.
+They give no guarantee of accuracy or fairness for a particular population.
+\section*{AI Disclosure Statement}
+We used generative AI tools for language editing, coding, and mathematical analysis; all AI-assisted derivations and code were checked by the authors, Lean~4 kernel proofs, and exact-rational verifiers. The authors take full responsibility for the accuracy, originality, and integrity of all content in this paper.
+\bibliography{refs}
+\bibliographystyle{icml2027}
+\clearpage
+\appendix
+\onecolumn
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\p@subsection}{\thesection.}
+\makeatother
+\section*{Appendix Roadmap}
+\input{appendix}
+\end{document}

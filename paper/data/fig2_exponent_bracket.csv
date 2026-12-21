@@ -1,0 +1,9 @@
+key,label,lo,hi,open_lower,qualitative_upper,lo_source,hi_source
+foster,Foster–Vohra '98,1/2,2/3,no,no,foster,foster
+qv,Qiao–Valiant '21,0.528,2/3,no,no,qv,foster
+dagan,Dagan et al. '25,0.54389,2/3,no,yes,dagan,dagan
+zhang,Zhang '26,0.54389,2/3,no,yes,dagan,zhang
+dai,Dai–Fishelson '26,0.54389,0.662942288,no,no,dagan,dai
+chen,Chen '26 (conc.),1387/2500,40/61,no,no,chen Theorem 14,chen Corollary 4(b) Theorem 5 and Corollary 6
+zou,Zou '26 (conc.),0.5711468219,3000/4703,yes,no,zou,zou
+ours,Ours (4 games),45161895/78716327,605391/1000000,yes,no,thm:enclosure,thm:enclosure

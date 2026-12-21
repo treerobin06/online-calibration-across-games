@@ -1,0 +1,200 @@
+\section{A finite violation from recursive interval returns}\label{app:witness}
+Use \(s=\GFsLoFrac\), \(a=1+s/2\). We describe a finite law with
+\(Z_s>N^s\) on some alphabet of size at most \(2^{3298534883341}\).
+The large upper bound on its size comes from amplifying a small strict
+inequality. The law is specified by the integer arrays in
+\texttt{returns/lower\_cert.json}. The following gives their mathematical
+interpretation, the finite tests, and the proof that the tests suffice.
+
+\subsection{Chronology and promises}
+A call to type \(u\in[192]\) on \([l,h]\) returns a bit and a
+normalized distance \(R\) from the indicated end. Bit zero designates
+the left end, bit one the right end. The returned cut is \(l+(h-l)R\)
+or \(h-(h-l)R\), respectively. The probability of bit zero is
+\(\pi_u=\mathtt{ticks}_u/2^{46}\). Reflecting a type reverses order
+and complements its bit. A silent type emits nothing and has \(R=1\)
+and a deterministic bit. Signed identifiers \(\pm193\) encode the
+silent cases, with the positive one having zero probability of bit zero.
+The smallest nonsilent probability of either bit is
+\(p_0=88678777625/4398046511104\).
+
+In each type a node is indexed by a string of past child bits \(z\).
+Its record contains that string, two indices \(L,H\), two integers
+\(0<A<B<C=2^{30}\), two service identifiers and a list of exits.
+Indices zero and one name the global endpoints. The new cut has index
+\(j=|z|+2\). Maintain a stack of lower bounds, initially zero, and one
+of upper bounds, initially one. Pop both back to the specified
+\(L,H\), which must be present. In the remaining interval \([x,y]\)
+offer the child the subinterval with relative endpoints \(A/C,B/C\).
+After its return push its cut on the upper stack for bit zero and on
+the lower stack for bit one. An exit \((d,r,i,t)\) after child bit
+\(d\) returns bit \(r\) and cut \(i\) from that bit's stack, with
+positive integer weight \(t\). The branch may instead continue at
+\(zd\) if that node exists.
+
+Normalize the weights for each final bit separately to sum to
+\(\pi_u\) and \(1-\pi_u\). Summing the resulting masses up the tree
+gives reach \(q_e\) and through-masses \(m_{e,d}\) at every slot \(e\).
+Both branches have positive mass and the root has unit mass.
+At entry draw the service by linear interpolation between its two
+specified bit probabilities, bracketing \(m_{e,0}/q_e\).
+Only after it returns, choose the exit or continuation using the
+corresponding mass divided by \(m_{e,d}\), with fresh randomness.
+This gives exactly the declared path law. It does not condition a
+child's internal execution on a future parent exit.
+
+Count an exit of bit \(d\) towards a past promise of direction \(d\)
+only if the cut for that promise is retained up to and including
+the exit cut in the appropriate stack. Check it at every intervening
+slot, including the last one. For an upper bound all intervening
+offers and the final returned upper cut then lie at or below it.
+For a lower bound they lie at or above it. A popped bound is never
+restored. If \(P_{e,d}\) is the total terminal mass so counted for
+slot \(e\), set
+\[
+ h_{e,d}=P_{e,d}/m_{e,d},\qquad \Lambda_e=h_{e,0}h_{e,1}.
+\]
+The finite checks give \(0<h_{e,d}\le1\). There are \(30{,}383\)
+slots and \(60{,}766\) exit records. At most thirteen child calls
+occur on a path through a type. Early exits, changes of direction and
+the release of an old boundary are all included in the normalization.
+
+\subsection{A realizable initial law and invariant moments}
+There is a row for each type and returned bit. Divide its stored
+centers and radii by \(S=2^{512}\) to obtain intervals for moments
+zero through 23, with zeroth moment exactly one.
+At depth zero, reserve \(\eta=2^{-56}\) at report zero in each
+conditional distribution. Subtract \(\eta\) from its center moment
+of order zero and let \(c_i\) be the resulting moments.
+For \(0\le i,j\le11\), form
+\[
+ H_0=(c_{i+j}),\qquad H_1=(c_{i+j+1}).
+\]
+All leading principal minors of \(H_1\) and \(H_0-H_1\) are positive,
+as checked by fraction-free elimination. Hence \(H_0^{-1}H_1\) is
+self-adjoint in the \(H_0\) inner product with spectrum in \((0,1)\).
+It maps \(e_i\) to \(e_{i+1}\) for \(i<11\). Its spectral measure
+at \(e_0\) therefore realizes the moments through order 22 by
+splitting the power into two parts of size at most eleven. For order
+23 insert one more operator between the two eleventh powers and use
+\((H_1)_{11,11}\). Adding the reserved atom gives exactly the
+original moments with finite support. Draw the activation coin
+independently of the bit. Only on activation emit the midpoint,
+with report zero. Otherwise use the conditional residual measure
+normalized by \(1-\eta\), without an emission.
+
+Given the path of child bits, the normalized reports at separate
+calls are independent. The path probabilities use only bits and
+fresh decisions. For service \(v\) selected with probability
+\(\lambda_{ev}\), the posterior at bit \(d\) has weight
+\(\lambda_{ev}\Pr_v(d)q_e/m_{e,d}\), with the reflected bit when
+appropriate. All moments of the corresponding mixture are linear
+combinations. Compute moments for \(1-X\) by the alternating binomial
+formula, for \(a_0+b_0X\) by the binomial formula and for independent
+products by multiplying equal-order moments.
+
+For precision about independence, mark each expression by the slots
+it reads and take products only on disjoint sets. A cut at fraction
+\(F\) in a subinterval with upper fraction \(U\) and common lower
+endpoint has fraction \(UF\). With a common upper endpoint and lower
+fraction \(D\) it has fraction \(1-(1-D)(1-F)\).
+To reduce an interior endpoint pair, the newer endpoint must have
+been constructed from the older opposite endpoint. Check this identity
+on the indices before applying one of the two formulas. A span is
+likewise multiplied by the retained fraction or its complement.
+These reductions end at global endpoints. They compute every offer
+width and every exit report. Average the reports separately over
+each final bit using its exit weights. At every step round the lower
+endpoint down and upper endpoint up to the \(1/S\) lattice, reversing
+the endpoints for negative coefficients. The resulting intervals for
+orders one through 23 lie strictly inside their input intervals in all
+384 rows. Induction therefore supplies the enclosure at every depth,
+without assuming the existence of a stationary distribution.
+
+\subsection{From the intervals to expansion}
+For the span \(Y\) before the relative offer at a slot, minorize \(y^s\)
+on \([0,1]\) by its Hermite interpolant. Use the value zero at zero
+and values and derivatives at the distinct positive nodes in the
+support row divided by \(C\). An optional simple endpoint at one
+uses only interior tangent nodes. There are at most eleven tangent
+nodes. With \(h\) such nodes, smooth first to \((y+\epsilon)^s\).
+The remainder has the sign of the positive derivative of order
+\(2h+1\) times \(y\prod_i(y-x_i)^2\), or the negative derivative of
+order \(2h+2\) times \(y(y-1)\prod_i(y-x_i)^2\) with the extra endpoint.
+Both signs give minorants. Let \(\epsilon\downarrow0\). Degree at most
+23 makes the expected polynomial available from the moment intervals.
+For the uncut span one simply uses one.
+
+For example the cardinal factor for node \(x_i\) is
+\(L_i=(y/x_i)\prod_{j\ne i}((y-x_j)/(x_i-x_j))^2\),
+multiplied by \((1-y)/(1-x_i)\) with the extra endpoint.
+Multiply it by
+\(x_i^s[1+(s/x_i-L_i'(x_i))(y-x_i)]\).
+In the extra-endpoint case add \(y\prod_j((y-x_j)/(1-x_j))^2\).
+Bound each rational coefficient against the appropriate moment
+endpoint. Enclose each dyadic power by repeated square roots rounded
+out on the \(2^{-112}\) grid, using the upper power for a negative
+multiplier. Specifically process the numerator bits from least
+significant up, replacing the accumulator \(z\), initially one, by
+\(\sqrt{z x^{\mathrm{bit}}}\) at each of the denominator's binary places.
+Use integer square roots with a remainder check.
+
+Let \(w_e=Y(B-A)/C\) denote the actual relative child width.
+Reconstruct an entrywise lower matrix on nonsilent types from
+\[
+ M_{uv}=\sum_{e\text{ in }u}q_e\,
+ \Lambda_e^{1+s/2}\,\E[w_e^s\mid e]\,\lambda_{ev},
+\]
+summing orientations of the same type. The current service lottery
+is independent of the incoming width given the bit path.
+Round the span minorant, nominal width power and
+\(\Lambda_e^{s/2}\) down separately, and the resulting contribution
+down again, on that same grid. The integer matrix multiplied by
+\(2^{-112}\) is denoted by \(\underline M\).
+Equality with the supplied matrix is checked entry by entry.
+For the positive integer vector \(v\) in the file, the minimum
+\(r=\min_u(\underline Mv)_u/v_u\) is attained at row 50 and satisfies
+\(r>1+745/10^{12}\).
+
+\subsection{Extraction using only letter prefixes}
+Start at the largest coordinate of \(v\), type 24, with \(k=2^{38}\)
+substitution levels. Before the bottom coin, let \(W\) be the product
+of actual relative widths on a nonsilent path and \(B\) the product
+of its \(\Lambda_e\). Conditioning at each entry, expansion and
+\(v_u\le\max v\) give \(\E\sum W^s B^a\ge r^k\).
+For an activated bottom visit with its full entry information, let
+\(X_+,X_-\) denote the probabilities of the two designated protected
+continuations. Each starts with the corresponding bottom bit and
+requires preservation up to the root. At every level preservation,
+conditional on the child bit, has probability \(h_{e,d}\), independently
+of the details within that child. Reflection interchanges the factors.
+Thus \(X_+X_-\ge p_0^2 B\). The returned bottom cut lies at the
+chosen endpoint. Every later emission diverges at some ancestor
+and must be on the protected side of this cut, leaving a margin at
+least \(W/2\).
+
+At most \(16^k\) bottom visits occur. Discarding \(W\le2^{-12k}\)
+or \(B\le2^{-4k}\) loses at most two units of expected weighted mass
+since \(s>1/3,\ a>1\). Bin the rest by
+\(2^{-i-1}<W\le2^{-i+1}\) for nonnegative even \(i\), and
+\(2^{-j-1}<B\le2^{-j}\). Select in advance the pair with largest
+expected mass among at most \(H=(1+6k)(1+4k)\) pairs.
+Keep only activated visits in it without changing other control flow.
+Map positions \(x\) to \(1+\lfloor Nx\rfloor\) with \(N=8192\,2^i\).
+Since \(NW>4096\), protected positions stay strictly ordered.
+The choice to emit is made before the current bottom bit is drawn.
+
+Given just the emitted prefix, Cauchy--Schwarz gives
+\(p^+p^-\ge(\E[\sqrt{X_+X_-}\mid\text{prefix}])^2
+\ge p_0^2 2^{-j-1}\). As \(a<2\), the powered product dominates
+\(p_0^4\E[B^a\mid\text{prefix}]/4\).
+With \(\chi=1/1024\), \(NW\le16/\chi\), whence
+\[
+ \frac{Z_s}{N^s}\ge
+ \frac{\eta p_0^4(r^k-2)}{4H(17/\chi)}>1.
+\]
+For the last strict inequality, \(\lfloor k(r-1)/r\rfloor=204\),
+\(\ln r\ge(r-1)/r\), and direct integer comparison gives
+\(2^{204}>2+4H(17/\chi)/(\eta p_0^4)\).
+All calls and laws have finite support and depth.
+The contradiction to the word test proves the strict lower endpoint.

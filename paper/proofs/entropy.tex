@@ -1,0 +1,334 @@
+\section{A continuum certificate for the upper endpoint}\label{app:entropy}
+Put \(\sigma=\GFsHiFrac\), \(g_0=\GFgHiFrac\) and
+\(r=\GFrHiFrac=2g_0-1\). We prove \(D_\sigma(N)\le N^\sigma\).
+All entropy and information quantities in this proof use natural logarithms.
+\subsection{The entropy budget is paid after each arrival}
+
+A finite law is a finite tree of arrival histories: arrival \(v\) reveals the current symbol \(x_v\in[N]\) and all its arrival information. This information refines the previous arrivals. There may be private future randomness, repeated symbols, entry signals, and a random length. Use the tree of these histories, not one that prematurely reveals unobserved random tapes. An edge goes to the next such arrival or a terminal leaf; include a dummy start and an explicit terminal transition even if deterministic. Under the physical law \(\mu\) let \(q_v\) be the reach probability, and \(p_v^d\) the conditional probability of \(A_v^d\): every later symbol is strictly larger (\(d=+\)), or strictly smaller (\(d=-\)). Both events hold on an empty suffix.
+
+Set \(\beta=1+\sigma\), \(Z=\sum_v q_v(p_v^+p_v^-)^{1+\sigma/2}\). If \(Z=0\) there is nothing to prove. On the positive summands define an auxiliary law \(Q\):
+\par\noindent choose marker \(I=v\) with probability \(\nu_v=q_v(p_v^+p_v^-)^{1+\sigma/2}/Z\);
+\par\noindent choose its sign \(\delta\) fairly;
+\par\noindent draw terminal history \(\mathsf{Y}\) from \(\mu\) conditioned on reaching \(v\) and satisfying \(A_v^\delta\).
+
+This tilting is a proof device, not a strategy. Write
+\[
+ b=\sum_v\nu_v\ln(1/q_v),\qquad c=\tfrac12\sum_v\nu_v\ln(1/(p_v^+p_v^-)).
+\]
+The normalization gives \(\ln Z=H_Q(I)-b-(2+\sigma)c\). By the chain rule for relative entropy,
+\[
+ I_Q(I;\mathsf{Y})\ \le\ I_Q(I,\delta;\mathsf{Y})\ \le\
+ D_{\mathrm{KL}}(Q_{I,\delta,\mathsf{Y}}\,\|\,Q_{I,\delta}\otimes\mu_{\mathsf{Y}})=b+c.
+\]
+Consequently
+\[
+                   \ln Z\le H_Q(I\mid \mathsf{Y})-\beta c.                       \tag{1}\label{eq:entropy-1}
+\]
+
+For nonnegative weights of sum \(T\), put \(h(w)=\sum_i w_i\ln(T/w_i)\), using zero for zero terms. For a signed array \(w\) of \emph{nonnegative} masses, let \(\mathcal H(w)=h((w_{x,+}+w_{x,-})_x)\). In particular this forgets the sign, and both functions have degree one.
+
+Just before the insertion at \(v\), let \(w_{x,d}\) be \(Q\)-mass of histories through \(v\) with a marker strictly \textbf{earlier} on that path at symbol \(x\) and sign \(d\), divided by \(q_v\). Such a plus marker has \(x<x_v\); a minus marker has \(x>x_v\). Insert \(m_v=\nu_v/q_v\) at \(j=x_v\), half in each sign, obtaining \(\widehat w\) (put \(\nu_v=0\) outside its support and skip zero-reach vertices). Write \(w'\) for the next pre-insertion array, or the corresponding full terminal array. With respect to the physical next-edge kernel \(\pi_v\),
+\[
+ \mathbb E_{\pi_v}w'=\widehat w,\quad
+ \Delta_v=\mathcal H(\widehat w)-\mathbb E_{\pi_v}\mathcal H(w')\ge0,\qquad
+                 \sum_v q_v \Delta_v\le c.                                    \tag{2}\label{eq:entropy-2}
+\]
+
+Here is the last inequality in detail. Index the already inserted marker/sign pairs by \(u=(i,d)\), giving them masses \(\alpha_u=Q(I=i,\delta=d,\mathsf{Y}\text{ through }v)/q_v\). Given each positive pair, let \(\kappa_u\) be its conditional next-edge kernel at \(v\). The edge-\(e\) array has pair masses \(\alpha_u \kappa_u(e)/\pi_v(e)\), grouped by symbol and sign. Thus \(\Delta_v\) is \(\sum\alpha_u\) times the mutual information between \textbf{symbol} and edge under the normalized mixture. If this sum is zero the statement is trivial. By data processing and the KL mixture identity it is at most \(\sum_u\alpha_u D_{\mathrm{KL}}(\kappa_u\|\pi_v)\). Explicitly, for \(A=\sum_u\alpha_u>0\) and \(P(U=u,E=e)=\alpha_u \kappa_u(e)/A\), the identity is
+\[
+ \sum_u\alpha_u D_{\mathrm{KL}}(\kappa_u\|\pi_v)
+ = A I_P(U;E)+ A D_{\mathrm{KL}}(P_E\|\pi_v).
+\]
+Here \(U\) names a pair and \(E\) names a next edge, not a correction function. The second term is nonnegative, so no equality \(P_E=\pi_v\) is needed and a marginal mismatch cannot invalidate the budget. Multiplying by \(q_v\) and summing charges each pair only from its insertion onwards. Its cumulative conditional KL by the chain rule is \(\ln(1/p_i^d)\), the KL of the physical suffix conditioned on \(A_i^d\) relative to the same suffix given entry. No prefix cost is charged again. Averaging these costs gives \(c\).
+
+Given \(\mathsf{Y}\), each possible marker symbol determines its arrival: it must be the last occurrence of that symbol by strictness. The two signs at the last arrival are not counted twice. By homogeneity,
+\[
+ \mathbb E_\mu\mathcal H(w_{\mathsf{Y}})=H_Q(I\mid \mathsf{Y}),\qquad \mathbb E_\mu |w_{\mathsf{Y}}|=\sum_v q_vm_v=1.        \tag{3}\label{eq:entropy-3}
+\]
+Here \(|w|\) is total mass, and all earlier plus symbols are to the left of all earlier minus symbols. More precisely every positive plus coordinate is \(\le\) every positive minus coordinate, with equality allowed for the newly inserted or last symbol. These are the only order facts needed below.
+
+
+\subsection{Four consecutive children}
+The integer controls in \texttt{board/inputs/best.json} are part
+of the certificate. They specify two charts, their boundary identifications,
+the auxiliary prices and the entropy coefficients. The common scale is \(S\).
+Take four consecutive children, indexed from zero. A pivot has only plus children before it and only minus children after it. Let \(a,b\) be the two sign masses in the pivot, \(t=a+b\), and \(T=t+c+d+e\). For pivots 0 and 1 the chronological coordinate lists are
+\[
+      z_0=(a,b,c,d,e),\qquad z_1=(c,a,b,d,e).
+\]
+Reflect the order and interchange the signs for pivots 3 and 2. Let \(Y\) denote the four chronological child totals locally. On \(T=1\) put
+\[
+ V_i(z)=\sum_{|p|=n}W_{i,p}\binom np z^p,\quad
+ \rho=\prod_{j=0}^3(T+fY_j),\quad P_i(z)=V_i(z)/(S\rho(z)).
+\]
+Extend by \(P_i(z)=T P_i(z/T)\) away from the origin and by zero at the origin. In the current certificate \(S=103886640000000000000000,\ f=40,\ n=13\). Controls are ordered lexicographically by ascending powers. The two joins are \(W_{0,p}=W_{1,p}\) when \(p_1=0\), and \(W_{1,p}=W_{1,\operatorname{rev}p}\) when \(p_2=0\), indexing coordinates from zero. They identify adjacent eligible pivots. The totals agree at the join, and any two eligible pivots are connected by eligible intermediate ones. Thus the potential has a single value.
+
+In the following, every price table is divided by \(S\). A degree-\(q\) table \(R\) represents \(S^{-1}\sum R_j\binom qj x^j(1-x)^{q-j}\). A two-variable table uses the product basis. The two scalar prices \(R_i\) have degree 16. The three pair prices \(U_j\) have bidegree \((9,7)\). Define a triple price \(Z_j(x;t,u,v)\) using the degree-8 basis in \(x\) and the degree-7 simplex basis at \((t,u,v)/(t+u+v)\), for \(j=0,1\). Its table uses ascending powers of \(x\) followed by lexicographic order of the simplex powers.
+
+For terminal comparisons, each \(\phi_j\) is the perspective of the degree-ten simplex polynomial in two variables specified by phi. The function \(\psi\) is the perspective of the degree-eight polynomial in three variables specified by psi. These tables are lexicographically ordered too. A perspective at \(v\ne0\) means the polynomial evaluated at \(v/|v|\), multiplied by \(|v|\). Its value at zero is zero. Each polynomial vanishes at every simplex vertex. With \(Y=(b,c,d,e)\), define the correction
+\[
+ \Phi(Y)=\sum_{j=0}^2 \left[\phi_j(Y_j,Y_{j+1})-\tfrac12\phi_j(b+c,d+e)\right]
+                 +\psi(b,c,d)-\psi(c,d,e).
+\]
+Write \(\eta=\mathtt{theta}/S\). Define
+\[
+ E(y)=\tfrac14\sum_{i=0}^1[R_i(y)+R_i(1-y)],\qquad
+ D(p,s')=\tfrac12\sum_{j=0}^2 U_j(p,s').
+\]
+
+The two entropy profiles use the same three lists of intervals
+\[
+ \mathcal I_0=\{01,23\},\quad\mathcal I_1=\{12\},\quad
+ \mathcal I_2=\{012,123\},\qquad
+ \gamma=\left(\tfrac12,\tfrac14,\tfrac{3\ln3}{2\ln4}\right).
+\]
+Write \(\alpha=\mathtt{terminal}/S,\ \beta=(\mathtt{theta},\mathtt{posterior}_0,\mathtt{posterior}_1)/S\), and set
+\[
+ H_{c,v}(Y)=c\,h(Y)+\sum_{j=0}^2 v_j
+        \left(\sum_{I\in\mathcal I_j}h(Y_I)-\gamma_j h(Y)\right).
+\]
+These symmetric linear combinations allow the costs of a central pair, of an outside pair and of a consecutive triple to differ. Their coefficients may have either sign. Each has an exact average over spatial shifts and log scales.
+
+\textbf{Pure terminal inequality.} For a minus-only parent, in chronological order,
+\[
+ P_0(0,b,c,d,e)\ \ge\ H_{1-g_0,\alpha}(b,c,d,e)+\Phi(b,c,d,e).       \tag{F.3}
+\]
+Use reflection for a plus-only parent.
+
+\textbf{Posterior inequality.} On each individual cone the verifier proves concavity of
+\[
+                       G=P+H_{g_0,\beta}(Y).                         \tag{F.4}
+\]
+Every vertex has nonnegative \(G\). Each has a single sign, so (F.3), reflection and the joins give this assertion using the zero vertex values of the prices. By concavity \(P\ge-H_{g_0,\beta}\) on the entire cone. The proof only uses concavity of the sum.
+
+\textbf{Insertion inequality.} Put \(a=xt,\ b=(1-x)t,\ y=a+i c,\ A=t+c,\ B=t+d\), on \(T=1\). The derivative for adding one unit in equal signs is
+\[
+ L_i=(5-n)\frac{V_i}{S\rho}+\tfrac12(\partial_a+\partial_b)\frac{V_i}{S\rho},
+\]
+where the derivative treats \(T\) as the coordinate sum in the homogeneous quotient. Euler's formula or differentiation of its perspective gives this identity. For \(t>0\) the tested inequalities are
+\[
+ \begin{split}
+ L_0+R_0(x)+U_0(x,t/A)+Z_0(x;t,c,d)&\le r\ln4+E(y)+D(y/A,A),\\
+ L_1+R_1(x)+U_1(x,t/B)+U_2(1-x,t/A)
+       &\\ {}+ Z_1(x;t,c,d)-Z_1(1-x;t,d,c)-Z_0(x;t,d,e)&\le r\ln4+E(y)+D(y/A,A).
+ \end{split}                                                         \tag{F.5}
+\]
+Each row uses its own definition of \(y\). In particular the direction of the pair in \(U_2\) is reversed. Nothing has to be assigned to \(0/0\).
+
+\subsection{Why these prices cancel}
+
+For \(N\ge 1\) put \(J=1+\lceil\log_2 N\rceil\), \(W=NJ\). Place symbol \(j\) at the real point \(j\). For each \(w\in[1/4,W]\), partition the line into half-open intervals of length \(4w\) using a uniform shift modulo \(4w\), and give every interval four children of length \(w\). Sum \(P\) over these parents, take the shift expectation and integrate against \(dw/w\). Denote this functional by \(\mathcal{P}\). All integrands are measurable and have a uniform bound by a constant times the total mass. No choice of shift depends on a future outcome.
+
+\subsection{The entropy identity}
+
+Let \(B(u)\) be the expected entropy of the vector of total masses in a uniformly shifted grid of mesh \(u\), with signs forgotten. Fix any designated \(m\) consecutive children in each parent, \(m=2,3,4\). The expected sum of their local entropies across the parents is
+\[
+                         \frac m4\,[B(w)-B(mw)] .
+\]
+Indeed the expectation of the sum of a function of a window starting at a parent offset is \(1/(4w)\) times the integral of that function over every possible starting point. A partition by windows of length \(mw\) gives the same integral with factor \(1/(mw)\). Splitting all its windows into \(m\) equal children gives the entropy difference by the chain rule.
+
+For \(u\le1\), \(B(u)=\mathcal{H}\). For \(u\ge W\), a grid cuts the support with probability at most \(N/u\), into at most two occupied cells. Hence \(B(u)\le |w_Y|(N/u)\ln 2\) on a terminal array. The scale integral of the bracket is
+\[
+       \int_{1/4}^{m/4} B(u)\frac{du}{u}
+               -\int_W^{mW} B(u)\frac{du}{u}
+       =(\ln m)\mathcal{H}+O(|w_Y|/J).
+\]
+The same identity holds for an expected posterior drop, with \(\mathcal{H}\) replaced by \(\Delta_v\) and error \(O(\Delta_v/J)\). For each fixed partition the drop in entropy of the grid cell is bounded by the drop in entropy of the symbol, by the mutual information description in the information budget. It vanishes when the grid does not cut the support.
+
+Consequently an interval of length \(m\) contributes \((m/4)\ln m\) times the terminal entropy or posterior drop up to the given error. The ratios to \(\ln 4\), summed within each list, are exactly \(\gamma_j\). Thus the coefficients \(v_j\) cancel at leading order for either profile, including negative coefficients. At a transition every absent sign coordinate stays absent on every next edge of positive probability. All the arrays after the insertion have a common pivot on a given block. Jensen's inequality for (F.4) and the drop identity therefore give
+\[
+ \mathbb E_\pi \mathcal{P}(w')\le \mathcal{P}(\widehat w)+
+                       (g_0\ln4+O(1/J))\Delta_v.                    \tag{F.6}
+\]
+
+\subsection{Mean insertion cost}
+
+Fix the unshifted array after a positive amount has been added at \(j\). Let \(\mathcal E(u)\) be the expectation of \(E\) of the plus fraction in the width-\(u\) grid cell containing \(j\), with uniform shift. Let \(\mathcal D(u)\) be the expected \(D\) in that cell, evaluated at the plus fraction of the half containing \(j\) and the mass fraction of that half. Complement the plus fraction when that half is the right one. The incoming prices in (F.5) have expectations \(\mathcal E(4w)\) and \(\mathcal D(4w)\), including in the reflected cases.
+
+Condition on the width-\(w\) grid, equivalently the shift modulo \(w\). This fixes the pivot block and its neighboring cells on both sides. The four possible offsets of this pivot within the parent are still uniform. With \(x\) its plus fraction and \(u_R,u_L\) its mass divided by its mass plus that of the right or left neighbor, the outgoing pair terms are as follows.
+
+
+\[
+\begin{array}{c|cc}
+ \text{Offset}&\text{Right}&\text{Left}\\ \hline
+ 0&U_0(x,u_R)&0\\
+ 1&U_1(x,u_R)&U_2(1-x,u_L)\\
+ 2&U_2(x,u_R)&U_1(1-x,u_L)\\
+ 3&0&U_0(1-x,u_L)
+\end{array}
+\]
+
+The conditional average is \([D(x,u_R)+D(1-x,u_L)]/2\), giving unconditional average \(\mathcal D(2w)\). The outgoing scalar average is \(\mathcal E(w)\). The conditional sum of the triple prices is zero. At offset 0 the right-hand triple consists of the pivot and its first and second right neighbors. At offset 1 the same triple occurs with negative coefficient, using \(d,e\) instead of \(c,d\). Reflected offsets 3 and 2 cancel on the left. The middle triple appears at offsets 1 and 2 with reversed orientation and complementary \(x\), so its antisymmetric difference cancels. Homogeneity of degree zero in the three masses permits these comparisons even when the two parents have different total masses.
+
+The scale integral of each incoming minus outgoing price leaves just two endpoint intervals of bounded log length. Every price is bounded by its largest absolute normalized control. The perspectives \(P\) have bounded derivatives on each cone by compactness and the positive denominator on the simplex. Integrating the derivative inequality along the insertion path, continuous also at first occupancy, gives
+\[
+ \mathcal{P}(\widehat w)-\mathcal{P}(w_{\mathrm{before}})\le
+             m_v\{r\ln4\,\ln(4W)+O(1)\}.                           \tag{F.7}
+\]
+
+\subsection{Terminal comparison}
+
+Extend \(\Phi\) to every block by applying it to the minus totals and the reversed plus totals and summing. For either orientation, the expectations of the two triple terms cancel by translation of the starting point. Each particular adjacent pair price summed over all parents at mesh \(w\) has half the expectation of that price summed on a complete grid of pairs of length \(2w\). Its negative parent term at mesh \(w/2\) is exactly the opposite. The scale integral leaves \(O(|w_Y|)\), since both endpoint intervals have bounded log length and every perspective is bounded by a constant times its total mass.
+
+For any price perspective \(J\) vanishing at the vertices, \(|J(v)|\le C(|v|-\max_i v_i)\le C'h(v)\) by bounded gradient on the simplex and the entropy bound on nondominant entries. Any subtuple or grouping has entropy at most that of the complete vector. Superadditivity of entropy also controls the two sign components by the total. Thus the extended price and both profiles have absolute value at most \(C''h(Y)\). By the vertex argument for (F.4), a mixed terminal block costs at most \(C'''h(Y)\) when applying (F.3) with the extended correction.
+
+To bound the mixed-block cost, group \(w\) by its logarithm modulo \(\ln2\). For a fixed residue there are \(O(J)\) scales. Couple their shifts by a single uniform shift on the largest parent width, so the grids are nested and every marginal stays uniform. At each scale any mixed parent contains the common sign boundary, since all plus locations precede all minus locations weakly. The mixed parents lie on one nested chain. Split them and their two immediate children by binary cuts. Starting at the largest mixed block, the resulting binary tree has \(O(J)\) leaves, even when the final two signs occupy a single symbol. Each binary split enters at most two four-child entropies. By the chain rule their total is \(O(|w_Y|\ln(2+J))\). Integrating over the bounded set of log residues preserves this order. We obtain
+\[
+ \mathcal{P}(w_Y)\ge (1-g_0)\ln4\,\mathcal{H}(w_Y)-O(|w_Y|\ln(2+J)).       \tag{F.8}
+\]
+
+Here \(c_*=c\) is the average suffix information. If \(Z<1\), the word bound follows immediately. Otherwise the information bound implies \((1+\sigma)c_*\le\ln N\), because at most one possible marker per symbol survives given \(Y\). This absorbs the total \(O(c_*/J)\) error in (F.6). Summing (F.6)–(F.8) with physical reach weights from the zero array and applying the information identities gives
+\[
+       (1-g_0)\ln4\,\ln Z\le r\ln4\,\ln N+O(\ln(2+J)).
+\]
+For a fixed finite word law substitute a fresh independent copy at each hit, retaining its entry filtration and the information revealed by all running outer copies. Advance the outer tree even if the inner word is empty. The conjunction of inner suffix success and outer suffix success suffices for lexicographic success. Their conditional probabilities multiply at each reached inner arrival by freshness and the outer filtration. Thus \(m\) layers have alphabet \(N^m\) and score at least \(Z^m\). Divide the preceding inequality by \(m\) and let \(m\to\infty\). Since \(r/(1-g_0)=\sigma\), this gives \(Z_\sigma\le N^\sigma\).
+
+\subsection{Integer verification of the local inequalities}
+
+Each check starts with the integer tables. Reduced fractions are parsed without binary floating point. Ratios, shapes, joins, endpoint identities and entropy weights are checked explicitly. Logs use, for \(1\le u\le2,\ v=(u-1)/(u+1)\),
+\[
+ L(u)=2\sum_{j=1,3,\ldots,31}v^j/j,\qquad
+ L(u)\le\ln u\le L(u)+2v^{33}/[33(1-v^2)] .
+\]
+This follows term by term from the positive series and a geometric tail. For a probability \(p\), choose \(j\) with \(1\le2^j p<2\) and use \(j\ln2-\ln(2^j p)\) as the decomposition of the surprisal.
+
+The simplex basis is \(B_p(z)=\binom{|p|}p z^p\). A lower control net bounds its polynomial from below. To bisect an edge, group controls with all other indices fixed. Apply de Casteljau averaging at one half, rounding every midpoint down. Leftmost and reversed rightmost controls describe lower bounds on both halves. The same calculation applies on each line of a tensor product. Both halves are always checked. Edge choices affect the size of the cover only. A negative vertex, an unresolved cell or a size cutoff rejects the input.
+
+\subsection{Pure blocks}
+
+At \(T=1\) the right side of (F.3) is a signed entropy profile plus \(\Phi\). Calculate the coefficient of \(h(Y)\) in \(S H_{1-g_0,\alpha}\) using
+\[
+       \gamma_2=\frac34(1+\ln(3/2)/\ln 2).
+\]
+Enclose the two logs by the positive series above, choose the upper endpoint \textbf{after} multiplication by the signed coefficient and round up to an integer. Divide the resulting profile by \(S(1-g_0)\), calling it \(H^+\). This majorizes the exact terminal profile divided by \(1-g_0\).
+
+Work at twice the numerator scale. Expand the signed correction \(2S\Phi\) as the three adjacent pair terms, one combined parent term and two triple terms. For each term let \(m_j\) be its smallest signed control and \(\ell_j\) the sum of the included coordinates. Subtract \(m_j\) from every control, divide by \(2S(1-g_0)\) and call the resulting nonnegative polynomial \(C_j\). It suffices to check
+\[
+ A+B\left(H^++\sum_j\ell_j C_j\right)\ge0,\qquad
+ A=2V_0-\rho T^{n-5}\sum_j m_j\ell_j,\qquad B=-2S(1-g_0)\rho T^{n-5}.
+\]
+Here \(C_j\) is evaluated on the appropriate normalized subtuple or normalized parent pair. The degrees of \(A,B\) are \(n,n-1\). The verifier stores lower controls on a common scale, including for the \textbf{negative} multiplier \(B\). Its cost envelopes are nonnegative so downward rounding still gives a lower bound.
+
+Write \(F(x)=-x\ln x\). Expand \(H^+\) into up to nine terms \(c F(x)\) where \(x\) is an interval mass. Round each coefficient up to a multiple of \(2^{-36}\), valid because \(F\ge0\) on the normalized simplex. For cell vertices \(z_i\) let \(x_i=x(z_i)\) and \(p=\sum_i x_i/4\). If \(c>0\), bound \(F(x)\) by its tangent \(p+x(-\ln p-1)\). If \(c<0\), bound it below by the affine interpolation of its four endpoint values.
+
+At fixed-point unit \(Q_0=2^{48}\), the upper bound on \(-\ln p\) rounds \(j\ln 2\) up and every subtracted series term down. For a lower bound on \(-\ln x_i\) at a positive endpoint, subtract one unit from the integer upper bound on \(Q_0\ln2\) before multiplying by \(j\). Round the series variable, its square and the ensuing products and quotients up. Deduct one more unit for the tail, since \(2Q_0/(33(8/9)3^{33})<1\). A negative lower bound may be replaced by zero. Multiply each endpoint value by the signed coefficient rounding towards an upper bound. Clip the resulting affine costs at the vertices from below by zero.
+
+For one normalized price let \(w_i=\ell_j(z_i)\). With local barycentric coordinates \(\lambda_i\) and \(W=\sum_i\lambda_i w_i>0\), the normalized image is a mixture of the normalized vertex images with weights \(\alpha_i=\lambda_i w_i/W\). A zero-weight vertex can have any image. Keep upper Bernstein controls \(U_p\) of the resulting polynomial of degree \(D\) in \(\alpha\). At the root each vertex maps either to a vertex or to zero weight, so one just groups exponents. Upon bisecting edge \(a,b\), the new image uses weights \(w_a,w_b\) normalized by their sum. If both vanish the choice has no effect. Each line of the de Casteljau calculation thus uses a weighted average in place of the midpoint. For \(k=\lfloor Q_0 w_a/(w_a+w_b)\rfloor\), use
+\[
+ \left\lceil\frac{(Q_0-k)b'+ka'+1_{k<Q_0}\max(0,a'-b')}{Q_0}\right\rceil
+\]
+for upper controls \(a',b'\). This rounds up and cannot exceed their maximum. Every initial price control lies in \([0,128Q_0]\), and the weighted-average numerator fits below \(2^{105}\).
+
+Set \(l_i=U_{D e_i}\). Compute a nonnegative integer
+\[
+ \varepsilon=\max_p\left\lceil U_p-\frac{\sum_i p_i l_i}{D}\right\rceil,
+\]
+using controls supported on positive-weight indices. Then the linear function with vertex values \(l_i+\varepsilon\) majorizes the entire price net on that face. Multiplication by \(W\) gives local linear costs \(w_i(l_i+\varepsilon)\) rounded up. At \(W=0\) the perspective vanishes. With at most six prices and entropy each total cost \(t_i\) is below \(2048Q_0\). The lower control after multiplying the whole test by \(n Q_0\) is
+\[
+                  nQ_0 A_p+\sum_{i:p_i>0}p_i B_{p-e_i}t_i .
+\]
+This is the Bernstein product formula. Nonnegative controls on a full cover prove (F.3), including all faces by continuity. Original simplex vertex values are also checked separately.
+
+\subsection{A second-order certificate for difficult cells}
+
+When a linear bound is inconclusive, the verifier may retain exact quadratic remainders on cells of depth at most 35. For \(x_i\) and \(p\) above put \(m=\max_i x_i\). For positive coefficients use
+\[
+ p+x(-\ln p-1)-F(x)=x\ln(x/p)-x+p
+       \ \ge\ \frac{3(x-p)^2}{2(2p+m)} .
+\]
+Taylor's integral remainder gives \((x-p)^2\int_0^1(1-u)/(p+u(x-p))\,du\). Jensen under density \(2(1-u)\) bounds this below by \(3(x-p)^2/[2(2p+x)]\), proving the displayed estimate also at zero by continuity. For negative coefficients the chord can be sharpened by
+\[
+ F(x)-\sum_i\lambda_i F(x_i)
+ \ge \frac{\sum_{i,j}\lambda_i\lambda_j(x_i-x_j)^2}{4m}
+\]
+because \(F(x)+x^2/(2m)\) is concave on \([0,m]\). A term with \(m=0\) vanishes.
+
+
+For a tighter perspective bound, write vertex masses as \(w_i/d\)
+with \(d=2^{\mathrm{depth}}\) and put
+\(W=\sum\lambda_i w_i,\ \alpha_i=\lambda_i w_i/W\).
+When \(0<w_{\min}\) and \(w_{\max}\le4w_{\min}\), use a symmetric
+zero-diagonal matrix \(R\). Starting from the controls adjacent to the
+vertices, raise the off-diagonals until every multi-index satisfies
+\[
+ 2\sum_{i<j}p_i p_j R_{ij}
+ \ge(D-1)(D U_p-\sum_j p_j l_j).
+\]
+Degree elevation bounds the normalized price by
+\(\sum\alpha_i l_i+\alpha^\top R\alpha\). Its perspective has quadratic
+entries \(R_{ij}w_iw_j/(dW)\). Replace \(W\) by \(w_{\min}\) for
+positive entries and \(w_{\max}\) for negative entries and round up.
+Subtract the improvement from the old affine costs with downward rounding
+of the improvement. Keep the old bounds if the depth exceeds 35
+or any \(|R_{ij}|>2^{58}\). Include the improvements in \(G_{ij}\) below.
+For each term write the indicated lower remainder as a quadratic form in \(\lambda\), with the factor \((x-p)^2\) represented by entries \((x_i-p)(x_j-p)\). Round each entry down to units of \(1/Q_0\), multiply by the absolute coefficient and round down again. Let \(G_{ij}\) denote the summed integer entries. Then the cost, including the perspectives, is bounded above by \(\sum_{ij}\lambda_i\lambda_j C_{ij}/Q_2\), with
+\[
+ Q_2=2^{42},\qquad
+ C_{ij}=\max\{0,\lceil(t_i+t_j-2G_{ij})/128\rceil\}.
+\]
+Clipping preserves the upper bound and ensures nonnegativity. For every \(|p|=n+1\) test the lower control of \(A T+B\cdot{\mathrm{cost}}\) multiplied by \(n(n+1)Q_2\),
+\[
+ \sum_{i:p_i>0}p_i\left[nQ_2 A_{p-e_i}
+       +\sum_{j:p_j>1_{j=i}}(p_j-1_{j=i})B_{p-e_i-e_j} C_{ij}\right]\ge0.
+\]
+This follows by multiplying the Bernstein bases. Only the full list of inequalities certifies a cell.
+\subsection{Insertion}
+
+Write \((h,l)\) for the pair degrees and \((H,L)\) for the triple degrees. At \(T=1\) form \(4S\) times the right side minus the left side of (F.5). Replace \(8Sr\ln2\) by its rational lower bound rounded down to an integer. Clear
+\[
+          \rho^2 A^h B^{i l}(t+c+d)^L(t+d+e)^{iL}.
+\]
+Here \((h,l)=(9,7)\), \((H,L)=(8,7)\), and \(q=16\). The condition \(h\ge l\) is checked. Substitute \(a=xt,b=(1-x)t\) and elevate the interval degree to \(\max(n,q,h,H)\). The other degree after homogenization is
+\[
+                 m=8+\max(n-4,q,l)+h+i l+(1+i)L .
+\]
+The script constructs the ordinary monomials before converting to Bernstein coefficients. It independently compares the result with the directional quotient rule at two rational arguments per cone. These evaluations test the algebra. Positivity comes from the full cover.
+
+To retain the limiting ratios near zero faces, put
+\((t,u_1,u_2,u_3)=(swv,sw(1-v),s(1-w),1-s)\)
+with \(s,w,v\in[0,1]\). Each row of the following table covers the stated region. The common factor is divided out.
+
+
+\[
+\begin{array}{c|c|c}
+ \text{Pivot and region}&(u_1,u_2,u_3)&\text{Factor}\\ \hline
+ 0&(c,d,e)&s^{h+L}w^h\\
+ 1,\ c-d\ge e&(2d,2e,c-d-e)&s^{l+L}w^l\\
+ 1,\ 0\le c-d\le e&(2d,2(c-d),e-c+d)&s^{h+l+L}w^l\\
+ 1,\ d\ge c&(2c,d-c,e)&s^{h+l+L}w^h
+\end{array}
+\]
+The last three charts come from bisecting the \(c,d\) edge and on the \(c\ge d\) side bisecting the residual \(c-d,e\) edge. Multiplication by \(2^m\) before each split makes all intermediate averages exact integers. Every term that would have a negative power after cancellation is checked to vanish. Powers of \(w,1-w\) and \(v,1-v\) are elevated by the binomial formula. The resulting box nets in \((x,s,w,v)\) are compared again with the original derivative and each whole closed box is verified. Every point needed for insertion has \(t>0\) and lies in one of these charts.
+
+\subsection{Posterior curvature}
+
+Use \(k=4\) for arity and the \(k\) tangent coordinates \(a\) and all sibling totals, replacing \(b\) by \(T\) minus their sum. Thus \(T\) is fixed when differentiating. For this check multiply the potential by \(S\), with \(V\) the original numerator. Put \(m=n+2k-2\) and
+\[
+ W_{jl}=-V_{jl}\rho^2+\rho(V_j\rho_l+V_l\rho_j+V\rho_{jl})-2V\rho_j\rho_l .
+\]
+At \(T=1\) this is \(-S\rho^3\nabla^2P\). The full negative Hessian at this scale, homogenized to degree \(m\), is
+\[
+ M=W+\rho^3 T^{m+1-3k}\sum_L b_L\frac{\nabla L\,\nabla L^\top}{L}.
+\]
+First take a lower integer enclosure \(b_*\) for \(S(g_0-\sum_j\beta_j\gamma_j)\) using the same signed log intervals as in the terminal test. This decreases the budget by a nonnegative multiple of the concave function \(h(Y)\). Proving concavity with the smaller coefficient suffices for (F.4). Each leaf \(L=Y_j\) receives coefficient \(b_*\). Every group \(I\in\mathcal I_j\) with nonzero \(\beta_j\) adds \(S\beta_j\) to its leaves and \(-S\beta_j\) to the group total. Thus the number of forms is at most nine. 
+
+Here is why the determinant interpolated in the verifier is an integer polynomial. Let \(D_L=\prod_L L\) over distinct forms and put
+\[
+                      R=\frac{D_L\det M}{\rho^{2(k-1)}} .
+\]
+Each rank-one update can occur at most once in the multilinear expansion of the determinant. Thus \(D_L\det M\) is polynomial. For one factor \(U=T+fY_j\) of \(\rho\), choose a constant tangent basis with the last \(k-1\) directions in the kernel of \(dU\). Work at the generic point of \(U=0\), where all entropy denominators are units. In this basis \(W\) has its upper left entry of order at least zero, mixed entries divisible by \(U\), and the lower square block divisible by \(U^2\). Indeed \(d\rho\) in a kernel direction and \(d^2\rho\) in two such directions both contain \(U\). The entropy terms have at least three factors of \(U\). Factoring \(U\) from each of the last \(k-1\) rows and columns proves the required divisibility. The \(k\) distinct factors are primitive linear forms since each has a coefficient one. Gauss's lemma gives integral coefficients for the quotient. Its degree is
+\[
+                 d=km+\#\{L\}-2k(k-1)=kn+\#\{L\}.
+\]
+
+Use all positive lattice points \(z_j=1+p_j\) with \(|p|=d\) and coordinate sum \(H=d+k+1\), with the dependent coordinate last. The code evaluates the determinant of \(D_L M\) and divides exactly by \(D_L^{k-1}\rho^{2(k-1)}\). No denominator is evaluated on the boundary. The degree proof permits reconstruction on the normalized simplex by multivariate Newton interpolation. The basis factors for coordinate \(j\) of order \(u\) are \(\prod_{v=1}^u(Hx_j-v)/u!\). Forward differences are triangular on the lower set \(\sum_{j\le k}p_j\le d\). The degree-\(d\) Bernstein controls of a power \(x^\alpha\) are \(\prod_j(p_j)_{\underline{\alpha_j}}/(d)_{\underline{|\alpha|}}\), using falling factorials. The two factorial scalings in \texttt{interpolate} clear both conversions. Off-grid determinant values and direct directional derivatives of the original monomials are checked independently.
+
+For strict interior positivity, each local vertex carries the support of its original barycentric coordinates, combined by union at each midpoint. First require every lower control to be nonnegative. For every nonempty subset \(J\) of the local vertices whose original supports cover all original coordinates, require a positive lower control whose exponent support is contained in \(J\). Indeed, take \(J\) to be the positive local coordinates of any point in the original interior. The indicated Bernstein monomial is strictly positive there, including on subdivision seams. This proves \(R>0\) throughout the original interior and allows every order of vanishing on the original boundary. All four leading principal minors of \(M\) are verified positive at an interior point of both pivot charts, fixing the inertia there. Connectedness and continuity give positive definiteness throughout the interior and concavity on the closed simplex. The perspective gives concavity on the cone.
+
+\paragraph{Coverage.}
+The terminal simplex uses \(179{,}708\) leaves. In the order of
+the insertion charts above, the counts are
+\(3{,}614,\ 1{,}480,\ 1{,}277,\ 2{,}201\).
+The two curvature simplices use \(26{,}113\) and \(23{,}814\).
+Their sum is \(\GFUpperLeaves\).
+The integration argument uses all these regions.
