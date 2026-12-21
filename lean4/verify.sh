@@ -50,32 +50,34 @@ PY
 
 lake build
 lake env lean VerifyAxioms.lean > AXIOMS.log
-if grep -Ev "^('[^']+' depends on axioms: \[(propext|Classical\.choice|Quot\.sound|, )*\]|'[^']+' does not depend on any axioms)|^$" AXIOMS.log; then
-  echo 'FAIL [dependency filter]' >&2
-  exit 1
-else
-  rc=$?
-  [[ "$rc" == 1 ]] || exit "$rc"
-fi
 python3 -B - <<'PY'
 from collections import Counter
 from pathlib import Path
 import re, sys
-expected = re.findall(r'^#print axioms (\S+)$', Path('VerifyAxioms.lean').read_text(), re.M)
+expected = re.findall(r'^#print axioms (\S+)$', Path('VerifyAxioms.lean').read_text(encoding='utf-8'), re.M)
 allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+# Join Lean 4.19 pretty-printed wrapped continuation lines into single logical receipts
+logical = []
+for raw in Path('AXIOMS.log').read_text(encoding='utf-8').splitlines():
+    if not raw.strip():
+        continue
+    if raw.startswith("'"):
+        logical.append(raw.strip())
+    elif logical:
+        logical[-1] += ' ' + raw.strip()
+    else:
+        sys.exit(f'FAIL [receipt format] unexpected leading line: {raw}')
 seen = []
 counts = Counter()
-for line in Path('AXIOMS.log').read_text(encoding='utf-8').splitlines():
-    if not line:
-        continue
+for line in logical:
     row = re.fullmatch(r"'([^']+)' depends on axioms: \[([^\]]+)\]", line)
     if row is not None:
         name, deps = row.groups()
-        parts = deps.split(', ')
+        parts = [x.strip() for x in deps.split(',')]
         if len(parts) != len(set(parts)) or not set(parts) <= allowed:
             sys.exit(f'FAIL [dependency] {name} {deps}')
         seen.append(name)
-        counts[deps] += 1
+        counts[', '.join(parts)] += 1
         continue
     zero = re.fullmatch(r"'([^']+)' does not depend on any axioms", line)
     if zero is not None:

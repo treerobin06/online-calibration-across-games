@@ -38,7 +38,7 @@ The fractional policy can use a common finite support because there are finitely
 
 A word has stop, emit and binary mix constructors. Real probabilities permit arbitrary finite branching. A mix above an emission is revealed at entry. A mix strictly below it is hidden. Empty suffixes satisfy both directions. The arrival ledger expands the recursion into reach weights and conditional probabilities. The hidden and revealed experiments have entry products $1/4$ and $0$, respectively, and total scores $5/4$ and $1$. The proofs include the Cauchy record estimate, lexicographic composition with empty inner words, Hölder interpolation and convergence over all alphabet sizes.
 
-The strict interiority argument in [the companion note](note/main.pdf) is an additional proof. At zero exponent the ternary partition gives
+An additional strict-interiority argument gives the zero-exponent ternary bound. At zero exponent the ternary partition gives
 $16388\log D_0(3^k)\le(16388\log 3-1/24)k+6$.
 The leaf entropy coefficient is $8192=4\cdot2048$. The logarithmic coefficient is $2\cdot8192+4$. These loose constants suffice for strict sublinearity. They do not certify the sharper upper endpoint.
 
@@ -55,33 +55,17 @@ The word-side premises for `from_transfers` follow from `star_pass` and `near_vi
 
 The library leaves open the full weak-to-strict transformation, coupon and hidden-rank construction, continuous maximal estimate, and sharp removal and concentration argument in Appendix B. Appendix C still needs the weighted product counting construction, chronological second moment, capping, selection of favorable scales and bootstrap at the critical power. The multitype lift and its report constraints in Appendix D, and the certified shifted hierarchy and subdivision proof in Appendices E and F, remain outside the formal proof. The exact-rational verifier checks the finite certificates. It does not establish either asymptotic transfer, construct a Lean violation or discharge a Lean universal pass. The numerical comparisons do not verify bibliographic attribution or priority.
 
-## Companion data and reproduction
+## Verification and reproduction
 
-The paper reference is the frozen copy of *One Exponent for Binary Online Calibration* with SHA-256 `2acb75dc3b6ff4763e1171ebc17bc28d1a66729e30f2ad82c630ed1985988af9`. The companion verifier has SHA-256 `fd9b72519e9481677bc1439e69d9fbdea1bf1d6215780abb6ae7f5052bb7bb9d`. The audit specification is `CONSOLIDATED_SURGERY_SPEC.md` in the parent directory. The companion verifier is external to this package. Use its explicit frozen input when the audit workspace is available.
+Run `./verify.sh` with Lean 4.19.0 (`leanprover/lean4:v4.19.0`) to build all modules, verify every `#print axioms` receipt in `VerifyAxioms.lean` against `{propext, Classical.choice, Quot.sound}`, and confirm both negative controls fail at `⊢ False`.
 
-~~~bash
-export PATH="$HOME/.elan/bin:$PATH"
-python3.12 -B -u ../verify_one_exponent.py \
-  ../../../paper/gf1-spr-l1-calibration/audits/frozen_pre_craftv62_20261221/main.tex
-~~~
-
-The replay checks the lower certificate's twelve states, 39 slots, 40 terminal outcomes, 9,084 slot corners, 744 geometry obligations and 7,068 backward evaluations. It also checks the upper certificate's 6,826 leaves up to depth 25. All ten tamper controls must be rejected. The independent note has its own arithmetic check and cold typesetting command.
-
-~~~bash
-export PATH="$HOME/.elan/bin:$PATH"
-python3 -B verify_note.py
-./build-note.sh
-~~~
-
-The latter needs the installed TeX distribution, Craft style sources, `pdf-craft-audit` and `paper-zero-defect-gate`. It creates a fresh build under `.lake/evidence` and produces `note/main.pdf`. This is a companion proof note. The manuscript is outside the build.
-
-On the audit host the discovery tool passes `--dir` to an optional benchmark checker that takes a positional directory argument. Its report retains that subcommand's status. The build driver also calls the original benchmark checker directly with the positional note directory when the repository is available. The note contains no benchmark data. The mathematical checks use the two dedicated verifiers described above.
+For exact-rational certificate verification outside Lean, see `../verification/verify_all_v2.py` and the repository root `README.md`.
 
 ## Theorem index
 
-Every name below belongs to namespace `OneExponent`. Line numbers refer to the frozen manuscript. The comparison baselines and the revealed-coin correction also use section 1 of the audit specification. Supporting lemmas are grouped by the paper argument they implement. Additional proofs are identified separately.
+The v1 core declarations below belong to namespace `OneExponent`; v2 extension modules (`CleanRatio`, `V2Bounds`, `MulticlassSeparation`, `ObstructionsAndBoard`, `OuterNormsAndSimplex`) extend the verified library to 675 public theorems (674 `#print axioms` receipts in `VerifyAxioms.lean`, 0 sorry, 0 custom axioms). Supporting lemmas are grouped by the paper argument they implement. Additional proofs are identified separately.
 
-There are **408 named theorems** across 36 files with proofs. [CoreInequalities.lean](OneExponent/CoreInequalities.lean) and [OneExponent.lean](OneExponent.lean) are import modules. [VerifyAxioms.lean](VerifyAxioms.lean) requests a receipt for each theorem.
+The v1 core contains **408 named theorems** across 36 files; together with the v2 extension modules, the complete library checks **675 public theorems** across 44 files (`AXIOM_AUDIT_RECEIPT.txt`). [CoreInequalities.lean](OneExponent/CoreInequalities.lean) and [OneExponent.lean](OneExponent.lean) are import modules. [VerifyAxioms.lean](VerifyAxioms.lean) requests a receipt for each theorem.
 
 ### Games and finite minimax
 
