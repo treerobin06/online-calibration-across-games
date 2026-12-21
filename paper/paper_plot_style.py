@@ -1,5 +1,5 @@
 """Shared 1:1 publication plotting helper (SSOT for paper-figure skill; globally importable via .pth).
-CRAFT_STYLE_CANON_VERSION = "craft-v6-20261220"
+CRAFT_STYLE_CANON_VERSION = "publication-20261220"
 
 Enforces Nature / Distill / Wilke / Rougier defaults at generation time:
 - Venue-aware exact 1:1 physical print widths via VENUES ('acmart', 'icml', 'acl', 'neurips') + compact Nature heights
@@ -24,7 +24,7 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 from matplotlib.text import Annotation, Text
 
-CRAFT_STYLE_CANON_VERSION = "craft-v6-20261220"
+CRAFT_STYLE_CANON_VERSION = "publication-20261220"
 
 # Exact 1:1 (single_col_in, double_col_in) print widths by venue family
 VENUES: dict[str, tuple[float, float]] = {
@@ -122,7 +122,7 @@ def set_theme(theme: str = "neutral") -> dict[str, str]:
 
 
 def apply_style(*, sans: bool = True, theme: str | None = None) -> None:
-    """Apply Craft-V6 publication rcParams (Arial/Helvetica + DejaVu Sans math fallback, #111 crisp axes, 8.0-8.6pt, subtle dashed grid)."""
+    """Apply publication publication rcParams (Arial/Helvetica + DejaVu Sans math fallback, #111 crisp axes, 8.0-8.6pt, subtle dashed grid)."""
     if theme is not None:
         set_theme(theme)
     rc = {
@@ -212,7 +212,7 @@ def fig_column_tall(
     venue: str = "acmart",
     **kw,
 ):
-    """Create a 1:1 tall single-column figure (Craft-V5: breaks full-width ribbon monotony; ideal for p1 teaser or inline insight)."""
+    """Create a 1:1 tall single-column figure (publication: breaks full-width ribbon monotony; ideal for p1 teaser or inline insight)."""
     return _make_fig(_venue_width(venue, False), height, nrows, ncols, sans, theme, venue, kw)
 
 
@@ -286,7 +286,7 @@ def context(
 
 
 def panel_label(ax, letter: str, title: str = "", *, pad: float = 4.5) -> None:
-    """Bold lowercase panel label ('a', 'b', 'c') with concise declarative left-aligned title (Craft-V6 #111)."""
+    """Bold lowercase panel label ('a', 'b', 'c') with concise declarative left-aligned title (publication #111)."""
     lbl = f"$\\mathbf{{{letter}}}$" + (f"  {title}" if title else "")
     ax.set_title(lbl, loc="left", pad=pad, fontsize=8.6, color="#111111")
 
@@ -340,7 +340,7 @@ def annotate_delta(
     arrow: bool = True,
     **kw,
 ):
-    """Craft-V5 concise single-line key-contrast annotation (e.g., '×18.5' or '16/16 vs 0/16')."""
+    """publication concise single-line key-contrast annotation (e.g., '×18.5' or '16/16 vs 0/16')."""
     col = _pal(ax)["hero_deep"] if color is None else color
     ap = dict(arrowstyle="-|>", lw=0.75, color=col, shrinkA=1.5, shrinkB=2.5) if arrow else None
     return ax.annotate(
@@ -699,7 +699,7 @@ def check(fig, *, min_font_pt: float = 6.5, strict: bool = False) -> list[str]:
                 sat_lines += 1
         if sat_lines >= 6:
             issues.append(f"spaghetti panel: {sat_lines} saturated curves on one axes (keep <=2-3 focal heroes, demote rest to context())")
-        # Craft-V6.3 Plot Gate: exempt concise numeric/endpoint data tags (<=22 chars, <=2 words or <=3 numeric/ratio tokens)
+        # publication Plot Gate: exempt concise numeric/endpoint data tags (<=22 chars, <=2 words or <=3 numeric/ratio tokens)
         # from text-clutter count while strictly blocking prose walls, pipe stat strings, ASCII minus, and excessive leader arrows.
         has_bars = len([p for p in ax.patches if p.get_visible()]) >= 3 and len(ax.get_lines()) <= 2
         inplot_nonempty: list[str] = []
@@ -755,7 +755,7 @@ def check(fig, *, min_font_pt: float = 6.5, strict: bool = False) -> list[str]:
             issues.append(
                 f"in-plot text clutter ({len(inplot_nonempty)} floating texts, {len(inplot_prose_or_long)} verbose/multi-line in one axes; keep clean & readable)"
             )
-        # Craft-V6.1 EVIDENCE_INK_PRESERVED: catch CI vertical intervals buried under scatter markers
+        # publication EVIDENCE_INK_PRESERVED: catch CI vertical intervals buried under scatter markers
         try:
             from matplotlib.collections import LineCollection, PathCollection
             import numpy as _np
