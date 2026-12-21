@@ -6,6 +6,7 @@
 <sup>2</sup> Independent Researcher (`wxie91@gmail.com`)  
 
 [![Preprint PDF](https://img.shields.io/badge/Preprint-PDF%20(62%20pp.)-blue)](Online_Calibration_Across_Games_and_Dimensions_Preprint_v1.pdf)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25493449.svg)](https://doi.org/10.5281/zenodo.25493449)
 [![Lean 4.19.0](https://img.shields.io/badge/Lean%204.19.0-675%20theorems%20%7C%200%20sorry-brightgreen)](lean4/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey.svg)](LICENSE)
 
@@ -73,6 +74,7 @@ If you use this preprint, Lean 4 formalization, or verification artifacts, pleas
   year          = {2026},
   month         = {December},
   note          = {Preprint v1 (with Lean 4.19.0 formalization and exact-rational certificate verifiers)},
+  doi           = {10.5281/zenodo.25493449},
   url           = {https://github.com/treerobin06/online-calibration-across-games}
 }
 ```

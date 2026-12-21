@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use this preprint, Lean 4 formalization, or certificate verifiers, please cite it as below."
 title: "Online Calibration Across Games and Dimensions"
 version: "v1.0-preprint-20261221"
+doi: "10.5281/zenodo.25493449"
 date-released: "2026-12-21"
 url: "https://github.com/treerobin06/online-calibration-across-games"
 repository-code: "https://github.com/treerobin06/online-calibration-across-games"
