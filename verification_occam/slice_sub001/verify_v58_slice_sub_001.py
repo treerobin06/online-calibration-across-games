@@ -118,7 +118,7 @@ def ratio(th,k):
     return rho,(1+rho)*inv(2+rho)
 def critical(t):
     return ratio(t,inv(2*t*t))[1]
-# Relative to target's runs/ directory and sprint/ directory; independently pinned.
+# Relative to parent verification directory; independently pinned.
 PINS={
 'upstream_proofs/u23_k3_lb_PROOFS.md':'0503c6c880440a28c80a5d4d54523ce71935c2da0515259bf640083be42c6c0d',
 'upstream_proofs/v58_slice_16_25_ref_PROOFS.md':'e6f1d4d5c42c7cbe276741d1ac9aef52802c2d21ed99a8915b98f332665c5100',

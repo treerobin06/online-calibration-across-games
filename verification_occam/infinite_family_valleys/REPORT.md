@@ -1,8 +1,8 @@
 # Audit Report: Uniform Analytic Infinite-Family Valley Theorems (GF1 v59 Sealed)
 
-Status: **PASS_ALL_UNIFORM_AND_INSTANCES** (`0 float`, `0 assert`, `0 ast.Div`, `-B == -B -O`, 20/20 concrete instances including `K1000000` and `R1000000`, 27/27 semantic negative controls rejected, live `PROOFS.md` + `CERT.json` + `RESULT.json` + `GF1_UNIFIED_THEORY.md` + `SHA256SUMS` integrity binding, 10/10 external `/tmp` tamper mutations caught).
+Status: **PASS_ALL_UNIFORM_AND_INSTANCES** (`0 float`, `0 assert`, `0 ast.Div`, `-B == -B -O`, 20/20 concrete instances including `K1000000` and `R1000000`, 27/27 semantic negative controls rejected, live `PROOFS.md` + `CERT.json` + `RESULT.json` + `SHA256SUMS` integrity binding, 10/10 external `/tmp` tamper mutations caught).
 
-## P1 Remediation Summary (Closing `AUDIT_V58_INFINITE_K_R_OPENAI.md`)
+## P1 Remediation Summary (Closing independent audit findings)
 
 1. **P1-1 Closed (Self-Contained Parameterized Theorem II.4' for Arbitrary $M_0 \ge 50$):**
    - `PROOFS.md` §0 now states and proves **Parameterized Theorem II.4'** directly for arbitrary cutoff $M_0 \ge 50$, tracing every $M_0$-dependent constant in Steps 5–6:

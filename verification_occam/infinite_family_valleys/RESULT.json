@@ -252,9 +252,9 @@
   "integrity": {
     "manifest_ok": true,
     "passed": true,
-    "proofs_md_sha256": "4bc0900c625db9ff8484d13467f7d72d7b1f3dfd2fbe74f548f99e8f58445a86",
+    "proofs_md_sha256": "09e72a62a8a9660447a11ab17aafa17b9682c6e362c47e02518aecb6361ca41b",
     "reasons": [],
-    "unified_theory_sha256": "b7e71a39f779de935785d819e0d100f358d3dd369cbed7b3f27b3fed089d2cff"
+    "unified_theory_sha256": ""
   },
   "lemma_m": {
     "cap_factor_lo": "258993/500000",

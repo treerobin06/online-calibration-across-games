@@ -206,7 +206,7 @@ Then for all events
 \begin{equation}\label{eq:events}
  \Pr(U\in E,\,V\in F)\le\Pr(U\in E)^{1/r_L}\,\Pr(V\in F)^{1/r_R} .
 \end{equation}
-To prove this, choose coordinates in which $U$ and $V$ are standard, so that their cross-covariance matrix $R$ has norm at most $\rho$.
+This is the two-function form of Gaussian hypercontractivity \citep[Thm.~1(i)]{cdp}; we include a short proof. Choose coordinates in which $U$ and $V$ are standard, so that their cross-covariance matrix $R$ has norm at most $\rho$.
 Let $(U_t,V_t)$, $0\le t\le1$, be Brownian motions from $0$ with cross-covariance $R\,dt$, so that $(U_1,V_1)$ has the law of $(U,V)$.
 Let $u(t,x)$ be the power $1/r_L$ of the probability that $U_1\in E$ given $U_t=x$, and define $v(t,y)$ for $V$, $F$, and $r_R$ in the same way.
 The function $u^{r_L}$ solves the backward heat equation, hence $\partial_tu+\frac12\Delta u=-\frac{r_L-1}2|\nabla u|^2/u$, and the analogous equation holds for $v$.

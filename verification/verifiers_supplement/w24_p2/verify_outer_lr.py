@@ -27,7 +27,7 @@ GOLD = ((F(4420603,SCALE), F(4420604,SCALE)),
         (F(4666819,SCALE), F(4666820,SCALE)))
 ROOT = Path(__file__).resolve().parents[2]
 FILES = {
- "shared_refs/w7_refs/main_frozen.tex":"2acb75dc3b6ff4763e1171ebc17bc28d1a66729e30f2ad82c630ed1985988af9",
+ "shared_refs/w7_refs/main_frozen.tex":"e783a691e73edc64e6982eab0c78388ab2b2135abac7ee308844aff810ade722",
  "shared_refs/w7_refs/GAUSSIAN_PROOF.md":"4ca7bf812d264b486deb11147acad53251548914144529bc45082f3217b5c334",
  "ref/gf1_algorithm_ro.tex":"b4eac4f3e6677b3c9f143ad085e1d873dee1821bc77b9f1bafd689b553e236fd",
 }

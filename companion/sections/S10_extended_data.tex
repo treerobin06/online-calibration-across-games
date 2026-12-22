@@ -25,14 +25,14 @@ Triangle, below & Thm.~\ref{thm:multiclass_lower}(b) & $F_T^{(3)}\ge c\,T^{\gfMu
 Nondegen.\ slices ($\ge3$ active) & Thm.~\ref{thm:three_exponents}(a) & $g_{\mathrm{slice}}\in[\gfSliceLoFrac,\,\gfSliceHiFrac]$ & $[\gfSliceLoOutSix,\,\gfSliceHiOutSix)$ & III & Apps.~\ref{app:predictable-requests}, \ref{app:three-exponents} \\
 Three exponents & Thm.~\ref{thm:three_exponents}(b) & gaps $\gfGapBinToSliceExact$, $\gfGapSliceToFullExact$ & $>\gfGapBinToSlice$, $>\gfGapSliceToFull$ & III & App.~\ref{app:three-exponents} \\
 Two against three & Thm.~\ref{thm:multiclass_lower}(a) & $F_T^{(3)}\ge2^{-19}T^{5/8}$ and $V_T=o(F_T^{(3)})$ & $5/8>\gfGGOutSix$ & I & App.~\ref{app:multiclass_lower} \\
-$K=4$, above & Thm.~\ref{thm:multiclass_upper}(c) & $\gfMultKFourPureFrac$ & $<\gfMultKFourOut$ & III & App.~\ref{app:sharpened-upper-bounds} \\
-$K=5$, above & Thm.~\ref{thm:multiclass_upper}(c) & $\gfMultKFivePureFrac<\gfMultKFiveSperner$ & $<\gfMultKFiveOut$ & III & App.~\ref{app:sharpened-upper-bounds} \\
-$K=10$, above & Thm.~\ref{thm:multiclass_upper}(c) & $\gfMultKTenPureFrac$ & $<\gfMultKTenOut$ & III & App.~\ref{app:sharpened-upper-bounds} \\
+$K=4$, above & Thm.~\ref{thm:six-regime-ub} & $\gfMultKFourPureFrac$ & $<\gfMultKFourOut$ & III & Sec.~\ref{subsec:six-regime-slice-tightening} \\
+$K=5$, above & Thm.~\ref{thm:six-regime-ub} & $\gfMultKFivePureFrac<\gfMultKFiveSperner$ & $<\gfMultKFiveOut$ & III & Sec.~\ref{subsec:six-regime-slice-tightening} \\
+$K=10$, above & Thm.~\ref{thm:six-regime-ub} & $\gfMultKTenPureFrac$ & $<\gfMultKTenOut$ & III & Sec.~\ref{subsec:six-regime-slice-tightening} \\
 Uniform families & Thm.~\ref{thm:families} & all $K\ge4$ at $r=1$; all real $r\ge1$ at $K=2$ & explicit gains & III & App.~\ref{app:infinite-valleys-and-polybit} \\
 \midrule
 $K\ge3$, $r\ge2$ & Thm.~\ref{thm:outer_lr}(b) & $\frac1{3\sqrt3}\,T^{1/r}\le O^{(K)}_{T,r}\le V^{(K)}_{T,r}\le2\,T^{1/r}$ & exact order & III & Sec.~\ref{sec:cliff} \\
-$K=2$, $r=2$ & Thm.~\ref{thm:outer_lr}(d) & $V_{T,2}=O(T^{\gfBinaryLTwoPureFrac})$ & $(\gfBinaryLTwoLowerOutSix,\,\gfBinaryLTwoOutSix)$ & III & Apps.~\ref{app:sharpened-upper-bounds}, \ref{app:outer_lr} \\
-$K=3$, $r=3/2$ & Thm.~\ref{thm:outer_lr}(c) & $[\gfKrThreeThreeHalfLoFrac,\,\gfKrThreeThreeHalfHiFrac]$ & $[\gfKrThreeThreeHalfLoDec,\,\gfKrThreeThreeHalfHiOut)$ & III & App.~Section~\ref{sec:comp-outer-strip} \\
+$K=2$, $r=2$ & Thms.~\ref{thm:six-regime-ub}, \ref{thm:hidden-spine} & $V_{T,2}=O(T^{\gfBinaryLTwoPureFrac})$ & $(\gfBinaryLTwoLowerOutSix,\,\gfBinaryLTwoOutSix)$ & III & Secs.~\ref{subsec:six-regime-slice-tightening}, \ref{sec:comp-slice-spine-ext} \\
+$K=3$, $r=3/2$ & Thms.~\ref{thm:kr_upper}, \ref{thm:kr_lower} & $[\gfKrThreeThreeHalfLoFrac,\,\gfKrThreeThreeHalfHiFrac]$ & $[\gfKrThreeThreeHalfLoDec,\,\gfKrThreeThreeHalfHiOut)$ & III & Sec.~\ref{sec:comp-outer-strip} \\
 \midrule
 Two rounds ($K\ge3$; at $K=2$, $V_2/F_2=\gfVOverFTwoExactFrac$ and $V_2=O_2$) & Sec.~\ref{sec:games} & $V_2^{(K)}-O_2^{(K)}=\frac{4(K-1)}{K(K+1)(K+2)}$ & exact & III & Comp.\ \S\S2, 5 \\
 Bits and time & Sec.~\ref{sec:window} & $O(\log T)$ bits; $O(\log T)$ time per round & at $\gfPVGFrac$; $2/3$ & III & Comp.\ \S4 \\

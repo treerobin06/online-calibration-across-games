@@ -12,3 +12,6 @@ __pycache__/
 *.fls
 *.synctex.gz
 !verification/verifiers_supplement/w26_p2/diagnostics/heatgain.log
+!companion/main_xr.aux
+!lean4_unified/axioms.log
+!lean4_unified/build.log

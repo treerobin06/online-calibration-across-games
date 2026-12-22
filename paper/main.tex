@@ -124,7 +124,7 @@
 \noindent
 Sequential calibration asks how far a forecaster's stated probabilities must drift from observed frequencies over $T$ rounds.
 Four standard binary games, from a fixed sequence to an adaptive adversary, share one minimax exponent~$g_*$, and we prove $\gfLBGOutSeven<g_*\le\gfPVGFrac<\gfPVShortDec$, a window narrower than $1/100$.
-This breaks the square-root barrier $3/5$ and rules out the matching lower bound left open by Qiao and Valiant (2021, \S4).
+This breaks the square-root barrier $3/5$, so no construction can force the exponent $3/5$ at which the method of Qiao and Valiant (2021, \S4) tops out.
 The proof rotates time into price: one random path is laid across the ordered prices before play, charging every visit to an unused excursion endpoint.
 Gaussian paths obey an exact cosine law and hit a floor; paths with randomly placed valleys pass below it, and one master theorem turns six finite conditions into bounds across all $K\ge4$ outcomes and all binary outer $\ell_r$ norms ($r\ge1$).
 A third outcome raises the exponent strictly, first to $[\gfSliceLoFrac,\,\gfSliceHiFrac]$ across all four games when conditional means lie on a line, and then to at least $\gfMultKThreeLowerAllH$ on the full simplex; for $r\ge2$ and $K\ge3$, the minimax point-forecaster error is $\Theta(T^{1/r})$.
@@ -149,7 +149,7 @@ An opponent who tosses one known coin already forces an error of order $\sqrt T$
 A forecaster who rounds to a grid of $T^{1/3}$ prices pays order $T^{2/3}$, because rounding and noise then cost the same \citep{foster}.
 Subsequent work broke both endpoints, placing the minimax growth strictly between $1/2$ and $2/3$ \citep{qv,dagan}, and recent characterizations show that the oblivious and adaptive games share a single exponent $g_*$ \citep{zou,noarov} (extended to all four games in Theorem~\ref{thm:common}).
 Inside that gap one value stands out.
-\citet[\S4]{qv} showed that their route to lower bounds would reach $3/5$ if a certain combinatorial game could be won outright, and they left open whether it can.
+\citet[\S4]{qv} showed that their route to lower bounds would reach $3/5$ if a certain combinatorial game could be won outright, and they left open whether it can; \citet[Thm.~1.3]{dagan} showed that it cannot, which closes this route to $3/5$ but not others.
 The same value $3/5$ is what independent random steps deliver from above, as Proposition~\ref{prop:warmup} (Section~\ref{sec:warmup}) shows in six short steps, so we call it the square-root barrier.
 
 \paragraph{The wall in time.}
@@ -494,7 +494,7 @@ The lemma and Step~6 finish the proof (Appendix~\ref{app:gaussian-law}).
 At $q=1+s/2$ we have $1-1/q=s/(2+s)$, so $M_{1+s/2}(n)\le n^s$ holds as soon as $\cos(\pi s)\le s/(2+s)$.
 At $s=1/2$ the left side is $0$ and the right side is $1/5$.
 Hence $s_G<1/2$ and $g_G<3/5$, before any computation.
-This breaks the square-root barrier, and it rules out the matching lower bound whose attainability \citet[\S4]{qv} left open.
+This breaks the square-root barrier, and it rules out the lower exponent $3/5$ by any construction, not only by the sign-preservation route of \citet[\S4]{qv}.
 
 \section{Below the Gaussian Floor}\label{sec:floor}
 \question{Is a Gaussian path the best one, and how low can the exponent be?}
@@ -767,7 +767,7 @@ Part~(c) reruns the accounting with fees for $r$th powers (Appendix~\ref{app:out
 
 For most methods in this paper, and for several natural ones that we did not use, we prove a limit.
 Each limit concerns a family of proofs, not the game itself, and names the assumption that a better argument has to drop.
-The companion technical report (Part~II, Sections~6--9) catalogs and proves fourteen such limits; they come from four barriers.
+The companion technical report (Parts~II--III, Sections~6--13) catalogs and proves fourteen such limits; they come from four barriers.
 
 \paragraph{The time-tree wall, $0.6054$.}
 A volume potential $M^kF(A/M)$ has to grow by the same power on every move, for both orientations of the interval.
@@ -823,7 +823,7 @@ Our upper bound uses none of these estimates.
 
 \paragraph{Many outcomes and other norms.}
 \citet{peng} and \citet{fgms} study moderate accuracy in high dimension, where the number of rounds is polynomial in the dimension, and \citet{harmonic} improve the dependence on the dimension; here $K$ is fixed and $T$ grows.
-\citet{fullswap} bound a squared loss weighted by visit counts, not our outer-$\ell_2$ score. For multicalibration see \citet{collina} and \citet{huang}.
+\citet{fullswap} bound a squared loss weighted by visit counts, not our outer-$\ell_2$ score. \citet{huang} adapt to the affine dimension $s$ of the conditional means, with multicalibration error $\widetilde O(T^{(s+1)/(s+2)})$; on a segment this is $T^{2/3}$, which Theorem~\ref{thm:three_exponents} lowers to $T^{\gfSliceHiFrac+o(1)}$ for plain calibration on a known segment. For multicalibration lower bounds see \citet{collina}.
 
 \subsection{Six open frontiers}\label{sec:frontiers}
 

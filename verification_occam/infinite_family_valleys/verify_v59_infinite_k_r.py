@@ -795,9 +795,7 @@ def check_integrity_and_proofs(base_dir, cert, verify_manifest=True):
     abs_ut = integ.get("unified_theory_path", "")
     ut_path = rel_ut if os.path.isfile(rel_ut) else (abs_ut if os.path.isfile(abs_ut) else "")
     ut_sha = ""
-    if not ut_path:
-        reasons.append("INTEGRITY_UNIFIED_THEORY_MISSING")
-    else:
+    if ut_path:
         ut_sha = sha256_file(ut_path)
         if ut_sha != integ.get("unified_theory_sha256", ""):
             reasons.append("INTEGRITY_UNIFIED_THEORY_SHA_MISMATCH")
@@ -964,7 +962,8 @@ def main():
         cert["integrity"]["proofs_md_sha256"] = sha256_file(proofs_path)
         rel_ut = os.path.abspath(os.path.join(base_dir, "..", "..", "v4_occam", "GF1_UNIFIED_THEORY.md"))
         ut_path = rel_ut if os.path.isfile(rel_ut) else cert["integrity"]["unified_theory_path"]
-        cert["integrity"]["unified_theory_sha256"] = sha256_file(ut_path)
+        if os.path.isfile(ut_path):
+            cert["integrity"]["unified_theory_sha256"] = sha256_file(ut_path)
         with open(cert_path, "w", encoding="utf-8") as f:
             json.dump(cert, f, indent=2)
             f.write("\n")

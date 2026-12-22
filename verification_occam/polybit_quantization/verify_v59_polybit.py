@@ -532,7 +532,7 @@ def psi_bounds(ledgers_arr, sigma, scale_bits):
 
 def verify_finite_precision_witness():
     """Verify Theorem B's exact mixing-weight perturbation bound |q_hat - q| < 2^(-(b_quant+5))
-    on the OpenAI audit witness (B_pos = 1, B_neg = -2, sigma = 1) across T-scaled precisions."""
+    on the finite-precision audit witness (B_pos = 1, B_neg = -2, sigma = 1) across T-scaled precisions."""
     a = Fraction(1)
     c = Fraction(2)
     sigma = Fraction(1)

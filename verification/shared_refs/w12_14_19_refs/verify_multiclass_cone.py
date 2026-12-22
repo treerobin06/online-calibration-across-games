@@ -14,7 +14,7 @@ import sys
 
 REF_DIR = str(Path(__file__).resolve().parent)
 EXPECTED_HASHES = {
-    "main_frozen.tex": "2acb75dc3b6ff4763e1171ebc17bc28d1a66729e30f2ad82c630ed1985988af9",
+    "main_frozen.tex": "e783a691e73edc64e6982eab0c78388ab2b2135abac7ee308844aff810ade722",
     "HEAT_PROOF.md": "4e81eea5d7ffa7866d57a87a0a76de8b8d701269ad170f38352c5024fc973bf3",
     "GAUSSIAN_PROOF.md": "4ca7bf812d264b486deb11147acad53251548914144529bc45082f3217b5c334",
 }

@@ -1,0 +1,745 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{dawid}
+\citation{foster}
+\citation{qv,dagan}
+\citation{zou,noarov}
+\citation{qv}
+\citation{dagan}
+\citation{noarov}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{2}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{2}{Introduction}{section.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{The wall in time.}{2}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Rotate time into price.}{2}{section*.3}\protected@file@percent }
+\newlabel{eq:cosine_law}{{1.1}{2}{Rotate time into price}{equation.1.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.1}Six theorems}{2}{subsection.1.1}\protected@file@percent }
+\newlabel{sec:glance}{{1.1}{2}{Six theorems}{subsection.1.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces \textbf  {The six theorems of this paper.} Rows without $K$ and $r$ concern two outcomes and the $\ell _1$ score, and $\underline  {\raisebox  {0pt}[0pt][1.3pt]{$g$}}(3)$ is the lower growth exponent of $F_T^{(3)}$. Lean proves the order of the four values and $g_*<59051/100000<3/5$ (Tier~I); the other bounds are Tier~III. Appendix~\ref {app:roadmap} maps every bound to its proof and verifier; the full index appears in the companion technical report.}}{3}{table.caption.4}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{tab:theorems}{{1}{3}{\textbf {The six theorems of this paper.} Rows without $K$ and $r$ concern two outcomes and the $\ell _1$ score, and $\lowg (3)$ is the lower growth exponent of $F_T^{(3)}$. Lean proves the order of the four values and $g_*<\gfGGShortFrac <3/5$ (Tier~I); the other bounds are Tier~III. Appendix~\ref {app:roadmap} maps every bound to its proof and verifier; the full index appears in the companion technical report}{table.caption.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces \textbf  {Price-space excursions beat $3/5$ in all four binary games.} (a)~Revealing the coin costs $1/4$ at $q=1$. The wall $g>0.605432$, read off at $u=A/M=70273/100000$, holds for all $k>0$ and all continuous~$F$; Lean checks its closing inequality. (b)~Pluses bill distinct starts on the left, minuses distinct ends on the right. Paths are offset. Poisson valleys lower the Gaussian bound $g_{\mkern .4mu G}<0.590510$ to \mbox  {$g_{\mkern .4mu\mathrm  {PV}}=1436009/2436009<0.589493$}. (c)~At~$r=1$, $0.580296<24216785303321/41731742120121<g_{\mkern .4mu *}\le g_{\mkern .4mu\mathrm  {PV}}$, a width below~$0.009196$. At $r=2$, point-game exponents jump from $(0.339534,0.355627]$ ($K{=}2$; sharpened from $[1/3,0.355770)$ in the companion technical report) to~$1/2$ ($K{\ge }3$). Plot labels are rounded outward.}}{3}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:hero_mechanism}{{1}{3}{\textbf {Price-space excursions beat $3/5$ in all four binary games.} (a)~Revealing the coin costs $1/4$ at $q=1$. The wall $g>\gfWallThreshold $, read off at $u=A/M=\gfWallProbe $, holds for all $k>0$ and all continuous~$F$; Lean checks its closing inequality. (b)~Pluses bill distinct starts on the left, minuses distinct ends on the right. Paths are offset. Poisson valleys lower the Gaussian bound $\heroGauss <\gfGGOutSix $ to \mbox {$\heroPV =\gfPVGFrac <\gfPVGOutSix $}. (c)~At~$r=1$, $\gfLBGOutSix <\gfLBGFrac <\heroStar \le \heroPV $, a width below~$\gfWidthOut $. At $r=2$, point-game exponents jump from $(\gfBinaryLTwoLowerOutSix ,\gfBinaryLTwoOutSix ]$ ($K{=}2$; sharpened from $[1/3,0.355770)$ in the companion technical report) to~$1/2$ ($K{\ge }3$). Plot labels are rounded outward}{figure.caption.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.2}The smallest example, and a third outcome}{3}{subsection.1.2}\protected@file@percent }
+\newlabel{sec:example}{{1.2}{3}{The smallest example, and a third outcome}{subsection.1.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Three prices.}{3}{section*.6}\protected@file@percent }
+\citation{noarov}
+\citation{noarov}
+\citation{foster}
+\citation{qv}
+\citation{dagan}
+\citation{dai}
+\citation{chen}
+\citation{zou}
+\citation{noarov}
+\citation{noarov}
+\@writefile{toc}{\contentsline {paragraph}{A third outcome.}{4}{section*.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{How to read this paper.}{4}{section*.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Four Games, One Exponent}{4}{section.2}\protected@file@percent }
+\newlabel{sec:games}{{2}{4}{Four Games, One Exponent}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}The games}{4}{subsection.2.1}\protected@file@percent }
+\newlabel{eq:score}{{2.1}{4}{The games}{equation.2.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces \textbf  {Sequential calibration from 1998 to 2026.} The binary column brackets the growth exponent $g_*$ of cumulative $\ell _1$ error, with endpoints rounded outward and widths computed from exact values. Rows marked $\uparrow $ or $\downarrow $ prove only the lower or only the upper end; the other end is the best bound known at the time. \emph  {Poly-bit} gives the exponent reached with polynomially many bit operations, and the last column brackets the ternary exponent in the same score. Shading marks this work, \textbf  {bold} the strongest entry, and \underline  {underline} the runner-up where comparable. $^{\dagger }$Our upper bound inserted into \citet  [Thm.~1.1, Cor.~2.11]{noarov}, whose algorithm needs $O(\log (2t))$ time in round~$t$. $^{\ddagger }$Classical grid-rounding corollary of the same approach for three outcomes.}}{4}{table.caption.8}\protected@file@percent }
+\newlabel{tab:master_benchmark}{{2}{4}{\textbf {Sequential calibration from 1998 to 2026.} The binary column brackets the growth exponent $g_*$ of cumulative $\ell _1$ error, with endpoints rounded outward and widths computed from exact values. Rows marked $\uparrow $ or $\downarrow $ prove only the lower or only the upper end; the other end is the best bound known at the time. \emph {Poly-bit} gives the exponent reached with polynomially many bit operations, and the last column brackets the ternary exponent in the same score. Shading marks this work, \best {bold} the strongest entry, and \second {underline} the runner-up where comparable. $^{\dagger }$Our upper bound inserted into \citet [Thm.~1.1, Cor.~2.11]{noarov}, whose algorithm needs $O(\log (2t))$ time in round~$t$. $^{\ddagger }$Classical grid-rounding corollary of the same approach for three outcomes}{table.caption.8}{}}
+\citation{qv,dagan}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Words and pressure}{5}{subsection.2.2}\protected@file@percent }
+\newlabel{sec:words}{{2.2}{5}{Words and pressure}{subsection.2.2}{}}
+\newlabel{eq:pressure}{{2.2}{5}{Words and pressure}{equation.2.2}{}}
+\newlabel{eq:gstar}{{2.3}{5}{Words and pressure}{equation.2.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{A dictionary.}{5}{section*.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Why $g=(1+s)/(2+s)$.}{5}{section*.11}\protected@file@percent }
+\newlabel{eq:heuristic}{{2.4}{5}{Why $g=(1+s)/(2+s)$}{equation.2.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}The unification}{5}{subsection.2.3}\protected@file@percent }
+\newlabel{thm:common}{{2.1}{5}{Four-Game Unification; lower bound and ratio Tier~III, the rest Tier~I}{theorem.2.1}{}}
+\newlabel{eq:four_games}{{2.5}{5}{Four-Game Unification; lower bound and ratio Tier~III, the rest Tier~I}{equation.2.5}{}}
+\citation{zou}
+\citation{noarov}
+\citation{noarov}
+\@writefile{toc}{\contentsline {paragraph}{Why it holds.}{6}{section*.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Rotate Time into Price}{6}{section.3}\protected@file@percent }
+\newlabel{sec:rotate}{{3}{6}{Rotate Time into Price}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}The barrier in six steps}{6}{subsection.3.1}\protected@file@percent }
+\newlabel{sec:warmup}{{3.1}{6}{The barrier in six steps}{subsection.3.1}{}}
+\newlabel{prop:warmup}{{3.1}{6}{The square-root barrier, Tier~I}{theorem.3.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Tickets with two stubs}{7}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:cut}{{3.2}{7}{Tickets with two stubs}{subsection.3.2}{}}
+\newlabel{eq:ABJ}{{3.1}{7}{Tickets with two stubs}{equation.3.1}{}}
+\newlabel{eq:powers}{{3.2}{7}{Tickets with two stubs}{equation.3.2}{}}
+\newlabel{lem:excursion_cut}{{3.2}{7}{Excursion-Cut Lemma}{theorem.3.2}{}}
+\citation{sparre}
+\newlabel{eq:insertion}{{3.3}{8}{Excursion-Cut Lemma}{equation.3.3}{}}
+\newlabel{eq:word_bound}{{3.4}{8}{Excursion-Cut Lemma}{equation.3.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Independent steps: the Heat--Valley Saddle}{8}{subsection.3.3}\protected@file@percent }
+\newlabel{sec:saddle}{{3.3}{8}{Independent steps: the Heat--Valley Saddle}{subsection.3.3}{}}
+\newlabel{thm:heat_valley}{{3.3}{8}{Heat--Valley Saddle; both bounds Tier~I}{theorem.3.3}{}}
+\newlabel{eq:heat}{{3.5}{8}{Heat--Valley Saddle; both bounds Tier~I}{equation.3.5}{}}
+\newlabel{eq:valley}{{3.6}{8}{Heat--Valley Saddle; both bounds Tier~I}{equation.3.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Steps that turn back: the Fractional Gaussian Law}{8}{subsection.3.4}\protected@file@percent }
+\newlabel{sec:gaussian}{{3.4}{8}{Steps that turn back: the Fractional Gaussian Law}{subsection.3.4}{}}
+\citation{qv}
+\newlabel{thm:gaussian}{{3.4}{9}{Fractional Gaussian Law; $g_*<\gfGGShortFrac $ Tier~I, the rest Tier~III}{theorem.3.4}{}}
+\newlabel{eq:gaussian_pair}{{3.7}{9}{Fractional Gaussian Law; $g_*<\gfGGShortFrac $ Tier~I, the rest Tier~III}{equation.3.7}{}}
+\newlabel{eq:gG}{{3.8}{9}{Fractional Gaussian Law; $g_*<\gfGGShortFrac $ Tier~I, the rest Tier~III}{equation.3.8}{}}
+\@writefile{toc}{\contentsline {paragraph}{The law is an angle.}{9}{section*.13}\protected@file@percent }
+\newlabel{eq:phase}{{3.9}{9}{The law is an angle}{equation.3.9}{}}
+\@writefile{toc}{\contentsline {paragraph}{From the angle to the theorem.}{9}{section*.14}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Below the Gaussian Floor}{9}{section.4}\protected@file@percent }
+\newlabel{sec:floor}{{4}{9}{Below the Gaussian Floor}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Drilling valleys}{9}{subsection.4.1}\protected@file@percent }
+\newlabel{sec:valleys}{{4.1}{9}{Drilling valleys}{subsection.4.1}{}}
+\newlabel{eq:poisson}{{4.1}{10}{Drilling valleys}{equation.4.1}{}}
+\newlabel{thm:master}{{4.1}{10}{Spectral-Valley Master Theorem, Tier~III}{theorem.4.1}{}}
+\newlabel{eq:master}{{4.2}{10}{Spectral-Valley Master Theorem, Tier~III}{equation.4.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{The proof in six steps.}{10}{section*.15}\protected@file@percent }
+\newlabel{eq:entropy}{{4.3}{10}{The proof in six steps}{equation.4.3}{}}
+\newlabel{thm:poisson_valley}{{4.2}{10}{Binary upper bound, Tier~III}{theorem.4.2}{}}
+\newlabel{eq:gPV}{{4.4}{10}{Binary upper bound, Tier~III}{equation.4.4}{}}
+\citation{noarov}
+\citation{zou}
+\citation{chen}
+\citation{qv}
+\citation{noarov}
+\citation{zou}
+\citation{chen}
+\citation{qv}
+\citation{noarov}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Uniform families}{11}{subsection.4.2}\protected@file@percent }
+\newlabel{sec:data}{{4.2}{11}{Uniform families}{subsection.4.2}{}}
+\newlabel{thm:families}{{4.3}{11}{Uniform families, Tier~III}{theorem.4.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}The view from below}{11}{subsection.4.3}\protected@file@percent }
+\newlabel{sec:below}{{4.3}{11}{The view from below}{subsection.4.3}{}}
+\newlabel{thm:lower5coord}{{4.4}{11}{Lower bound from conditional memory, Tier~III}{theorem.4.4}{}}
+\newlabel{eq:lower}{{4.5}{11}{Lower bound from conditional memory, Tier~III}{equation.4.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}The window}{11}{subsection.4.4}\protected@file@percent }
+\newlabel{sec:window}{{4.4}{11}{The window}{subsection.4.4}{}}
+\newlabel{cor:anytime}{{4.5}{11}{Anytime play}{theorem.4.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces \textbf  {The binary window.} (a)~Published brackets on $g_*$ and ours, $(0.5802965,\,1436009/2436009]$. Its width, below $0.009196$, is $66.95\%$ smaller than that of \citet  {noarov}, $86.2\%$ than \citet  {zou}, $90.9\%$ than \citet  {chen}, and $93.4\%$ than \citet  {qv}; the dotted line is the wall $0.605432$ for volume potentials. (b)~The growth exponent $\alpha (q)$ of the pressure lies on or below the Gaussian curve $H_G(q)=\arccos (1-1/q)/\pi $ and equals $1/2$ at $q=1$. Where a bound on $\alpha $ meets the dashed line $s=2q-2$, it gives the bound $g=(1+s)/(2+s)$: the Gaussian curve at $(q_G,s_G)$, Poisson valleys below that point, and the Ornstein--Uhlenbeck bound from below. Bottom: the upper end enlarged, with the wall $0.5890$, $g_{\mathrm  {PV}}<0.589493$, $59/100$, and $g_G<0.590510$.}}{12}{figure.caption.16}\protected@file@percent }
+\newlabel{fig:bracket_and_alpha}{{2}{12}{\textbf {The binary window.} (a)~Published brackets on $g_*$ and ours, $(\gfLBGOutSeven ,\,\gfPVGFrac ]$. Its width, below $\gfWidthOut $, is $\gfNarrowNoarov $ smaller than that of \citet {noarov}, $\gfNarrowZou $ than \citet {zou}, $\gfNarrowChen $ than \citet {chen}, and $\gfNarrowQV $ than \citet {qv}; the dotted line is the wall $\gfWallThreshold $ for volume potentials. (b)~The growth exponent $\alpha (q)$ of the pressure lies on or below the Gaussian curve $H_G(q)=\arccos (1-1/q)/\pi $ and equals $1/2$ at $q=1$. Where a bound on $\alpha $ meets the dashed line $s=2q-2$, it gives the bound $g=(1+s)/(2+s)$: the Gaussian curve at $(q_G,s_G)$, Poisson valleys below that point, and the Ornstein--Uhlenbeck bound from below. Bottom: the upper end enlarged, with the wall $\gfPVArchWall $, $\gPV <\gfPVGOutSix $, $59/100$, and $g_G<\gfGGOutSix $}{figure.caption.16}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Across Dimensions and Norms}{12}{section.5}\protected@file@percent }
+\newlabel{sec:dimensions}{{5}{12}{Across Dimensions and Norms}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}One law in every dimension}{12}{subsection.5.1}\protected@file@percent }
+\newlabel{sec:dimension}{{5.1}{12}{One law in every dimension}{subsection.5.1}{}}
+\newlabel{eq:dimension}{{5.1}{12}{One law in every dimension}{equation.5.1}{}}
+\newlabel{thm:multiclass_upper}{{5.1}{12}{Multiclass Cosine Law, Tier~III}{theorem.5.1}{}}
+\newlabel{eq:sperner}{{5.2}{12}{Multiclass Cosine Law, Tier~III}{equation.5.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces \textbf  {Upper exponents for several outcomes, and the change at \(r=2\).} \textbf  {(a)} Effective roughness \(H=1/(1-g)-K\) of the upper exponents \(g=1-1/(K+H)\). At \(K=3\) the ternary ledger gives \(2401/3401\), printed as \(0.7060\), below the \(0.710295\ldots  \) of Gaussian rectangular cells; at \(K=5\) the step below \(13/16\) is too small to see. \textbf  {(b)} At \(r=2\) the binary exponent satisfies \(1/3\le \underline  {\raisebox  {0pt}[0pt][1.3pt]{$g$}}(2,2)\le \overline  g(2,2)<0.355770\) (sharpened in the companion technical report to \((0.339534,\,0.355627]\), plotted outward-rounded as \((0.339,\,0.356]\)), and for \(K\ge 3\), \(r\ge 2\) the exact order is \(T^{1/r}\). The dotted intermediate strip for \(K=3\), \(1<r<2\) (including the upper bound \(11462/20193\) at \(r=3/2\)) is proved in the companion technical report (Section~14).}}{13}{figure.caption.18}\protected@file@percent }
+\newlabel{fig:multiclass_and_outer_lr}{{3}{13}{\textbf {Upper exponents for several outcomes, and the change at \(r=2\).} \textbf {(a)} Effective roughness \(H=1/(1-g)-K\) of the upper exponents \(g=1-1/(K+H)\). At \(K=3\) the ternary ledger gives \(\gfMultKThreePureFrac \), printed as \(0.7060\), below the \(0.710295\ldots \) of Gaussian rectangular cells; at \(K=5\) the step below \(\gfMultKFiveSperner \) is too small to see. \textbf {(b)} At \(r=2\) the binary exponent satisfies \(1/3\le \lowg (2,2)\le \overline g(2,2)<0.355770\) (sharpened in the companion technical report to \((\gfBinaryLTwoLowerOutSix ,\,\gfBinaryLTwoOutSix ]\), plotted outward-rounded as \((0.339,\,0.356]\)), and for \(K\ge 3\), \(r\ge 2\) the exact order is \(T^{1/r}\). The dotted intermediate strip for \(K=3\), \(1<r<2\) (including the upper bound \(\gfKrThreeThreeHalfHiFrac \) at \(r=3/2\)) is proved in the companion technical report (Section~14)}{figure.caption.18}{}}
+\newlabel{eq:k3upper}{{5.3}{13}{Multiclass Cosine Law, Tier~III}{equation.5.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{How the proofs go.}{13}{section*.17}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Lower bounds, and a gap between dimensions}{13}{subsection.5.2}\protected@file@percent }
+\newlabel{sec:multiclass_lower}{{5.2}{13}{Lower bounds, and a gap between dimensions}{subsection.5.2}{}}
+\newlabel{thm:multiclass_lower}{{5.2}{14}{Multiclass lower bounds; (a) Tier~I, (b) and (c) Tier~III}{theorem.5.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Means on a line, means in a triangle}{14}{subsection.5.3}\protected@file@percent }
+\newlabel{sec:slices}{{5.3}{14}{Means on a line, means in a triangle}{subsection.5.3}{}}
+\newlabel{thm:three_exponents}{{5.3}{14}{Three exponents, Tier~III}{theorem.5.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Where the bounds for a segment come from.}{14}{section*.19}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces \textbf  {Three exponents, and the cost of two rounds.} \textbf  {(a)} The common exponent of the four games lies in \((24216785303321/41731742120121,\,1436009/2436009]\) for two outcomes and in \([73746442445/114886987912,\,9/14]\) for means on a segment with at least three outcomes. On the full triangle \(\Delta _2\) the exponents of all four games lie in \([649127/1000000,\,2401/3401]\). Printed widths \(w\) are rounded. \textbf  {(b)} Values of two rounds; \(V_K(2)\) stands for \(V_2^{(K)}\), and likewise for \(O\), \(B\), and \(F\). For \(K=2\) they are \(V=O=B=3/4\) and \(F=13/18\); for \(K\ge 3\) the shaded difference \(V-O\) is \(4(K-1)/[K(K+1)(K+2)]\). The dotted line is exact at \(K\le 3\) and shows the upper bound \((4K^2-8K+6)/K^2\) on \(F\) for \(4\le K\le 10\).}}{15}{figure.caption.20}\protected@file@percent }
+\newlabel{fig:three_exponents}{{4}{15}{\textbf {Three exponents, and the cost of two rounds.} \textbf {(a)} The common exponent of the four games lies in \((\gfLBGFrac ,\,\gfPVGFrac ]\) for two outcomes and in \([\gfSliceLoFrac ,\,\gfSliceHiFrac ]\) for means on a segment with at least three outcomes. On the full triangle \(\Delta _2\) the exponents of all four games lie in \([\gfMultKThreeLowerAllHFrac ,\,\gfMultKThreePureFrac ]\). Printed widths \(w\) are rounded. \textbf {(b)} Values of two rounds; \(V_K(2)\) stands for \(V_2^{(K)}\), and likewise for \(O\), \(B\), and \(F\). For \(K=2\) they are \(V=O=B=\gfVTwoExactFrac \) and \(F=\gfFTwoExactFrac \); for \(K\ge 3\) the shaded difference \(V-O\) is \(4(K-1)/[K(K+1)(K+2)]\). The dotted line is exact at \(K\le 3\) and shows the upper bound \((4K^2-8K+6)/K^2\) on \(F\) for \(4\le K\le 10\)}{figure.caption.20}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}The cliff}{15}{subsection.5.4}\protected@file@percent }
+\newlabel{sec:cliff}{{5.4}{15}{The cliff}{subsection.5.4}{}}
+\newlabel{thm:outer_lr}{{5.4}{15}{Outer-$\ell _r$ Dimensional Cliff, Tier~III}{theorem.5.4}{}}
+\newlabel{eq:exact_phase}{{5.4}{15}{Outer-$\ell _r$ Dimensional Cliff, Tier~III}{equation.5.4}{}}
+\newlabel{eq:binary_r}{{5.5}{15}{Outer-$\ell _r$ Dimensional Cliff, Tier~III}{equation.5.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Four Core Barriers}{16}{section.6}\protected@file@percent }
+\newlabel{sec:obstructions}{{6}{16}{Four Core Barriers}{section.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{The time-tree wall, $0.6054$.}{16}{section*.21}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The Gaussian floor, and the wall of short words.}{16}{section*.22}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The binary adversary at $0.5804$, and one tilt at $113/176$.}{16}{section*.23}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The walls of the plane, $12/17$ and $7/10$.}{16}{section*.24}\protected@file@percent }
+\citation{dawid}
+\citation{oakes}
+\citation{foster}
+\citation{blackwell,approach,abh}
+\citation{hart}
+\citation{hartminimax}
+\citation{vovk}
+\citation{kakade,smooth}
+\citation{ji}
+\citation{blasiok,qiaozheng,arunachaleswaran}
+\citation{ucal,huwu,luo}
+\citation{gupta}
+\citation{abernethy}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Trust, Context, and Open Frontiers}{17}{section.7}\protected@file@percent }
+\newlabel{sec:discussion}{{7}{17}{Trust, Context, and Open Frontiers}{section.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}The trust contract}{17}{subsection.7.1}\protected@file@percent }
+\newlabel{sec:trust}{{7.1}{17}{The trust contract}{subsection.7.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces \textbf  {The trust contract: which statement rests on what.} The Lean~4.19.0 library holds $5{,}029$ theorems in $80$ modules (counted in the compiled environment; about $2{,}100$ are stated in the source files), and the unified suite adds $12$ modules with $71$ audited theorems. The library builds with $0$ warnings; neither contains \texttt  {sorry}, and both use only the axioms \texttt  {propext}, \texttt  {Classical.choice}, and \texttt  {Quot.sound}. Table~\ref {tab:app_replay_map} lists the files.}}{17}{table.caption.25}\protected@file@percent }
+\newlabel{tab:verification_scope}{{3}{17}{\textbf {The trust contract: which statement rests on what.} The Lean~4.19.0 library holds $\gfLeanTheorems $ theorems in $\gfLeanModules $ modules (counted in the compiled environment; about $2{,}100$ are stated in the source files), and the unified suite adds $\gfLeanUnifiedModules $ modules with $\gfLeanUnifiedTheorems $ audited theorems. The library builds with $\gfLeanWarnings $ warnings; neither contains \texttt {sorry}, and both use only the axioms \texttt {propext}, \texttt {Classical.choice}, and \texttt {Quot.sound}. Table~\ref {tab:app_replay_map} lists the files}{table.caption.25}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Related work}{17}{subsection.7.2}\protected@file@percent }
+\newlabel{sec:related}{{7.2}{17}{Related work}{subsection.7.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Calibration as a game.}{17}{section*.26}\protected@file@percent }
+\citation{qv}
+\citation{dagan}
+\citation{zhang}
+\citation{dai}
+\citation{chen}
+\citation{zou}
+\citation{noarov}
+\citation{peng}
+\citation{fgms}
+\citation{harmonic}
+\citation{fullswap}
+\citation{huang}
+\citation{collina}
+\@writefile{toc}{\contentsline {paragraph}{The binary exponent.}{18}{section*.27}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Many outcomes and other norms.}{18}{section*.28}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Six open frontiers}{18}{subsection.7.3}\protected@file@percent }
+\newlabel{sec:frontiers}{{7.3}{18}{Six open frontiers}{subsection.7.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8}Conclusion}{18}{section.8}\protected@file@percent }
+\newlabel{sec:conclusion}{{8}{18}{Conclusion}{section.8}{}}
+\@writefile{toc}{\contentsline {paragraph}{AI Disclosure.}{18}{section*.29}\protected@file@percent }
+\bibstyle{plainnat}
+\bibdata{refs}
+\@writefile{toc}{\contentsline {section}{Appendices A--N: proofs and replay map}{21}{section*.30}\protected@file@percent }
+\@writefile{toc}{\setcounter {tocdepth}{0}}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Replay Map and Notation}{21}{section.A}\protected@file@percent }
+\newlabel{app:roadmap}{{A}{21}{Replay Map and Notation}{section.A}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.1}Replay map and Lean developments}{21}{subsection.A.1}\protected@file@percent }
+\newlabel{app:lean-suite}{{A.1}{21}{Replay map and Lean developments}{subsection.A.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.2}Dependencies and notation}{21}{subsection.A.2}\protected@file@percent }
+\newlabel{app:dependencies}{{A.2}{21}{Dependencies and notation}{subsection.A.2}{}}
+\newlabel{app:notation}{{A.2}{21}{Dependencies and notation}{subsection.A.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {B}The Logarithmic Factors in the Four-Game Comparison}{21}{section.B}\protected@file@percent }
+\newlabel{app:polylog}{{B}{21}{The Logarithmic Factors in the Four-Game Comparison}{section.B}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces \textbf  {Replay map for the public release.} Both Lean developments compile under Lean~4.19.0 + Mathlib using only \texttt  {propext}, \texttt  {Classical.choice}, and \texttt  {Quot.sound}, with zero \texttt  {sorry}, \texttt  {native\_decide}, or custom axioms.}}{22}{table.caption.32}\protected@file@percent }
+\newlabel{tab:app_replay_map}{{4}{22}{\textbf {Replay map for the public release.} Both Lean developments compile under Lean~4.19.0 + Mathlib using only \texttt {propext}, \texttt {Classical.choice}, and \texttt {Quot.sound}, with zero \texttt {sorry}, \texttt {native\_decide}, or custom axioms}{table.caption.32}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.1}Theorem and information model}{22}{subsection.B.1}\protected@file@percent }
+\newlabel{app:polylog_theorem}{{B.1}{22}{Theorem and information model}{subsection.B.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Game-order transfer.}{23}{section*.33}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Criticality.}{23}{section*.34}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.2}Pressure at a useful scale}{23}{subsection.B.2}\protected@file@percent }
+\newlabel{app:polylog_pressure}{{B.2}{23}{Pressure at a useful scale}{subsection.B.2}{}}
+\newlabel{eq:polylog-1}{{B.1}{24}{Pressure at a useful scale}{equation.B.1}{}}
+\newlabel{eq:polylog-2}{{B.2}{24}{Pressure at a useful scale}{equation.B.2}{}}
+\newlabel{eq:polylog-3}{{B.3}{24}{Pressure at a useful scale}{equation.B.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.3}Matched strict words and an all-horizon filler}{24}{subsection.B.3}\protected@file@percent }
+\newlabel{app:polylog_matching}{{B.3}{24}{Matched strict words and an all-horizon filler}{subsection.B.3}{}}
+\newlabel{eq:polylog-4}{{B.4}{24}{Matched strict words and an all-horizon filler}{equation.B.4}{}}
+\newlabel{eq:polylog-5}{{B.5}{25}{Matched strict words and an all-horizon filler}{equation.B.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.4}From guarded letters to fractional error}{25}{subsection.B.4}\protected@file@percent }
+\newlabel{app:polylog_fractional}{{B.4}{25}{From guarded letters to fractional error}{subsection.B.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.5}Reaching every horizon with fewer logarithms}{25}{subsection.B.5}\protected@file@percent }
+\newlabel{app:polylog_horizon}{{B.5}{25}{Reaching every horizon with fewer logarithms}{subsection.B.5}{}}
+\citation{hardy}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.6}Adaptive point upper bound}{26}{subsection.B.6}\protected@file@percent }
+\newlabel{app:polylog_point_upper}{{B.6}{26}{Adaptive point upper bound}{subsection.B.6}{}}
+\newlabel{eq:polylog-6}{{B.6}{26}{Adaptive point upper bound}{equation.B.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{Finite allocation game.}{26}{section*.35}\protected@file@percent }
+\newlabel{eq:polylog-7}{{B.7}{26}{Finite allocation game}{equation.B.7}{}}
+\newlabel{eq:polylog-8}{{B.8}{27}{Finite allocation game}{equation.B.8}{}}
+\@writefile{toc}{\contentsline {paragraph}{Rounding the allocation.}{27}{section*.36}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Return to clipped point prices.}{27}{section*.37}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {C}The Accounting and the Cosine Law: Complete Proofs}{27}{section.C}\protected@file@percent }
+\newlabel{app:valley-word}{{C}{27}{The Accounting and the Cosine Law: Complete Proofs}{section.C}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.1}The Excursion-Cut Lemma}{27}{subsection.C.1}\protected@file@percent }
+\newlabel{app:excursion-cut}{{C.1}{27}{The Excursion-Cut Lemma}{subsection.C.1}{}}
+\newlabel{eq:stop_split}{{C.1}{27}{The Excursion-Cut Lemma}{equation.C.1}{}}
+\newlabel{eq:threshold}{{C.2}{27}{The Excursion-Cut Lemma}{equation.C.2}{}}
+\citation{sparre}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.2}Independent steps: the heat bound}{28}{subsection.C.2}\protected@file@percent }
+\newlabel{app:heat-bound}{{C.2}{28}{Independent steps: the heat bound}{subsection.C.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.3}The peak-collapse word}{28}{subsection.C.3}\protected@file@percent }
+\newlabel{app:peak-collapse}{{C.3}{28}{The peak-collapse word}{subsection.C.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{The word.}{28}{section*.38}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Survival probabilities.}{28}{section*.39}\protected@file@percent }
+\newlabel{eq:entries}{{C.3}{28}{Survival probabilities}{equation.C.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{The account.}{29}{section*.40}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The value.}{29}{section*.41}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The constant.}{29}{section*.42}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.4}The Fractional Gaussian Law}{29}{subsection.C.4}\protected@file@percent }
+\newlabel{app:gaussian-law}{{C.4}{29}{The Fractional Gaussian Law}{subsection.C.4}{}}
+\newlabel{eq:hardy}{{C.4}{29}{The Fractional Gaussian Law}{equation.C.4}{}}
+\citation{cdp}
+\newlabel{eq:events}{{C.5}{30}{The Fractional Gaussian Law}{equation.C.5}{}}
+\newlabel{eq:J_first}{{C.6}{30}{The Fractional Gaussian Law}{equation.C.6}{}}
+\newlabel{eq:J_final}{{C.7}{30}{The Fractional Gaussian Law}{equation.C.7}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {D}The Spectral-Valley Master Theorem and Its Transfers}{30}{section.D}\protected@file@percent }
+\newlabel{app:master-theorem}{{D}{30}{The Spectral-Valley Master Theorem and Its Transfers}{section.D}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.1}Valley data}{31}{subsection.D.1}\protected@file@percent }
+\newlabel{app:valley-data}{{D.1}{31}{Valley data}{subsection.D.1}{}}
+\newlabel{def:valley_datum}{{D.1}{31}{Valley datum}{theorem.D.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Plan of the proof.}{31}{section*.43}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.2}The path and its one-sided comparisons}{31}{subsection.D.2}\protected@file@percent }
+\newlabel{app:valley-sec2}{{D.2}{31}{The path and its one-sided comparisons}{subsection.D.2}{}}
+\newlabel{eq:valley-path}{{D.1}{31}{The path and its one-sided comparisons}{equation.D.1}{}}
+\newlabel{eq:valley-exit}{{D.2}{31}{The path and its one-sided comparisons}{equation.D.2}{}}
+\newlabel{eq:valley-delete}{{D.3}{32}{The path and its one-sided comparisons}{equation.D.3}{}}
+\newlabel{eq:valley-point}{{D.4}{32}{The path and its one-sided comparisons}{equation.D.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.3}A centered entropy estimate for two Gaussian arms}{32}{subsection.D.3}\protected@file@percent }
+\newlabel{app:valley-sec3}{{D.3}{32}{A centered entropy estimate for two Gaussian arms}{subsection.D.3}{}}
+\newlabel{eq:valley-entropy}{{D.5}{32}{A centered entropy estimate for two Gaussian arms}{equation.D.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{Variance bound.}{32}{section*.44}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Maximal correlation after conditioning.}{32}{section*.45}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Entropy integration.}{32}{section*.46}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.4}Normal directions on the logarithmic axis: conditions (V1) and (V2)}{33}{subsection.D.4}\protected@file@percent }
+\newlabel{app:valley-sec4}{{D.4}{33}{Normal directions on the logarithmic axis: conditions (V1) and (V2)}{subsection.D.4}{}}
+\newlabel{eq:valley-spectrum}{{D.6}{33}{Normal directions on the logarithmic axis: conditions (V1) and (V2)}{equation.D.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.5}The cost of a Gaussian orthant: conditions (V2) to (V4)}{33}{subsection.D.5}\protected@file@percent }
+\newlabel{app:valley-sec5}{{D.5}{33}{The cost of a Gaussian orthant: conditions (V2) to (V4)}{subsection.D.5}{}}
+\newlabel{eq:valley-means}{{D.7}{34}{The cost of a Gaussian orthant: conditions (V2) to (V4)}{equation.D.7}{}}
+\newlabel{eq:valley-split}{{D.8}{34}{The cost of a Gaussian orthant: conditions (V2) to (V4)}{equation.D.8}{}}
+\newlabel{eq:valley-payment}{{D.9}{34}{The cost of a Gaussian orthant: conditions (V2) to (V4)}{equation.D.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.6}One interval removes a large displacement}{34}{subsection.D.6}\protected@file@percent }
+\newlabel{app:valley-sec6}{{D.6}{34}{One interval removes a large displacement}{subsection.D.6}{}}
+\newlabel{eq:valley-rate}{{D.10}{35}{One interval removes a large displacement}{equation.D.10}{}}
+\newlabel{eq:valley-gain}{{D.11}{35}{One interval removes a large displacement}{equation.D.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.7}Averaging the private intervals: condition (V5)}{35}{subsection.D.7}\protected@file@percent }
+\newlabel{app:valley-sec7}{{D.7}{35}{Averaging the private intervals: condition (V5)}{subsection.D.7}{}}
+\newlabel{eq:valley-average}{{D.12}{35}{Averaging the private intervals: condition (V5)}{equation.D.12}{}}
+\newlabel{eq:valley-jensen}{{D.13}{35}{Averaging the private intervals: condition (V5)}{equation.D.13}{}}
+\newlabel{eq:valley-holder}{{D.14}{36}{Averaging the private intervals: condition (V5)}{equation.D.14}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.8}From point probabilities to integrated bills}{36}{subsection.D.8}\protected@file@percent }
+\newlabel{app:valley-sec8}{{D.8}{36}{From point probabilities to integrated bills}{subsection.D.8}{}}
+\newlabel{eq:valley-bill}{{D.15}{36}{From point probabilities to integrated bills}{equation.D.15}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.9}Word accounting: condition (V6)}{36}{subsection.D.9}\protected@file@percent }
+\newlabel{app:valley-sec9}{{D.9}{36}{Word accounting: condition (V6)}{subsection.D.9}{}}
+\newlabel{eq:valley-word}{{D.16}{37}{Word accounting: condition (V6)}{equation.D.16}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.10}Transfer to outer norms with two outcomes}{37}{subsection.D.10}\protected@file@percent }
+\newlabel{app:transfer-outer}{{D.10}{37}{Transfer to outer norms with two outcomes}{subsection.D.10}{}}
+\newlabel{lem:transfers}{{D.2}{37}{Transfers}{theorem.D.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Proof of (a).}{37}{section*.47}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.11}Transfer to $K$ outcomes}{37}{subsection.D.11}\protected@file@percent }
+\newlabel{app:transfer-classes}{{D.11}{37}{Transfer to \texorpdfstring {$K$}{K} outcomes}{subsection.D.11}{}}
+\newlabel{eq:kclass-condition}{{D.17}{37}{Transfer to \texorpdfstring {$K$}{K} outcomes}{equation.D.17}{}}
+\newlabel{eq:kclass-price}{{D.18}{37}{Transfer to \texorpdfstring {$K$}{K} outcomes}{equation.D.18}{}}
+\newlabel{eq:kclass-balance}{{D.19}{37}{Transfer to \texorpdfstring {$K$}{K} outcomes}{equation.D.19}{}}
+\newlabel{app:transfer-shapes}{{D.11}{38}{Rectangular shapes}{section*.48}{}}
+\@writefile{toc}{\contentsline {paragraph}{Rectangular shapes.}{38}{section*.48}\protected@file@percent }
+\newlabel{eq:kclass-weight}{{D.20}{38}{Rectangular shapes}{equation.D.20}{}}
+\newlabel{app:transfer-records}{{D.11}{38}{Weak records}{section*.49}{}}
+\@writefile{toc}{\contentsline {paragraph}{Weak records.}{38}{section*.49}\protected@file@percent }
+\newlabel{eq:kclass-records}{{D.21}{38}{Weak records}{equation.D.21}{}}
+\newlabel{app:transfer-policy}{{D.11}{38}{A placement policy}{section*.50}{}}
+\@writefile{toc}{\contentsline {paragraph}{A placement policy.}{38}{section*.50}\protected@file@percent }
+\newlabel{eq:kclass-drop}{{D.22}{38}{A placement policy}{equation.D.22}{}}
+\newlabel{eq:kclass-policy}{{D.23}{38}{A placement policy}{equation.D.23}{}}
+\newlabel{eq:kclass-floor}{{D.24}{38}{A placement policy}{equation.D.24}{}}
+\newlabel{eq:kclass-fees}{{D.25}{38}{A placement policy}{equation.D.25}{}}
+\newlabel{eq:kclass-fees-two}{{D.26}{38}{A placement policy}{equation.D.26}{}}
+\newlabel{app:transfer-balances}{{D.11}{39}{Observed balances and terminal cost}{section*.51}{}}
+\@writefile{toc}{\contentsline {paragraph}{Observed balances and terminal cost.}{39}{section*.51}\protected@file@percent }
+\newlabel{eq:kclass-search}{{D.27}{39}{Observed balances and terminal cost}{equation.D.27}{}}
+\newlabel{eq:kclass-corrections}{{D.28}{39}{Observed balances and terminal cost}{equation.D.28}{}}
+\newlabel{eq:kclass-noise}{{D.29}{39}{Observed balances and terminal cost}{equation.D.29}{}}
+\newlabel{eq:kclass-total}{{D.30}{39}{Observed balances and terminal cost}{equation.D.30}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {E}Valley Data for the Binary and Ternary Records}{39}{section.E}\protected@file@percent }
+\newlabel{app:poisson_valleys}{{E}{39}{Valley Data for the Binary and Ternary Records}{section.E}{}}
+\newlabel{app:sharpened-upper-bounds}{{E}{39}{Valley Data for the Binary and Ternary Records}{section.E}{}}
+\newlabel{thm:binary-data}{{E.1}{39}{Mixed-profile binary datum}{theorem.E.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {E.1}The data}{39}{subsection.E.1}\protected@file@percent }
+\newlabel{app:valley-sec1}{{E.1}{39}{The data}{subsection.E.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Exact parameters of the mixed-profile binary valley datum ($g_*\le 1436009/2436009$), with $\varepsilon =10^{-7}$, $\varepsilon '=10^{-6}$, $u_0=10$, $m=7$, and $\bar  p=q/(2q-1)$.}}{39}{table.caption.52}\protected@file@percent }
+\newlabel{app:valley-parameters}{{5}{39}{Exact parameters of the mixed-profile binary valley datum ($g_*\le \gfPVGFrac $), with $\varepsilon =10^{-7}$, $\varepsilon '=10^{-6}$, $u_0=10$, $m=7$, and $\bar p=q/(2q-1)$}{table.caption.52}{}}
+\newlabel{eq:mixed-packing}{{E.1}{40}{The data}{equation.E.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {E.2}Rational verification of (V1)--(V6)}{40}{subsection.E.2}\protected@file@percent }
+\newlabel{app:valley-sec10}{{E.2}{40}{Rational verification of (V1)--(V6)}{subsection.E.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Exact checks for the binary datum with mixed profiles.}}{41}{table.caption.53}\protected@file@percent }
+\newlabel{app:valley-certificate-table}{{6}{41}{Exact checks for the binary datum with mixed profiles}{table.caption.53}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {E.3}Three outcomes: a valley and one Gaussian pair}{41}{subsection.E.3}\protected@file@percent }
+\newlabel{subsec:k3-poisson-valley-ub}{{E.3}{41}{Three outcomes: a valley and one Gaussian pair}{subsection.E.3}{}}
+\newlabel{thm:k3-pv-pure-power}{{E.2}{41}{Ternary upper bound}{theorem.E.2}{}}
+\newlabel{eq:k3-pv-inner}{{E.2}{41}{Ternary upper bound}{equation.E.2}{}}
+\newlabel{eq:k3-pv-pure}{{E.3}{41}{Ternary upper bound}{equation.E.3}{}}
+\newlabel{prop:k3-pv-datum}{{E.3}{41}{}{theorem.E.3}{}}
+\newlabel{eq:k3-pv-entropy}{{E.4}{42}{Three outcomes: a valley and one Gaussian pair}{equation.E.4}{}}
+\newlabel{lem:k3-pv-ledger}{{E.4}{42}{}{theorem.E.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces The ternary schedule with a valley in the slot $(q,q)$ and one Gaussian pair.}}{42}{table.caption.54}\protected@file@percent }
+\newlabel{tab:k3-pv-knots}{{7}{42}{The ternary schedule with a valley in the slot $(q,q)$ and one Gaussian pair}{table.caption.54}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {F}Uniform Families of Valleys}{43}{section.F}\protected@file@percent }
+\newlabel{app:infinite-valleys-and-polybit}{{F}{43}{Uniform Families of Valleys}{section.F}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {F.1}One datum from four inequalities}{43}{subsection.F.1}\protected@file@percent }
+\newlabel{subsec:infinite-family-valleys}{{F.1}{43}{One datum from four inequalities}{subsection.F.1}{}}
+\newlabel{lem:master-cosh-cap}{{F.1}{43}{A closed-form datum}{theorem.F.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {F.2}Every number of classes $K\ge 4$}{44}{subsection.F.2}\protected@file@percent }
+\newlabel{thm:infinite-K-valleys}{{F.2}{44}{All $K\ge 4$ at $r=1$}{theorem.F.2}{}}
+\newlabel{eq:thm-A-params}{{F.1}{44}{All $K\ge 4$ at $r=1$}{equation.F.1}{}}
+\newlabel{eq:thm-A-gain}{{F.2}{45}{All $K\ge 4$ at $r=1$}{equation.F.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {F.3}Every norm $r\ge 1$ for two outcomes}{45}{subsection.F.3}\protected@file@percent }
+\newlabel{thm:binary-r-valleys}{{F.3}{45}{All real $r\ge 1$ at $K=2$}{theorem.F.3}{}}
+\newlabel{eq:thm-B-params}{{F.3}{45}{All real $r\ge 1$ at $K=2$}{equation.F.3}{}}
+\newlabel{eq:thm-B-gain}{{F.4}{45}{All real $r\ge 1$ at $K=2$}{equation.F.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {G}The Binary Lower Bound}{46}{section.G}\protected@file@percent }
+\newlabel{app:binary-lower}{{G}{46}{The Binary Lower Bound}{section.G}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {G.1}Statement and organization}{46}{subsection.G.1}\protected@file@percent }
+\newlabel{app:memory-sec1}{{G.1}{46}{Statement and organization}{subsection.G.1}{}}
+\newlabel{app:memory-main}{{G.1}{46}{Lower bound from conditional memory}{theorem.G.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {G.2}How an order moment gives a finite violation}{47}{subsection.G.2}\protected@file@percent }
+\newlabel{app:memory-sec2}{{G.2}{47}{How an order moment gives a finite violation}{subsection.G.2}{}}
+\newlabel{app:memory-eq1}{{G.1}{47}{How an order moment gives a finite violation}{equation.G.1}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {G.2.1}Stationary exterior signs}{47}{subsubsection.G.2.1}\protected@file@percent }
+\newlabel{app:memory-sec2-1}{{G.2.1}{47}{Stationary exterior signs}{subsubsection.G.2.1}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {G.2.2}Excursions and skipped sites}{47}{subsubsection.G.2.2}\protected@file@percent }
+\newlabel{app:memory-sec2-2}{{G.2.2}{47}{Excursions and skipped sites}{subsubsection.G.2.2}{}}
+\newlabel{app:memory-excursion}{{G.2}{47}{Excursion probabilities}{theorem.G.2}{}}
+\newlabel{app:memory-eq2}{{G.2}{47}{Excursion probabilities}{equation.G.2}{}}
+\newlabel{app:memory-eq3}{{G.3}{47}{Excursions and skipped sites}{equation.G.3}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {G.2.3}Segment cost}{47}{subsubsection.G.2.3}\protected@file@percent }
+\newlabel{app:memory-sec2-3}{{G.2.3}{47}{Segment cost}{subsubsection.G.2.3}{}}
+\newlabel{app:memory-eq4}{{G.4}{48}{Segment cost}{equation.G.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {G.3}Conditional Gaussian memory}{48}{subsection.G.3}\protected@file@percent }
+\newlabel{app:memory-sec3}{{G.3}{48}{Conditional Gaussian memory}{subsection.G.3}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {G.3.1}Brownian coordinates and rates}{48}{subsubsection.G.3.1}\protected@file@percent }
+\newlabel{app:memory-sec3-1}{{G.3.1}{48}{Brownian coordinates and rates}{subsubsection.G.3.1}{}}
+\newlabel{app:memory-eq5}{{G.5}{48}{Brownian coordinates and rates}{equation.G.5}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {G.3.2}The process and time reversal}{48}{subsubsection.G.3.2}\protected@file@percent }
+\newlabel{app:memory-sec3-2}{{G.3.2}{48}{The process and time reversal}{subsubsection.G.3.2}{}}
+\newlabel{app:memory-eq7}{{G.6}{48}{The process and time reversal}{equation.G.6}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {G.3.3}Local expansions and mean control}{48}{subsubsection.G.3.3}\protected@file@percent }
+\newlabel{app:memory-sec3-3}{{G.3.3}{48}{Local expansions and mean control}{subsubsection.G.3.3}{}}
+\newlabel{app:memory-eq8}{{G.7}{49}{Local expansions and mean control}{equation.G.7}{}}
+\newlabel{app:memory-eq9}{{G.8}{49}{Local expansions and mean control}{equation.G.8}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {G.3.4}A conditional estimate for the quadratic term}{49}{subsubsection.G.3.4}\protected@file@percent }
+\newlabel{app:memory-sec3-4}{{G.3.4}{49}{A conditional estimate for the quadratic term}{subsubsection.G.3.4}{}}
+\newlabel{app:memory-quadratic}{{G.3}{49}{Conditional quadratic estimate}{theorem.G.3}{}}
+\newlabel{app:memory-eq10}{{G.9}{49}{Conditional quadratic estimate}{equation.G.9}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {G.3.5}Interpolating a Gaussian change of law}{50}{subsubsection.G.3.5}\protected@file@percent }
+\newlabel{app:memory-sec3-5}{{G.3.5}{50}{Interpolating a Gaussian change of law}{subsubsection.G.3.5}{}}
+\newlabel{app:memory-eq11}{{G.10}{50}{Interpolating a Gaussian change of law}{equation.G.10}{}}
+\newlabel{app:memory-eq12}{{G.11}{50}{Interpolating a Gaussian change of law}{equation.G.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {G.4}Reversible killing and a translated trial}{50}{subsection.G.4}\protected@file@percent }
+\newlabel{app:memory-sec4}{{G.4}{50}{Reversible killing and a translated trial}{subsection.G.4}{}}
+\newlabel{app:memory-eq13}{{G.12}{50}{Reversible killing and a translated trial}{equation.G.12}{}}
+\newlabel{app:memory-eq14}{{G.13}{50}{Reversible killing and a translated trial}{equation.G.13}{}}
+\newlabel{app:memory-eq15}{{G.14}{50}{Reversible killing and a translated trial}{equation.G.14}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {G.5}From the compact test back to walks}{50}{subsection.G.5}\protected@file@percent }
+\newlabel{app:memory-sec5}{{G.5}{50}{From the compact test back to walks}{subsection.G.5}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {G.5.1}A Brownian block with reset}{50}{subsubsection.G.5.1}\protected@file@percent }
+\newlabel{app:memory-sec5-1}{{G.5.1}{50}{A Brownian block with reset}{subsubsection.G.5.1}{}}
+\newlabel{app:memory-eq16}{{G.15}{50}{A Brownian block with reset}{equation.G.15}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {G.5.2}Independent first-displacement couplings and two applications of Fatou}{51}{subsubsection.G.5.2}\protected@file@percent }
+\newlabel{app:memory-sec5-2}{{G.5.2}{51}{Independent first-displacement couplings and two applications of Fatou}{subsubsection.G.5.2}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {G.5.3}Multiplicative blocks and finite witnesses}{51}{subsubsection.G.5.3}\protected@file@percent }
+\newlabel{app:memory-sec5-3}{{G.5.3}{51}{Multiplicative blocks and finite witnesses}{subsubsection.G.5.3}{}}
+\newlabel{app:memory-eq17}{{G.16}{51}{Multiplicative blocks and finite witnesses}{equation.G.16}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {G.6}Exact rational witness and two calculations}{51}{subsection.G.6}\protected@file@percent }
+\newlabel{app:memory-sec6}{{G.6}{51}{Exact rational witness and two calculations}{subsection.G.6}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {G.6.1}The data and the strict inequality}{51}{subsubsection.G.6.1}\protected@file@percent }
+\newlabel{app:memory-sec6-1}{{G.6.1}{51}{The data and the strict inequality}{subsubsection.G.6.1}{}}
+\newlabel{app:memory-eq18}{{G.17}{52}{The data and the strict inequality}{equation.G.17}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {G.6.2}Weak form of the Rayleigh quotient}{52}{subsubsection.G.6.2}\protected@file@percent }
+\newlabel{app:memory-sec6-2}{{G.6.2}{52}{Weak form of the Rayleigh quotient}{subsubsection.G.6.2}{}}
+\newlabel{app:memory-eq19}{{G.18}{52}{Weak form of the Rayleigh quotient}{equation.G.18}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {H}Upper Bounds for $K$ Outcomes}{53}{section.H}\protected@file@percent }
+\newlabel{app:multiclass_upper}{{H}{53}{Upper Bounds for \texorpdfstring {$K$}{K} Outcomes}{section.H}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.1}Setup, charts, and scalar pressure}{53}{subsection.H.1}\protected@file@percent }
+\newlabel{app:cells-sec1}{{H.1}{53}{Setup, charts, and scalar pressure}{subsection.H.1}{}}
+\newlabel{app:cells-eq-3}{{H.1}{53}{Setup, charts, and scalar pressure}{equation.H.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.2}Scalar pressure}{53}{subsection.H.2}\protected@file@percent }
+\newlabel{app:cells-sec2}{{H.2}{53}{Scalar pressure}{subsection.H.2}{}}
+\newlabel{app:cells-eq-4}{{H.2}{53}{Scalar pressure}{equation.H.2}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.2.1}Charts, cells and physical prices}{53}{subsubsection.H.2.1}\protected@file@percent }
+\newlabel{app:cells-sec4-1}{{H.2.1}{53}{Charts, cells and physical prices}{subsubsection.H.2.1}{}}
+\newlabel{app:cells-eq-15}{{H.3}{53}{Charts, cells and physical prices}{equation.H.3}{}}
+\newlabel{app:cells-eq-16}{{H.4}{53}{Charts, cells and physical prices}{equation.H.4}{}}
+\newlabel{app:cells-eq-17}{{H.5}{53}{Charts, cells and physical prices}{equation.H.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.3}A sharper bound using rectangular cells}{53}{subsection.H.3}\protected@file@percent }
+\newlabel{app:cells-sec8}{{H.3}{53}{A sharper bound using rectangular cells}{subsection.H.3}{}}
+\newlabel{app:cells-thm-rectangular}{{H.1}{53}{Rectangular cells and scale-level opening fees}{theorem.H.1}{}}
+\newlabel{app:cells-eq-25a}{{H.6}{53}{Rectangular cells and scale-level opening fees}{equation.H.6}{}}
+\newlabel{app:cells-eq-26a}{{H.7}{54}{Rectangular cells and scale-level opening fees}{equation.H.7}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.3.1}Parameters and one geometric estimate}{54}{subsubsection.H.3.1}\protected@file@percent }
+\newlabel{app:cells-sec8-1}{{H.3.1}{54}{Parameters and one geometric estimate}{subsubsection.H.3.1}{}}
+\newlabel{app:cells-eq-27a}{{H.8}{54}{Parameters and one geometric estimate}{equation.H.8}{}}
+\newlabel{app:cells-eq-28}{{H.9}{54}{Parameters and one geometric estimate}{equation.H.9}{}}
+\newlabel{app:cells-eq-28a}{{H.10}{54}{Parameters and one geometric estimate}{equation.H.10}{}}
+\newlabel{app:cells-eq-29}{{H.11}{55}{Parameters and one geometric estimate}{equation.H.11}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.3.2}Weak records with a probability floor}{55}{subsubsection.H.3.2}\protected@file@percent }
+\newlabel{app:cells-sec8-2}{{H.3.2}{55}{Weak records with a probability floor}{subsubsection.H.3.2}{}}
+\newlabel{app:cells-eq-30}{{H.12}{55}{Weak records with a probability floor}{equation.H.12}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.4}The rectangular placement game}{56}{subsection.H.4}\protected@file@percent }
+\newlabel{app:cells-sec9}{{H.4}{56}{The rectangular placement game}{subsection.H.4}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.4.1}Words, actions and fees}{56}{subsubsection.H.4.1}\protected@file@percent }
+\newlabel{app:cells-sec9-1}{{H.4.1}{56}{Words, actions and fees}{subsubsection.H.4.1}{}}
+\newlabel{app:cells-eq-31}{{H.13}{56}{Words, actions and fees}{equation.H.13}{}}
+\newlabel{app:cells-eq-32}{{H.14}{56}{Words, actions and fees}{equation.H.14}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.4.2}Finding neighboring high probabilities for every axis}{56}{subsubsection.H.4.2}\protected@file@percent }
+\newlabel{app:cells-sec9-2}{{H.4.2}{56}{Finding neighboring high probabilities for every axis}{subsubsection.H.4.2}{}}
+\newlabel{app:cells-lem-coloring}{{H.2}{56}{Finite Sperner coloring}{theorem.H.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.5}Counting the selected coupons}{57}{subsection.H.5}\protected@file@percent }
+\newlabel{app:cells-sec10}{{H.5}{57}{Counting the selected coupons}{subsection.H.5}{}}
+\newlabel{app:cells-eq-33}{{H.15}{57}{Counting the selected coupons}{equation.H.15}{}}
+\newlabel{app:cells-eq-34}{{H.16}{57}{Counting the selected coupons}{equation.H.16}{}}
+\newlabel{app:cells-eq-35}{{H.17}{57}{Counting the selected coupons}{equation.H.17}{}}
+\newlabel{app:cells-eq-36}{{H.18}{58}{Counting the selected coupons}{equation.H.18}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.6}The shape sum and a pure placement policy}{58}{subsection.H.6}\protected@file@percent }
+\newlabel{app:cells-sec11}{{H.6}{58}{The shape sum and a pure placement policy}{subsection.H.6}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.6.1}Comparing the two counts}{58}{subsubsection.H.6.1}\protected@file@percent }
+\newlabel{app:cells-sec11-1}{{H.6.1}{58}{Comparing the two counts}{subsubsection.H.6.1}{}}
+\newlabel{app:cells-eq-37}{{H.19}{58}{Comparing the two counts}{equation.H.19}{}}
+\newlabel{app:cells-eq-38}{{H.20}{58}{Comparing the two counts}{equation.H.20}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.6.2}Deterministic rounding}{58}{subsubsection.H.6.2}\protected@file@percent }
+\newlabel{app:cells-sec11-2}{{H.6.2}{58}{Deterministic rounding}{subsubsection.H.6.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.7}From the placement game to the calibration game}{59}{subsection.H.7}\protected@file@percent }
+\newlabel{app:cells-sec12}{{H.7}{59}{From the placement game to the calibration game}{subsection.H.7}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.7.1}A predictable best response}{59}{subsubsection.H.7.1}\protected@file@percent }
+\newlabel{app:cells-sec12-1}{{H.7.1}{59}{A predictable best response}{subsubsection.H.7.1}{}}
+\newlabel{app:cells-eq-39}{{H.21}{59}{A predictable best response}{equation.H.21}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.7.2}The expected number of corrections}{59}{subsubsection.H.7.2}\protected@file@percent }
+\newlabel{app:cells-sec12-2}{{H.7.2}{59}{The expected number of corrections}{subsubsection.H.7.2}{}}
+\newlabel{app:cells-eq-40}{{H.22}{59}{The expected number of corrections}{equation.H.22}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.7.3}Terminal balances and opening fees}{59}{subsubsection.H.7.3}\protected@file@percent }
+\newlabel{app:cells-sec12-3}{{H.7.3}{59}{Terminal balances and opening fees}{subsubsection.H.7.3}{}}
+\newlabel{app:cells-eq-41}{{H.23}{59}{Terminal balances and opening fees}{equation.H.23}{}}
+\newlabel{app:cells-eq-42}{{H.24}{60}{Terminal balances and opening fees}{equation.H.24}{}}
+\newlabel{app:cells-eq-43}{{H.25}{60}{Terminal balances and opening fees}{equation.H.25}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.7.4}Removing the prior and optimizing}{60}{subsubsection.H.7.4}\protected@file@percent }
+\newlabel{app:cells-sec12-4}{{H.7.4}{60}{Removing the prior and optimizing}{subsubsection.H.7.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.8}The roots}{60}{subsection.H.8}\protected@file@percent }
+\newlabel{app:cells-sec13}{{H.8}{60}{The roots}{subsection.H.8}{}}
+\newlabel{app:cells-sec13-1}{{H.8}{60}{The roots}{subsection.H.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {I}The Ternary Ledger}{61}{section.I}\protected@file@percent }
+\newlabel{app:ternary-upper}{{I}{61}{The Ternary Ledger}{section.I}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {I.1}Schedules and the theorem}{61}{subsection.I.1}\protected@file@percent }
+\newlabel{app:ledger-theorem}{{I.1}{61}{Schedules and the theorem}{subsection.I.1}{}}
+\newlabel{eq:ternary-modes}{{I.1}{61}{Schedules and the theorem}{equation.I.1}{}}
+\newlabel{thm:ternary_ledger}{{I.1}{61}{Ternary ledger}{theorem.I.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {I.2}From strict to weak records}{61}{subsection.I.2}\protected@file@percent }
+\newlabel{app:ledger-word}{{I.2}{61}{From strict to weak records}{subsection.I.2}{}}
+\newlabel{eq:ternary-5}{{I.2}{61}{From strict to weak records}{equation.I.2}{}}
+\newlabel{eq:ternary-6}{{I.3}{61}{From strict to weak records}{equation.I.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {I.3}Martingales, convex remainders, and the finite fixed point}{62}{subsection.I.3}\protected@file@percent }
+\newlabel{app:ledger-martingale}{{I.3}{62}{Martingales, convex remainders, and the finite fixed point}{subsection.I.3}{}}
+\newlabel{eq:ternary-18}{{I.4}{62}{Martingales, convex remainders, and the finite fixed point}{equation.I.4}{}}
+\newlabel{eq:ternary-19}{{I.5}{62}{Martingales, convex remainders, and the finite fixed point}{equation.I.5}{}}
+\newlabel{eq:ternary-20}{{I.6}{62}{Martingales, convex remainders, and the finite fixed point}{equation.I.6}{}}
+\newlabel{eq:ternary-21}{{I.7}{62}{Martingales, convex remainders, and the finite fixed point}{equation.I.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {I.4}Catalogue, patterns, and the continuous forecast rule}{62}{subsection.I.4}\protected@file@percent }
+\newlabel{app:ledger-catalogue}{{I.4}{62}{Catalogue, patterns, and the continuous forecast rule}{subsection.I.4}{}}
+\newlabel{eq:ternary-22}{{I.8}{62}{Catalogue, patterns, and the continuous forecast rule}{equation.I.8}{}}
+\newlabel{eq:ternary-23}{{I.9}{62}{Catalogue, patterns, and the continuous forecast rule}{equation.I.9}{}}
+\newlabel{eq:ternary-24}{{I.10}{62}{Catalogue, patterns, and the continuous forecast rule}{equation.I.10}{}}
+\newlabel{eq:ternary-25}{{I.11}{62}{Catalogue, patterns, and the continuous forecast rule}{equation.I.11}{}}
+\newlabel{eq:ternary-26}{{I.12}{63}{Catalogue, patterns, and the continuous forecast rule}{equation.I.12}{}}
+\newlabel{eq:ternary-28}{{I.13}{63}{Catalogue, patterns, and the continuous forecast rule}{equation.I.13}{}}
+\newlabel{eq:ternary-29}{{I.14}{63}{Catalogue, patterns, and the continuous forecast rule}{equation.I.14}{}}
+\newlabel{eq:ternary-30}{{I.15}{63}{Catalogue, patterns, and the continuous forecast rule}{equation.I.15}{}}
+\newlabel{eq:ternary-31}{{I.16}{63}{Catalogue, patterns, and the continuous forecast rule}{equation.I.16}{}}
+\newlabel{eq:ternary-32}{{I.17}{63}{Catalogue, patterns, and the continuous forecast rule}{equation.I.17}{}}
+\newlabel{eq:ternary-33}{{I.18}{63}{Catalogue, patterns, and the continuous forecast rule}{equation.I.18}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {I.5}Common law and joint terminal-sign martingales}{63}{subsection.I.5}\protected@file@percent }
+\newlabel{app:ledger-law}{{I.5}{63}{Common law and joint terminal-sign martingales}{subsection.I.5}{}}
+\newlabel{eq:ternary-34}{{I.19}{63}{Common law and joint terminal-sign martingales}{equation.I.19}{}}
+\newlabel{eq:ternary-35}{{I.20}{63}{Common law and joint terminal-sign martingales}{equation.I.20}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {I.6}Rank counts at one pattern}{63}{subsection.I.6}\protected@file@percent }
+\newlabel{app:ledger-counts}{{I.6}{63}{Rank counts at one pattern}{subsection.I.6}{}}
+\newlabel{eq:ternary-36}{{I.21}{63}{Rank counts at one pattern}{equation.I.21}{}}
+\newlabel{eq:ternary-37}{{I.22}{64}{Rank counts at one pattern}{equation.I.22}{}}
+\newlabel{eq:ternary-38}{{I.23}{64}{Rank counts at one pattern}{equation.I.23}{}}
+\newlabel{eq:ternary-39}{{I.24}{64}{Rank counts at one pattern}{equation.I.24}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {I.7}Payment of placements and corrections}{64}{subsection.I.7}\protected@file@percent }
+\newlabel{app:ledger-payments}{{I.7}{64}{Payment of placements and corrections}{subsection.I.7}{}}
+\newlabel{eq:ternary-40}{{I.25}{64}{Payment of placements and corrections}{equation.I.25}{}}
+\newlabel{eq:ternary-41}{{I.26}{64}{Payment of placements and corrections}{equation.I.26}{}}
+\newlabel{eq:ternary-42}{{I.27}{64}{Payment of placements and corrections}{equation.I.27}{}}
+\newlabel{eq:ternary-targeted}{{I.28}{64}{Payment of placements and corrections}{equation.I.28}{}}
+\newlabel{eq:ternary-43}{{I.29}{64}{Payment of placements and corrections}{equation.I.29}{}}
+\newlabel{eq:ternary-44}{{I.30}{64}{Payment of placements and corrections}{equation.I.30}{}}
+\newlabel{eq:ternary-45}{{I.31}{64}{Payment of placements and corrections}{equation.I.31}{}}
+\newlabel{eq:ternary-46}{{I.32}{65}{Payment of placements and corrections}{equation.I.32}{}}
+\newlabel{eq:ternary-47}{{I.33}{65}{Payment of placements and corrections}{equation.I.33}{}}
+\newlabel{eq:ternary-48}{{I.34}{65}{Payment of placements and corrections}{equation.I.34}{}}
+\newlabel{eq:ternary-49}{{I.35}{65}{Payment of placements and corrections}{equation.I.35}{}}
+\newlabel{eq:ternary-one-pair}{{I.36}{65}{Payment of placements and corrections}{equation.I.36}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {I.8}The shape ledger and the finite minimax transfer}{65}{subsection.I.8}\protected@file@percent }
+\newlabel{app:ledger-ledger}{{I.8}{65}{The shape ledger and the finite minimax transfer}{subsection.I.8}{}}
+\newlabel{eq:ternary-50}{{I.37}{65}{The shape ledger and the finite minimax transfer}{equation.I.37}{}}
+\newlabel{eq:ternary-51}{{I.38}{65}{The shape ledger and the finite minimax transfer}{equation.I.38}{}}
+\newlabel{eq:ternary-52}{{I.39}{65}{The shape ledger and the finite minimax transfer}{equation.I.39}{}}
+\newlabel{eq:ternary-55}{{I.40}{65}{The shape ledger and the finite minimax transfer}{equation.I.40}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {J}Lower Bounds for Three and More Outcomes}{66}{section.J}\protected@file@percent }
+\newlabel{app:multiclass_lower}{{J}{66}{Lower Bounds for Three and More Outcomes}{section.J}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {J.1}An elementary separation from two outcomes}{66}{subsection.J.1}\protected@file@percent }
+\newlabel{app:lean_separation}{{J.1}{66}{An elementary separation from two outcomes}{subsection.J.1}{}}
+\newlabel{prop:square_sweep}{{J.1}{66}{Tier~I}{theorem.J.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{First-coordinate protection.}{66}{section*.55}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Transverse noise.}{66}{section*.56}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Balancing the two cases.}{66}{section*.57}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {J.2}The game and the theorem}{66}{subsection.J.2}\protected@file@percent }
+\newlabel{app:classes-lower-sec1}{{J.2}{66}{The game and the theorem}{subsection.J.2}{}}
+\newlabel{app:classes-lower-theorem}{{J.2}{66}{}{theorem.J.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {J.3}A recursive schedule and its terminal balances}{67}{subsection.J.3}\protected@file@percent }
+\newlabel{app:classes-lower-sec2}{{J.3}{67}{A recursive schedule and its terminal balances}{subsection.J.3}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {J.3.1}Letters, returns and geometry}{67}{subsubsection.J.3.1}\protected@file@percent }
+\newlabel{app:classes-lower-sec2-1}{{J.3.1}{67}{Letters, returns and geometry}{subsubsection.J.3.1}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {J.3.2}Horizontal charges at every scale}{67}{subsubsection.J.3.2}\protected@file@percent }
+\newlabel{app:classes-lower-sec2-2}{{J.3.2}{67}{Horizontal charges at every scale}{subsubsection.J.3.2}{}}
+\newlabel{app:classes-lower-eq-1}{{J.1}{68}{Horizontal charges at every scale}{equation.J.1}{}}
+\newlabel{app:classes-lower-eq-2}{{J.2}{68}{Horizontal charges at every scale}{equation.J.2}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {J.3.3}Vertical cancellation across horizontal ranks}{68}{subsubsection.J.3.3}\protected@file@percent }
+\newlabel{app:classes-lower-sec2-3}{{J.3.3}{68}{Vertical cancellation across horizontal ranks}{subsubsection.J.3.3}{}}
+\newlabel{app:classes-lower-eq-3}{{J.3}{68}{Vertical cancellation across horizontal ranks}{equation.J.3}{}}
+\newlabel{app:classes-lower-eq-4}{{J.4}{68}{Vertical cancellation across horizontal ranks}{equation.J.4}{}}
+\newlabel{app:classes-lower-eq-5}{{J.5}{68}{Vertical cancellation across horizontal ranks}{equation.J.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {J.4}Exact-price noise and the finite-word exponent}{69}{subsection.J.4}\protected@file@percent }
+\newlabel{app:classes-lower-sec3}{{J.4}{69}{Exact-price noise and the finite-word exponent}{subsection.J.4}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {J.4.1}Disjoint sets and missing mass}{69}{subsubsection.J.4.1}\protected@file@percent }
+\newlabel{app:classes-lower-sec3-1}{{J.4.1}{69}{Disjoint sets and missing mass}{subsubsection.J.4.1}{}}
+\newlabel{app:classes-lower-eq-6}{{J.6}{69}{Disjoint sets and missing mass}{equation.J.6}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {J.4.2}A noise estimate that allows fractional forecasts}{69}{subsubsection.J.4.2}\protected@file@percent }
+\newlabel{app:classes-lower-sec3-2}{{J.4.2}{69}{A noise estimate that allows fractional forecasts}{subsubsection.J.4.2}{}}
+\newlabel{app:classes-lower-eq-7}{{J.7}{69}{A noise estimate that allows fractional forecasts}{equation.J.7}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {J.4.3}Horizon choice}{69}{subsubsection.J.4.3}\protected@file@percent }
+\newlabel{app:classes-lower-sec3-3}{{J.4.3}{69}{Horizon choice}{subsubsection.J.4.3}{}}
+\newlabel{app:classes-lower-eq-8}{{J.8}{69}{Horizon choice}{equation.J.8}{}}
+\newlabel{app:classes-lower-eq-9}{{J.9}{69}{Horizon choice}{equation.J.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {J.5}From visitation rates to finite words}{70}{subsection.J.5}\protected@file@percent }
+\newlabel{app:classes-lower-sec4}{{J.5}{70}{From visitation rates to finite words}{subsection.J.5}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {J.5.1}The data needed from one scalar walk}{70}{subsubsection.J.5.1}\protected@file@percent }
+\newlabel{app:classes-lower-sec4-1}{{J.5.1}{70}{The data needed from one scalar walk}{subsubsection.J.5.1}{}}
+\newlabel{app:classes-lower-eq-10}{{J.10}{70}{The data needed from one scalar walk}{equation.J.10}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {J.5.2}A length cap with constant loss for a fixed seed}{70}{subsubsection.J.5.2}\protected@file@percent }
+\newlabel{app:classes-lower-sec4-2}{{J.5.2}{70}{A length cap with constant loss for a fixed seed}{subsubsection.J.5.2}{}}
+\newlabel{app:classes-lower-eq-11}{{J.11}{70}{A length cap with constant loss for a fixed seed}{equation.J.11}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {J.5.3}Spreading repeated ranks without erasing all returns}{70}{subsubsection.J.5.3}\protected@file@percent }
+\newlabel{app:classes-lower-sec4-3}{{J.5.3}{70}{Spreading repeated ranks without erasing all returns}{subsubsection.J.5.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {J.6}Vertical words with distinct ranks}{71}{subsection.J.6}\protected@file@percent }
+\newlabel{app:classes-lower-sec7}{{J.6}{71}{Vertical words with distinct ranks}{subsection.J.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {J.7}Four or more outcomes: the exponent 2/3}{71}{subsection.J.7}\protected@file@percent }
+\newlabel{app:classes-lower-sec8}{{J.7}{71}{Four or more outcomes: the exponent 2/3}{subsection.J.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {J.8}Many outcomes}{71}{subsection.J.8}\protected@file@percent }
+\newlabel{app:classes-lower-sec9}{{J.8}{71}{Many outcomes}{subsection.J.8}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {J.8.1}A tree with a deterministic cap}{71}{subsubsection.J.8.1}\protected@file@percent }
+\newlabel{app:classes-lower-sec9-1}{{J.8.1}{71}{A tree with a deterministic cap}{subsubsection.J.8.1}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {J.8.2}One normalized price at a node}{71}{subsubsection.J.8.2}\protected@file@percent }
+\newlabel{app:classes-lower-sec9-2}{{J.8.2}{71}{One normalized price at a node}{subsubsection.J.8.2}{}}
+\newlabel{app:classes-lower-eq-24}{{J.12}{72}{One normalized price at a node}{equation.J.12}{}}
+\newlabel{app:classes-lower-eq-25}{{J.13}{72}{One normalized price at a node}{equation.J.13}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {J.8.3}From spatial costs to the game}{72}{subsubsection.J.8.3}\protected@file@percent }
+\newlabel{app:classes-lower-sec9-3}{{J.8.3}{72}{From spatial costs to the game}{subsubsection.J.8.3}{}}
+\newlabel{app:classes-lower-eq-26}{{J.14}{72}{From spatial costs to the game}{equation.J.14}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {K}The Ternary Lower Bound}{73}{section.K}\protected@file@percent }
+\newlabel{app:ternary-lower}{{K}{73}{The Ternary Lower Bound}{section.K}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {K.1}Statement of the results}{73}{subsection.K.1}\protected@file@percent }
+\newlabel{app:tree-main}{{K.1}{73}{Ternary lower bound}{theorem.K.1}{}}
+\newlabel{eq:tree-2}{{K.1}{73}{Ternary lower bound}{equation.K.1}{}}
+\newlabel{eq:tree-3}{{K.2}{73}{Ternary lower bound}{equation.K.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {K.2}Words, guards, and distinct ranks}{73}{subsection.K.2}\protected@file@percent }
+\newlabel{app:tree-count}{{K.2}{73}{counting by a tilted type law}{theorem.K.2}{}}
+\newlabel{eq:tree-5}{{K.3}{73}{counting by a tilted type law}{equation.K.3}{}}
+\newlabel{eq:tree-6}{{K.4}{73}{Words, guards, and distinct ranks}{equation.K.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {K.3}The complete 49-state variable-jump vertical tree}{74}{subsection.K.3}\protected@file@percent }
+\newlabel{eq:tree-7}{{K.5}{74}{The complete 49-state variable-jump vertical tree}{equation.K.5}{}}
+\newlabel{eq:tree-8}{{K.6}{74}{The complete 49-state variable-jump vertical tree}{equation.K.6}{}}
+\newlabel{app:tree-return}{{K.3}{74}{return law and product witness}{theorem.K.3}{}}
+\newlabel{eq:tree-9}{{K.7}{74}{return law and product witness}{equation.K.7}{}}
+\newlabel{eq:tree-10}{{K.8}{74}{The complete 49-state variable-jump vertical tree}{equation.K.8}{}}
+\newlabel{eq:tree-11}{{K.9}{74}{The complete 49-state variable-jump vertical tree}{equation.K.9}{}}
+\newlabel{eq:tree-12}{{K.10}{74}{The complete 49-state variable-jump vertical tree}{equation.K.10}{}}
+\newlabel{eq:tree-13}{{K.11}{74}{The complete 49-state variable-jump vertical tree}{equation.K.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {K.4}A quintic potential for the horizontal walk}{75}{subsection.K.4}\protected@file@percent }
+\newlabel{eq:tree-14}{{K.12}{75}{A quintic potential for the horizontal walk}{equation.K.12}{}}
+\newlabel{eq:tree-15}{{K.13}{75}{A quintic potential for the horizontal walk}{equation.K.13}{}}
+\newlabel{eq:tree-16}{{K.14}{75}{A quintic potential for the horizontal walk}{equation.K.14}{}}
+\newlabel{eq:tree-17}{{K.15}{75}{A quintic potential for the horizontal walk}{equation.K.15}{}}
+\newlabel{eq:tree-18}{{K.16}{75}{A quintic potential for the horizontal walk}{equation.K.16}{}}
+\newlabel{eq:tree-19}{{K.17}{76}{A quintic potential for the horizontal walk}{equation.K.17}{}}
+\newlabel{eq:tree-20}{{K.18}{76}{A quintic potential for the horizontal walk}{equation.K.18}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {K.5}From the horizontal walk to finite words}{76}{subsection.K.5}\protected@file@percent }
+\newlabel{eq:tree-21}{{K.19}{76}{From the horizontal walk to finite words}{equation.K.19}{}}
+\newlabel{eq:tree-22}{{K.20}{76}{From the horizontal walk to finite words}{equation.K.20}{}}
+\newlabel{eq:tree-23}{{K.21}{76}{From the horizontal walk to finite words}{equation.K.21}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {K.6}The transfer at exact prices}{76}{subsection.K.6}\protected@file@percent }
+\newlabel{app:tree-transfer}{{K.6}{76}{The transfer at exact prices}{subsection.K.6}{}}
+\newlabel{eq:tree-24}{{K.22}{76}{The transfer at exact prices}{equation.K.22}{}}
+\newlabel{eq:tree-29}{{K.23}{76}{The transfer at exact prices}{equation.K.23}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {K.7}Exact endpoint arithmetic and all horizons}{76}{subsection.K.7}\protected@file@percent }
+\newlabel{eq:tree-30}{{K.24}{76}{Exact endpoint arithmetic and all horizons}{equation.K.24}{}}
+\newlabel{eq:tree-31}{{K.25}{77}{Exact endpoint arithmetic and all horizons}{equation.K.25}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {L}One-Dimensional Slices and the Quadratic Word Game}{77}{section.L}\protected@file@percent }
+\newlabel{app:predictable-requests}{{L}{77}{One-Dimensional Slices and the Quadratic Word Game}{section.L}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.1}Conventions and finite reductions}{77}{subsection.L.1}\protected@file@percent }
+\newlabel{sec:pr-conventions}{{L.1}{77}{Conventions and finite reductions}{subsection.L.1}{}}
+\newlabel{eq:pr-cost}{{L.1}{77}{Conventions and finite reductions}{equation.L.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Finite reductions.}{77}{section*.58}\protected@file@percent }
+\newlabel{eq:pr-hierarchy}{{L.2}{78}{Finite reductions}{equation.L.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.2}A deterministic word problem with a quadratic charge}{78}{subsection.L.2}\protected@file@percent }
+\newlabel{sec:pr-word-slice}{{L.2}{78}{A deterministic word problem with a quadratic charge}{subsection.L.2}{}}
+\newlabel{eq:pr-H}{{L.3}{78}{A deterministic word problem with a quadratic charge}{equation.L.3}{}}
+\newlabel{eq:pr-slice-map}{{L.4}{78}{A deterministic word problem with a quadratic charge}{equation.L.4}{}}
+\newlabel{thm:pr-slice-word}{{L.1}{78}{Slice-to-word transfer}{theorem.L.1}{}}
+\newlabel{eq:pr-thm1}{{L.5}{78}{Slice-to-word transfer}{equation.L.5}{}}
+\newlabel{lem:pr-stakes}{{L.2}{78}{Predictable-stake martingale bounds}{theorem.L.2}{}}
+\newlabel{eq:pr-bdg-upper}{{L.6}{78}{Predictable-stake martingale bounds}{equation.L.6}{}}
+\newlabel{eq:pr-bdg-lower}{{L.7}{78}{Predictable-stake martingale bounds}{equation.L.7}{}}
+\newlabel{eq:pr-doob-log}{{L.8}{78}{Predictable-stake martingale bounds}{equation.L.8}{}}
+\newlabel{eq:pr-slice-drift}{{L.9}{79}{A deterministic word problem with a quadratic charge}{equation.L.9}{}}
+\newlabel{eq:pr-quad-bound}{{L.10}{79}{A deterministic word problem with a quadratic charge}{equation.L.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.3}One exponent on a ternary slice}{79}{subsection.L.3}\protected@file@percent }
+\newlabel{sec:pr-ternary-slice}{{L.3}{79}{One exponent on a ternary slice}{subsection.L.3}{}}
+\newlabel{eq:pr-canon-slice}{{L.11}{79}{One exponent on a ternary slice}{equation.L.11}{}}
+\@writefile{toc}{\contentsline {paragraph}{A distinct-letter test.}{79}{section*.59}\protected@file@percent }
+\newlabel{thm:pr-ternary-slice}{{L.3}{80}{One exponent on the ternary slice}{theorem.L.3}{}}
+\newlabel{eq:pr-thm9-word}{{L.12}{80}{One exponent on the ternary slice}{equation.L.12}{}}
+\newlabel{eq:pr-thm9-slice}{{L.13}{80}{One exponent on the ternary slice}{equation.L.13}{}}
+\newlabel{eq:pr-g-slice}{{L.14}{80}{One exponent on the ternary slice}{equation.L.14}{}}
+\@writefile{toc}{\contentsline {paragraph}{Step 1: Supermultiplicativity and $\varrho \ge 1/2$.}{80}{section*.60}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Step 2: Upper bound by charging every opening.}{80}{section*.61}\protected@file@percent }
+\newlabel{eq:pr-Jreq}{{L.15}{80}{Step 2: Upper bound by charging every opening}{equation.L.15}{}}
+\newlabel{eq:pr-Jreq-bound}{{L.16}{80}{Step 2: Upper bound by charging every opening}{equation.L.16}{}}
+\@writefile{toc}{\contentsline {paragraph}{Step 3: Lower bound by separated constant blocks.}{81}{section*.62}\protected@file@percent }
+\newlabel{eq:pr-trunc-J}{{L.17}{81}{Step 3: Lower bound by separated constant blocks}{equation.L.17}{}}
+\newlabel{eq:pr-far-drift}{{L.18}{81}{Step 3: Lower bound by separated constant blocks}{equation.L.18}{}}
+\newlabel{eq:pr-H2F-lb}{{L.19}{81}{Step 3: Lower bound by separated constant blocks}{equation.L.19}{}}
+\@writefile{toc}{\contentsline {paragraph}{Step 4: Passing to powers.}{81}{section*.63}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.4}The upper bound 9/14 for a slice}{81}{subsection.L.4}\protected@file@percent }
+\newlabel{sec:pr-quantitative-slice}{{L.4}{81}{The upper bound 9/14 for a slice}{subsection.L.4}{}}
+\newlabel{thm:pr-quantitative-slice}{{L.4}{81}{Upper bound for a slice}{theorem.L.4}{}}
+\newlabel{eq:pr-thm10}{{L.20}{81}{Upper bound for a slice}{equation.L.20}{}}
+\newlabel{rem:pr-slice-sharpening}{{L.5}{81}{}{theorem.L.5}{}}
+\newlabel{eq:pr-laplace-prod}{{L.21}{81}{The upper bound 9/14 for a slice}{equation.L.21}{}}
+\newlabel{eq:pr-laplace-D}{{L.22}{82}{The upper bound 9/14 for a slice}{equation.L.22}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.5}Universal one-dimensional slices and polytope transfer}{82}{subsection.L.5}\protected@file@percent }
+\newlabel{sec:pr-polytope-universality}{{L.5}{82}{Universal one-dimensional slices and polytope transfer}{subsection.L.5}{}}
+\newlabel{thm:pr-polytope-univ}{{L.6}{82}{Polytope transfer and 1D slice universality}{theorem.L.6}{}}
+\newlabel{eq:pr-polytope-transfer}{{L.23}{82}{Polytope transfer and 1D slice universality}{equation.L.23}{}}
+\newlabel{eq:pr-segment-univ}{{L.24}{82}{Polytope transfer and 1D slice universality}{equation.L.24}{}}
+\@writefile{toc}{\contentsline {paragraph}{Upper bound ($G[D] \le C_D H_j^G$).}{82}{section*.64}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Lower bound ($H_j^G \le C_D L_0 G[D]$).}{83}{section*.65}\protected@file@percent }
+\newlabel{rem:pr-two-class-seg}{{L.7}{83}{Two-class segments}{theorem.L.7}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {M}Slices and the Three Exponents}{83}{section.M}\protected@file@percent }
+\newlabel{app:three-exponents}{{M}{83}{Slices and the Three Exponents}{section.M}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {M.1}From the peak walk to words of distinct letters}{83}{subsection.M.1}\protected@file@percent }
+\newlabel{sec:slice-lift}{{M.1}{83}{From the peak walk to words of distinct letters}{subsection.M.1}{}}
+\newlabel{eq:slice-rates}{{M.1}{83}{From the peak walk to words of distinct letters}{equation.M.1}{}}
+\newlabel{lem:slice-lift}{{M.1}{83}{Lift by visit numbers}{theorem.M.1}{}}
+\newlabel{eq:slice-ratio}{{M.2}{83}{Lift by visit numbers}{equation.M.2}{}}
+\newlabel{thm:app-slice-tight}{{M.2}{84}{Lower bounds for a slice}{theorem.M.2}{}}
+\newlabel{eq:slice-wronskian}{{M.3}{84}{From the peak walk to words of distinct letters}{equation.M.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {M.2}Tilts above one}{84}{subsection.M.2}\protected@file@percent }
+\newlabel{subsec:theta-gt-1-slice}{{M.2}{84}{Tilts above one}{subsection.M.2}{}}
+\newlabel{eq:slice-edge}{{M.4}{84}{Tilts above one}{equation.M.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{The drifts for $\theta <2$.}{84}{section*.66}\protected@file@percent }
+\newlabel{eq:theta-omega}{{M.5}{84}{The drifts for $\theta <2$}{equation.M.5}{}}
+\newlabel{eq:theta-drifts}{{M.6}{84}{The drifts for $\theta <2$}{equation.M.6}{}}
+\newlabel{eq:theta-naive-K}{{M.7}{84}{The drifts for $\theta <2$}{equation.M.7}{}}
+\newlabel{lem:slice-uniform}{{M.3}{84}{Estimates uniform in the tilt}{theorem.M.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{How a potential bounds $k_N$.}{85}{section*.67}\protected@file@percent }
+\newlabel{lem:slice-potential}{{M.4}{85}{Potentials}{theorem.M.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{Two potentials.}{85}{section*.68}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Exact coefficients $c_{ij}$ in $10^{11}w=\DOTSB \sum@ \slimits@ _{1\le i+j\le 8}c_{ij}Y^iZ^j$ for $w=\phi $ and $w=\psi $. Row $j$ lists increasing $i$ (row $0$ starts at $i=1$).}}{85}{table.caption.69}\protected@file@percent }
+\newlabel{tab:slice-potentials}{{8}{85}{Exact coefficients $c_{ij}$ in $10^{11}w=\sum _{1\le i+j\le 8}c_{ij}Y^iZ^j$ for $w=\phi $ and $w=\psi $. Row $j$ lists increasing $i$ (row $0$ starts at $i=1$)}{table.caption.69}{}}
+\newlabel{lem:theta-bernstein}{{M.5}{85}{Six inequalities on $\Omega $}{theorem.M.5}{}}
+\newlabel{eq:theta-bernstein-phi}{{M.8}{85}{Six inequalities on $\Omega $}{equation.M.8}{}}
+\newlabel{eq:theta-bernstein-psi}{{M.9}{85}{Six inequalities on $\Omega $}{equation.M.9}{}}
+\citation{fullswap}
+\newlabel{eq:slice-ends}{{M.10}{86}{Two potentials}{equation.M.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {M.3}The three exponents}{86}{subsection.M.3}\protected@file@percent }
+\newlabel{cor:app-three-exponents}{{M.6}{86}{}{theorem.M.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {N}Outer Norms with Two Outcomes}{86}{section.N}\protected@file@percent }
+\newlabel{app:outer_lr}{{N}{86}{Outer Norms with Two Outcomes}{section.N}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {N.1}The scores}{86}{subsection.N.1}\protected@file@percent }
+\newlabel{app:outer-two-sec1}{{N.1}{86}{The scores}{subsection.N.1}{}}
+\newlabel{app:outer-minimax}{{N.1}{86}{The identity $B=O$ for every norm and every number of outcomes}{section*.70}{}}
+\@writefile{toc}{\contentsline {paragraph}{The identity $B=O$ for every norm and every number of outcomes.}{86}{section*.70}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {N.2}A sign board with a free moment}{87}{subsection.N.2}\protected@file@percent }
+\newlabel{app:outer-two-sec2}{{N.2}{87}{A sign board with a free moment}{subsection.N.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {N.3}From words to the outer norm}{87}{subsection.N.3}\protected@file@percent }
+\newlabel{app:outer-two-sec3}{{N.3}{87}{From words to the outer norm}{subsection.N.3}{}}
+\newlabel{app:outer-two-eq-1}{{N.1}{88}{From words to the outer norm}{equation.N.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {N.4}The best moment}{89}{subsection.N.4}\protected@file@percent }
+\newlabel{app:outer-two-sec4}{{N.4}{89}{The best moment}{subsection.N.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {N.5}An elementary lower bound}{89}{subsection.N.5}\protected@file@percent }
+\newlabel{app:outer-two-sec7}{{N.5}{89}{An elementary lower bound}{subsection.N.5}{}}
+\newlabel{app:outer-two-lower}{{N.1}{89}{}{theorem.N.1}{}}
+\gdef \@abspage@last{90}

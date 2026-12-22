@@ -4,7 +4,7 @@ from verify_v58_slice_sub_001 import PINS
 HERE=pathlib.Path(__file__).resolve().parent
 def main():
  with tempfile.TemporaryDirectory() as td:
-    dest=pathlib.Path(td).joinpath('sprint','v4','runs','test')
+    dest=pathlib.Path(td).joinpath('work','v4','runs','test')
     dest.mkdir(parents=True)
     code='verify_v58_slice_sub_001.py'
     for name in [code,'CERT.json']:shutil.copyfile(HERE/name,dest/name)

@@ -23,8 +23,6 @@ For \(K\ge4\), the construction gives \(2/3\). For \(K\ge87\), let
 
 - PROOFS.md contains the self-contained game definition, filtration, first-split repair charge, finite-word construction, ternary endpoint calculation, and the large-alphabet recursion.
 - verify_k3_lower_new.py and certificate.json use exact Fraction arithmetic. The checker has 93 genuine function-calling negative controls.
-- shadow/tex/main.pdf is the cold ICML-style PDF. The body is eight pages and the full file is 24 pages including references and proof appendix.
-- shadow/tex/main.tex includes the synchronized Craft-V6 paper_table_style.tex as the final preamble input and the synchronized TikZ style. The PDF keeps the official anonymous affiliation placeholder because ICML Tier-0 rejects a real affiliation in a double-blind draft. HUMAN_SIGNOFF_CHECKLIST.md records the Camera-Ready replacement with Shanghai Jiao Tong University and is outside the TeX directory.
 
 ## Reproduction evidence
 
@@ -37,7 +35,6 @@ python3 -B -O verify_k3_lower_new.py certificate.json
 
 The normal and optimized verifier stdout files are byte-identical. The verifier AST audit found zero float literals, zero float() calls, zero assert statements and one exact division helper using Fraction/Fraction. strace found zero write, truncate, rename or unlink syscalls from the verifier process.
 
-The final cold build returned RC=0. pdf-craft-audit --gate --gate-l65 returned RC=0, and paper-zero-defect-gate discover --tier0-only returned RC=0. The final audit found zero severe overfull boxes, zero undefined references or citations, and zero figure geometry violations. The audit still reports non-blocking widow and underfull-vbox polish warnings, which come from the official ICML page flow and appendix transition.
 
 ## Scope and caveats
 

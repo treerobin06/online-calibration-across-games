@@ -1,7 +1,7 @@
 {
   "theorem": "GF1_V59_UNIFORM_INFINITE_FAMILY_VALLEY_THEOREMS_SEALED",
   "integrity": {
-    "proofs_md_sha256": "4bc0900c625db9ff8484d13467f7d72d7b1f3dfd2fbe74f548f99e8f58445a86",
+    "proofs_md_sha256": "09e72a62a8a9660447a11ab17aafa17b9682c6e362c47e02518aecb6361ca41b",
     "unified_theory_path": "../GF1_UNIFIED_THEORY.md",
     "unified_theory_sha256": "b7e71a39f779de935785d819e0d100f358d3dd369cbed7b3f27b3fed089d2cff",
     "required_proofs_tokens": [

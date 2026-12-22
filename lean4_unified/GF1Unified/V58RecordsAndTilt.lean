@@ -224,7 +224,7 @@ theorem v58_three_exponent_strict_chain :
     (4807 : ℚ) / 6807 < 24061 / 34061 := by
   norm_num
 
-/-- Exact K=3, r=1 world record improvement (v57_k3_ub_gemini_race). -/
+/-- Exact K=3, r=1 world record improvement (sharp ternary upper bound). -/
 theorem k3_r1_v57_improvement_exact :
     (24061 : ℚ) / 34061 - 4807 / 6807 = 52000 / 231853227 ∧
     (0 : ℚ) < 52000 / 231853227 ∧
