@@ -1,0 +1,400 @@
+{
+  "binary_s": {
+    "1": [
+      "88412063180283/200000000000000",
+      "55257539487677/125000000000000"
+    ],
+    "2": [
+      "116670490212767/250000000000000",
+      "466681960851069/1000000000000000"
+    ],
+    "3": [
+      "476556985527223/1000000000000000",
+      "59569623190903/125000000000000"
+    ],
+    "3/2": [
+      "457737849179363/1000000000000000",
+      "114434462294841/250000000000000"
+    ],
+    "4": [
+      "24095263083259/50000000000000",
+      "481905261665181/1000000000000000"
+    ]
+  },
+  "hidden_b": {
+    "1": [
+      "543895762567219/1000000000000000",
+      "27194788128361/50000000000000"
+    ],
+    "2": [
+      "84883714414353/250000000000000",
+      "339534857657413/1000000000000000"
+    ],
+    "3": [
+      "251376486878229/1000000000000000",
+      "25137648687823/100000000000000"
+    ],
+    "3/2": [
+      "207550100057667/500000000000000",
+      "83020040023067/200000000000000"
+    ],
+    "4": [
+      "50092851694047/250000000000000",
+      "200371406776189/1000000000000000"
+    ]
+  },
+  "multiclass_H": {
+    "10": {
+      "powered": {
+        "1": [
+          "110836261256931/500000000000000",
+          "221672522513863/1000000000000000"
+        ],
+        "2": [
+          "111289118679553/500000000000000",
+          "222578237359107/1000000000000000"
+        ],
+        "3/2": [
+          "111131843246191/500000000000000",
+          "222263686492383/1000000000000000"
+        ]
+      },
+      "rectangle": [
+        "110836261256931/500000000000000",
+        "221672522513863/1000000000000000"
+      ],
+      "square": [
+        "111804762634801/500000000000000",
+        "223609525269603/1000000000000000"
+      ]
+    },
+    "3": {
+      "powered": {
+        "1": [
+          "451790309585169/1000000000000000",
+          "45179030958517/100000000000000"
+        ],
+        "2": [
+          "113065322510963/250000000000000",
+          "452261290043853/1000000000000000"
+        ],
+        "3/2": [
+          "451790309585169/1000000000000000",
+          "45179030958517/100000000000000"
+        ]
+      },
+      "rectangle": [
+        "451790309585169/1000000000000000",
+        "45179030958517/100000000000000"
+      ],
+      "square": [
+        "1/2",
+        "1/2"
+      ]
+    },
+    "4": {
+      "powered": {
+        "1": [
+          "381434952285221/1000000000000000",
+          "190717476142611/500000000000000"
+        ],
+        "2": [
+          "38695491081233/100000000000000",
+          "386954910812331/1000000000000000"
+        ],
+        "3/2": [
+          "382563661088881/1000000000000000",
+          "191281830544441/500000000000000"
+        ]
+      },
+      "rectangle": [
+        "381434952285221/1000000000000000",
+        "190717476142611/500000000000000"
+      ],
+      "square": [
+        "203323693183913/500000000000000",
+        "406647386367827/1000000000000000"
+      ]
+    },
+    "5": {
+      "powered": {
+        "1": [
+          "1/3",
+          "1/3"
+        ],
+        "2": [
+          "169359959494907/500000000000000",
+          "67743983797963/200000000000000"
+        ],
+        "3/2": [
+          "67260159248381/200000000000000",
+          "168150398120953/500000000000000"
+        ]
+      },
+      "rectangle": [
+        "1/3",
+        "1/3"
+      ],
+      "square": [
+        "174114384693903/500000000000000",
+        "348228769387807/1000000000000000"
+      ]
+    }
+  },
+  "partial": "matching exponents below two and strict dimension growth of the lower exponent there remain unresolved",
+  "quantity": "expected rooted exact-bucket norm; raw cumulative units",
+  "rows": [
+    {
+      "FV_sharded": "2/3",
+      "K": 2,
+      "fractional": "positive",
+      "lower": "543895762567219/1000000000000000",
+      "r": "1",
+      "relation": "gap",
+      "upper": "295254852329297/500000000000000",
+      "upper_method": "binary-balanced"
+    },
+    {
+      "FV_sharded": "5/9",
+      "K": 2,
+      "fractional": "zero_infimum",
+      "lower": "207550100057667/500000000000000",
+      "r": "3/2",
+      "relation": "gap",
+      "upper": "441269183636981/1000000000000000",
+      "upper_method": "binary-balanced"
+    },
+    {
+      "FV_sharded": "1/2",
+      "K": 2,
+      "fractional": "zero_infimum",
+      "lower": "84883714414353/250000000000000",
+      "r": "2",
+      "relation": "gap",
+      "upper": "355769867081419/1000000000000000",
+      "upper_method": "binary-balanced"
+    },
+    {
+      "FV_sharded": "1/3",
+      "K": 2,
+      "fractional": "zero_infimum",
+      "lower": "251376486878229/1000000000000000",
+      "r": "3",
+      "relation": "gap",
+      "upper": "64717836288897/250000000000000",
+      "upper_method": "binary-balanced"
+    },
+    {
+      "FV_sharded": "1/4",
+      "K": 2,
+      "fractional": "zero_infimum",
+      "lower": "50092851694047/250000000000000",
+      "r": "4",
+      "relation": "gap",
+      "upper": "51098854409787/250000000000000",
+      "upper_method": "binary-balanced"
+    },
+    {
+      "FV_sharded": "3/4",
+      "K": 3,
+      "fractional": "positive",
+      "lower": "543895762567219/1000000000000000",
+      "r": "1",
+      "relation": "gap",
+      "upper": "355147632052977/500000000000000",
+      "upper_method": "rectangle"
+    },
+    {
+      "FV_sharded": "7/12",
+      "K": 3,
+      "fractional": "zero_infimum",
+      "lower": "1/2",
+      "r": "3/2",
+      "relation": "gap",
+      "upper": "142524605342163/250000000000000",
+      "upper_method": "powered-Sperner"
+    },
+    {
+      "FV_sharded": "1/2",
+      "K": 3,
+      "fractional": "zero_infimum",
+      "lower": "1/2",
+      "r": "2",
+      "relation": "theta",
+      "upper": "1/2",
+      "upper_method": "fresh-vs-transverse"
+    },
+    {
+      "FV_sharded": "1/3",
+      "K": 3,
+      "fractional": "zero_infimum",
+      "lower": "1/3",
+      "r": "3",
+      "relation": "theta",
+      "upper": "1/3",
+      "upper_method": "fresh-vs-transverse"
+    },
+    {
+      "FV_sharded": "1/4",
+      "K": 3,
+      "fractional": "zero_infimum",
+      "lower": "1/4",
+      "r": "4",
+      "relation": "theta",
+      "upper": "1/4",
+      "upper_method": "fresh-vs-transverse"
+    },
+    {
+      "FV_sharded": "4/5",
+      "K": 4,
+      "fractional": "positive",
+      "lower": "543895762567219/1000000000000000",
+      "r": "1",
+      "relation": "gap",
+      "upper": "1543528542183/2000000000000",
+      "upper_method": "rectangle"
+    },
+    {
+      "FV_sharded": "3/5",
+      "K": 4,
+      "fractional": "zero_infimum",
+      "lower": "1/2",
+      "r": "3/2",
+      "relation": "gap",
+      "upper": "295303842022931/500000000000000",
+      "upper_method": "powered-Sperner"
+    },
+    {
+      "FV_sharded": "1/2",
+      "K": 4,
+      "fractional": "zero_infimum",
+      "lower": "1/2",
+      "r": "2",
+      "relation": "theta",
+      "upper": "1/2",
+      "upper_method": "fresh-vs-transverse"
+    },
+    {
+      "FV_sharded": "1/3",
+      "K": 4,
+      "fractional": "zero_infimum",
+      "lower": "1/3",
+      "r": "3",
+      "relation": "theta",
+      "upper": "1/3",
+      "upper_method": "fresh-vs-transverse"
+    },
+    {
+      "FV_sharded": "1/4",
+      "K": 4,
+      "fractional": "zero_infimum",
+      "lower": "1/4",
+      "r": "4",
+      "relation": "theta",
+      "upper": "1/4",
+      "upper_method": "fresh-vs-transverse"
+    },
+    {
+      "FV_sharded": "5/6",
+      "K": 5,
+      "fractional": "positive",
+      "lower": "543895762567219/1000000000000000",
+      "r": "1",
+      "relation": "gap",
+      "upper": "13/16",
+      "upper_method": "rectangle"
+    },
+    {
+      "FV_sharded": "11/18",
+      "K": 5,
+      "fractional": "zero_infimum",
+      "lower": "1/2",
+      "r": "3/2",
+      "relation": "gap",
+      "upper": "302100711142313/500000000000000",
+      "upper_method": "powered-Sperner"
+    },
+    {
+      "FV_sharded": "1/2",
+      "K": 5,
+      "fractional": "zero_infimum",
+      "lower": "1/2",
+      "r": "2",
+      "relation": "theta",
+      "upper": "1/2",
+      "upper_method": "fresh-vs-transverse"
+    },
+    {
+      "FV_sharded": "1/3",
+      "K": 5,
+      "fractional": "zero_infimum",
+      "lower": "1/3",
+      "r": "3",
+      "relation": "theta",
+      "upper": "1/3",
+      "upper_method": "fresh-vs-transverse"
+    },
+    {
+      "FV_sharded": "1/4",
+      "K": 5,
+      "fractional": "zero_infimum",
+      "lower": "1/4",
+      "r": "4",
+      "relation": "theta",
+      "upper": "1/4",
+      "upper_method": "fresh-vs-transverse"
+    },
+    {
+      "FV_sharded": "10/11",
+      "K": 10,
+      "fractional": "positive",
+      "lower": "543895762567219/1000000000000000",
+      "r": "1",
+      "relation": "gap",
+      "upper": "45108432608277/50000000000000",
+      "upper_method": "rectangle"
+    },
+    {
+      "FV_sharded": "7/11",
+      "K": 10,
+      "fractional": "zero_infimum",
+      "lower": "1/2",
+      "r": "3/2",
+      "relation": "gap",
+      "upper": "126811620656839/200000000000000",
+      "upper_method": "powered-Sperner"
+    },
+    {
+      "FV_sharded": "1/2",
+      "K": 10,
+      "fractional": "zero_infimum",
+      "lower": "1/2",
+      "r": "2",
+      "relation": "theta",
+      "upper": "1/2",
+      "upper_method": "fresh-vs-transverse"
+    },
+    {
+      "FV_sharded": "1/3",
+      "K": 10,
+      "fractional": "zero_infimum",
+      "lower": "1/3",
+      "r": "3",
+      "relation": "theta",
+      "upper": "1/3",
+      "upper_method": "fresh-vs-transverse"
+    },
+    {
+      "FV_sharded": "1/4",
+      "K": 10,
+      "fractional": "zero_infimum",
+      "lower": "1/4",
+      "r": "4",
+      "relation": "theta",
+      "upper": "1/4",
+      "upper_method": "fresh-vs-transverse"
+    }
+  ],
+  "schema": 1,
+  "sharp_pairs": 12
+}

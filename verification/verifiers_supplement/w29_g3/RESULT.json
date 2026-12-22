@@ -1,0 +1,88 @@
+{
+  "adversary": "single_presampled_prior_per_K_r_T_and_construction",
+  "finite_K_exact_game_rate_claimed": false,
+  "grid": {
+    "dimension_offset": 3,
+    "formula": "1/2+Delta^2/(1/a+1/r+Delta)"
+  },
+  "job": "gf1-v2.1",
+  "large_K_limit": "1/r",
+  "loss": "expected_rooted_exact_price",
+  "minimax": "B=O<=V",
+  "r_sample": "3/2",
+  "rate_scope": "liminf_and_limsup_squeeze_K_after_T",
+  "required_K": [
+    {
+      "K": 3,
+      "floor_9dp": "0.500212314",
+      "lower": "1178/2355",
+      "method": "ternary_median",
+      "strict_gap": "1/4710"
+    },
+    {
+      "K": 4,
+      "floor_9dp": "0.515151515",
+      "lower": "17/33",
+      "method": "codimension_two_grid",
+      "strict_gap": "1/66"
+    },
+    {
+      "K": 5,
+      "floor_9dp": "0.520833333",
+      "lower": "25/48",
+      "method": "codimension_two_grid",
+      "strict_gap": "1/48"
+    },
+    {
+      "K": 10,
+      "floor_9dp": "0.528455284",
+      "lower": "65/123",
+      "method": "codimension_two_grid",
+      "strict_gap": "7/246"
+    },
+    {
+      "K": 50,
+      "floor_9dp": "0.532503457",
+      "lower": "385/723",
+      "method": "codimension_two_grid",
+      "strict_gap": "47/1446"
+    },
+    {
+      "K": 100,
+      "floor_9dp": "0.532926001",
+      "lower": "785/1473",
+      "method": "codimension_two_grid",
+      "strict_gap": "97/2946"
+    }
+  ],
+  "sample_limit": "2/3",
+  "schema": "w29c-g3-1",
+  "skip": {
+    "B": 32,
+    "deficit": "21/40",
+    "discard": 260,
+    "exponent": "1/r-5/(10+log2(3*(K-1)/8))",
+    "first_strict_K_for_skip_alone_r_3_2": 2796204,
+    "normalized_child": "2560/81",
+    "p": "3/8",
+    "perturbation": "3/40",
+    "raw_child": "64/27",
+    "skip_probability": "5/8",
+    "support_bound": "T",
+    "tag": "3/5"
+  },
+  "status": "PROVED_BOTH_GOALS",
+  "ternary": {
+    "all_real_open_strip": true,
+    "dimension_threshold": 3,
+    "high_miss_lower": "1178/2355",
+    "log_horizon": 1570,
+    "log_leaf_duration": 1562,
+    "log_visits": 8,
+    "low_miss_lower": "1178/2355",
+    "per_level_guard": "1/2",
+    "spatial_log_alphabet": 256,
+    "visits": 256
+  },
+  "upper": "2*T^(1/r)"
+}

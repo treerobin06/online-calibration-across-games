@@ -1,0 +1,12 @@
+{
+  "verdict": "LOWER_BREAKTHROUGH",
+  "r2_exponent_fraction": "336777/1000000",
+  "r2_exponent_decimal": 0.336777,
+  "r2_exponent_interpretation": "Certified no-log lower exponent for expected ROOTED simultaneous-adaptive point calibration; NOT the game's exact exponent.",
+  "stronger_lower": "Omega((T/log(2T))^gamma) with probability at least 3/4 for all sufficiently large T; gamma=log(27*131071)/log(17*(9*131071)^3), 0.336777 < gamma < 0.336778.",
+  "adaptive_expected_power_lower_fraction": "336777/500000",
+  "oblivious_rooted_lower_fraction": "1/3 (prior bound; no improvement here)",
+  "unrestricted_rooted_upper": "Prior tilde-O(T^u), 0.3557698 < u < 0.3557699; unchanged",
+  "restricted_upper": "At most J hidden contiguous Bernoulli-mean segments: E[C^2] <= O(T^(2/3) J^(1/3) log^3(2T)); gives exponent 1/3 for bounded J>=2 with the prior oblivious lower.",
+  "summary": "Predictable local/global support credits plus outer-l2 dual-witness persistence on a tensorized ordered board give a strict lower improvement for the general adaptive point game. No stronger presampled lower, general upper improvement, or fractional positive value is claimed."
+}

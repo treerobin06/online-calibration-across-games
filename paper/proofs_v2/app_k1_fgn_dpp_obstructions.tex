@@ -1,0 +1,956 @@
+\section{Sharp Fractional-Gaussian, Bounded-Innovation, and Determinantal Point Process Obstructions}\label{app:fgn_dpp_obstructions}
+
+\paragraph{First crossings and integrated bills.}
+Place a free pivot at the origin and write the outward drops at distance $r$
+as $D_+(r)=S_0-S_r$ and $D_-(r)=S_0-S_{-r}$. From a positive starting height $y$,
+an arm succeeds on first reaching $y-D\leq 0$. It fails on first reaching a
+positive height at or above its barrier, or on departing while positive.
+An empty site has no barrier. Write $f(y)$, $g(y)$, and $j(y)$ for the two
+marginal and the joint success probabilities, and set
+\[
+ (A(t),B(t),J(t))=\int_t^\infty (f(y),g(y),j(y))\,dy .
+\]
+The value at a single equality height does not affect these integrals. We
+ask when $J(t)\leq C(A(t)B(t))^p$ with $C$ independent of the alphabet size,
+pivot, barriers, and insertion height. All such quantifiers refer to this
+path accounting, not to optimal online calibration.
+
+\begin{theorem}[Fractional-Gaussian and bounded-innovation obstructions]
+\label{thm:fgn_dpp_fractional}
+For unit fractional Gaussian noise (fGn), obtained by sampling fractional
+Brownian motion (fBm) at integer times, with $0<H<1/2$, the supremum of
+uniformly admissible powers is
+\[
+ p_{\sup}=p_H=\frac{1}{1+\cos(\pi H)}.
+\]
+We do not establish attainment at $p=p_H$. For the causal filter $(1-B)^d$
+of bounded, centered i.i.d.\ innovations of positive variance, with
+$0<d<1/2$, every uniformly admissible power satisfies
+\[
+ p\leq \frac{1}{1+\sin(\pi d)}=p_H,\qquad H=\tfrac12-d ,
+\]
+where $B$ in the filter denotes the backshift. This necessity applies to
+every symmetric bounded Beta innovation considered here. It is a
+moderate-deviation obstruction, not an endpoint theorem at $1/2$ or a
+converse for Beta innovations. For symmetric innovations the true initial
+budget is $\Theta(n^H)$.
+\end{theorem}
+
+\subsection{Fixed grids at growing physical scale}
+\label{app:fgn_fixed_grids}
+
+Write $X_j=\sum_{\ell\geq0}b_\ell\varepsilon_{j-\ell}$,
+$a_\ell=\prod_{i=1}^{\ell}(1-d/i)$, $a_0=b_0=1$, and
+$b_\ell=a_\ell-a_{\ell-1}$ for $\ell\geq1$. Then $b_\ell<0$ for
+$\ell\geq1$, $a_\ell\downarrow0$, and $\sum_{\ell\geq0}|b_\ell|=2$.
+For a sum of $k$ increments the coefficients inside the block are
+$a_0,\ldots,a_{k-1}$; those before it are $a_{j+k}-a_j$ for $j\geq0$.
+Every coefficient has modulus at most one. By a fixed rescaling assume
+$|\varepsilon_j|\leq1$.
+
+Let $s_k^2=\operatorname{Var}(S_k)$. By the absolutely summable binomial
+filter (taking the radius to one in its power series),
+\[
+ s_k^2=\operatorname{Var}(\varepsilon_0)
+ \int_{-\pi}^{\pi}\left|\sum_{j=1}^k e^{ij\theta}\right|^2
+      |1-e^{i\theta}|^{2d}\,\frac{d\theta}{2\pi}.
+\]
+Set $\theta=x/k$. After division by $k^{1-2d}$ the integrand tends to
+$\operatorname{Var}(\varepsilon_0)|1-e^{ix}|^2|x|^{2d-2}/(2\pi)$ and is
+dominated on $|x|\leq\pi k$ by
+$C\min(x^2,1)|x|^{2d-2}$. The limit integral is finite and positive, so
+$s_k\sim c k^H$. Stationary increments give convergence of the joint
+covariance of any fixed list of signed drops at distances
+$\lfloor k|t|\rfloor$, normalized by $s_k$, to that of the corresponding
+drops of two-sided unit fBm. For fGn the same assertion follows directly,
+with $s_k=k^H$.
+
+\paragraph{Moderate deviations on fixed grids.}
+Fix a finite grid and let the rarity parameter $L\to\infty$ with
+$k=\lceil L^{2/H}\rceil$. Then $\log k=o(L^2)$ and $L/s_k\to0$.
+Let $Y$ be the vector of physical drops divided by $s_k$, and let
+$\Sigma$ be its limiting covariance. For every fixed vector $u$,
+\[
+ L^{-2}\log \E e^{L u^\top Y}\longrightarrow \tfrac12 u^\top\Sigma u .
+\]
+In fact, in $u^\top Y$ the largest innovation coefficient in modulus
+is at most $\|u\|_1/s_k$, the sum of their squares is bounded, and
+$\log\E e^{z\varepsilon_0}=\operatorname{Var}(\varepsilon_0)z^2/2+
+O(|z|^3)$ near zero. Summing the remainders after dividing by $L^2$
+gives $O(L/s_k)$. Absolute summability for each finite block justifies
+the infinite independent products. The same argument with first and
+second derivatives gives, under the tilt by $L u^\top Y$,
+$\E_{\rm tilt}(Y/L)\to\Sigma u$ and entrywise
+$\operatorname{Cov}_{\rm tilt}(Y/L)=O(L^{-2})$.
+Thus for every open neighborhood $\mathcal U$ of a fixed target $x$,
+\[
+ \liminf_{L\to\infty}L^{-2}\log\Pr(Y/L\in\mathcal U)
+ \ \geq\ -\tfrac12 x^\top\Sigma^{-1}x .
+\]
+Use the tilt $u=\Sigma^{-1}x$ and take arbitrarily small balls about $x$.
+For the Gaussian case this follows directly from the moment generating
+function.
+
+For distinct nonzero times the matrix $\Sigma$ is positive definite.
+The fBm harmonizable variance is $c_H$ times the integral of the squared
+modulus of a linear combination of $1-e^{it\xi}$ against
+$|\xi|^{-1-2H}\,d\xi$. Scaling gives increment variance $|t|^{2H}$ and
+polarization gives the covariance. Zero variance makes the exponential
+polynomial identically zero. Its distinct frequencies are linearly
+independent, by the Vandermonde system of derivatives at zero.
+No rare-event invariance principle is needed.
+
+\paragraph{Span and initial budget.}
+For the bounded innovations, the centered bounded moment generating
+function and the sum of squared coefficients give
+$\Pr(|S_\ell|>z)\leq 2\exp[-z^2/(C\ell^{2H})]$.
+On a dyadic interval of length $N=2^r$, scale $j$ has $2^j$ consecutive
+pieces of length $N/2^j$. Integrating the union bound gives expected
+maximum absolute displacement of these pieces at most
+$C(N/2^j)^H\sqrt{j+1}$. An integer prefix decomposes into at most one
+piece per scale, including $j=0$. Summing and rounding $n$ up to a
+power of two gives $O(n^H)$ without a logarithm.
+
+Conversely, the single-sum tail gives $\E S_n^4=O(n^{4H})$ and
+$\E S_n^2\sim c^2 n^{2H}$. H\"older's inequality gives
+$\E|S_n|\geq(\E S_n^2)^{3/2}/(\E S_n^4)^{1/2}$. Centering gives
+$\E\max_{0\leq i\leq n}S_i\geq \E(S_n)_+=\E|S_n|/2$.
+For empty barriers the initial budget, with $m=n-1$ and
+$c=\E(X_1)_+>0$, is
+\begin{align*}
+ P_0&=\E(S_m-\min_{0\leq i\leq m}S_i)-c\\
+    &=\E\max_{0\leq i\leq m}S_i-c,
+\end{align*}
+where the second equality uses centering and sign symmetry. Hence
+$P_0=\Theta(n^H)$.
+
+\subsection{Encoding positive weighted levels with barriers}
+\label{app:fgn_positive_levels}
+
+Fix $0<r_1<\cdots<r_m<\infty$ and strictly positive $w_i$. In the limiting
+unit fBm law let $W_\pm=\sum_i w_iD_\pm(r_i)$,
+$V=\operatorname{Var}(W_+)$, $C=\operatorname{Cov}(W_+,W_-)$, and $N=V+C$.
+Put $v_i=\operatorname{Cov}(D_+(r_i),W_++W_-)$, the same on the two arms.
+Same-arm level covariances are positive, and opposite-arm covariances are
+$(s^{2H}+t^{2H}-(s+t)^{2H})/2>0$. Hence $v_i>0$ and $\sum_i w_i v_i=N$.
+We prove $p\leq V/N$ using actual successes.
+
+Choose a fixed $M>\max_i v_i$, as large as needed below. On each arm put
+barriers of height $L s_k(M-v_i)$ at distances $\lfloor k r_i\rfloor$,
+and no other barriers. Set $t=L s_k M$ and terminate each arm at
+$\lfloor kR\rfloor$, with fixed $R>r_m$ to be taken large later.
+For $y\geq t$, success means either reaching a drop of at least $y$
+by $\lfloor kr_m\rfloor$, or surviving all checkpoints. In the latter case,
+$D(r_i)>y-L s_k(M-v_i)\geq L s_k v_i$ at every checkpoint, where $D(r_i)$
+now denotes the physical drop at that checkpoint. The score is at least
+$L s_k N$. The Chernoff estimate of Appendix~\ref{app:fgn_fixed_grids},
+with slope $N/V$, bounds its probability by
+$\exp[-L^2 N^2/(2V)+o(L^2)]$. For a hit before the final checkpoint,
+a union bound using the single-sum sub-Gaussian bound or the scalar
+Gaussian tail gives $O(k)\exp(-c M^2 L^2)$, with $c>0$ fixed by the prefix.
+Choose $M$ to make the early-hit exponent strictly better.
+
+These estimates also bound the integrated marginals. For bounded
+increments the largest possible successful height is at most
+$2\lfloor kR\rfloor$, polynomial in $L$. For fGn split at $y=L^2s_k$:
+the length below is polynomial, and above this height the integrated
+union bound over $O(kR)$ Gaussian drops of variance at most
+$C_R s_k^2$ is superexponentially small on the $L^2$ scale.
+Neither high starting heights nor a hit before the checkpoints
+invalidate the marginal bound.
+
+For the joint lower bound, take the checkpoint coordinates of $Y/L$
+near $(1+\eta)v_i$ on each arm, with $\eta>0$. Take the endpoint
+coordinates, additionally divided by $R^H$, near $(M+1)/R^H$ on each
+arm. Shrink these open neighborhoods so that for large $L$ every
+checkpoint drop strictly exceeds $L s_k v_i+1$, and every terminal drop
+strictly exceeds $L s_k M+1$. For every $y\in[t,t+1]$ each arm either
+has already succeeded or stays below its barrier at every positive
+checkpoint height and succeeds by the endpoint. The probability of
+this open set thus lower-bounds $J$ itself.
+
+Apply Appendix~\ref{app:fgn_fixed_grids} for each fixed $R$ before
+sending $R$ to infinity. The normalized endpoint drops have unit variance
+and mutual correlation $1-2^{2H-1}\in(0,1)$. Their cross-covariances with
+the fixed checkpoint coordinates vanish: each unnormalized covariance
+is $[r^{2H}+R^{2H}-(R\pm r)^{2H}]/2=O_r(1)$. The endpoint targets
+also vanish. The endpoint block is invertible, so by continuity of
+inversion at the limiting block-diagonal matrix the cost tends to
+the checkpoint cost. The vector of checkpoint values $v$ on both arms
+is the checkpoint covariance matrix applied to $(w,w)$. Its half-cost
+is $N$, and the target multiplied by $1+\eta$ has half-cost
+$(1+\eta)^2N$. Combining the exponents in $J\leq C(AB)^p$, then sending
+$R\to\infty$ and $\eta\downarrow0$, gives $p N^2/V\leq N$.
+
+The order is fixed prefix and weights, large $M$, fixed $\eta$ and $R$,
+then $L\to\infty$ on polynomially growing alphabets. No infinite-horizon
+probability was substituted for a finite bill. Equivalently, if $p>V/N$,
+fix $\eta$ and $R$ to produce a strict exponent gap, then let $L\to\infty$;
+the ratios are unbounded.
+
+\subsection{The half-angle from a positive log-uniform mixture}
+\label{app:fgn_half_angle}
+
+For fixed $T>0$ in the limiting fBm law, set
+$W_\pm=\int_1^{e^T} D_\pm(t)t^{-H}\,dt/t$.
+These are covariance limits of finite positive-weight Riemann sums
+as in Appendix~\ref{app:fgn_positive_levels}, not permitted events in
+their own right. For positive frequency $\xi=e^v$ the normalized
+spectral factor for one arm is
+\begin{align*}
+ \xi^{-H}\int_1^{e^T}(1-e^{it\xi})t^{-H}\,\frac{dt}{t}
+    &=\int_v^{v+T}g(x)\,dx,\\
+ g(x)&=e^{-Hx}(1-e^{i e^x}).
+\end{align*}
+The other arm has the complex conjugate factor. Up to common positive
+constants, the spectral variance is the integral in $v$ of the squared
+modulus, and the cross-covariance is the real part of the integral of
+the ordinary square (negative frequencies supply the conjugates).
+
+Because $g$ is integrable at both ends, dividing each expression by
+$T$ and exchanging integrals gives double integrals with kernel
+$(1-|x-y|/T)_+$. Dominated convergence gives the limits $|I|^2$
+and $\operatorname{Re}(I^2)$, with $I=\int_{\mathbb R}g(x)\,dx$.
+For $\operatorname{Re} z>0$, integration by parts and the Gamma
+integral give
+\[
+ \int_0^\infty (1-e^{-zs})s^{-1-H}\,ds
+     =\frac{\Gamma(1-H)}{H}z^H,
+\]
+first for real positive $z$ and then by analyticity. Taking $z\to-i$
+from the right by dominated convergence yields phase $-\pi H/2$.
+Consequently $C/V\to\cos(\pi H)$. Choose $T$, then a finite positive
+quadrature, to approximate this ratio arbitrarily well.
+Appendix~\ref{app:fgn_positive_levels} gives
+$p\leq 1/(1+\cos(\pi H))$ for both models. The necessity is for
+restricted first-crossing events; an arbitrary-event obstruction
+alone would not imply it.
+
+
+\subsection{The Gaussian converse: supremum, not endpoint}
+\label{app:fgn_converse}
+
+The fGn cut norm is at most $\rho=\sin(\pi d)$, where $d=1/2-H$.
+For real finite increment test vectors supported on the two halves,
+take step functions $f,g$ with those values on the unit intervals
+to the left and right of the origin, respectively. The harmonizable
+formula gives covariance proportional to
+$\int_{\mathbb R}|\xi|^{2d}\widehat f(\xi)\overline{\widehat g(\xi)}\,d\xi$
+with Fourier convention $e^{-i\xi x}$, and corresponding diagonal
+integrals for the variances. The product of the transform of the
+left-supported function and the transform of the reflected
+right-supported function is analytic in the upper half-plane and
+$O(|z|^{-2})$ there away from zero, by the interval endpoint formulas.
+Multiplication by $(-iz)^{2d}$ preserves analyticity there. The real-line
+integral of this product with the multiplier vanishes by a semicircle
+contour: the large arc is $O(R^{2d-1})$ and the small arc at zero is
+negligible. Subtract $\cos(\pi d)$ times this zero from the covariance
+integral. The relative multiplier has modulus
+$|1-\cos(\pi d)e^{\pm i\pi d}|=\sin(\pi d)$ on the real line.
+Cauchy--Schwarz proves the cut bound.
+
+Whiten the two Gaussian marginals; the cross operator has norm at most
+$\rho$. For arbitrary event indicators $f,g$ of the respective halves,
+\[
+ \E(fg)\leq(\E f\,\E g)^{p_H}.
+\]
+To see this, put $s=1+\rho$ and $F(t,x)=(P_{1-t}f^s(x))^{1/s}$,
+and define $G$ analogously, where $P$ is Gaussian heat smoothing.
+Each satisfies $(\partial_t+\Delta/2)F=-(s-1)|\nabla F|^2/(2F)$,
+with the analogous identity for $G$. Along joint Brownian motion with
+the prescribed cross covariance, the cross derivative of $FG$ is
+bounded above by $\rho|\nabla F||\nabla G|$. The arithmetic--geometric
+mean inequality lets the two negative terms dominate this derivative.
+Thus $\E(FG)$ is nonincreasing from time zero to one. One can start
+with positive, smooth, bounded approximations and pass to the limit
+by bounded convergence in Gaussian measure.
+
+Passing to height-integrated bills requires a further argument.
+The inverse-variance cost of shifting the first outward increment
+on either arm by one is uniformly bounded in the arm length. Indeed
+the discrete spectral density $w$ of the increments obeys
+$w(\theta)\geq c_H|\theta|^{2d}$ on $|\theta|\leq\pi$: retain just the
+unaliased term in the step-function formula, where
+$|(1-e^{i\theta})/\theta|$ is bounded below. Fourier inversion and
+Cauchy--Schwarz with normalized arc measure give, for any finite
+coefficient vector $a$,
+\[
+ |a_1|^2\leq
+ \left(\int_{-\pi}^{\pi}\frac{1}{w(\theta)}\frac{d\theta}{2\pi}\right)
+ \operatorname{Var}\left(\sum_j a_j X_j\right).
+\]
+Since $2d<1$, duality gives $(T^{-1})_{11}\leq K_H$ for the
+increment covariance matrix $T$. A shift by $\delta\in[0,1]$
+therefore has squared Cameron--Martin norm at most $K_H$.
+
+If an arm succeeds at $y>0$, adding $\delta$ to its first outward
+increment in the drop direction adds $\delta$ to every nonzero-distance
+drop and preserves success at $y+\delta$. For the marginal success
+probability $f(y)$, H\"older's inequality for the shift density gives
+\[
+ f(y)\leq \Pr_{\rm shift}(\text{success at }y+\delta)
+       \leq C_\epsilon f(y+\delta)^{1/(1+\epsilon)}
+\]
+for any $\epsilon>0$, uniformly in height, length, and barriers.
+Here all fixed $L^r$ norms of the shift density are bounded. Integrating
+in $\delta$ gives $A(t)\geq c_\epsilon f(t)^{1+\epsilon}$,
+and analogously for $g$ and $B$. At $t=0$ use the right limit; the
+height zero has measure zero. By first-crossing monotonicity, success
+probabilities decrease in height. Thus
+\begin{align*}
+ J
+ &\leq \int_t^\infty (f(y)g(y))^{p_H}\,dy\\
+ &\leq [f(t)g(t)]^{p_H-1/2}\sqrt{AB}\\
+ &\leq C_\epsilon
+ (AB)^{1/2+(p_H-1/2)/(1+\epsilon)} .
+\end{align*}
+Also $J\leq\sqrt{AB}$. Interpolating, or splitting at $AB=1$, gives
+every power in $[1/2,p_H)$. Together with
+Appendix~\ref{app:fgn_half_angle} this proves the claimed supremum.
+The proof supplies neither a finite endpoint constant nor a Gaussian
+converse for Beta innovations.
+
+\subsection{Finite witnesses, endpoint distinction, and truncation}
+\label{app:fgn_finite_witnesses}
+
+\paragraph{A fixed equal horizon.}
+With empty barriers and $m$ steps on each arm, assume symmetric
+innovations with full support in $[-1,1]$. The essential supremum
+of each marginal maximum drop is $B_m=2\sum_{j=0}^{m-1}a_j$.
+For length $\ell$ the supremum is $B_\ell$: the coefficient
+$\ell_1$ norm gives the upper bound, and putting a sufficiently long
+finite prefix of independent innovations near the needed endpoints
+has positive probability and leaves a bounded $\ell_1$ tail.
+Since $B_\ell$ is strictly increasing, above $B_{m-1}$ success
+can occur only on the last step.
+
+For simultaneous $m$-step maxima, the innovation immediately before
+the left block has coefficient $a_m-1<0$ for the left drop, which
+is a sum of left increments, and $a_m-a_{2m}>0$ for the right drop,
+which negates the right increments. This innovation is $m$ lags
+before the pivot-adjacent left innovation. Optimizing this coordinate
+while individually maximizing the others gives an upper bound on
+the sum of the drops of
+\[
+   2B_m-2\min(1-a_m,a_m-a_{2m}).
+\]
+Hence $J$ vanishes in an open left neighborhood of $B_m$ where $A$
+and $B$ are still positive. This does not decide other barriers,
+asymmetric cuts, or a universal Beta endpoint power of $1/2$.
+
+\paragraph{Pathwise control of truncation.}
+The numerical screen starts the first simulated increment at time
+zero and omits past innovations at times less than $-M$, with $M=4096$.
+This is not the infinite causal filter. For any segment of length $\ell$
+starting at time at least zero, the omitted coefficient magnitudes
+are bounded by $a_j-a_{j+\ell}\leq d\ell/(j+1)$ for $j\geq M$.
+Their deterministic sum is at most
+$\sum_{j=M}^{M+\ell-1}a_j\leq\ell a_M$ and is not necessarily small.
+Their squared sum is at most $d^2\ell^2/M$ by comparison with an integral.
+The bounded centered independent innovations consequently give
+\[
+ \Pr(|\mathrm{error}|>z)\leq
+ 2\exp[-M z^2/(2d^2\ell^2)] .
+\]
+A union bound over the $n(n-1)/2$ segments controls each $n$-site sample.
+It controls $P_0$ and capacities: for barriers $b_i$ the capacity is
+\[
+ \left(\max_j\min\bigl(D_j,\min_{i<j}(D_i+b_i)\bigr)\right)_+ ,
+\]
+so it is $1$-Lipschitz in the partial drops in the sup norm. The ratios
+need not have small error when their denominators are tiny. No
+truncation is used in the four preceding subsections.
+
+\paragraph{An independently checkable finite witness.}
+For a balanced $m=\lfloor(n-1)/2\rfloor$, use $m$ drops on each arm,
+terminating an extra site by a zero barrier at distance $m$.
+Let $T_{ij}=r_{|i-j|}$ and $C_{ij}=-r_{i+j-1}$, where $r_0=1$ and
+$r_j=((j+1)^{2H}-2j^{2H}+(j-1)^{2H})/2$ for $j\geq1$.
+For positive decreasing increment weights $a$, put $v=(T+C)a$,
+$h_j=\sum_{i\leq j}v_i$, and $t=Lh_m$; at $j<m$ the barrier is
+$L(h_m-h_j)$. The certificate checks $v_i>0$. At first success $j$
+from $y=t+u$, prior cumulative drops exceed $Lh_i+u$ and the last
+reaches $Lh_m+u$. Summation by parts gives a prefix score of at
+least $LN_j+a_1u$, where
+\[
+ N_j=\sum_{i\leq j}a_i v_i+a_j\sum_{i>j}v_i,\qquad
+ D_j=a_{1:j}^\top T_{1:j,1:j}a_{1:j}
+\]
+is the variance of the prefix score. A Gaussian union bound and
+integration in $u$ give marginal log exponents at most
+$-\min_j N_j^2/(2D_j)$ at speed $L^2$.
+A fixed box with all increments in $L(v,v)+(2,3)^{2m}$ guarantees
+success for every $u\in[0,1]$. Its cost is
+$L^2 a^\top(T+C)a+O(L)$. Thus
+$p\leq(a^\top v)\max_j D_j/N_j^2$.
+
+No eigenvalue optimality is assumed. The rounded finite ceilings
+are one-sided; $n\leq256$ does not itself prove a limit. The verifier
+checks exact outward ordering, integer-root enclosures of fractional
+powers, all prefix costs, and multiple mutations. This arithmetic
+does not replace the limiting proof.
+
+\paragraph{Exact standalone grid at $H=11/25$.}
+Use $128$ checkpoints $r_j=2^j$, $j=0,\ldots,127$, and weights
+$w_j=r_j^{-H}$. For lag $k$ let $x=2^k$. The normalized same- and
+opposite-arm covariances respectively are
+\[
+ \frac{1+x^{2H}-(x-1)^{2H}}{2x^H},\qquad
+ \frac{1+x^{2H}-(x+1)^{2H}}{2x^H}.
+\]
+Sum the lag-zero term with multiplicity $128$, and the others
+with multiplicity $2(128-k)$. Integer-root enclosures give
+$0.84586241636<V/(V+C)<0.84586241637$. This clears $0.8467261351$
+without sending the number of checkpoints to infinity, by the fixed
+but increasing physical scale and the far endpoints of
+Appendix~\ref{app:fgn_positive_levels}. The number of checkpoints
+is not the length $n$.
+
+\paragraph{Smaller truncation bias for bills, not their ratio.}
+For a single increment the omitted coefficient squares sum to
+at most $d^2 a_M^2/M$, since $|b_{j+1}|=d a_j/(j+1)$. Independence
+gives expected absolute error at most
+$b=\operatorname{sd}(\varepsilon_0)d a_M/\sqrt M$.
+Any capacity on $\ell$ steps is $1$-Lipschitz in their $\ell_1$
+perturbation, so $\E|\Delta U|\leq\ell b$. Thus the biases of $A,B,J$
+are each at most $(n-1)b$, and that of $P_0$ is at most $nb$,
+including the first-increment subtraction. For
+$\operatorname{Beta}(a,a)$ scaled to $[-1,1]$,
+$\operatorname{sd}(\varepsilon_0)=1/\sqrt{2a+1}$. This systematic
+bias is not included in the Monte Carlo standard error.
+
+
+\subsection{Oriented pressure and the global information boundary}
+\label{app:dpp_pressure}
+
+Write $M_q(n)$ for the global-suffix pressure on an alphabet of
+size $n$, with $q=1+s/2\geq1$. We do not define a separate
+quantity $D_s(n)$ or identify one with $M_q(n)$. In the oriented
+reduction, each finite nonempty tree has a terminal unit, and
+each nonterminal pivot has one lower child and one higher child.
+Its conditional bonus is $(uv)^q$, where $u$ and $v$ are the
+conditional probabilities that the whole nonempty suffix stays
+strictly above and below the pivot, respectively. Entry reach
+probabilities multiply these scores. Endpoints can only be leaves,
+but interior leaves are allowed.
+
+The pressure is finite on any finite alphabet: $(uv)^q\leq u+v$
+for $q\geq1$, and on each path the surviving one-sided strict
+suffix records have distinct ranks, none equal to the terminal
+rank. The sum of their expected indicators is thus at most $n-1$.
+Unless stated otherwise the scores below are bonuses above the
+terminal unit. The exact four-letter pressure in a short interval
+of $q$ and the rigorous eight-letter upper-price table are not
+recomputed or used to infer a new exponent here.
+
+\subsection{The sharp alphabet threshold for fixed lookahead}
+\label{app:dpp_lookahead}
+
+Fix an integer $L\geq1$. At each nonterminal replace $u,v$ by
+$u_L,v_L$, checking only the first $\min(L,\text{remaining length})$
+letters, still conditional on the full history. Let $R(q,n,L)$
+be the supremum of the resulting bonus on finite oriented trees.
+The relaxation dominates the true bonus term by term.
+
+\begin{theorem}[Fixed-lookahead divergence]
+\label{thm:dpp_lookahead}
+For every finite $q\geq1$, when $L=1$ the relaxed bonus is finite
+exactly for $n\leq4$. Its values for $n\leq2$, $n=3$, and $n=4$
+are $0$, $4^{-q}$, and $C_q$, respectively, where
+\[
+ C_q=\sup_{0<a\leq1}a^{q-1}(1-a)^q .
+\]
+For each fixed $L\geq2$ the relaxed bonus is finite exactly for
+$n\leq6$, and there $R(q,n,L)\leq2C_q$. At $n=7$ it diverges
+linearly in the number of renewals, even with strictly positive
+branch probabilities and positive true bonuses at every
+nonterminal. The alphabet does not grow with $L$.
+\end{theorem}
+
+\begin{proof}
+For $q>1$ the value of $C_q$ is
+$\bigl((q-1)/(2q-1)\bigr)^{q-1}\bigl(q/(2q-1)\bigr)^q$;
+for $q=1$ it is $1$ by a limit. If $n\leq4$ every pivot has
+a side leading to an immediate endpoint. If its probability is
+$r$, the other side has probability at most $1-r$, so
+$(u_1v_1)^q\leq C_q r$. On each sample path there is only one
+terminal step. Summing these hazards against the reaches gives
+at most one.
+
+At $n=4$ start at $2$ and alternate pivots $2,3$, exiting outward
+with probability $a$ each time and truncating after $T$ pivots.
+The score of the first $T$ pivots tends to $[a(1-a)]^q/a$ as
+$T$ grows. For $n\leq3$ count the interior pivots; when $n=3$
+a fair split at the unique interior pivot attains $4^{-q}$.
+For $n\geq5$ start at $3$ and move equiprobably to $2$ or $4$.
+From either return to $3$ with probability $1-e$ or exit outward
+with probability $e$. Stop at the $T$th return. The reach of every
+central pivot is at least $(1-e)^T$ and $u_1=v_1=1/2$ there.
+Taking $e=1/(8T)$ proves divergence with no deterministic internal
+branch.
+
+For $n\leq6$, every pivot has a side with at most one other
+interior letter. If the next two letters stay strictly on that
+side, or the suffix ends on that side after one letter, the word
+terminates within two steps: the first letter may be an endpoint,
+and if it is a continuing interior letter, the second cannot
+equal it. Thus the success probability $r$ for that side under
+$L\geq2$ is bounded by the conditional probability of termination
+within two steps. As the other success probability is at most $1-r$,
+charge the bonus to this two-step hazard at rate $C_q$. On each
+sample path at most two nonterminal entries are within two steps
+of the unique leaf. Summing in expectation gives the bound.
+
+For divergence, use letters $1,\ldots,7$, central pivot $4$, a positive
+integer $T$, and the smallest odd $h\geq L$. At each renewal choose
+equiprobably between the left arm $3,2,3,2,\ldots,3$ of $h$ letters
+and its reflection $5,6,5,6,\ldots,5$. The next intended pivot is
+$4$. At each arm letter follow the intended jump with probability
+$1-e$, with $e=1/(8hT)$. Otherwise jump to terminal $1$ if the
+intended jump is upward and to terminal $7$ if it is downward.
+Terminate also at the $T$th return. Unrolling the directed acyclic
+graph gives a finite oriented binary tree.
+
+Every continuing arm pivot has positive true success on the
+emergency side. On the planned side, the next pivot either is a
+terminal or has a positive-probability continuation to a terminal
+strictly on that side. From $3$ to $2$ the next emergency at $2$
+is to $1$. From $2$ to $3$ the next emergency at $3$ is to $7$,
+unless $3$ ends the tour. In that case continue to $4$, ending
+there on the last return or taking the right arm and an exit
+to $7$ (when $h=1$, the first right letter has emergency exit
+$7$). Reflection treats the other arm. From $4$ the last left
+emergency reaches $1$ without crossing $4$, and similarly on the
+right. This proves positive true bonuses at all nonterminals.
+
+Every central reach is at least $(1-e)^{hT}\geq7/8$. Each
+conditional truncated success probability is at least
+$(1-e)^{L-1}/2\geq7/16$. Thus
+\[
+ R(q,7,L)\geq (7/8)\,T(7/16)^{2q}>T/32
+ \qquad (1\leq q\leq2),
+\]
+where the first inequality also holds for every finite $q\geq1$.
+By contrast, each true central success requires an emergency exit
+before returning to $4$ and has probability at most $he/2$.
+This separates the objectives at the same pivots. The construction
+embeds in every larger alphabet.
+\end{proof}
+
+With varying depth budgets, the explicit construction separates the
+objectives whenever $T$ grows. It does not rule out states retaining
+a genuine global survival certificate or errors charged to actual
+records. But substituting a fixed number of checked letters for
+the suffix cannot justify a finite Bellman supersolution of this
+relaxed objective, regardless of the candidate potential.
+
+\subsection{The exact dual for a global-suffix walk}
+\label{app:dpp_walk_dual}
+
+Fix sites $0,\ldots,m$, edge resistivities $r_i>0$ for
+$i=0,\ldots,m-1$, scale coordinates $x_i=\sum_{j<i}r_j$, and
+$T=x_m$. From an interior $i$ step right with probability
+$r_{i-1}/(r_{i-1}+r_i)$, and left otherwise. Stop at $0$ or $m$.
+Every finite irreducible walk of this form absorbs almost surely
+with finite mean time, by a uniform positive probability of
+absorbing within each block of $m$ steps. The class includes every
+strictly elliptic nearest-neighbor Markov chain with boundary-only
+stopping: solve the ratio recursively for $r_i$.
+
+Let $h_i=r_{i-1}r_i/(r_{i-1}+r_i)$. The whole-suffix probabilities
+are $u_i=h_i/(T-x_i)$ and $v_i=h_i/x_i$. Indeed $x$ is harmonic;
+on each subinterval the unique hitting probability with the
+given boundary values is affine in $x$. Multiplying by the
+first-step probability gives escape before returning to $i$.
+
+The expected visits to interior $i$ before absorption, starting
+at $k$, are
+\[
+ G(k,i)=\frac{x_{\min(k,i)}(T-x_{\max(k,i)})}{T h_i}.
+\]
+As a function of $k$, this vanishes at the boundary and is
+harmonic away from $i$. The left and right scale-coordinate
+slopes differ by $1/h_i$, so the one-step residual at $i$ is
+one. This uniquely solves $(I-P)G=I$ for the interior transition
+matrix $P$. Thus, for $b_i=(u_i v_i)^q$, the least potential with
+$V\geq PV+b$ and zero boundary is $V=Gb$, with equality.
+The dual occupancies are $G(k,\cdot)$, and their balance equations
+are independently checked entry by entry. Indeed
+$G=\sum_{t\geq0}P^t$ and its positivity gives leastness.
+The pressure for this particular law is $1+V_k$, including the
+terminal unit, not a formula for arbitrary word trees. It lower-bounds
+unrestricted $M_q$: truncate at time $t$, so earlier genuine
+strict events imply the truncated ones; the expected cumulative
+genuine rewards through time $t$ tend to $V_k$.
+
+For every $m$, resistivity profile, and starting point $k$,
+the entire walk class obeys $1+V_k\leq1+4^{1-q}/2$.
+Normalize $T=1$. Then $G(k,i)\leq x_i(1-x_i)/h_i$ and
+$u_iv_i=h_i^2/[x_i(1-x_i)]\leq1/4$.
+Hence $G(k,i)b_i\leq4^{1-q}h_i$.
+Finally $h_i\leq(r_{i-1}+r_i)/4$ gives $\sum_i h_i\leq1/2$.
+The ceiling is not asserted to be numerically optimal.
+Boundary-only absorption, nearest-neighbor transitions, and time
+homogeneity are essential restrictions. Artificial local termination
+or a maximum over different subtrees at each visit changes the dual.
+
+\subsection{Multiscale substitution and the sharp finite-grammar exponent}
+\label{app:dpp_grammar}
+
+Take the $74$ explicitly enumerated verifier templates
+(\texttt{template\_list}) and their reflections, with arities
+$K=3,4,5,8$. Each is a finite oriented
+word tree with rational branch probabilities. Let $c_i$ be the
+sum over entries labeled $i$ of reach times full entry reward,
+including reward one at a leaf. Partition an ordered interval into
+nonempty blocks of sizes $n_i$ and substitute an independent inner
+word in its matching block at each outer entry.
+
+The score is at least $\sum_i c_i W(n_i)$: a strict direction in
+the remaining inner word (possibly empty) and that same strict
+direction throughout the later outer suffix (possibly empty)
+together suffice. Their probabilities multiply by independence;
+the product for both directions raised to power $q$ also factors.
+Reveal the completed copies' information at entry without revealing
+future outer randomness. The distinct block ranks identify outer
+letters; the word-tree formulation permits entry information if an
+inner boundary needs signaling. Extra score can survive returns
+to the same outer letter, so the reverse inequality for actual
+substituted words is not used.
+
+The best factored guarantee over all finite compositions, and
+the least scalar supersolution of the grammar rules, is
+\[
+ W(n)=\max\left(1,\max_{\mathcal T,\,(n_i)}
+                 \sum_i c_i W(n_i)\right),
+\]
+where the inner maximum is over admissible templates and ordered
+positive integer partitions of $n$. The leaf score one is allowed
+even on a larger interval. Because $K\geq3$, each $n_i<n$.
+We have $W(n)\leq M_q(n)$, not the reverse.
+
+Every template has $0<c_i<1$ and $\sum_i c_i>1$, from the terminal
+unit and at least one positive bonus. Let $r_{\mathcal T}>1$
+be the unique root of $\sum_i c_i^{r_{\mathcal T}}=1$, set
+$r=\max_{\mathcal T}r_{\mathcal T}$, and write $\alpha=1-1/r$.
+By induction and H\"older's inequality,
+\[
+ \sum_i c_i n_i^\alpha
+ \leq \left(\sum_i c_i^r\right)^{1/r}
+       \left(\sum_i n_i\right)^\alpha
+ \leq n^\alpha.
+\]
+This is the sharp power-potential dual for this grammar.
+For the reverse exponent use a maximizing template and split
+masses by $p_i=c_i^r$. Split until each terminal product $P$ first
+falls to at most $1/N$. The terminal products sum to one, lie
+in $(\min_i p_i/N,1/N]$, and their number $m$ lies in
+$[N,N/\min_i p_i)$. The stopping tree is finite since
+$\max_i p_i<1$. Realize the ordered leaves on $m$ letters.
+The factored score is $\sum P^{1/r}\geq N^\alpha$. Consequently
+$\limsup_{n\to\infty}\log W(n)/\log n=\alpha$; the limit follows
+by monotonicity and taking $N$ proportional to $n$.
+The argument gives no upper control of unrestricted words.
+
+For each of the five parameters in Table~\ref{tab:dpp_grammar},
+the unique listed winner before reflection is template $24$
+(zero-based), the fair three-letter tree. Its weights are
+$(1/2,4^{-q},1/2)$, and the sharp root solves
+$2^{1-r}+4^{-qr}=1$.
+\begin{table}[!ht]
+\centering
+\caption{Strict rational bounds on the factored grammar exponent $\alpha$.}
+\label{tab:dpp_grammar}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$s$ & Lower bound & Upper bound\\
+\midrule
+$0.40$ & $0.1720043$ & $0.1720044$\\
+$0.44$ & $0.1683030$ & $0.1683031$\\
+$0.45$ & $0.1673895$ & $0.1673896$\\
+$0.46$ & $0.1664806$ & $0.1664807$\\
+$0.48$ & $0.1646768$ & $0.1646769$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At each lower endpoint the verifier checks that every rival norm
+sum has an outward upper bound less than one and the winner has
+a lower bound greater than one. At the upper endpoint the winner's
+upper bound is less than one. These sums decrease strictly in
+$\alpha$. More branch letters and repeated scales therefore do
+not improve this particular factored accounting. The small
+exponent does not imply a small calibration upper bound.
+
+
+\subsection{Binary signs: the orientation of negative dependence}
+\label{app:dpp_signs}
+
+Return to the height-integrated success bills. At a test at site $i$,
+the height at $j$ is $y+S_j-S_i$. In all laws, even with arbitrary
+dependence, $J\leq\min(A,B)\leq\sqrt{AB}$.
+
+\begin{lemma}[Binary sign dichotomy]\label{lem:dpp_binary}
+For increments in $\{-1,+1\}$, a positive-probability summit
+$(X_i,X_{i+1})=(+1,-1)$ forces the best integrated power at that
+cut to equal $1/2$. If there is no summit at any cut, the sign
+word is almost surely nondecreasing.
+\end{lemma}
+
+\begin{proof}
+At each cut put zero barriers at both neighbors if they are
+interior. A positive height at a neighboring endpoint also
+cannot succeed. At $0<y\leq1$, left success means $X_i=+1$
+and right success means $X_{i+1}=-1$; above $1$ neither arm
+succeeds. For $t=1-\delta$, $0<\delta<1$, put
+$a=\Pr(X_i=+1)$, $b=\Pr(X_{i+1}=-1)$, and
+$c=\Pr(X_i=+1,X_{i+1}=-1)$. Then $A=\delta a$,
+$B=\delta b$, and $J=\delta c$. If $c>0$ both marginals
+are positive and $J/(AB)^p\to\infty$ as $\delta\downarrow0$
+whenever $p>1/2$, even allowing a size-dependent constant at
+this cut. If no cut has such an atom, a finite union bound
+gives a nondecreasing sign word almost surely.
+\end{proof}
+
+A nondecreasing word descends and then rises, with range at least
+half the number of edges. Under equal marginal sign densities,
+monotonicity forces adjacent bits to agree almost surely. With
+centered increments the only law left is the fair mixture of
+all-plus and all-minus words. There $J=0$ at every cut and barrier,
+the range is the number of edges, the edge resource is $1/2$, and
+the sign-symmetric initial budget is
+$P_0=(\text{number of edges}-1)/2$. An arbitrarily good local
+power in this degenerate law thus comes at linear cost.
+
+For a Hermitian determinantal occupation process with
+$X=2Z-1$ and kernel diagonal $1/2$,
+\[
+ \Pr(Z_i=1,Z_{i+1}=0)=\tfrac14+|K_{i,i+1}|^2 .
+\]
+This is the one- and two-point inclusion determinant identity,
+not a comparison of arbitrary stopping events. Pairwise negative
+correlation alone already gives the lower bound $1/4$.
+A block-diagonal projection with $2\times2$ blocks having all
+entries $1/2$ independently chooses one edge in each adjacent
+pair. The path returns to zero after each pair and has range at
+most two (an end singleton can use an independent fair bit).
+Independent paired blocks give an all-size consistent infinite
+process, yet $p_{\sup}=1/2$. A uniform balanced bridge of even
+length $N$ has summit mass $(N/2)^2/[N(N-1)]$ and fails for
+the same reason. It is a fixed-cardinality, negatively dependent
+example, not asserted to be a Hermitian DPP.
+
+\subsection{Tunable barriers for asymmetric bounded increments}
+\label{app:dpp_barriers}
+
+\begin{lemma}[Aligned first-drop maxima]\label{lem:dpp_barriers}
+At a cut with two interior neighbors, suppose the maximum first
+drops on the two arms are finite $U,V$ and are attained simultaneously
+on an event $E$ of positive probability. Suppose that on $E$ each
+arm subsequently reaches total drop at least $b$ before departure,
+for some deterministic $b>\max(U,V)$. Then a single finite barrier
+configuration forces $p_{\sup}=1/2$.
+\end{lemma}
+
+\begin{proof}
+Put barriers of heights $b-U$ and $b-V$ at the first left and
+right neighbors, respectively, with no others. For $y\geq b$,
+both first heights are positive and at or above their respective
+barriers, so neither arm can succeed. On $E$, when
+$\max(U,V)<y<b$, both first heights are positive and strictly
+below their barriers. Both arms then succeed by their later drops.
+Thus for $0<\delta<b-\max(U,V)$,
+\[
+ A(b-\delta),B(b-\delta)\leq\delta,\qquad
+ J(b-\delta)\geq\Pr(E)\,\delta .
+\]
+Together with $J\leq\sqrt{AB}$, this gives the stated power.
+\end{proof}
+
+The argument does not require equal increment magnitudes, lattice
+commensurability, stationarity, or a Gaussian approximation. For
+increments $Z-\theta$ with $0<\theta<1$, suppose the law gives
+positive probability to the contiguous pattern of $\ell$ incoming
+ones on the left and $r$ outgoing zeros on the right. Take
+\begin{gather*}
+ U=1-\theta,\qquad V=\theta,\\
+ b=\max(U,V)+\tfrac12\min(U,V),\\
+ \ell=\lceil b/(1-\theta)\rceil,\qquad r=\lceil b/\theta\rceil .
+\end{gather*}
+These lengths provide at least two sites per arm and the pattern
+satisfies the lemma. Any full-support Bernoulli law on a
+sufficiently long finite array meets this test, even for irrational
+$\theta$.
+
+A finite DPP occupation kernel with $0<K<I$ has full support.
+Indeed, diagonalization gives $L=K(I-K)^{-1}>0$. Give each
+subset $\mathcal T$ mass $\det(L_{\mathcal T})/\det(I+L)$.
+These masses are positive and sum to one by expansion in
+principal minors. For $Z_z=\operatorname{diag}(z)$ the
+generating polynomial is
+\[
+ \frac{\det(I+L Z_z)}{\det(I+L)}
+   =\det\bigl(I+K(Z_z-I)\bigr).
+\]
+Expanding in $(z_i-1)$ gives the inclusion determinants, so
+this is the law of the given kernel. Other finite-support and
+nonlinear state-dependent laws need the positive-pattern
+hypothesis; the DPP name alone gives no statement about
+arbitrary stopping indices.
+
+\begin{corollary}[Stationary convolution DPPs]
+\label{cor:dpp_half}
+Every one-dimensional stationary Hermitian convolution-kernel DPP
+with nontrivial density, including Fourier projection and sine
+kernels, has $p_{\sup}=1/2$ for its centered count path.
+\end{corollary}
+
+\begin{proof}
+Let $w$ be a measurable symbol on the circle, $0\leq w\leq1$,
+with mean $\theta\in(0,1)$, and
+\[
+ K_{ij}=\int_{-\pi}^{\pi} e^{i(i-j)t}w(t)\,\frac{dt}{2\pi}.
+\]
+For any nonzero finitely supported vector the quadratic form of
+$K$ is the integral of $w$ times the squared modulus of a nonzero
+Laurent polynomial. Such a polynomial vanishes at only finitely
+many points, and both $\{w>0\}$ and $\{1-w>0\}$ have positive
+measure. Thus every finite compression satisfies $0<K_N<I$,
+even if the infinite operator is a projection.
+
+The preceding principal-minor laws are consistent. The inclusion
+probabilities for every finite subset depend only on that subset's
+entries and determine every atom by finite inclusion-exclusion.
+The resulting stationary integer-line law has full support on
+every finite window. Apply Lemma~\ref{lem:dpp_barriers} to the
+incoming ones and outgoing zeros. No independence of the
+infinite process is assumed.
+\end{proof}
+
+\paragraph{The single-arc projection: small range, failed insertion.}
+For the projection onto an arc of relative length $\theta$,
+$|K_j|\leq1/(\pi|j|)$ for $j\ne0$, and
+$\sum_{j\in\mathbb Z}|K_j|^2=\theta$ by Parseval.
+For the count in a length-$k$ interval the one- and two-point
+formulas give
+\[
+ \operatorname{Var}
+ =2\sum_{1\leq j<k}j|K_j|^2+2k\sum_{j\geq k}|K_j|^2
+ =O(\log(2k)).
+\]
+In one interval the count has the law of a sum of independent
+Bernoulli variables with parameters the finite kernel eigenvalues,
+by setting all $z_i=z$ in the determinant. This is a distributional
+identity for a single interval, not path independence.
+
+Each centered Bernoulli $Y$ has $|Y|\leq1$ and
+$\E e^{\pm Y}\leq1+(e/2)\E Y^2$ by Taylor's theorem. Multiplying
+gives $\E e^{\pm S_k}\leq\exp((e/2)\operatorname{Var}(S_k))$
+for the centered prefix $S_k$. Jensen's inequality and
+\[
+ \exp\!\left(\max_{k\leq N}|S_k|\right)
+ \leq\sum_{k=0}^N(e^{S_k}+e^{-S_k})
+\]
+give $\E\max_{k\leq N}|S_k|=O(\log(2N))$, and so the expected range
+is $O(\log(2N))$. This global, non-Gaussian, subpolynomial-range
+DPP still fails on one finite aligned mountain. It is the orientation
+and shared vertical integration of the first-hit events, not
+insufficient negative dependence in distant counts, that defeats it.
+
+\paragraph{Smoothing by random magnitudes.}
+Independent continuous magnitude smoothing does not retain
+subdiffusive range. Let signs $e_i$ have any joint law independent
+of i.i.d.\ nonnegative magnitudes $R_i$ of positive finite
+variance and finite fourth moment. Let $R'_i$ be an independent
+copy. Conditional on the signs, $Z=\sum_{i=1}^N e_i(R_i-R'_i)$
+has the law of the sum of $N$ i.i.d.\ symmetric variables
+$D=R-R'$. Write $v=\E D^2>0$ and $m_4=\E D^4$.
+Then $\E Z^2=Nv$ and $\E Z^4=Nm_4+3N(N-1)v^2$.
+H\"older interpolation gives
+\[
+ \E|Z|\geq\frac{(\E Z^2)^{3/2}}{(\E Z^4)^{1/2}}
+          \geq\frac{v^{3/2}\sqrt N}{\sqrt{m_4+3v^2}}.
+\]
+By the triangle inequality, $\E|\sum_i e_iR_i|$ is at least
+half this quantity. Range dominates absolute displacement,
+so $H<1/2$ is impossible in this model.
+
+For the pointwise integrated-tail issue alone, take i.i.d.\
+continuous magnitudes with upper-tail probability proportional to
+$\delta^\beta$ at distance $\delta$ from endpoint one. With
+immediate barriers and positive summit mass, $A,B$ are proportional
+to $\delta^{\beta+1}/(\beta+1)$ and $J$ is proportional to
+$\delta^{2\beta+1}/(2\beta+1)$. Hence
+$p\leq(2\beta+1)/(2\beta+2)$, only a necessary condition.
+Alternatively, share one independent positive integrable magnitude
+over the opposite signs in each matched pair. This preserves
+cancellation. At the middle of a pair with zero barriers, both arms
+succeed together exactly in the summit orientation when $R\geq y$.
+For the fair pair,
+$J=A=B=\E[(R-t)_+]/2$, tending to zero through positive values as
+$t$ approaches the upper endpoint, finite or infinite. This
+correlated repair also has sharp power $1/2$.
+
+\subsection{The scope of optimal pair coupling}
+\label{app:dpp_coupling}
+
+For uniform integer marginal ranks $X,Y$ on $\{1,\ldots,n\}$,
+the joint mass of every one-cut tail rectangle is at least
+$\max(\Pr(X\geq a)+\Pr(Y\geq b)-1,0)$ by a union bound on the
+complements. The coupling $Y=n+1-X$ attains all lower bounds,
+and $Y=X$ attains the matching upper bounds. Interpreting rank as
+depth, at $t=n-\delta$ with $0<\delta<1$ and $n\geq2$,
+$A=B=\delta/n$, while $J$ is $0$, $\delta/n^2$, or $\delta/n$
+for the countermonotone, independent, or comonotone coupling,
+respectively. This solves the explicit uniform-marginal transport
+problem; no application-specific marginals are assumed.
+
+A stopping-position rank is not itself an arm drop or a globally
+consistent first-hit family. The depth interpretation exposes a
+relaxation gap, not a path construction. At the immediate binary
+tests separate optimizations could avoid every summit, but gluing
+them on a centered binary path forces the linear-range
+constant-sign law in Appendix~\ref{app:dpp_signs}. A finite
+coupling with an apparent power above the benchmark is not
+evidence for a uniform calibration construction.
+
+\subsection{Computational verification}
+\label{app:dpp_computation}
+
+The walk screen uses floating point only to propose integer
+resistivities. The verifier independently derives every published
+endpoint using integers and exact fractions. For rational
+$x\in[0,1]$ and $q=P/Q$, let $S=10^{18}$. Then
+$\lfloor S x^q\rfloor$ is the greatest nonnegative integer $z$
+such that
+\[
+ z^Q\operatorname{den}(x)^P\leq
+ S^Q\operatorname{num}(x)^P.
+\]
+The program checks both adjacent inequalities. For the H\"older
+root test, $56$ successive outward-rounded square roots
+enclose $x^r$, multiplying those selected by the binary digits
+of $r-1$. One additional root gives the lower correction for
+the remaining fractional exponent, and one is the upper
+correction. Template coefficients are separately rounded
+outward. All convolution sums use integer max-plus partition
+dynamic programming in squared units, then directed division
+by $S$. The comparison audit enumerates explicit compositions
+for $n\leq10$ and independently solves rational visit systems.
+
+The coupled-label tables check all tail rectangles by summing
+each permutation's counts of joint outcomes. Asymmetric tests
+enumerate every increment word for nine block-DPP laws, checking
+both success thresholds and literal first-hit scans. Each law
+matches the two central edges, then matches neighbors outward
+on each arm as available. The kernel has diagonal $\theta$,
+matched off-diagonals $\min(\theta,1-\theta)/2$, and all other
+off-diagonals zero. Full-support probabilities are computed from
+$2\times2$ minors and singletons.
+
+The lookahead tables trace emergency exits and verify truncated
+versus true strict success at central pivots, using $q=2$ as a
+conservative test rather than an estimate of a genuine optimum.
+Tamper tests mutate saved values and flags. Two independent
+drivers test both in-memory comparisons and genuinely corrupted
+files with optimization enabled.

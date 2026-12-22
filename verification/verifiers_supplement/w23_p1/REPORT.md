@@ -33,9 +33,6 @@ From the workspace root
 ~~~text
 python3 -B verify_k3_lower_new.py certificate.json
 python3 -B -O verify_k3_lower_new.py certificate.json
-bash shadow/build.sh --render-qa-strips
-/data/users/researcher/craft-audit-ro/bin/pdf-craft-audit shadow/tex/main.pdf --gate --gate-l65 --venue icml --tex-dir shadow/tex --audit-figures shadow/tex/figures
-/data/users/researcher/craft-audit-ro/bin/paper-zero-defect-gate discover shadow/tex --venue icml --tier0-only
 ~~~
 
 The normal and optimized verifier stdout files are byte-identical. The verifier AST audit found zero float literals, zero float() calls, zero assert statements and one exact division helper using Fraction/Fraction. strace found zero write, truncate, rename or unlink syscalls from the verifier process.

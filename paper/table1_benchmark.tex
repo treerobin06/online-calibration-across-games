@@ -1,10 +1,9 @@
 \begin{table*}[t]
-\caption{\textbf{Alphabet-space excursion accounting collapses the binary bracket below $3/5$ across all four games.}
-Outward-rounded endpoints ($g_* > 0.5802965$, $g_G < 0.5905097047$; $K=3$ liminf $\ge 842870/1300547 > 0.648$) and 6-decimal outward-rounded widths (from full-precision endpoints); Dai--Fishelson prove the upper end only.
-Shading marks our bound, \best{bold} best, \second{underline} runner-up; $^{\dagger}$upgrades \citet{noarov}.}\label{tab:master_benchmark}
+\caption{\textbf{Excursion accounting collapses the binary bracket below $3/5$, and nonlinear transport improves on $g_G$.}
+Outward-rounded endpoints (Tier~I Lean~4 $g_G < \gfGGHiDec$; Tier~III $g_{\mathrm{NG}} < \gfNGGHiDec < 0.5905097 < g_G$; $V_T/F_T = O(L^{5-4g_*}) = o(L^{\gfRatioPolylogHiDec})$; $g_3 \ge \gfMultKThreeLowerFrac$, $g_K \ge 2/3$ for $K\ge 4$) and 6-decimal outward widths from exact endpoints; Dai--Fishelson prove the upper end only. Shading marks our bound, \best{bold} best, \second{underline} runner-up; $^{\dagger}$upgrades \citet{noarov}.}\label{tab:master_benchmark}
 \centering
 \footnotesize
-{\setlength{\tabcolsep}{1.9pt}%
+{\setlength{\tabcolsep}{2.0pt}%
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllrccl@{}}
 \toprule
 Source & Scope & Binary $g_*$ bracket & Width & $<3/5$? & Poly-bit & $K=3$ multiclass \\
@@ -16,7 +15,7 @@ Dai--Fishelson '26 & $V$ upper & $[0.54389,\, 0.662942288]$ & 0.119053 & No & \n
 Chen '26 & $O,V$ & $[1387/2500,\, 40/61]$ & 0.100938 & No & \na{} & \na{} \\
 Zou '26 & $O,V$ unif. & $(\gfZouLoOutSix,\, 3000/4703]$ & 0.066744 & No & $500/779$ & \na{} \\
 Noarov '26 & $O,V$ rev. & $(\gfNoarovLoOutSix,\, 200/329]$ & \second{0.027823} & No & \second{$200/329$} & \na{} \\
-\rowhl\textbf{This work} & $\mathbf{F{\le}B{=}O{\le}V}$ & $\mathbf{(\gfLBGOutSeven,\, g_G]}$ & $\mathbf{<\gfWidthOut}$ & \best{Yes} & $\mathbf{<\gfGGShortFrac}^{\dagger}$ & $\mathbf{(\gfMultKThreeLowerOutSix,\, \gfMultKThreeThmThreeOut)}$ \\
+\rowhl\textbf{This work} & $\mathbf{F{\le}B{=}O{\le}V}$ & $\mathbf{(\gfLBGOutSeven,\, g_{\mathrm{NG}}]}$ & $\mathbf{<\gfWidthOut}$ & \best{Yes} & $\mathbf{<\gfGGShortFrac}^{\dagger}$ & $\mathbf{[\gfMultKThreeLowerOutSix,\, \gfMultKThreeThmThreeOut)}$ \\
 \bottomrule
 \end{tabular*}}
 \end{table*}

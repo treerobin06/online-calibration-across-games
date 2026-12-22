@@ -1,0 +1,142 @@
+{
+  "job": "gf1-v2.1",
+  "status": "METHOD_OBSTRUCTION_PROVED",
+  "binary_upper_breakthrough": false,
+  "scope": "uniform integrated first-crossing auxiliary comparison, not a lower bound on calibration",
+  "fgn": {
+    "H": "0<H<1/2",
+    "p_sup": "1/(1+cos(pi*H))",
+    "attainment": "not proved",
+    "interval_H44": [
+      "0.84218943629",
+      "0.84218943630"
+    ],
+    "grid_level_count": 128,
+    "finite_log_grid_certificate": [
+      "0.84586241636",
+      "0.84586241637"
+    ]
+  },
+  "bounded_innovations": {
+    "d": "0<d<1/2",
+    "necessary_p": "p <= 1/(1+sin(pi*d))",
+    "converse": false,
+    "span": "Theta(n^(1/2-d)) for symmetric bounded Beta innovations",
+    "half_endpoint_claim": false
+  },
+  "finite_fgn_ceilings": [
+    {
+      "H": "0.43",
+      "n": 32,
+      "ceiling": "2188621/2500000"
+    },
+    {
+      "H": "0.43",
+      "n": 64,
+      "ceiling": "17382773/20000000"
+    },
+    {
+      "H": "0.43",
+      "n": 128,
+      "ceiling": "17279983/20000000"
+    },
+    {
+      "H": "0.43",
+      "n": 256,
+      "ceiling": "85969983/100000000"
+    },
+    {
+      "H": "0.435",
+      "n": 32,
+      "ceiling": "88319283/100000000"
+    },
+    {
+      "H": "0.435",
+      "n": 64,
+      "ceiling": "21930691/25000000"
+    },
+    {
+      "H": "0.435",
+      "n": 128,
+      "ceiling": "87236289/100000000"
+    },
+    {
+      "H": "0.435",
+      "n": 256,
+      "ceiling": "5426809/6250000"
+    },
+    {
+      "H": "0.44",
+      "n": 32,
+      "ceiling": "89109457/100000000"
+    },
+    {
+      "H": "0.44",
+      "n": 64,
+      "ceiling": "3541953/4000000"
+    },
+    {
+      "H": "0.44",
+      "n": 128,
+      "ceiling": "88091063/100000000"
+    },
+    {
+      "H": "0.44",
+      "n": 256,
+      "ceiling": "8770739/10000000"
+    },
+    {
+      "H": "0.445",
+      "n": 32,
+      "ceiling": "8991581/10000000"
+    },
+    {
+      "H": "0.445",
+      "n": 64,
+      "ceiling": "89392543/100000000"
+    },
+    {
+      "H": "0.445",
+      "n": 128,
+      "ceiling": "44482387/50000000"
+    },
+    {
+      "H": "0.445",
+      "n": 256,
+      "ceiling": "8860589/10000000"
+    }
+  ],
+  "beta": {
+    "rows": 125,
+    "train_holdout_sizes": [
+      2048,
+      2048
+    ],
+    "past": 4096,
+    "truncation_error": "See PROOFS.md §5",
+    "scan": "restricted finite candidates, not a global supremum"
+  },
+  "checks": {
+    "verifier_B_rc": 0,
+    "verifier_BO_rc": 0,
+    "byte_identical": true,
+    "external": "external -O rejects: 21 of 21 ; beta grid: 125 ; FFT/direct dot checks: 95",
+    "replay": [
+      "beta_grid.json: OK",
+      "gaussian_grid.json: OK",
+      "certificate.json: OK"
+    ],
+    "cold_worktree_commit": "94daf69b0e00774b7e7edb132cef44339851b271"
+  },
+  "host": "yao-gpu01",
+  "files": [
+    "PROOFS.md",
+    "REPORT.md",
+    "verify_w27_p2.py",
+    "certificate.json",
+    "beta_grid.json",
+    "gaussian_grid.json",
+    "audit_runs.py",
+    "SHA256SUMS"
+  ]
+}

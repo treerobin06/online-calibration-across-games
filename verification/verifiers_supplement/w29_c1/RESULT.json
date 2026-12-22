@@ -1,0 +1,44 @@
+{
+  "schema": "w29c1-1",
+  "job": "gf1-v2.1",
+  "status": "OBLIVIOUS_UPGRADE",
+  "adaptive": "NO_GO_IN_TESTED_PRESSURE_CLASS",
+  "oblivious": "B=O >= Omega(T^lower); hidden-spine prior",
+  "claim_type": "asymptotic_expectation_not_high_probability",
+  "all_real_r_gt_one": "unique type-pressure root; every smaller power; strict gain over optimized W28 oblivious median",
+  "adaptive_17_50": false,
+  "global_impossibility": false,
+  "verifier_m_multiplier": 10000000000000000,
+  "row_denominator": 1000000000000000,
+  "pressure_witness_denominator": 100000000000000000000,
+  "rows": [
+    {
+      "r": "3/2",
+      "type_p": "1528319/13268118",
+      "lower": 415100200115334,
+      "upper": 415100200115335,
+      "pressure_witness": 11518732347722575651
+    },
+    {
+      "r": "2",
+      "type_p": "8587907/98831165",
+      "lower": 339534857657412,
+      "upper": 339534857657413,
+      "pressure_witness": 8689472597029535926
+    },
+    {
+      "r": "3",
+      "type_p": "3608135/74097363",
+      "lower": 251376486878229,
+      "upper": 251376486878230,
+      "pressure_witness": 4869451292079781616
+    },
+    {
+      "r": "4",
+      "type_p": "1137011/42768760",
+      "lower": 200371406776188,
+      "upper": 200371406776189,
+      "pressure_witness": 2658508219552242488
+    }
+  ]
+}

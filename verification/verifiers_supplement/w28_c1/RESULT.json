@@ -1,0 +1,127 @@
+{
+  "status": "PASS",
+  "job": "gf1-v2.1",
+  "certificate": {
+    "rows": [
+      {
+        "r": "3/2",
+        "p": "741/6433",
+        "H": 11,
+        "old_bin": 409073623,
+        "new_bin": 415100200
+      },
+      {
+        "r": "2",
+        "p": "795/9149",
+        "H": 17,
+        "old_bin": 336777366,
+        "new_bin": 339534857
+      },
+      {
+        "r": "3",
+        "p": "442/9077",
+        "H": 39,
+        "old_bin": 250668029,
+        "new_bin": 251376486
+      },
+      {
+        "r": "4",
+        "p": "252/9479",
+        "H": 81,
+        "old_bin": 200163007,
+        "new_bin": 200371406
+      }
+    ],
+    "pressure_witness": [
+      115187325630,
+      86894727638,
+      48694514624,
+      26585089111
+    ],
+    "raw": [
+      [
+        2,
+        2,
+        3
+      ],
+      [
+        3,
+        2,
+        4
+      ],
+      [
+        4,
+        3,
+        7
+      ],
+      [
+        5,
+        4,
+        13
+      ],
+      [
+        6,
+        5,
+        19
+      ]
+    ],
+    "mono": [
+      17,
+      9,
+      48619
+    ],
+    "composition": [
+      12,
+      3,
+      112640,
+      220,
+      "55/2"
+    ],
+    "sample_ranks": [
+      1,
+      0,
+      2
+    ],
+    "sample_splits": [
+      "1",
+      "0",
+      "1"
+    ],
+    "sample_mass": "1",
+    "collar_L": 9,
+    "collar_K": 17,
+    "delta_den": 1506763607256,
+    "epsilon_den": 8,
+    "clock_L_power": 4,
+    "tail_cut": 1024,
+    "pressure_z": "91/100",
+    "strict": true,
+    "tensor_last": "1",
+    "tensor_nonfinal": "1/2"
+  },
+  "pathwise_exhaustive_test_words": 4240,
+  "negative_controls": 31,
+  "raw17": {
+    "H": 17,
+    "J": 9,
+    "K_min": 52,
+    "records_K51": 1722,
+    "pivots_K51": 66426,
+    "records_K52": 667,
+    "pivots_K52": 667
+  },
+  "claims": {
+    "certifies_r2_at_least_0340": false,
+    "oblivious_lower": false,
+    "certified_unlogged_powers": {
+      "3/2": "2075501/5000000",
+      "2": "339534857/1000000000",
+      "3": "125688243/500000000",
+      "4": "100185703/500000000"
+    },
+    "numerical_bin_denominator": 1000000000,
+    "alpha_upper_scope": "constant-composition type formula only",
+    "all_real_r": "same type formula strictly improves the old optimized odd-median exponent for every fixed real r>1",
+    "game": "simultaneous adaptive binary point calibration"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "verdict": "STRICT_IMPROVEMENT",
+  "new_g_upper_fraction": "31975523574641397/54149023574641397",
+  "new_g_upper_decimal": "0.590509698306284843278298",
+  "beats_gG": true,
+  "method_summary": "Nonlinear height transformation by scaled tents with a smoothed cubic harmonic, a conditional Gaussian entropy deficit bound, and hard excursion accounting on a window of suffix probabilities.",
+  "negative_controls_passed": 36,
+  "new_s_upper_fraction": "9802023574641397/22173500000000000",
+  "new_s_upper_decimal": "0.442060278018418247006562",
+  "parameters": {
+    "H": ".44206031590142",
+    "q": "1.221030157951",
+    "epsilon": ".000004",
+    "xi": ".000000042",
+    "eta": ".0000000295",
+    "tau": "1e-10",
+    "low": ".21685",
+    "high": ".21735",
+    "step": ".0005",
+    "pressure": "3e-8",
+    "loss": "1e-10"
+  },
+  "beats_05905097": true,
+  "beats_05905": false,
+  "beats_05900": false,
+  "beats_0588": false,
+  "proof_kind": "Mathematical proof and exact arithmetic certificate for the binary word criterion. No Lean formalization.",
+  "verification_scope": "The rational verifier recomputes all finite certificate checks. Analytic inequalities and limits are justified in PROOFS.md.",
+  "finite_bounds": {
+    "q=1.22": {
+      "M4": [
+        "1.20393435350690",
+        "1.20393435350699"
+      ],
+      "M8": [
+        "1.42991617195902",
+        "1.437681854"
+      ]
+    },
+    "q=1.22103": {
+      "M4": [
+        "1.20357973883180",
+        "1.20357973883189"
+      ],
+      "M8": [
+        "1.42914744854616",
+        "1.437681854"
+      ]
+    }
+  }
+}

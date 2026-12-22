@@ -52,11 +52,11 @@
 
 \begin{abstract}
 Sequential calibration asks how far a forecaster's stated probabilities must drift from observed frequencies over $T$ rounds.
-We prove that four standard binary games, from a fixed outcome string to an adaptive adversary, share one minimax error exponent $g_*$ satisfying $\gfLBGOutSeven < g_* < \gfGGHiDec$.
-Our upper bound strictly breaks the natural square-root barrier $3/5$, ruling out the matching lower bound whose attainability Qiao and Valiant left open.
-Our proof is short and table-free: rather than evolve a potential through time, we lay one fixed random path across the ordered prices and count its excursions, where negatively correlated Gaussian steps outperform independent steps.
-The same cosine relation between path roughness and dependence drives our bounds for more than two outcomes, improving the classical ternary rate to $O(T^{0.7103})$ while pushing the ternary lower power past $9/14$.
-Lean checks our binary upper bound and binary-versus-ternary separation unconditionally; our binary lower bound and multiclass rates have analytic proofs with exact-rational verifiers.
+We prove that four standard binary games, from a fixed outcome string to an adaptive adversary, share one minimax error exponent $g_*$ satisfying $\gfLBGOutSeven < g_* \le g_{\mathrm{NG}} < \gfNGGHiDec < g_G$.
+Our table-free Gaussian bound strictly breaks the natural square-root barrier $3/5$, ruling out the matching lower bound whose attainability Qiao and Valiant left open; nonlinear tent-harmonic transport then strictly improves on $g_G$ itself, proving Gaussianity is not sharp.
+Rather than evolve a potential through time, we lay one fixed random path across ordered prices and count its excursions.
+The same cosine relation between path roughness and dependence drives our multiclass bounds below the half-roughness barrier across all fixed $K$ and yields a complete two-parameter $(K,r)$ phase diagram with a discontinuous dimensional cliff to exact $\Theta(T^{1/r})$ beyond binary play.
+Lean~4 checks our binary Gaussian upper bound and binary-versus-ternary separation unconditionally; our non-Gaussian transport, binary lower bound, and $(K,r)$ phase diagram carry analytic proofs with exact-rational verifiers.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -76,7 +76,7 @@ So we rotate the picture by $90^\circ$.
 We put price ranks, not time, on the horizontal axis, lay one fixed random path across them before play begins, and charge each visit to an excursion the path has not yet spent.
 Only two quantities remain: how far the path spreads, and how strongly its two halves depend on each other.
 Independent steps give $3/5$.
-Steps that tend to reverse spread less, pay a bounded price in dependence, and yield $g_* < \gfGGHiDec$.
+Anti-persistent Gaussian steps spread less, pay a bounded price in dependence, and yield $g_* \le g_G < \gfGGHiDec$; a nonlinear tent-harmonic transport then strictly beats $g_G$ itself ($g_* \le g_{\mathrm{NG}} < \gfNGGHiDec < g_G$), proving Gaussianity is not sharp.
 
 \paragraph{Running example.}
 Consider a word on three ordered prices (Figure~\ref{fig:hero_mechanism}a): emit the middle price, then draw the low or high price with equal probability.
@@ -189,7 +189,7 @@ In alphabet space at $q=1$, an independent Laplace path (Heat) and an explicit p
 
   \node[hdr, text=tkHeroDeep] at (11.32, 5.58) {(c)~Gaussian Shatter below $3/5$};
 
-  \node[subhdr, text=tkHeroDeep] at (11.32, 5.08) {fGn $w(\theta)=|1-e^{i\theta}|^{2\varepsilon}$ ($H=0.5-\varepsilon$)};
+  \node[subhdr, text=tkHeroDeep] at (11.32, 5.08) {Spec.\ $w(\theta)=|1-e^{i\theta}|^{2\varepsilon}$ ($H=0.5-\varepsilon$)};
 
   \node[tkcellhero, rounded corners=1.6pt, inner xsep=3.5pt, inner ysep=2.2pt, align=center] at (12.68, 4.46)
     {\textcolor{tkHeroDeep}{\textbf{Span shrinks}}\\[1.5pt]
@@ -218,39 +218,39 @@ In alphabet space at $q=1$, an independent Laplace path (Heat) and an explicit p
 
   \node[anchor=west] at (11.32, 0.78)
     {\textcolor{tkHeroDeep}{\textbf{Poly-bit:}} $< T^{\gfGGShortFrac}$ \textcolor{tkMuted}{(via Noarov)}};
-  \node[anchor=west] at (11.32, 0.34)
-    {\textcolor{tkHeroDeep}{\textbf{$K{=}3$:}} $g_3 \in (\mathbf{0.648}, \mathbf{0.7103})$, $V_T{=}o(F_T^{(3)})$};
+  \node[anchor=west] at (11.26, 0.34)
+    {\textcolor{tkHeroDeep}{\textbf{$K{=}3$:}} $g_3{\in}[\mathbf{\gfMultKThreeLowerOutSix},\mathbf{\gfMultKThreeThmThreeOut}),\,V_T{=}o(F_T^{(3)})$};
 
   \draw[tkflowhero] (4.90, 4.30) -- (5.24, 4.30);
   \draw[tkflowhero] (10.90, 4.30) -- (11.24, 4.30);
 \end{tikzpicture}
-\caption{\textbf{Alphabet-space excursion accounting breaks the $3/5$ barrier.}
+\caption{\textbf{Alphabet-space excursion accounting breaks $3/5$, and nonlinear transport improves on $g_G$.}
 \tkrival{(a)}~Hidden coins give $M_q(3)=1+4^{-q}$, whereas volume potentials $M^k F(A/M)$ stall above $\gfWallThreshold$.
 (b)~Excursion cuts match $\alpha(1)=0.5$ ($5/4$ at $n=3$).
-\tkhero{(c)}~Fractional Gaussian noise proves $M_q(n)\le n^{H_q}$, locking $g_* \in (\gfLBGOutSeven,\, g_G]$ to scale against $3/5$.}\label{fig:hero_mechanism}
+\tkhero{(c)}~Fractionally differenced Gaussian noise proves $M_q(n)\le n^{H_q}$ ($g_* \le g_G < \gfGGHiDec$, Lean~4); the bar shows $(\gfLBGOutSeven,\, g_G]$ to scale against $3/5$, with Tier~III transport $g_{\mathrm{NG}}$ strictly left of $g_G$.}\label{fig:hero_mechanism}
 \end{figure*}
 
 \paragraph{Contributions.}
-\textbf{1.~Binary bracket below $3/5$ across all four games (\S\ref{sec:test}--\S\ref{sec:lower5coord}, Table~\ref{tab:master_benchmark}).}
-We unify four binary calibration games ($F_T \le B_T = O_T \le V_T$) through one word-tree fixed point (Theorem~\ref{thm:common}) and solve the shortest separating binary and ternary games exactly (Proposition~\ref{prop:finite}).
-Alphabet-space excursion accounting with anti-persistent fractional Gaussian steps proves $M_q(n) \le n^{H_q}$ for $q>1$ and $M_1(n)<\sqrt{n}$ via Laplace paths (Theorems~\ref{thm:heat_valley}--\ref{thm:gaussian}).
-This yields $g_* \le g_G < \gfGGHiDec < 3/5$ with zero tables.
-It immediately upgrades the anytime $\poly(T)$-bit forecaster of \citet[Theorem~1.1]{noarov} below $T^{\gfGGShortFrac}$ (Corollary~\ref{cor:anytime}).
-From below, a five-coordinate conditional Ornstein--Uhlenbeck (OU) Rayleigh witness proves $g_* > \gfLBGOutSeven$ (Theorem~\ref{thm:lower5coord}).
-The resulting four-game bracket has width below $\gfWidthOut$, cutting \citet{noarov} by $\gfNarrowNoarov$ and \citet{zou} by $\gfNarrowZou$.
+\textbf{1.~Binary bracket below $3/5$ and beyond $g_G$ (\S\ref{sec:test}--\S\ref{sec:lower5coord}, Table~\ref{tab:master_benchmark}).}
+We unify four binary calibration games ($F_T \le B_T = O_T \le V_T$) within ratio $O(L^{\gfRatioPolylogExp})$ (Theorem~\ref{thm:common}).
+Exact short games separate them through horizon eight, including $V_2^{(3)}=\gfMultKThreeTwoRound$ (Proposition~\ref{prop:finite}).
+Gaussian excursion accounting proves $g_* \le g_G < \gfGGHiDec < 3/5$ unconditionally in Lean~4 (Theorem~\ref{thm:gaussian}).
+This upgrades \citet{noarov}'s anytime $\poly(T)$-bit forecaster below $T^{\gfGGShortFrac}$ (Corollary~\ref{cor:anytime}).
+Nonlinear tent-harmonic transport strictly improves on $g_G$ itself ($g_{\mathrm{NG}} < \gfNGGHiDec < g_G$; Theorem~\ref{thm:nongaussian}).
+A five-coordinate conditional-OU witness yields $g_* > \gfLBGOutSeven$ (Theorem~\ref{thm:lower5coord}), narrowing \citet{noarov} by $\gfNarrowNoarov$ and \citet{zou} by $\gfNarrowZou$.
 
-\textbf{2.~Multiclass rates below $H=1/2$, sharp lower bounds, and outer-$\ell_r$ shatter (\S\ref{sec:multiclass}).}
-Reading every upper rate as $1-1/(K+H)$, one pressure bound $\cos(\pi H)=1-1/q$ drives two multiclass theorems (Theorem~\ref{thm:multiclass_upper}).
-Simultaneous offsets reach $\tO(T^{5/7})$ for three outcomes and cross below half roughness for all larger $K$.
-Rectangular-cell Sperner refinement pushes the ternary rate to $O(T^{0.7103})$ and achieves exact $13/16$ at five outcomes.
-Conversely, a Lean-checked square sweep proves $V_T = o(F_T^{(3)})$.
-A first-split repair charge pushes the ternary lower power past $9/14$, halving the classical gap, and crosses $2/3$ at four outcomes (Theorem~\ref{thm:multiclass_lower}).
-For binary outer-$\ell_r$ norms ($r>1$), fractional play collapses to zero while direct optimization certifies $u(2) < \gfBinaryLTwoOutSix$ (Theorem~\ref{thm:outer_lr}).
+\textbf{2.~Multiclass rates and $(K,r)$ phase diagram (\S\ref{sec:multiclass}, Table~\ref{tab:kr_phase_diagram}).}
+Reading outer-$\ell_1$ rates as $1-1/(K+H)$, one cosine law drives simultaneous-offset and rectangular-Sperner bounds below half roughness for all fixed $K \ge 3$ (Theorem~\ref{thm:multiclass_upper}).
+Ternary error drops to $O(T^{\gfMultKThreeThmThreeOut})$, and five outcomes attain upper exponent $13/16$.
+Lean~4 proves $V_T = o(F_T^{(3)})$.
+First-split repair with predictable tilting raises $g_3$ to $\gfMultKThreeLowerFrac$ (halving the ternary gap) and reaches $2/3$ at four outcomes (Theorem~\ref{thm:multiclass_lower}).
+For $r>1$, fractional play collapses to zero.
+Point games hit a dimensional cliff at $r=2$: exact $\Theta(T^{1/r})$ beyond binary play versus binary $(0.339534, 0.355770)$.
+Oblivious priors also prove $\lim_{K\to\infty}\underline{g}(K,r)=\lim_{K\to\infty}\overline{g}(K,r)=1/r$ (Theorem~\ref{thm:outer_lr}).
 
-\textbf{3.~Method obstructions and transparent verification (\S\ref{sec:obstructions}, \S\ref{sec:related}).}
-We prove eight method-level limits covering volume potentials, arbitrary non-stationary unequal-variance positive-semidefinite (PSD) Gaussian covariances locked at $H_G(q)$, Schilder first-crossing sharpness, direct Fekete no-go ($n\le \gfFiniteNoGoMaxN$), and the conditional-OU ceiling ($0.5804$).
-Our Lean~4.19.0 release checks $\gfLeanModules$ modules with zero warnings, zero \texttt{sorry}, and standard axioms only.
-It kernel-verifies $\gfLeanTheorems$ theorems unconditionally, while Tier~III analytic proofs carry read-only pure-\texttt{Fraction} verifiers.
+\textbf{3.~Eleven sharp walls and audited proofs (\S\ref{sec:obstructions}, Table~\ref{tab:verification_scope}).}
+We map eleven method-level walls (volume potentials, non-stationary PSD Gaussians, fGn, bounded-innovation $(1-B)^d$, Hermitian DPPs, Fekete $n\le \gfFiniteNoGoMaxN$, conditional-OU $0.5804$).
+Lean~4 checks $\gfLeanTheorems$ theorems across $\gfLeanModules$ modules with zero warnings and zero \texttt{sorry}; Tier~III proofs carry pure-\texttt{Fraction} verifiers.
 
 \section{Four Games and the Word Criterion}\label{sec:test}
 
@@ -267,13 +267,13 @@ We define the four minimax values
 \end{equation*}
 with $B_T^{(K)} = \sup_\mu \inf_\pi \E C(\pi,Y)$ and $V_T^{(K)} = \inf_\pi \sup_{\mathcal{A}} \E C(\pi,Y)$.
 For binary play ($K=2$) with scalar loss $C_T = \sum_p |\sum_{t:p_t=p}(y_t - p)|$, we drop the superscript and write $F_T \le B_T = O_T \le V_T$.
-We denote exact short binary horizons by $F_3^{\mathrm{bin}}, B_3^{\mathrm{bin}}, B_5^{\mathrm{bin}}, V_5^{\mathrm{bin}}$, whereas superscripted values always denote $K$-outcome outer-$\ell_1$ games.
+We write $F_3^{\mathrm{bin}}, B_3^{\mathrm{bin}}, B_5^{\mathrm{bin}}, V_5^{\mathrm{bin}}$ for short binary games; superscripts mark $K$-outcome outer-$\ell_1$ games.
 
 \paragraph{Ordered words and record pressure.}
 In sign preservation with reuse (SPR; \citealp{dagan,dai,zou,noarov}), request sequences correspond to \emph{words} and surviving signs to directional suffix events.
 Formally, a finite \emph{word tree} on ordered alphabet $[n]$ is a finite rooted probability tree whose emitting vertices $v \in \mathcal{E}$ reveal a letter $x_v \in [n]$ together with a non-anticipative entry signal (measurable with respect to past letters and signals, never future outcomes).
 Non-emitting transitions are folded into the next entry signal or termination.
-Write $r_v$ for the reach probability of $v$, and $a_v, b_v$ for the conditional probabilities given entry history at $v$ that every later emitted letter is strictly greater than $x_v$ or strictly less than $x_v$, respectively (both include the empty suffix).
+Write $r_v$ for the reach probability of $v$, and $a_v, b_v$ for the conditional chances given entry history that all later letters are strictly above or below $x_v$ (including the empty suffix).
 For $q \ge 1$ and $s = 2q-2$, define the record pressure and supremum
 \begin{equation*}
  Z_s = \sum_{v \in \mathcal{E}} r_v (a_v b_v)^{1+s/2}, \qquad M_q(n) = D_s(n) = \sup Z_s.
@@ -286,29 +286,28 @@ Hence $\alpha(1+s/2) = s$ has a unique fixed point $s_*$.
 Setting $g_* := (1+s_*)/(2+s_*)$ defines the common minimax exponent.
 
 \begin{theorem}[Four-game binary unification]\label{thm:common}
-Let $L = 1 + \lceil \log_2 T \rceil$.
-There exist absolute constants $c, C_{\mathrm{up}} > 0$ such that for every horizon $T \ge 1$,
+Let $L = 1 + \lfloor \log_2 T \rfloor$.
+There exist absolute constants $c, C > 0$ such that for every horizon $T \ge 1$,
 \begin{equation*}
- c\, T^{g_*} / L^3 \le F_T \le B_T = O_T \le V_T \le C_{\mathrm{up}}\, T^{g_*} L^{2-g_*}.
+ \tfrac{c\, T^{g_*}}{L^{3(1-g_*)}} \le F_T \le B_T = O_T \le V_T \le C\, T^{g_*} L^{2-g_*}.
 \end{equation*}
-Thus all four games share the computable exponent $g_* = \lim_{T\to\infty} \log W_T / \log T$, with ratio $V_T/F_T = O(L^{5-g_*})$.
+Thus all four games share the computable exponent $g_* = \lim_{T\to\infty} \log W_T / \log T$, with zero-iterated-log ratio $V_T/F_T = O(L^{\gfRatioPolylogExp}) = o(L^{\gfRatioPolylogHiDec})$.
 \end{theorem}
 
 \paragraph{Concurrent scope and proof sketch.}
-Concurrently, \citet{zou} equates $O_T$ and $V_T$ (ratio $O(L^8)$), and \citet{noarov} characterizes adaptive and revealed-mean oblivious play (ratio $O(L^{5(1-g_*)})$).
-Our non-anticipative word-tree criterion extends unification down to deterministic fractional play $F_T$ (Appendix~\ref{app:games}).
-Rounding each price once per tree to its two bracketing Farey fractions $k/j$ ($1\le j\le T$) preserves means where $|k-jp|$ is affine, reducing to finite minimax ($B_T = O_T$), while Jensen yields $F_T \le O_T$.
-Hardy's inequality (\citealp{hardy}, Appendix~\ref{app:upper}) and separated blocks (Appendix~\ref{app:lower}) lift $D_s(n) \le n^s$ and $Z_s > n^s$ to $V_T$ and $F_T$.
-Complementing \citet[Theorem~5]{zou}, we solve the shortest separating binary and ternary games exactly (Appendix~\ref{app:finite}).
+Concurrently, \citet{zou} equates $O_T,V_T$ (ratio $O(L^8)$), and \citet{noarov} equates adaptive and revealed-mean oblivious play ($O(L^{5(1-g_*)})$).
+Our non-anticipative word-tree criterion extends unification down to fractional play $F_T$ (Appendix~\ref{app:games}): Farey bracketing $k/j$ ($1\le j\le T$) reduces to finite minimax ($B_T=O_T$), Jensen gives $F_T \le O_T$, Hardy's inequality (\citealp{hardy}, Appendix~\ref{app:upper}) and separated blocks (Appendix~\ref{app:lower}) lift $D_s(n)$ to $V_T$ and $F_T$, and a prefix-truncation budget lemma sharpens the lower log factor from $L^3$ to $L^{3(1-g_*)}$ (Appendix~\ref{app:polylog_k3_record}).
+Complementing \citet[Theorem~5]{zou}, we separate all four binary games through horizon eight and solve exact short ternary games (Appendices~\ref{app:finite}, \ref{app:polylog_k3_record}, \ref{app:v32_2d}).
 
-\begin{proposition}[Exact short games]\label{prop:finite}
-At the shortest separating binary and ternary horizons,
+\begin{proposition}[Exact short games and separation through horizon eight]\label{prop:finite}
+At representative separating horizons (including $T{=}3,5,7,8$), exact values and causal fractional bounds satisfy
 \begin{align*}
- F_3^{\mathrm{bin}} &\approx 0.9273 < B_3^{\mathrm{bin}} = \tfrac{17}{18},\\
+ F_3^{\mathrm{bin}} &\approx 0.9273 < B_3^{\mathrm{bin}} = \tfrac{17}{18},\quad V_2^{(3)} = \gfMultKThreeTwoRound,\\
  B_5^{\mathrm{bin}} &\approx 1.3447 < V_5^{\mathrm{bin}} \approx 1.4756,\\
- B_3^{(3)} &= \tfrac{36}{13} < V_3^{(3)} = \tfrac{214}{75},\quad
- B_3^{(3)} / V_3^{(3)} = \tfrac{1350}{1391}.
+ B_3^{(3)} &= \tfrac{36}{13} < V_3^{(3)} = \tfrac{214}{75},\\
+ F_7 &\le \tfrac{3225647}{2000000},\qquad F_8 \le \tfrac{28116687}{16000000}.
 \end{align*}
+Combined with \citet[Theorem~5 and Appendix~E]{zou}, this yields strict four-game separation $F_T < B_T = O_T < V_T$ across horizons three through eight.
 \end{proposition}
 
 \section{Breaking the Square-Root Barrier in Alphabet Space}\label{sec:gaussian}
@@ -320,12 +319,11 @@ Every step below is unconditionally formalized in Lean~4.19.0.
 
 Fix $n \ge 3$ and let $X_1,\dots,X_{n-1}$ be centered integrable auxiliary increments, independent of the word tree, with $\E[(X_i)_+] = c > 0$ for every $i$.
 Put $S_1 = 0$ and $S_j = \sum_{i<j} X_i$, and integrate a vertical shift $w \in \mathbb{R}$ against Lebesgue measure for the shifted path $Y_j = w + S_j$.
-A \emph{positive run} is a maximal nonempty interval of consecutive letters with $Y_j > 0$.
-It is \emph{completed} if it has a nonpositive neighbor on both sides in $[n]$.
+A \emph{positive run} is a maximal nonempty interval with $Y_j > 0$; it is \emph{completed} if both sides have a nonpositive neighbor in $[n]$.
 
 Each interior column holds a barrier threshold $t_i \in [0,\infty]$ blocking heights $Y_i \ge t_i$ inside a positive run (initially infinite).
 Let $C$ be the integrated expected number of completed runs hitting no barrier, and set the deficit $P := (n-2)c - C$.
-The integrated expected number of runs starting at interior column $i$ is $\E[(X_{i-1})_+] = c$, and ending there is $\E[(-X_i)_+] = c$.
+At each interior column $i$, the integrated expected starts and ends both equal $\E[(X_{i-1})_+] = \E[(-X_i)_+] = c$.
 With no barriers, starts exceed completed runs by at most one and only when $Y$ changes sign, so initially $0 \le P_0 \le \E[\max_j S_j - \min_j S_j]$.
 
 Give every finite barrier a sign ($+$ or $-$) such that every $+$ lies strictly left of every $-$.
@@ -371,7 +369,7 @@ Combining this with $(a_v b_v)^q \le x^Q + q d$ and $\E\sum d \le 1$ completes t
 
 \begin{theorem}[Exact unit-moment saddle]\label{thm:heat_valley}
 Let $c_m = 4^{-m}\binom{2m}{m}$.
-For every alphabet size $n \ge 2$ and integer $H \ge 1$ with odd $n = 2H+1$, a peak-flip valley tree matches the Catalan heat upper bound:
+For every alphabet size $n \ge 2$ and integer $H \ge 1$ with odd $n = 2H+1$, a peak-flip valley tree matches the Catalan heat upper bound in order (with equality at $n=3$):
 \begin{align*}
  M_1(n) &\le \tfrac{2}{3}(2n-1)c_{n-1} < \sqrt{n},\\
  Z_0^{\mathrm{val}}(2H+1) &= \tfrac{1}{2} + \tfrac{2H+1}{2}\, c_H,\\
@@ -393,23 +391,23 @@ For the matching lower order, starting the slide walk of \citet[\S6.2]{noarov} f
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig2_bracket_and_alpha.pdf}
+\includegraphics[width=0.85\textwidth]{figures/fig2_bracket_and_alpha.pdf}
 \caption{\textbf{Unified bounds narrow the binary bracket by $\gfNarrowNoarov$ vs.\ Noarov and $\gfNarrowZou$ vs.\ Zou while crossing below $3/5$.}
 (a)~Historical interval collapse against the $\gfWallThreshold$ potential wall and $3/5$ barrier.
 (b)~In $(q,\alpha)$, $H_q$ meets $s=2q-2$ at $s_G \approx 0.44206$ ($g_G < \gfGGHiDec$); shading respects convexity.}\label{fig:bracket_and_alpha}
 \end{figure*}
 
-\subsection{Fractional Gaussian noise shatters \texorpdfstring{$3/5$}{3/5}}
+\subsection{Fractionally differenced Gaussian noise shatters \texorpdfstring{$3/5$}{3/5}}
 
 Independent steps stall at half roughness because $P_0 \asymp \sqrt{n}$.
-Turning on anti-persistent correlations shrinks $P_0$ to $\tO(n^H)$ at a sharp price in past--future dependence.
+Turning on anti-persistent correlations via fractionally differenced Gaussian white noise (distinct from standard fBm-sampled fGn analyzed in \S\ref{sec:obstructions}) shrinks $P_0$ to $\tO(n^H)$ at a sharp price in past--future dependence.
 
-\begin{theorem}[Fractional Gaussian upper bound]\label{thm:gaussian}
+\begin{theorem}[Fractionally differenced Gaussian upper bound]\label{thm:gaussian}
 For every moment $q > 1$ and every alphabet size $n$,
 \begin{equation*}
  M_q(n) \le n^{H_q},\;\; H_q := \tfrac{1}{2} - \tfrac{\arcsin(1 - 1/q)}{\pi} = \tfrac{\arccos(1 - 1/q)}{\pi}.
 \end{equation*}
-Write $s_G$ for the unique root of $\cos(\pi s_G) = s_G / (2 + s_G)$ in $(0, 1/2)$ and set $g_G := (1+s_G)/(2+s_G)$.
+Let $s_G$ be the unique positive root of $\cos(\pi s_G) = s_G / (2 + s_G)$ below half, and set $g_G := (1+s_G)/(2+s_G)$.
 Then
 \begin{align*}
  s_* &\le s_G < \tfrac{55257539487677}{125000000000000},\\
@@ -461,221 +459,204 @@ Evaluating at $q = 1 + s_G/2$ gives $s_* \le s_G$ and $g_* \le g_G$.
 
 Because $g_*$ lies strictly below three fifths, the pair $(1,1)$ in \citet[\S4]{qv} is inadmissible: our bound rules out the matching lower bound whose attainability Qiao and Valiant left open.
 
-\subsection{Why this method stops here}\label{sec:obstructions}
+\subsection{Nonlinear transport improves on \texorpdfstring{$g_G$}{g\_G}}\label{sec:nongaussian}
 
-Our proof reveals not just why $g_* < 3/5$, but also the exact walls facing every natural refinement (Table~\ref{tab:obstructions}; full proofs of all eight obstructions appear in Appendix~\ref{app:obstructions}).
-First, every tree-time volume potential $M^k F(A/M)$ with $k>0$ and continuous $F$ (writing $\theta_{\mathrm{wall}} = \beta - 1/(2k)$ for its transfer parameter) satisfies
-\begin{equation*}
- \beta (2u)^{k\beta} [2(1-u)]^{k(1-\beta)} \le 2u \qquad (u = \gfWallProbe),
-\end{equation*}
-forcing $g > \gfWallThreshold$ unconditionally in Lean~4.
-Second, among stationary-increment sequences of variance growth $n^{2H+o(1)}$, the angle $\rho \ge \cos(\pi H)$ is sharp.
-Remarkably, the exact same barrier persists even if we drop stationarity and equal variances altogether: for \emph{every} finite PSD Gaussian increment covariance $T$ on $[m+1]$ with cut canonical correlation at most $\rho$, finite-block stationarization and Poisson sector estimates force
-\begin{equation*}
- R^2 \;\ge\; \frac{1-\rho}{9(1+\rho)2^{1+\alpha}}\, d\, m^{1-\alpha}, \qquad \alpha = \frac{2\arcsin(\rho)}{\pi},
-\end{equation*}
-locking all Gaussian paths at $H_G(q)$ under unrestricted split comparison.
-Third, the decoupling exponent $p_0 = 1/(1+\rho)$ is sharp on first-crossing events in the Schilder regime and on reachable word trees.
-Direct Fekete substitution cannot beat $g_G$ for any $n \le \gfFiniteNoGoMaxN$ (unconditional Lean~4).
-In higher dimensions, both 2D triangular-grid line cuts and per-row Sperner moment accounting hit exact ceilings ($\approx 0.710295$ at $K=3$).
+Every Gaussian increment covariance (even non-stationary with unequal variances) and every common-scale fractional Student law stops at $g_G$ (\S\ref{sec:obstructions}).
+Yet Gaussianity itself is not sharp for online calibration.
+
+\begin{theorem}[Non-Gaussian transport below $g_G$]\label{thm:nongaussian}
+Gaussian excursion accounting is strictly non-optimal: $g_* < g_G$ qualitatively, and the rational exponent $s_{\mathrm{NG}}$ below satisfies $M_{1+s_{\mathrm{NG}}/2}(n) \le n^{s_{\mathrm{NG}}}$ for all $n$.
+Consequently,
+\begin{align*}
+ s_{\mathrm{NG}} &= \tfrac{9802023574641397}{22173500000000000},\\
+ g_* \le g_{\mathrm{NG}} &= \tfrac{31975523574641397}{54149023574641397}\\
+  &< \gfNGGHiDec < 0.5905097 < g_G,\\
+ M_{1.22103}(4) &\in [\gfMFourLo,\, \gfMFourHi],\\
+ M_{1.22103}(8) &\in [\gfMEightLo,\, \gfMEightHi],
+\end{align*}
+improving on $g_G$ by approximately $\gfNGGGain$.
+\end{theorem}
+
+\paragraph{Mechanism (Appendix~\ref{app:nongaussian}).}
+Subtracting a small integral of scaled tents weighted by a smoothed third angular harmonic penalizes balanced multi-scale drops.
+One-sided tents vanish across any cut by separate changes of variables, while F\"ollmer-walk conditional Gaussian entropy deficits control non-balanced modes.
+A certified cubic inequality (fifty-seven Bernstein boxes, exterior cells, and pressure nodes in Appendix~\ref{app:nongaussian}) with windowed accounting on $[0.21685, 0.21735]$ proves $g_{\mathrm{NG}} < g_G$.
+Shared interval eligibility marks give an independent qualitative proof of $g_* < g_G$, and a $36{,}049$-state Fenchel dual encloses $M_{1.22103}(8)$.
+
+\subsection{Why Gaussian and potential methods stop at \texorpdfstring{$g_G$}{g\_G}}\label{sec:obstructions}
+
+Table~\ref{tab:obstructions} summarizes eleven sharp method-level obstructions (Appendices~\ref{app:obstructions}, \ref{app:nongaussian}, \ref{app:fgn_dpp_obstructions}, \ref{app:v32_2d}).
+Unconditionally in Lean~4, volume potentials $M^k F(A/M)$ stop above $\gfWallThreshold$ and direct Fekete cannot improve on $g_G$ for $n \le \gfFiniteNoGoMaxN$.
+Every finite PSD Gaussian covariance on $[m+1]$ (even non-stationary with unequal variances) remains locked at $H_G(q)$ under unrestricted split comparison.
+Sharp first-crossing walls also hold for fractional Gaussian noise ($p_{\sup}=(1+\cos\pi H)^{-1}$) and bounded-innovation causal $(1-B)^d$ models.
+Stationary Hermitian convolution DPPs stall at half power, with lookahead divergence at horizon seven.
+Two-dimensional island cuts, Gaussian linear splits, per-row Sperner ($\approx 0.710295$), and ternary predictable tilts ($<\gfMultKThreeCeilTilt$) likewise hit strict method ceilings.
 
 \begin{table}[t]
-\caption{\textbf{Six method-level obstructions bounding our techniques.}
-Each wall restricts a proof family rather than the true game exponent; all eight proofs appear in Appendix~\ref{app:obstructions}.}\label{tab:obstructions}
+\caption{\textbf{Method-level obstructions bounding eleven proof families.}
+Each wall restricts a proof class rather than the true game exponent (Appendices~\ref{app:obstructions}, \ref{app:nongaussian}, \ref{app:fgn_dpp_obstructions}, \ref{app:v32_2d}).}\label{tab:obstructions}
 \centering
 \footnotesize
-{\setlength{\tabcolsep}{3.2pt}%
-\begin{tabularx}{\columnwidth}{@{}P{.26\columnwidth}P{.33\columnwidth}Y@{}}
+{\setlength{\tabcolsep}{2.4pt}%
+\begin{tabularx}{\columnwidth}{@{}P{.25\columnwidth}P{.38\columnwidth}Y@{}}
 \toprule
-Method family & Certified limit & Scope (Verification) \\
+Method family & Certified limit & Scope (Verif.) \\
 \midrule
-Potentials $M^k F(\frac{A}{M})$ & $g > \gfWallThreshold$ & Family only (Lean~4) \\
-Finite PSD Gauss. & $R^2 \ge c_\rho d m^{1-\alpha}$ ($H_G$) & Any PSD $T$, cut (\texttt{Frac}) \\
-First-crossing & $p_0 = (1{+}\sin\pi\varepsilon)^{-1}$ & Schilder \& trees (\texttt{Frac}) \\
+Potentials $M^k F(\frac{A}{M})$ & $g > \gfWallThreshold$ & Family (Lean~4) \\
+Any PSD Gauss.\ / fGn & $H_G$; $p_{\sup}{=}(1{+}\cos\pi H)^{-1}$ & Cut, $(1{-}B)^d$ (\texttt{Frac}) \\
+Hermitian DPP & $p_{\sup} = 1/2$; $L{\ge}2$ div.\ $n{=}7$ & Conv.\ DPP (\texttt{Frac}) \\
 Direct Fekete & Cannot beat $g_G$ & $2\le n\le\gfFiniteNoGoMaxN$ (Lean~4) \\
-Cond.-OU lower & $g \le \gfLBCeilOUDec$ & Lower method (\texttt{Frac}) \\
-2D cut / $K{=}3$ row & $\Theta_H(M)$; ${\approx}0.710295$ & 2D, Sperner (\texttt{Frac}) \\
+Cond.-OU / $K{=}3$ tilt & $g \le \gfLBCeilOUDec$; $g_3 < \gfMultKThreeCeilTilt$ & Lower fam.\ (\texttt{Frac}) \\
+2D cut / $K{=}3$ row & $\Theta_H(M)$; lin.\ split; $.710295$ & 2D, Sperner (\texttt{Frac}) \\
 \bottomrule
 \end{tabularx}}
 \end{table}
 
 \section{Five-Coordinate Conditional-OU Lower Bound}\label{sec:lower5coord}
 
-To close the binary gap from below, we construct an explicit lower-bound word witness whose conditional directional probabilities track five Gaussian memory coordinates rather than a single bit (Appendix~\ref{app:lower5coord}).
-
 \begin{theorem}[Five-coordinate binary lower bound]\label{thm:lower5coord}
 The common binary calibration exponent satisfies
 \begin{equation*}
  g_* \;>\; \tfrac{24216785303321}{41731742120121} \;>\; \gfLBGOutSeven.
 \end{equation*}
-Combined with Theorem~\ref{thm:gaussian}, the four-game bracket $(\gfLBGOutSeven,\, g_G]$ has width less than $\gfWidthOut$.
+Combined with Theorems~\ref{thm:gaussian} and~\ref{thm:nongaussian}, the four-game bracket $(\gfLBGOutSeven,\, g_{\mathrm{NG}}]$ has width less than $\gfWidthOut$.
 \end{theorem}
 
 \paragraph{Mechanism and method ceiling.}
-This bracket shrinks the interval width by $\gfNarrowNoarov$ relative to \citet{noarov}, $\gfNarrowZou$ relative to \citet{zou}, $\gfNarrowChen$ relative to \citet{chen}, and $\gfNarrowQV$ relative to \citet{qv}.
-Extending the one-bit time-stretched random walk limit of \citet{noarov}, we condition the underlying Gaussian process on five linear memory coordinates, absorb the walk upon crossing the boundary wall, and convert the resulting spectral decay into a strict finite-alphabet word violation via Skorokhod embedding and Fatou's lemma.
-Bounding the principal eigenvalue by a certified Rayleigh quotient over $10{,}491$ exact rational basis terms yields $q_{\mathrm{lo}} = \gfLBQFrac$ (Figure~\ref{fig:bracket_and_alpha}b).
-We also prove that this conditional-OU order-moment method cannot exceed $\gfLBCeilOU = \gfLBCeilOUDec$; this limits the lower-bound method, not $g_*$ itself (Appendix~\ref{app:lower5coord}).
+This shrinks the bracket by $\gfNarrowNoarov$ vs.\ \citet{noarov}, $\gfNarrowZou$ vs.\ \citet{zou}, $\gfNarrowChen$ vs.\ \citet{chen}, and $\gfNarrowQV$ vs.\ \citet{qv}.
+Extending \citet{noarov}'s one-bit time-stretched walk, we condition a Gaussian process on five linear memory coordinates, absorb at the wall, and lift spectral decay to a finite-alphabet witness via Skorokhod embedding and Fatou's lemma.
+A certified Rayleigh quotient over $10{,}491$ rational basis terms yields $q_{\mathrm{lo}} = \gfLBQFrac$ (Figure~\ref{fig:bracket_and_alpha}b).
+Conditional-OU order moments obey the method ceiling $\gfLBCeilOUDec$ (Appendix~\ref{app:lower5coord}).
 
 \input{table2_verification}
 
-\section{More Than Two Outcomes and Outer-\texorpdfstring{$\ell_r$}{l\_r}}\label{sec:multiclass}
+\section{Multiclass Calibration and the \texorpdfstring{$(K,r)$}{(K,r)} Phase Diagram}\label{sec:multiclass}
 
-One pressure bound, $\cos(\pi H) = 1 - 1/q$, drives all our upper bounds, while the number of outcomes $K$ enters through the equation that fixes $q$.
-Reading every rate as $1 - 1/(K+H)$ unifies the entire landscape (Figure~\ref{fig:multiclass_and_outer_lr}a).
-Foster--Vohra sits at unit roughness, while independent steps sit at half roughness.
-Binary $3/5$ and ternary $5/7$ are thus the exact same barrier.
+One pressure bound, $\cos(\pi H) = 1 - 1/q$, drives all our outer-$\ell_1$ upper bounds, while the number of outcomes $K$ enters through the equation fixing $q$.
+Reading every outer-$\ell_1$ upper rate as $1 - 1/(K+H)$ unifies the landscape (Figure~\ref{fig:multiclass_and_outer_lr}a).
+Foster--Vohra sits at unit roughness and independent steps sit at half roughness, so binary $3/5$ and ternary $5/7$ are the exact same barrier.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig3_multiclass_and_outer_lr.pdf}
-\caption{\textbf{One pressure relation drives sub-$H{=}1/2$ rates across $K\ge 2$ and outer-$\ell_r$ norms.}
-(a)~Every upper rate reads $1-1/(K+H)$; Theorems~\ref{thm:gaussian} and~\ref{thm:multiclass_upper}(b) dip below $H=1/2$ for all $K\ge 2$.
-(b)~For $r>1$, fractional play collapses ($F_{T,r}=0$) while point games lie in $[1/(r+1),\,u(r)]$.}\label{fig:multiclass_and_outer_lr}
-\end{figure}
+\includegraphics[width=0.81\textwidth]{figures/fig3_multiclass_and_outer_lr.pdf}
+\caption{\textbf{One pressure law drives sub-$H{=}1/2$ rates across $K \ge 2$ and exposes an exact $\Theta(T^{1/r})$ phase cliff.}
+(a)~As $1-1/(K+H)$, Theorems~\ref{thm:gaussian} and~\ref{thm:multiclass_upper}(b) dip below $H=1/2$ ($13/16$ upper exponent at $K=5$), paired with $g_3 \ge 0.648210$ and $g_K \ge 2/3$ ($K \ge 4$).
+(b)~For $r>1$, $F_{T,r}^{(K)}=0$, while point games jump at $r=2$ from binary $(0.339534, 0.355770)$ to exact $\Theta(T^{1/r})$ for $K \ge 3, r \ge 2$ ($\lim_{K\to\infty}\underline{g}(K,r)=\lim_{K\to\infty}\overline{g}(K,r)=1/r$).}\label{fig:multiclass_and_outer_lr}
+\end{figure*}
 
 \subsection{Multiclass upper bounds below half roughness}
 
 \begin{theorem}[Multiclass calibration below half roughness]\label{thm:multiclass_upper}
 Fix $K \ge 3$ and write $H(q) = \arccos(1-1/q)/\pi$.
-\emph{(a) Simultaneous offsets:} Let $q_1$ solve $2q_1 = K - 2 + 2H(q_1)$.
-Then
-\begin{align*}
- V_T^{(K)} &\le \tO_K\!\big(T^{1 - 1/(K + H(q_1))}\big),\\
- V_T^{(3)} &\le O\!\big(T^{5/7}\log^{4/7}(2T)\big),
-\end{align*}
-and $H(q_1)$ drops strictly below half roughness for all $K \ge 4$.
-\emph{(b) Rectangular-cell Sperner refinement:} Let $q_3$ solve
+\emph{Part~(a) Simultaneous offsets:} Let $q_1$ solve $2q_1 = K - 2 + 2H(q_1)$.
+Then $V_T^{(K)} \le \tO_K(T^{1 - 1/(K + H(q_1))})$.
+Ternary error obeys $V_T^{(3)} \le O(T^{5/7}\log^{4/7}(2T))$, and $H(q_1)$ drops below half roughness for all $K \ge 4$.
+\emph{Part~(b) Rectangular-cell Sperner refinement:} Let $q_3$ solve
 \begin{equation*}
  2q_3 = K - 2 + 2H(q_3) + \min\!\Big\{H(q_3),\,\frac{1+H(q_3)}{2q_3 - H(q_3)}\Big\},
 \end{equation*}
-which reduces to the linear-roughness rule for three through five outcomes.
+which reduces to linear roughness for $K \in \{3,4,5\}$.
 Then $V_T^{(K)} \le \tO_K(T^{1 - 1/(K + H(q_3))})$; in particular,
-\begin{equation*}
- V_T^{(3)} = O(T^{\gfMultKThreeThmThreeOut}), \qquad V_T^{(5)} = \tO(T^{\gfMultKFiveThmThree}).
-\end{equation*}
+\begin{align*}
+ V_T^{(3)} &= O(T^{\gfMultKThreeThmThreeOut}), & V_T^{(4)} &= \tO(T^{\gfMultKFourThmThreeOut}),\\
+ V_T^{(5)} &= \tO(T^{\gfMultKFiveThmThree}), & V_T^{(10)} &= \tO(T^{\gfMultKTenThmThreeOut}).
+\end{align*}
 \end{theorem}
 
-\paragraph{Why two theorems (Appendix~\ref{app:multiclass_upper}).}
-In part~(a), attaching a sign to every active coordinate and shifting the quoted simplex point gives $1/n$ drift per visit to pay sampling noise.
-Correcting one drifted coordinate absorbs transverse drift in the remaining $K-2$ coordinates, balancing $n^{H(q)}$ across scales at $2q = K - 2 + 2H(q)$.
-This reaches $5/7$ for three outcomes and drops below half roughness for all $K \ge 4$.
-Part~(b) pushes ternary calibration below half roughness to $0.7103$ by partitioning the simplex into aspect-tuned rectangles, using Sperner colouring for directionally cheap cells, and charging opening fees once per scale (Table~\ref{tab:multiclass_rates}).
-
-\begin{table}[t]
-\caption{\textbf{Multiclass upper rates $u_K = 1 - 1/(K+H)$ across $K$.}
-Non-exact decimals are outward-rounded and verified in exact rational arithmetic; gains are rounded to nearest.}\label{tab:multiclass_rates}
-\centering
-\footnotesize
-{\setlength{\tabcolsep}{1.8pt}%
-\begin{tabular*}{\columnwidth}{r@{\extracolsep{\fill}}cccc}
-\toprule
-$K$ & FV ($H{=}1$) & Thm.~\ref{thm:multiclass_upper}(a) & Thm.~\ref{thm:multiclass_upper}(b) & Gain \\
-\midrule
-3 & $3/4$ & $5/7 < .71429$ & \best{$< .710296$} & $.0040$ \\
-4 & $4/5$ & $< .773071$ & \best{$< .771765$} & $.0013$ \\
-5 & $5/6$ & $< .813023$ & \best{$13/16 = .8125$} & $.0005$ \\
-10 & $10/11$ & $< .902188$ & \best{$< .902169$} & $.00002$ \\
-\bottomrule
-\end{tabular*}}
-\end{table}
+\paragraph{Mechanism (Appendix~\ref{app:multiclass_upper}).}
+Part~(a) signs each active coordinate to pay sampling noise while absorbing drift across the remaining $K-2$ coordinates.
+Part~(b) uses aspect-tuned rectangles, Sperner colouring, and once-per-scale opening fees.
+This lowers ternary error below five sevenths to $\gfMultKThreeThmThreeOut$, and five outcomes attain upper exponent $13/16$.
 
 \subsection{Multiclass lower bounds and dimension separation}
 
-Write $g_K := \liminf_{T\to\infty} (\log V_T^{(K)}) / \log T$ for the lower exponent, and analogously for fractional play.
-We now establish both unconditional Lean-checked dimension separation and sharp multi-outcome lower powers via recursive first-split repair.
+Write $g_K := \liminf_{T\to\infty} (\log V_T^{(K)}) / \log T$.
+We prove both unconditional Lean-checked dimension separation and sharp multi-outcome lower powers via first-split repair and predictable tilting.
 
 \begin{theorem}[Multiclass lower bounds and separation]\label{thm:multiclass_lower}
 \emph{(a) Unconditional Lean~4 separation:} For every horizon $T$,
 \begin{align*}
- F_T^{(3)} &\ge 2^{-19} T^{5/8}, \qquad V_T = o(F_T^{(3)}),\\
+ F_T^{(3)} &\ge 2^{-19} T^{5/8},\qquad V_T = o(F_T^{(3)}),\\
  g_{\mathrm{self}}(3) &= \gfMSelfKThreeFrac > \gfMSelfKThreeOutSix.
 \end{align*}
-Here the self-contained Lean amplification (\texttt{M\_SELF}, zero tables) needs no external knots.
-\emph{(b) First-split repair:} For three outcomes, $V_T^{(3)} = \Omega(T^{\gfMultKThreeLowerAllH})$ and
+\emph{(b) First-split repair and predictable tilt:} For three outcomes, $V_T^{(3)} = \Omega(T^{\gfMultKThreeLowerAllH})$ and
 \begin{equation*}
- g_3 \ge \gfMultKThreeLowerFrac > \gfMultKThreeLowerAllH > \tfrac{9}{14},
+ g_3 \ge \gfMultKThreeLowerFrac = \gfMultKThreeLowerOutSix > \tfrac{842870}{1300547} > \tfrac{9}{14},
 \end{equation*}
-cutting the classical ternary gap in half to width below $\gfMultKThreeWidthOut$.
-For every $K \ge 4$, we obtain $g_K \ge 2/3$, lowering the crossover from sixty-five thousand outcomes to four.
-For every $K \ge 87$ and every horizon $T$,
+halving the ternary gap to width below $\gfMultKThreeWidthOut$.
+For all $K \ge 4$, $g_K \ge 2/3$ (lowering the crossover from sixty-five thousand outcomes to four).
+For all $K \ge 87$ and every horizon $T$,
 \begin{equation*}
  V_T^{(K)} \;\ge\; \gfMultKEightySevenConst\, T^{\frac{\log_2(3(K-1)/8)+5}{\log_2(3(K-1)/8)+10}}.
 \end{equation*}
 \end{theorem}
 
-\paragraph{Mechanism (Appendix~\ref{app:multiclass_lower}).}
-In part~(a), an opponent arranges $b^2$ cells with $b = \lfloor T^{1/8}\rfloor$, hides row and sweep stopping coins, and varies the first two means across $b^6$-round blocks.
-Distant mass pays protected drift $b^{-3}$ while local mass pays martingale noise $b^3$, even for split forecasts.
-Part~(b) introduces a \emph{first-split repair charge}: re-protecting the first broken face across recursive levels lifts the ternary exponent past $9/14$ and reaches $2/3$ at four outcomes.
-Uniform all-horizon constants hold for $K \ge 87$, and we claim no endpoint constant below that threshold.
+\paragraph{Mechanism (Appendices~\ref{app:multiclass_lower}, \ref{app:polylog_k3_record}, \ref{app:k3_skiptree}).}
+In part~(a), $b^2$ cells ($b = \lfloor T^{1/8}\rfloor$) hide stopping coins over multi-round blocks, forcing martingale noise $b^3$ against split forecasts.
+Part~(b) re-protects the first broken face across recursive levels to clear $9/14$ at three outcomes and reach $2/3$ at four outcomes.
+A linear predictable tilt lifts $g_3$ to $\gfMultKThreeLowerFrac$, near the tilt ceiling $\gfMultKThreeCeilTilt$.
+Uniform outer-$\ell_1$ constants hold only for $K \ge 87$.
 
-\subsection{Binary outer-\texorpdfstring{$\ell_r$}{l\_r} universal law and \texorpdfstring{$r>1$}{r>1} shatter}
+\input{table3_kr_phase}
 
-For binary balances $B_p = \sum_{t:p_t=p}(y_t - p)$ and $r \ge 1$, define rooted outer-$\ell_r$ loss $C_{T,r} = \|B\|_r$ and $P_{T,r} = \sum_p |B_p|^r$ ($\E C_{T,r} \le (\E P_{T,r})^{1/r}$), with minimax values $F_{T,r}, B_{T,r}, O_{T,r}, V_{T,r}$.
-This differs from count-weighted squared calibration \citep[Theorem~4]{fullswap},
+\subsection{Grand unified two-parameter \texorpdfstring{$(K,r)$}{(K,r)} phase diagram}
+
+For $K \ge 2$ and $r \ge 1$, define rooted outer-$\ell_r$ loss $C_{T,r}^{(K)} = (\sum_p \|B_p\|_1^r)^{1/r}$ ($B_p = \sum_{t:p_t=p}(e_{y_t}-p)$), with point-game values $W_{T,r}^{(K)} \in \{B_{T,r}^{(K)}, O_{T,r}^{(K)}, V_{T,r}^{(K)}\}$ obeying $B_{T,r}^{(K)}=O_{T,r}^{(K)} \le V_{T,r}^{(K)}$, lower exponent $\underline{g}(K,r):=\liminf_{T\to\infty}(\log B_{T,r}^{(K)})/\log T$, and upper exponent $\overline{g}(K,r):=\limsup_{T\to\infty}(\log V_{T,r}^{(K)})/\log T$ (writing $g_*(K,r)$ only when equal).
+This differs from count-weighted squared calibration \citep[Theorem~4]{fullswap}.
+
+\begin{theorem}[Complete $(K,r)$ calibration phase diagram]\label{thm:outer_lr}
+Fix $K \ge 2$ and $r > 1$.
+\emph{Part~(a) Universal fractional collapse:} Deterministic fractional play collapses to an unattained zero infimum $F_{T,r}^{(K)} = 0$ at every horizon, whereas $B_{T,r}^{(K)} = O_{T,r}^{(K)} \le V_{T,r}^{(K)}$.
+\emph{Part~(b) Exact zero-log-gap phase:} For all $K \ge 3$ and $r \ge 2$, universal constants independent of $K, r, T$ satisfy
 \begin{equation*}
- \sum_{p:n_p>0} n_p |\bar{y}_p - p|^2 = \sum_p |\bar{B}_p|^2 / n_p \le \tO(T^{1/3}),
+ \gfKrExactConstLo\, T^{1/r} \;\le\; B_{T,r}^{(K)} = O_{T,r}^{(K)} \;\le\; V_{T,r}^{(K)} \;\le\; 2\, T^{1/r}.
 \end{equation*}
-which divides by $n_p$ and uses fractional balances $\bar{B}_p$.
-
-\begin{theorem}[Binary outer-$\ell_r$ universal law and shatter]\label{thm:outer_lr}
-Fix $r > 1$.
-\emph{(a) Four-game shatter:} Deterministic fractional play collapses to an unattained zero infimum $F_{T,r} = 0$ at every horizon by splitting mass evenly across arbitrarily many distinct prices.
-\emph{(b) Point games:} For every horizon $T$,
-\begin{align*}
- c_r T^{1/(r+1)} &\le B_{T,r} = O_{T,r} \le V_{T,r} \le \tO_r(T^{u(r)}),\\
- u(2) &< \tfrac{1233341}{3466682} < \gfBinaryLTwoOutSix < \tfrac{59051}{165085}.
-\end{align*}
-Here $s_r \in (0,1/2)$ solves $\cos(\pi s_r) = s_r/(2r + s_r)$.
-The exponent is $u(r) = (r + s_r)/[r(r + 1 + s_r)]$.
-In particular, our direct bound at $r=2$ strictly beats the frozen-$q_1$ plug-in $\gfBinaryLTwoPluginOutSix$.
+\emph{Part~(c) Intermediate multiclass strip:} For $K \ge 3$ and $1 < r < 2$, powered rectangular Sperner play yields $V_{T,r}^{(K)} \le \tO_{K,r}(T^{U(K,r)})$ for an explicit exponent $U(K,r)$ joining half power continuously at $r=2$.
+Purely oblivious priors strictly exceed half power starting at three outcomes ($\gfKrThreeThreeHalfLoFrac$ at $r=3/2$).
+They also prove $\lim_{K\to\infty} \underline{g}(K,r) = \lim_{K\to\infty} \overline{g}(K,r) = 1/r$.
+\emph{Part~(d) Binary point games and dimensional cliff:} Solving $\cos(\pi s_r)=s_r/(2r+s_r)$ yields $V_{T,r} \le \tO_r(T^{u(r)})$ with $u(r) = (r+s_r)/[r(r+1+s_r)]$.
+A purely oblivious hidden-spine prior bounds $B_{T,r} = O_{T,r}$ from below by the explicit type-pressure root $b_r > 1/(r+1)$.
+At squared outer norm, this locks the binary three-game bracket to
+\begin{equation*}
+ (\gfBinaryLTwoLowerOutSix,\, \gfBinaryLTwoOutSix) \quad (\text{exact width } < \gfBinaryLTwoWidthOut).
+\end{equation*}
+This rules out $\tO(T^{1/3})$, strictly separates fixed-$J$ opponents with at most $J$ piecewise-constant conditional Bernoulli mean segments ($\tO(T^{1/3}J^{1/6})$), and exposes a sharp cliff against multiclass exact half power (Table~\ref{tab:kr_phase_diagram}).
 \end{theorem}
 
-The point lower bound $c_r T^{1/(r+1)}$ uses an explicit predictable bucket-opening law independent of word trees.
-Optimizing $q_r = 1 + s_r/(2r)$ directly inside list-and-reserve accounting yields $u(r)$ (Appendix~\ref{app:outer_lr}, Figure~\ref{fig:multiclass_and_outer_lr}b).
+Part~(b) uses a Hilbert martingale orthogonal to $\mathbf{1}$ and $p_t$ (unavailable for $K=2$), paired with fresh prices for $2 T^{1/r}$; explicit definitions of $U(K,r)$ and $b_r$ and all proofs appear in Appendices~\ref{app:outer_lr}--\ref{app:kr_binary_oblivious}.
 
 \section{Anytime Corollary, Verification, and Related Work}\label{sec:related}
 
 \begin{corollary}[Anytime polynomial-bit forecaster]\label{cor:anytime}
-Combining Theorem~\ref{thm:gaussian} with the universal anytime $O(\log t)$-time, $O(T^{1/3})$-space forecaster of \citet[Theorem~1.1 and Corollary~2.11]{noarov} immediately gives an anytime $\poly(T)$-bit binary forecaster attaining expected and high-probability calibration error $O(T^{\gfGGShortFrac})$.
+Combining Theorem~\ref{thm:gaussian} with the anytime $O(\log t)$-time, $O(T^{1/3})$-space forecaster of \citet[Thm.~1.1, Cor.~2.11]{noarov} gives an anytime $\poly(T)$-bit binary forecaster with expected and high-probability error $O(T^{\gfGGShortFrac})$.
 \end{corollary}
 
 \paragraph{Related work.}
-Bayesian forecasts calibrate under their own law \citep{dawid}, while \citet{oakes} proved deterministic worst-case failure.
-Private randomization achieves sublinear error \citep{foster} via approachability \citep{blackwell,approach,abh}, defensive forecasting \citep{vovk}, or minimax \citep{hartminimax}, linking to equilibria \citep{hart,kakade} and efficient algorithms \citep{abernethy}.
-For binary rates, sidestepping gave $0.528$ \citep{qv}, and SPR broke $T^{2/3}$ \citep{dagan}, followed by \citet{zhang} and explicit $0.662942288$ \citep{dai}.
-Concurrently in late 2026, \citet{chen} narrowed the binary interval, \citet{zou} equated $O_T$ and $V_T$ with a polynomial-bit rule, and \citet{noarov} equated adaptive and revealed-mean oblivious play with an anytime $O(\log t)$-time forecaster (Table~\ref{tab:master_benchmark}).
-For growing alphabets $K$, \citet{peng} proved super-polynomial rates in $K$, \citet{fgms} gave exponential lower bounds for pseudo-calibration, and \citet{harmonic} improved high-dimensional upper bounds via harmonic weights.
-Our fixed-$K$ rates hold as $T \to \infty$.
+Bayesian forecasts calibrate under their own law \citep{dawid}; \citet{oakes} proved deterministic worst-case failure.
+Private randomization achieves sublinear error \citep{foster} via approachability \citep{blackwell,approach,abh}, defensive forecasting \citep{vovk}, or minimax \citep{hartminimax}, linking to equilibria \citep{hart,kakade} and algorithms \citep{abernethy}.
+Binary rates moved from $0.528$ \citep{qv} and SPR below $T^{2/3}$ \citep{dagan,zhang,dai} to concurrent late-2026 bounds \citep{chen,zou,noarov} (Table~\ref{tab:master_benchmark}).
+For growing $K$, \citet{peng}, \citet{fgms}, and \citet{harmonic} studied high-dimensional rates; our bounds hold at fixed $K$ as $T \to \infty$.
 Distance \citep{blasiok,qiaozheng,arunachaleswaran}, interval \citep{gupta}, smooth \citep{smooth,ji}, swap-regret \citep{ucal,huwu,luo,fullswap}, and multicalibration \citep{collina,huang} relax exact binning.
 
 \paragraph{Scope and limitations.}
-Lean~4 unconditionally checks four-game equivalence, our Gaussian upper bound, Catalan heat and valley, ternary separation, \texttt{M\_SELF}, \texttt{L\_C1}, the potential wall, and Fekete no-go (Table~\ref{tab:verification_scope}, roadmap in Appendix~\ref{app:roadmap}).
-The degree-six OU module isolates its continuum bridge as an explicit hypothesis.
-Our five-coordinate lower bound, multiclass rates, and outer-$\ell_r$ bounds carry analytic proofs plus pure-\texttt{Fraction} verifiers.
-All bounds target worst-case exact binning at fixed $K$ without statistical or subgroup-fairness guarantees.
-Uniform $2^{-20}$ needs $K \ge 87$; optimal multiclass exponents remain open.
+Table~\ref{tab:verification_scope} and Appendix~\ref{app:roadmap} separate Tier~I Lean~4 proofs ($g_G < \gfGGHiDec$, four-game equivalence, $V_T=o(F_T^{(3)})$, walls), the Tier~II conditional hidden-OU module, and Tier~III exact-\texttt{Fraction} proofs ($g_{\mathrm{NG}} < g_G$, five-coordinate lower, multiclass, $(K,r)$ diagram).
+Corollary~\ref{cor:anytime} builds on \citet[Thm.~1.1, Cor.~2.11]{noarov}.
+Bounds target worst-case exact binning at fixed $K$; uniform outer-$\ell_1$ lower constants need $K \ge 87$ (exact $\Theta(T^{1/r})$ holds for all $K \ge 3, r \ge 2$), and intermediate optima remain open.
 
 \section{Conclusion}\label{sec:conclusion}
 
 Read every outer-$\ell_1$ upper rate in this paper as $1-1/(K+H)$.
-Foster and Vohra's exponent is $H=1$, independent steps sit at $H=1/2$, and each bound below that line comes from a path whose steps tend to reverse.
-One relation, $\cos(\pi H)=1-1/q$, prices the reversal: a less spread-out path has more dependent halves, and $q$ records how much dependence the game tolerates.
-What changes with the number of outcomes is the equation that fixes $q$.
-For two outcomes it is $q=1+H/2$.
-For three or more it counts the directions in which a forecast can miss.
-We do not know whether a single equation covers both cases.
+Foster and Vohra's exponent is unit roughness, independent steps sit at half roughness, and each bound below that line comes from a path whose steps tend to reverse.
+One relation, $\cos(\pi H)=1-1/q$, prices the reversal, while the number of outcomes enters through the equation fixing $q$.
+For binary play it is $q=1+H/2$; for three or more outcomes it counts the directions in which a forecast can miss.
 
-Nor do we know that the relation describes calibration itself rather than our way of bounding it.
-In the binary problem the truth lies in an interval of width less than $\gfWidthOut$, and both ends are held by arguments whose exact limits we now see.
-Even allowing arbitrary finite PSD Gaussian covariances with unequal variances hits $R^2 \ge c_\rho d m^{1-\alpha}$ and stays locked at $H_G(q)$ under unrestricted split comparison, so beating $g_G$ requires leaving full-event Gaussian comparison altogether.
-The conditional-memory method behind our lower bound cannot pass $\gfLBCeilOUDec$, so more coordinates of the same kind will not close the gap.
-For three outcomes our first-split repair lower bound and Sperner upper bound halve the classical interval to $(\gfMultKThreeLowerOutSix,\, \gfMultKThreeThmThreeOut)$, where per-row Sperner accounting is tight at $\approx 0.710295$.
+In the binary problem the truth lies in an interval narrower than $\gfWidthOut$, and we now know both the limits of Gaussian comparison and how to cross them: arbitrary non-stationary PSD Gaussian covariances stay locked at $H_G(q)$, yet nonlinear tent-harmonic transport strictly improves on $g_G$ itself ($g_{\mathrm{NG}} < \gfNGGHiDec < g_G$), proving Gaussianity is not sharp.
+On the lower side, conditional-OU order moments cannot pass $\gfLBCeilOUDec$.
+Across dimensions and norms, our $(K,r)$ phase diagram halves the ternary interval to $[\gfMultKThreeLowerOutSix,\, \gfMultKThreeThmThreeOut)$ and uncovers a sharp cliff at $r=2$ between binary play and exact $\Theta(T^{1/r})$ beyond binary.
 
 Calibration is usually described as a problem about time: when to return to an old price.
 Our bounds come from forgetting time and asking how a path crosses the prices.
-Which path is best is the question that remains.
+Which non-Gaussian path is best is the question that remains.
 
 \clearpage
 \section*{Impact Statement}
@@ -695,4 +676,20 @@ The authors take full responsibility for the accuracy, originality, and integrit
 \raggedbottom
 \section*{Appendix Roadmap}
 \input{appendix}
+\input{proofs/threshold}
+\input{proofs/upper}
+\input{proofs/lower}
+\input{proofs/finite}
+\input{proofs_v2/app_c_gaussian}
+\input{proofs_v2/app_d_obstructions}
+\input{proofs_v2/app_e_lower5coord}
+\input{proofs_v2/app_f_multiclass_upper}
+\input{proofs_v2/app_g_multiclass_lower_and_outer}
+\input{proofs_v2/app_h_nongaussian}
+\input{proofs_v2/app_i1_kr_multiclass_phase}
+\input{proofs_v2/app_i2_kr_binary_oblivious}
+\input{proofs_v2/app_j1_polylog_and_k3_064821}
+\input{proofs_v2/app_j2_k3_skip_tree}
+\input{proofs_v2/app_k1_fgn_dpp_obstructions}
+\input{proofs_v2/app_k2_v32_2d_obstructions}
 \end{document}

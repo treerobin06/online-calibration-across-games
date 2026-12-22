@@ -1,0 +1,12 @@
+{
+  "verdict": "STRICT_IMPROVEMENT",
+  "k3_lower_fraction": "128112573425731/197649106348099",
+  "k3_lower_decimal": "0.648181900706899876115952",
+  "beats_0648089": true,
+  "beats_0650": false,
+  "beats_06490": false,
+  "gain_over_w23_p1": "23920763491970727/257051952313701110153",
+  "negative_controls_passed": 44,
+  "meaning": "strict gain over exact W23 incumbent, not a .649 or .650 milestone; lower power, not an endpoint all-horizon constant",
+  "constant_tilt_signed_product_formula_ceiling": "811/1250"
+}

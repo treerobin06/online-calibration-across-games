@@ -1,13 +1,17 @@
-The appendix is organized into eleven appendices grouped into eight thematic parts backing every theorem, obstruction, and verification claim in the main paper:
+The appendix is organized into eighteen appendices (Appendices~A--R) backing every theorem, obstruction, and verification claim in the main paper:
 \begin{itemize}
-\item \textbf{Appendix~\ref{app:roadmap}:} Formalization, Trust Boundary, and Exact-Rational Reproduction Roadmap (Lean~4.19.0 80-module release + pure-\texttt{Fraction} verifiers).
+\item \textbf{Appendix~\ref{app:roadmap}:} Formalization, Trust Boundary, and Exact-Rational Reproduction Roadmap (Lean~4.19.0 80-module release + 19 pure-\texttt{Fraction} verification suites).
 \item \textbf{Appendices~\ref{app:games}--\ref{app:finite}:} Four-Game Equivalence, Computability of $s_*$, Upper and Lower Transfers, and Exact Short Games (Theorem~\ref{thm:common}, Proposition~\ref{prop:finite}).
 \item \textbf{Appendix~\ref{app:gaussian}:} Alphabet-Space Excursion-Cut Lemma, Catalan Heat, Peak-Flip Valley, and Fractional Gaussian Proof of $g_* \le g_G < \gfGGHiDec < 3/5$ (Lemma~\ref{lem:excursion_cut}, Theorems~\ref{thm:heat_valley}--\ref{thm:gaussian}).
-\item \textbf{Appendix~\ref{app:obstructions}:} Eight Method-Level Obstructions and Finite Fenchel--Bellman Duality (Table~\ref{tab:obstructions}).
+\item \textbf{Appendix~\ref{app:obstructions}:} Core Method-Level Obstructions and Finite Fenchel--Bellman Duality (Table~\ref{tab:obstructions}).
 \item \textbf{Appendix~\ref{app:lower5coord}:} Five-Coordinate Conditional-OU Rayleigh Lower Bound ($g_* > \gfLBGFrac > \gfLBGOutSeven$) and Conditional-OU Method Ceiling ($0.5804$) (Theorem~\ref{thm:lower5coord}).
-\item \textbf{Appendix~\ref{app:multiclass_upper}:} Multiclass Upper Bounds Below $H=1/2$ via Simultaneous Offsets and Rectangular-Cell Sperner Accounting (Theorem~\ref{thm:multiclass_upper}, Table~\ref{tab:multiclass_rates}).
-\item \textbf{Appendix~\ref{app:multiclass_lower}:} Lean-Checked $F_T^{(3)} \ge 2^{-19}T^{5/8}$ Separation, \texttt{M\_SELF}, and First-Split Repair Multiclass Lower Bounds ($g_3 \ge \gfMultKThreeLowerFrac > 0.648 > 9/14$, $K \ge 4 \implies g_K \ge 2/3$, $K \ge 87$ uniform $2^{-20}$) (Theorem~\ref{thm:multiclass_lower}).
+\item \textbf{Appendix~\ref{app:multiclass_upper}:} Multiclass Upper Bounds Below $H=1/2$ via Simultaneous Offsets and Rectangular-Cell Sperner Accounting (Theorem~\ref{thm:multiclass_upper}).
+\item \textbf{Appendix~\ref{app:multiclass_lower}:} Lean-Checked $F_T^{(3)} \ge 2^{-19}T^{5/8}$ Separation, \texttt{M\_SELF}, and First-Split Repair Multiclass Lower Bounds ($K \ge 4 \implies g_K \ge 2/3$, $K \ge 87$ uniform $2^{-20}$) (Theorem~\ref{thm:multiclass_lower}).
 \item \textbf{Appendix~\ref{app:outer_lr}:} Binary Outer-$\ell_r$ Universal Law ($\cos(\pi s_r) = s_r/(2r+s_r)$, $u(2) < \gfBinaryLTwoOutSix$), $r>1$ Four-Game Shatter ($F_{T,r}=0$), and Outward-Rounded $D_0(n)$ Table (Theorem~\ref{thm:outer_lr}).
+\item \textbf{Appendix~\ref{app:nongaussian}:} Non-Gaussian Tent-Harmonic Transport Strictly Below $g_G$ ($g_* \le g_{\mathrm{NG}} < \gfNGGHiDec < g_G$), Qualitative Proof, Unrestricted $M_{1.22103}(4,8)$ Enclosures, and Non-Stationary / Student Obstructions (Theorem~\ref{thm:nongaussian}).
+\item \textbf{Appendices~\ref{app:kr_phase}--\ref{app:kr_binary_oblivious}:} Complete Two-Parameter $(K,r)$ Phase Diagram: Exact $\Theta(T^{1/r})$ for $K \ge 3, r \ge 2$, Multiclass $1 < r < 2$ Oblivious Lower $> 1/2$ and $\lim_{K\to\infty}\underline{g}(K,r)=\lim_{K\to\infty}\overline{g}(K,r)=1/r$, Binary Oblivious Hidden-Spine Lower $(0.339534, 0.355770)$, High-Probability Bounds, and $J$-Segment $1/3$ Separation (Theorem~\ref{thm:outer_lr}, Table~\ref{tab:kr_phase_diagram}).
+\item \textbf{Appendices~\ref{app:polylog_k3_record}--\ref{app:k3_skiptree}:} Binary Four-Game Polylog Ratio $O(L^{5-4g_*})$, Strict Separation Through $T=8$, Upgraded Ternary Lower Record $64821/100000 = 0.648210$, Predictable-Tilt Ceiling ($<811/1250$), and Skip-Tree Foundation (Theorems~\ref{thm:common}, \ref{thm:multiclass_lower}, Proposition~\ref{prop:finite}).
+\item \textbf{Appendices~\ref{app:fgn_dpp_obstructions}--\ref{app:v32_2d}:} Sharp fGn First-Crossing $p_{\sup}=1/(1+\cos\pi H)$, Bounded-Innovation Causal $(1-B)^d$, Stationary Hermitian DPP $p_{\sup}=1/2$ and Lookahead Divergence, Exact $V_2^{(3)}=32/15$, and 2D Gaussian Line-Split Obstruction (Proposition~\ref{prop:finite}, Table~\ref{tab:obstructions}).
 \end{itemize}
 
 \section{Formalization, Trust Boundary, and Reproduction Roadmap}\label{app:roadmap}
@@ -17,10 +21,10 @@ Table~\ref{tab:verification_scope} in the main text summarizes our three-tier tr
 \begin{table}[!ht]
 \centering
 \caption{\textbf{Artifact and replay map for \path{lean4/} and \path{verification/}.}
-All Lean~4.19.0 modules compile cleanly under Lean~4.19.0 + Mathlib with \texttt{0} warnings, \texttt{0} \texttt{sorry}, \texttt{0} \texttt{native\_decide}, and standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). All Python verifiers use exact integer/\texttt{Fraction} arithmetic (\texttt{0 float}, \texttt{0 assert}) and match bit-for-bit under \texttt{python3 -B} and \texttt{python3 -B -O}.}\label{tab:app_replay_map}
+All Lean~4.19.0 modules compile cleanly under Lean~4.19.0 + Mathlib with \texttt{0} warnings, \texttt{0} \texttt{sorry}, \texttt{0} \texttt{native\_decide}, and standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). All 19 Python verification suites use exact integer/\texttt{Fraction} arithmetic (\texttt{0 float}, \texttt{0 assert}) and match bit-for-bit under \texttt{python -B} and \texttt{python -B -O}.}\label{tab:app_replay_map}
 \footnotesize
 {\setlength{\tabcolsep}{2.8pt}%
-\begin{tabularx}{\linewidth}{@{}P{.18\linewidth}P{.26\linewidth}P{.24\linewidth}Y@{}}
+\begin{tabularx}{\linewidth}{@{}P{.19\linewidth}P{.26\linewidth}P{.22\linewidth}Y@{}}
 \toprule
 \textbf{Result} & \textbf{Lean module / verifier} & \textbf{Trust tier} & \textbf{Certified scope} \\
 \midrule
@@ -31,11 +35,13 @@ Thm.~\ref{thm:multiclass_lower}(a) & \path{MulticlassSeparation.lean}, \path{Mul
 Walls \& \texttt{L\_C1} & \path{UniversalWall0605.lean}, \path{FiniteNoGo73.lean}, \path{V2LowerWitness.lean} & Tier~I (Lean~4) & Wall $g > \gfWallThreshold$, Fekete $n\le \gfFiniteNoGoMaxN$ no-go, Lean word floor $\gfLBLeanWord$. \\
 Hidden-OU module & \path{V2LowerOU0580276.lean}, \path{TSRWContinuumBridge.lean} & Tier~II (Cond.\ Lean) & Exact rational arithmetic given \texttt{TSRWContinuumBridge} (superseded by Thm.~\ref{thm:lower5coord}). \\
 \midrule
+\rowhl Thm.~\ref{thm:nongaussian} ($g_{\mathrm{NG}} < g_G$) & \path{verify_w26_p2.py} ($66$-entry pkg) & Tier~III (\texttt{Fraction}) & Tent-harmonic transport $g_* \le g_{\mathrm{NG}} < \gfNGGHiDec < g_G$, qual.\ proof, $M_{1.22103}(4,8)$. \\
 Thm.~\ref{thm:lower5coord} (5-coord) & \path{verify_breakthrough.py} & Tier~III (\texttt{Fraction}) & $g_* > \tfrac{24216785303321}{41731742120121} > \gfLBGOutSeven$ ($10{,}491$ terms) + OU ceiling $0.5804$. \\
 Thm.~\ref{thm:multiclass_upper} ($K\ge 3$ up.) & \path{verify_multiclass_new.py} & Tier~III (\texttt{Fraction}) & Part~(a) ($5/7$) and Part~(b) ($<0.710296$, $13/16$ exact at $K=5$). \\
-Thm.~\ref{thm:multiclass_lower}(b) ($K\ge 3$ lo.) & \path{verify_k3_lower_new.py} & Tier~III (\texttt{Fraction}) & $g_3 \ge \gfMultKThreeLowerFrac > 0.648 > 9/14$, $g_{K\ge 4} \ge 2/3$, $K\ge 87$ uniform $2^{-20}$. \\
-Thm.~\ref{thm:outer_lr} (Outer-$\ell_r$) & \path{verify_outer_lr.py} & Tier~III (\texttt{Fraction}) & $\cos(\pi s_r) = s_r/(2r+s_r)$, $u(2) < \gfBinaryLTwoOutSix$, $F_{T,r}=0$. \\
-Table~\ref{tab:obstructions} (8 walls) & \path{verify_all_v2.py} + \path{./run_all.sh} & Tier~III (\texttt{Fraction}) & Non-stat.\ PSD Gram ($114$ LMIs), Schilder, 2D cut, Sperner ${\approx}0.710295$, finite dual. \\
+Thm.~\ref{thm:multiclass_lower}(b) ($K\ge 3$ lo.) & \path{verify_k3_lower_new.py}, \path{verify_w28_l3.py} & Tier~III (\texttt{Fraction}) & $g_3 \ge \gfMultKThreeLowerFrac = \gfMultKThreeLowerOutSix$, $g_{K\ge 4} \ge 2/3$, $K\ge 87$ uniform $2^{-20}$, tilt $<0.6488$. \\
+Thm.~\ref{thm:outer_lr} ($(K,r)$ phase) & \path{verify_outer_lr.py}, \path{verify_w29_g1.py}, \path{verify_w29_g3.py}, \path{verify_w29_c1.py} & Tier~III (\texttt{Fraction}) & Exact $\Theta(T^{1/r})$ ($K\ge 3, r\ge 2$), $K\ge 3, 1<r<2$ lower $>1/2$ \& $\lim=1/r$, binary $(0.339534, 0.355770)$, $F_{T,r}^{(K)}=0$. \\
+Polylog \& $T{=}7,8$ & \path{verify_w29_g4.py} & Tier~III (\texttt{Fraction}) & $V_T/F_T = O(L^{5-4g_*}) = o(L^{\gfRatioPolylogHiDec})$, $F_7 \le \gfFSevenHiFrac$, $F_8 \le \gfFEightHiFrac$. \\
+Table~\ref{tab:obstructions} (11 walls) & \path{verify_all_v2.py} + \path{./run_all.sh} & Tier~III (\texttt{Fraction}) & Non-stat.\ PSD Gram ($114$ LMIs), fGn/DPP, $V_2^{(3)}=32/15$, 2D cut, Sperner ${\approx}0.710295$, dual. \\
 \bottomrule
 \end{tabularx}}
 \end{table}
@@ -43,14 +49,4 @@ Table~\ref{tab:obstructions} (8 walls) & \path{verify_all_v2.py} + \path{./run_a
 \paragraph{One-command replay.}
 From the supplementary archive root:
 (1)~in \path{lean4/}, run \path{./verify.sh} (which runs \texttt{lake build}, \path{AuditAllDecls.lean}, and \path{VerifyAxioms.lean} over all \gfLeanTheorems{} theorems and \gfLeanModules{} modules with \texttt{0} warnings and standard axioms only);
-(2)~in \path{verification/}, run \path{./run_all.sh} (which runs \path{verifiers/verify_all_v2.py} \texttt{--run-subverifiers} \path{verifiers/} and all five supplementary verifiers under \path{verifiers_supplement/}, identical under \texttt{-B} and \texttt{-B -O}).
-
-\input{proofs/threshold}
-\input{proofs/upper}
-\input{proofs/lower}
-\input{proofs/finite}
-\input{proofs_v2/app_c_gaussian}
-\input{proofs_v2/app_d_obstructions}
-\input{proofs_v2/app_e_lower5coord}
-\input{proofs_v2/app_f_multiclass_upper}
-\input{proofs_v2/app_g_multiclass_lower_and_outer}
+(2)~in \path{verification/}, run \path{./run_all.sh} (which runs \path{verifiers/verify_all_v2.py} \texttt{--run-subverifiers} \path{verifiers/} and all 18 supplementary verifiers under \path{verifiers_supplement/}, identical under \texttt{-B} and \texttt{-B -O}).
