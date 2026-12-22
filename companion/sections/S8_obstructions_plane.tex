@@ -1,0 +1,279 @@
+\section{Obstructions in the Plane}\label{app:planar-obstructions}
+With three outcomes the prices fill a triangle, and one would like to cut a random surface as Section~\ref{sec:cut} cuts a path.
+This appendix proves rows~10 and~11 of Table~\ref{tab:obstructions} and two limits for lower-bound constructions.
+Rows~12a--12b are proved in Section~\ref{sec:comp-multiclass-ext}, and rows~13--14 in Section~\ref{sec:comp-lb-ceilings}.
+None of the statements bounds the value of a game.
+
+\subsection{Cutting a random surface}\label{app:wall-2disland}
+This is the first half of row~10.
+Write \(G_M=\{x\in\mathbb{Z}^3:x_i\ge0,\ \sum_i x_i=M\}\), with prices \(x/M\), edges given by the lattice moves \(e_i-e_j\), and the Euclidean distance.
+Let \(B\) be the isotropic fractional Brownian field on \(G_M\): centered, Gaussian, zero at an anchor point, with
+\[
+ \E(B(x)-B(y))^2=\|x-y\|^{2H},\qquad 0<H<1/2 .
+\]
+On a line, a cut splits at most one excursion at each height, and this is why the cost of gluing is bounded by the span. In the plane a cut meets many islands.
+
+Let \(k=\lfloor3M/16\rfloor\), \(L=\{x_1\le k\}\), \(R=\{x_1\ge k+1\}\). For a function \(b\) and a shift \(w\), put \(U=\{x:w+b(x)>0\}\), with the grid adjacency just defined. A connected component \(C\) of \(U\) is complete if it contains no outer-boundary vertex (one with any coordinate zero). Charge only complete components: a wholly positive grid has zero charge. Let \(h_L(C),h_R(C)\) count the nonempty components in the subgraphs of \(C\) induced on the two sides. Define
+\[
+ \begin{aligned}
+ N(w)&=\#\{C:\ C\text{ complete and meeting both }L\text{ and }R\},\\
+ J(w)&=\sum_{C\ \mathrm{complete}}[h_L(C)+h_R(C)-1].
+ \end{aligned}
+\]
+Thus \(J\) is the number of components after the cut minus the number before it. Each crossing component contributes at least one and each noncrossing component zero. Both quantities are defined in the initial configuration without thresholds or blocks.
+
+\begin{theorem}[One-cut discrepancy]\label{app:wall-island-onecut}
+For all sufficiently large \(M\) there are positive finite constants \(c_H,C_H\), depending only on \(H\), such that
+\[
+ c_H M\le \E\int N(w)\,dw\le \E\int J(w)\,dw\le C_H M .
+\]
+Yet \(\E[\operatorname{span} B]\le C'_H M^H\sqrt{\log(2M)}\). On a one-dimensional interval, at any single cut, every deterministic field satisfies \(\int J(w)\,dw=\int N(w)\,dw\le\operatorname{span} b\). Thus a complete-component account on one two-dimensional field cannot simultaneously add per-component bills across the two sides, count each global component only once, and bound the gluing discrepancy by a constant times the span, even with any fixed power of a logarithm allowed as a loss. \end{theorem}
+
+\begin{proof}
+\emph{Upper bound.} Every fragment on either side of a crossing component touches the interface column on its side (\(k\) or \(k+1\)): follow a path in the component to its first crossing. For each fragment select a one-dimensional positive run it meets on this column. The whole run belongs to the fragment, so distinct fragments cannot select the same run. Completeness ensures the run meets neither endpoint of the column; it therefore has a nonpositive-to-positive predecessor edge in the direction of increasing \(x_2\). Noncrossing components contribute zero, so \(J\) is at most the total number of these upcrossings on the two columns. For an oriented edge \(u\to v\) the shifts causing an upcrossing have total length \((B(v)-B(u))_+\). The expectation is a fixed finite constant (edge length \(\sqrt2\)), and the columns together have \(O(M)\) edges. Tonelli's theorem interchanges expectation and the nonnegative integral.
+
+\emph{Lower bound: realizable two-vertex islands.} Take \(A=(k,j,M-k-j)\), \(B_0=A+(1,0,-1)\), with \(j\) starting at \(k\), in steps of \(8\), and \(j\le k+\lfloor M/32\rfloor\). For all sufficiently large \(M\) there are \(\Omega(M)\) pairs; endpoints and all their neighbors are strictly interior and their full local neighborhoods are pairwise disjoint. There are exactly eight neighbors other than the endpoints: each endpoint has six neighbors, the endpoints are adjacent, and there are two further common neighbors. Relative to \(B(A)\), require \(B(B_0)-B(A)\in(-1/4,1/4)\) and the differences at all eight outside neighbors to be in \((-4,-3)\). This event has probability \(p_H>0\) independent of \(A,M\), as proved below. On it, for every \(y=w+B(A)\in[1,2]\), both endpoints are positive and all outside neighbors negative. The pair is exactly one complete positive component crossing the cut. Each pair contributes a shift interval of length one. Shifts may vary by pair; neither simultaneity nor independence is needed. At the same \(w\), distinct successful pairs are distinct components. Integrating and taking expectations pair by pair gives \(\Omega(p_H M)\).
+
+\emph{Strict positivity.} For \(x\) in the tangent plane,
+\[
+ \|x\|^{2H}=c_H^*\int_{\mathbb{R}^2}(1-\cos(x\cdot\xi))\|\xi\|^{-2-2H}\,d\xi .
+\]
+For a unit vector the integral is positive and finite by quadratic cancellation at zero and integrability at infinity. Rotation and dilation give the identity (indeed \(0<H<1\) suffices). For finitely many distinct points \(x_i\) and nonzero real coefficient vector \((\lambda_i)\) with \(\sum_i\lambda_i=0\), the variance of their linear combination of field values is
+\[
+ -\tfrac12\sum_{i,j}\lambda_i\lambda_j\|x_i-x_j\|^{2H}
+ =\tfrac{c_H^*}{2}\int\Big|\sum_i\lambda_i\exp(i x_i\cdot\xi)\Big|^2
+                  \|\xi\|^{-2-2H}\,d\xi>0 .
+\]
+Indeed, choose a direction in which all projections of the \(x_i\) are distinct. If the exponential sum vanished identically on that line, its first \(n\) derivatives at zero (orders \(0\) to \(n-1\)) would form a Vandermonde system forcing every \(\lambda_i=0\). Continuity gives strict positivity of the integral. Thus the nine field differences relative to \(A\) have strictly positive definite covariance, and the Gaussian density is strictly positive on the open box. Translation invariance of the variogram and polarization give the same probability at each location. 
+\emph{One dimension and span.} At most one complete positive run crosses a one-dimensional cut, and if it exists it has one fragment on either side. Its existence requires both a positive and a nonpositive vertex; the allowable shifts have total length at most \(\operatorname{span} b\). The two-dimensional Gaussian field has \(O(M^2)\) lattice sites, with variances relative to an anchor at most \(C M^{2H}\). Gaussian exponential moments over all sites and their negatives give
+\[
+ \E\max|B|\le \log(2|G_M|)/s+s C M^{2H}/2 .
+\]
+Optimizing \(s\) gives the span bound. Inferring a small integrated count from small spatial span discards precisely the multiplicity of the integrand.
+\end{proof}
+
+\subsection{Straight cuts}\label{app:straight-cuts}
+This is the second half of row~10. The scalar argument also uses that the two sides of a cut are only weakly correlated. In the plane this conflicts with a small variance of the sum over a square, which is what makes a surface useful.
+
+\begin{theorem}[Connected cuts]\label{thm:connected-cuts} Let \(X_{ij}\) be any centered finite-variance scalar field on a square \([0,\ell]^2\) of a triangular grid, \(\ell\ge2\) even. Write \(S_A=\sum_{v\in A}X_v\). Suppose every connected bipartition \((A,B)\) of this square satisfies
+
+\[
+ |\mathrm{Cov}(S_A,S_B)|\le\rho\sqrt{\mathrm{Var}(S_A)\mathrm{Var}(S_B)},\qquad \rho<1 .
+\]
+
+Both parts must be connected, and the condition is only for complementary parts \emph{of this patch}. Then
+
+\[
+ \mathrm{Var}(S_{\Lambda})\ \ge\ \frac{1-\rho}{2}
+       \sum_{\substack{0<i<\ell\\0<j<\ell,\ j\ {\rm odd}}}\mathrm{Var}(X_{ij}).
+\]
+
+In particular, if the site variances are bounded below, a variance of order \(o(\ell^2)\) and a fixed \(\rho<1\) cannot coexist.
+\end{theorem}
+No stationarity and no Gaussian law is assumed.
+
+\begin{proof} Fix the left column red and the right blue. Interior vertices of even rows are red when \(j=0\bmod4\), blue otherwise. Color each interior odd-row vertex red or blue by an independent fair coin independent of the field. Both colors are connected for every coin assignment: every fixed tooth attaches to its own spine, and every free vertex is vertically adjacent to fixed teeth of both colors. There are \(\ell(\ell-1)/2\) independent choices. For each partition the hypothesis and \(2\sqrt{ab}\le a+b\) give \(\mathrm{Var}(S_\Lambda)\ge(1-\rho)(\mathrm{Var}(S_A)+\mathrm{Var}(S_B))\). In the Hilbert space of centered random variables with norm \(\|X\|^2=\mathbb E X^2\), averaging over the coins gives
+
+\[
+ \mathbb E_{\rm coins}\|S_A\|^2
+   =\|\mathbb E_{\rm coins}S_A\|^2+\tfrac14\sum_{v\,\mathrm{free}}\|X_v\|^2 .
+\]
+
+Independent centered coin bits eliminate all cross terms even when field sites are dependent. The same identity holds for blue. Discard the two nonnegative squared norms.
+\end{proof}
+
+\begin{corollary}[Straight dyadic cuts]\label{cor:straight-cuts} Suppose that only the straight cuts of a dyadic subdivision obey the bound, and that all site variances are at least \(s>0\). If the variance of an \(n\times n\) square is \(O(n)\) along \(n=2^k\), then \(\rho\ge1-1/\sqrt2\).
+\end{corollary}
+\begin{proof} On an \(n\times n\) square of sites, \(n=2^k\), bisect each square into left/right children and bisect each such rectangle into bottom/top children; repeat on all four squares down to singletons. At every split of a node into disjoint children \(A,B\),
+
+\[
+   \mathrm{Var}(S_{A\cup B})\ge(1-\rho)(\mathrm{Var}(S_A)+\mathrm{Var}(S_B)).
+\]
+
+Induction through \(2k\) splits gives \(\mathrm{Var}(S_\Lambda)\ge(1-\rho)^{2k}\sum_{v\in\Lambda}\mathrm{Var}(X_v)\). This is at least \(s[4(1-\rho)^2]^k\), which exceeds \(O(2^k)\) unless \(\rho\ge1-1/\sqrt2\).
+\end{proof}
+The scalar argument at \(K=3\) has \(2q=1+3h<5/2\), so it allows only \(\rho=1-1/q<1/5\). It cannot be used without change on a field with surface variance.
+
+The correlation of linear statistics on the two sides of a line is not bounded away from one either.
+
+\begin{theorem}[Tangential increments]\label{app:wall-island-tangent}
+For the standard isotropic fractional Brownian field, take increments on either side of a separating line from grid edges contained in that open half-plane. On growing interior grid blocks the maximal correlation of linear statistics on the two sides tends to one. Thus the correlation bound for all linear forms in Step~2 of the proof of Theorem~\ref{thm:gaussian} has no uniform analogue for a fixed \(\rho<1\), and neither has the inequality \eqref{eq:events} for all measurable events. This does not address estimates restricted to specific monotone first-passage events.
+\end{theorem}
+\begin{proof}
+Write \(z=(1,1,-2)\), \(a=L(1,-1,0)\), so \(a\cdot z=0\). For an interior grid point \(c\) take the line \((x-c)\cdot z=0\); \(c\pm z,c+a\pm z\) are in their respective strict open half-planes. Along the two rows parallel to \(e_1-e_2\), form increments \(X_\pm\) from \(c\pm z\) to \(c+a\pm z\). These statistics have disjoint vertices; their edges lie strictly on their respective sides and share no field value on the separating line. Take \(M\) much larger than \(L\) and translate into the interior. Polarizing the variogram gives \(\operatorname{Var}(X_\pm)=\|a\|^{2H}\) and
+\[
+ \operatorname{corr}(X_+,X_-)=(1+d)^H-d^H,\qquad d=4\|z\|^2/\|a\|^2=12/L^2.
+\]
+Thus the correlation strictly exceeds \(1-d^H\) and tends to one. The same holds for closed half-planes; coordinate permutations give the same example for all three barycentric directions. A finite witness is \(H=1/3,\ L=32,\ d=3/256<(1/4)^3\), giving correlation strictly greater than \(3/4\). At this \(H\) the scalar parameters are \(q=2,\ \rho=\cos(\pi/3)=1/2\). This rational witness uses a strict lower bound, not equality of the correlation with \(3/4\).
+
+\emph{From linear forms to events.} Fix \(\rho<1\) and choose \(L\) so the standardized \(X_+,X_-\) have correlation \(r>\rho\); strict positive definiteness above also gives \(r<1\). Take as the two events that the standardized statistics exceed \(t\). Each marginal probability is at most \(\exp(-t^2/2)\). For \(t\ge1\) the joint probability is at least \(c_r t^{-2}\exp(-t^2/(1+r))\): integrate the bivariate normal density on \([t,t+1/t]^2\), where its quadratic exponent
+\[
+ (x+y)^2/[4(1+r)]+(x-y)^2/[4(1-r)]\ \le\ t^2/(1+r)+C_r .
+\]
+Thus \(\Pr(E\cap F)\le C[\Pr(E)\Pr(F)]^{1/(1+\rho)}\) fails for all sufficiently large \(t\), for every constant \(C\) independent of \(t\). This does not say that every actual insertion event attains the bad correlation; for example, the argument does not apply to narrow cones facing only at their tips without a long shared tangential interface.
+\end{proof}
+
+\subsection{Row-by-row accounting}\label{app:wall-k3ceiling}
+This is row~11. The bound $0.710296$ of Theorem~\ref{thm:multiclass_upper}(a) at $K=3$ charges the triangle row by row. The first theorem below shows that charging three directions jointly does not help; the second shows that the accounting itself cannot go below $0.710295$ with Gaussian rows.
+
+\subsubsection{Contour words}
+
+Write \(G_m=\{(x,y,m-x-y):x,y\in\mathbb Z_{\ge0},\ x+y\le m\}\). Use the oriented directions \((1,0), (0,1), (-1,1)\) in the two displayed coordinates. At a reached entry, define \(A_+\) by requiring, on \textbf{each} of its three lines, that every subsequent request on that line lies strictly ahead of the entry. \(A_-\) uses strictly behind. An empty tested subsequence qualifies. Use the full visible prefix before assessing these probabilities. Put \(J_q(m)=\sup\E\sum(\Pr(A_+\mid\text{prefix})\Pr(A_-\mid\text{prefix}))^q\) over finite words on \(G_m\) with arbitrary stopping and finite entry signals, \(q\ge 1\). Supremum is over laws, not over single deterministic words; repetitions are allowed. Let \(M_q(N)\) be the true scalar pressure on \(N\) ordered ranks.
+
+\begin{theorem}[Contour words]\label{app:wall-k3-theorem-a} For every \(N\ge 1\),
+
+\[
+N M_q(N)\le J_q(256N)\le (256N+1)\left\lceil(256N+1)/N\right\rceil M_q(N).
+\]
+
+\end{theorem}
+
+The lower bound already holds using no extra signals on the grid, a single chart with third coordinate strictly largest, and exactly \(N\) designated copies of each scalar entry. At those copies the two scalar suffix events are reproduced pathwise on each line, not merely in distribution. In particular, taking the cheapest of the three individual line products gives the same lower bound. Aligned joint survival cannot buy a power of \(N\) either. The result implies the same two-sided growth comparison at arbitrary mesh sizes, up to absolute constants as \(N\) grows, by monotonicity, integer rounding and the rank-partition argument below.
+
+\begin{proof}\emph{Upper bound.} Ignore two directions: each joint event is contained in the corresponding event on the remaining line. On each horizontal line use its subword, with the original full prefix supplied at each hit as an entry signal. It adds no future information at that hit. There are at most \(m+1\) lines of length at most \(m+1\), so \(J_q(m)\le (m+1) M_q(m+1)\). Also \(M_q(L)\le\lceil L/N\rceil M_q(N)\): partition the ranks into consecutive intervals of length \(\le N\), delete entries outside a given interval, and retain the full original entry histories at its hits. Deletion can only enlarge each directional success event; sum the scalar bound over intervals. These arguments accommodate empty line words and optional termination.
+
+\emph{Lower bound.} Take any finite scalar law on ranks \(k=0,\dots ,N-1\). Set \(m=256N\), \(l(x,y)=x+2y\) and \(Q=[40N,56N]^{2}\) on the integer grid. Upon entry \(k\) emit once each point of \(Q\) on \(l=144N+2k\), in a fixed order. Before this block, if necessary, encode the scalar entry information (including any finite auxiliary signal) by repetitions of \((N,N)\) followed by \((2N,2N)\). Use an injective finite code for the reached scalar entry history, or no code when no signals are required. These two guard points lie on none of the three lines through any designated point, since their \(x, y\) and \(x+y\) are outside the core ranges. All emissions have positive third coordinate strictly greater than either of the others. Blocks reveal no future draw.
+
+The \(N\) designated points at this entry are
+
+\[
+c_i=(48N+2i,48N+k-i),\qquad 0\le i<N.
+\]
+
+On any of the three lines through \(c_i\) the unique point at future level \(k'\) is \(c_i+v 2(k'-k)/l(v)\). Here \(l(v)=1,2,1\) respectively, so the displacement is integral, has size at most \(2(N-1)\) in either coordinate, and the point stays in \(Q\). Its signed displacement has exactly \(\operatorname{sgn} (k'-k)\). The rest of the current block is off the three lines. All later blocks have exactly one point on each line; later equal ranks give equality and therefore fail strict survival, as required. Guards never interfere. At every designated prefix the scalar history is available, the within-block position is deterministic given that history, and nothing else about the future is revealed. Thus the conditional probabilities of the joint events and of each line's events equal \(a,b\) of the scalar entry. Summing over \(N\) copies proves the lower bound, by taking suprema. This is a finite-law actual grid construction, independent of a Gaussian field.
+\end{proof}
+
+The same proof works for any fixed symmetric coordinatewise nondecreasing function of the two directional probabilities in place of \((ab)^q\) whenever the scalar quantity is finite. In particular it works for a two-sided probability floor. A prescription that chooses a reference line after observing the entry prefix does not escape the construction. A genuine new conditional law, action-dependent alphabet, or an algorithm that pays only an intersection of \emph{oppositely} oriented signs is not ruled out. The proof does not equate a per-entry pressure sum with one coupon per distinct ledger.
+
+\subsubsection{The best power of the row accounting}
+
+We now fix the accounting of the row construction and ask for its best power. In the following arrival and coupon count relaxation, for each fixed shape and chart, take nonnegative entry weights \(w\) on individual cells, base coupons of weight at most \(w\), and axis coupons of weight at most \(w\) and at most one per cell of each type. Each reference direction is a family of parallel lattice lines, as in a rectangle or triangular simplex, split into residue classes, with spacing comparable to at least its tolerance \(D_i\ge 1\) on the finest fee \(b=n\). Coarser fee tests have larger spacings. The number \(R\) of ranks of a fiber is its alphabet size, not the number of populated coupons. A constant number of directions, bounded lattice-coordinate changes, chart subdivisions of bounded index, and adjacent dyadic shapes are allowed. On a bulk equal-scale patch of linear size \(n\), a fiber therefore has at most \(C \max (1,n/\min _i D_i)\) ranks in the charged patch. Equivalently one can use its full rank count if larger. The shape list must cover the row construction's log-size cube, including its diagonal at dyadic resolution. Changing aspect ratios elsewhere is allowed. This does not model a method that \emph{eliminates} its isotropic scale obligation by a different coloring or a law-dependent exclusion.
+
+Use the marginal inequalities \eqref{app:cells-eq-30} and \eqref{app:cells-eq-33}--\eqref{app:cells-eq-36} of the multiclass upper bound (Appendix~\ref{app:multiclass_upper}): at a floor \(\delta\) comparable to \(n/M\), a reference fiber with \(R\) ranks can supply the upper bounds \(R^{H_p} \delta ^{-2p}\) for entries/base counts and \(R^{H_p} \delta ^{1-2p}\) for eligible survival counts on the tested line. Uniform numerical constants are harmless. \(H_p=\arccos (1-1/p)/\pi\) for \(p\ge 1\); at the endpoint we even grant the two floor bounds to the relaxation. A different line can charge the same coupon by its entry count. All moments, including changes per axis, shape, fee or fiber, can be used, as can arbitrary nonnegative combinations or simultaneous uses of these inequalities. Rank intervals may be subdivided; shorter lines incur their own allowances. Physical per-cell coupon caps, and the total horizon cap on entry counts, may also be imposed. Every base coupon costs \(M/D_{\min}\) where \(D_{\min}=\min _i D_i\), and a finest axis coupon costs \(n\). Equal \(D\) is the actual row construction rule; unequal \(D\) is allowed here with the reserve set by the weakest correction. In the lower witness only one axis fee and the base fee are needed. No other link between entry probability, true ordered histories, later requests on other axes, and the base charge is assumed. This is a relaxation on marginal counts. A policy that proves a new relation between those counts is outside it.
+
+\begin{theorem}[Best power of the row accounting]\label{app:wall-k3-theorem-b} The best power of \(M\) in the second term of the cost \(T/M+M^{2+h}\) of this accounting is \(2+h\), where
+
+\[
+q=(1+3h)/2,\qquad \cos(\pi h)=1-1/q.
+\]
+
+\end{theorem}
+
+Specifically, even the simultaneous marginal inequalities on a single equal-scale bulk shape admit cost \(M^{2+h-o(1)}\). The multiclass upper theorem supplies a matching uniform upper estimate up to logarithms with its original choice of \(D\). Consequently balancing the certificate \(T/M+M^{2+h}\) cannot certify a time power below \(1-1/(3+h)\). Adding the third simplicial line as another marginal test cannot improve the lower witness. 
+
+\begin{proof}\emph{Saddle choice.} Write \(\eta =-H'_q=1/(\pi  q \sqrt{2q-1})\). Choose \(x=\eta /(2+3\eta ), s=1-x\), \(n\) comparable to \(M^s\) (round dyadically), \(\delta\) comparable to \(M^{-x}\). Then \(0<x<1/3\) and \(z_0=2x<s\). To see how this scale arises, at \(D=M^{2x}\) the entry mass power per residue before applying the physical cap is the infimum of
+
+\[
+F(p)=(1-3x) H_p + 2px .
+\]
+
+It is stationary at \(q\), because \(2x=(1-3x)\eta\). It is its global minimum: \(H'_p=-1/(\pi  p \sqrt{2p-1})\) is strictly increasing on \([1,\infty)\). Since \(2q=1+3h\), \(F(q)=h+x\). Numerically, \(h\) lies in \((451790309585169,451790309585170)/10^{15}\); \(x\) lies in \((86098068,86098069)/10^{9}\). In particular \(h+4x<1\), strictly, so \(h+x<1-3x\). The per-rank cap is slack at the saddle. The target overhead would need \(h<127/291\) for exponent \(709/1000\), \(h<23/59\) for \(141/200\) and \(h<1/3\) for \(7/10\).
+
+\emph{Feasible marginal witness, not just substitution in a fixed formula.} Fill an interior square of \(\Theta (n^{2})\) attainable cells of one chart with the same weight. Use just one sign label per cell. Put \(B\) equal to a fixed sufficiently large constant times \(\max (1,n/\min _i D_i)\), so every residue fiber meets at most \(B\) cells. Take (constant normalization can be reduced)
+
+\[
+w=c\min\bigl(1,\inf_{p\ge1}B^{H_p-1}\delta^{-2p}\bigr).
+\]
+
+Allocate \(w\) of base coupons and \(w \delta\) of finest coupons on one axis per cell. One can formally assign both marginal directional probabilities \(\delta\) at each charged cell (\(2\delta \le 1\) for large \(M\)). For a fiber meeting \(r\le B\) cells with rank allowance \(R\ge r\), its entry weight is at most \(c r^{H_p} \delta ^{-2p} \le  c R^{H_p} \delta ^{-2p}\) for \textbf{every} \(p\): use \(r B^{H_p-1}\le r^{H_p}\). Its eligible weight is a factor \(\delta\) smaller. This also pays the second bound in \eqref{app:cells-eq-30} with \(p_++p_-=2\delta\) after a factor two in \(c\). Floor tests at a higher threshold select nothing; a lower threshold weakens the inequalities. The same check applies to arbitrary subsets, adjacent-shape fibers with their bounded factors, and linearly many fibers in each of all three orientations. Empty fibers carry nothing. Both types of coupons obey their per-cell caps. No probability independence or ability to realize this whole array by one word is used. Entry mass is \(O(n^{2})\), below the relevant horizon \(T\) of order \(M^{3+h}\); the horizon does not cut this witness. Constant roundings are harmless for the infimum: \(2px\) grows without bound and \((H_p-1)\log _M B\) is uniformly bounded, so for large \(M\) a fixed compact range of \(p\) suffices at the minimizer.
+
+Write \(z=\log _M D_{\min}\), ignoring bounded-factor rounding. Then the power in \(w\) is
+
+\[
+W(z)=\min\bigl(0,\inf_{p\ge1}\bigl((H_p-1)(s-z)_++2px\bigr)\bigr).
+\]
+
+The admissible overhead has power at least
+
+\[
+2s+W(z)+\max(1-z,s-x).
+\]
+
+In fact these are the two positive mass invoices \(w M/D_{\min}\) and \(w \delta  n\) times \(\Theta (n^{2})\). For \(z\le z_0\) the former dominates. Here the two alternatives in the entry cap give, after adding the base price,
+
+\[
+2s+1-z,\qquad s+1+\inf_p(H_p(s-z)+2px).
+\]
+
+Both are nonincreasing in \(z\). For \(z\ge z_0\) the axis price dominates and \(W(z)\) is nondecreasing, including \(z\ge s\) (singleton saturation). Thus the lowest exponent occurs at \(z_0\), irrespective of shape-dependent choice of the \(D_i\). At \(z_0\), \(W(z_0)=h+x-(1-3x)<0\) and substitution gives exactly \(2+h\). This positive feasible-array argument is why changing moments independently, mixing their inequalities, or interpolating reserve and survival fees cannot fix this accounting interface. If summing across shapes, one may set all other charged-shape weights to zero: witnesses on neighboring shapes are reference tests on the same selected hits in this relaxation, not additional coupons. No cancellation between nonnegative charges can remove the single-scale witness.
+
+\emph{Upper direction.} The multiclass upper theorem (Theorem~\ref{thm:multiclass_upper}(a), proved in Appendix~\ref{app:multiclass_upper}, Subsections~\ref{app:cells-sec8}--\ref{app:cells-sec12}) shows the original scheme has cost \(O(T/M+M^{2+h} \log ^{2}(2T))\). More specifically \eqref{app:cells-eq-35}--\eqref{app:cells-eq-38} and \eqref{app:cells-eq-28a}--\eqref{app:cells-eq-29} uniformly upper-bound the marginal invoices themselves after the high-neighbor selection. At \(d=2\), \(Ht<1\) and the equal-shape branch has \(A=1+3h-2q=0\). At aspect ratio one the base and own-axis bounds balance at \(D\) comparable to \((M/n)^{2}\). The saddle above also has \(\lambda _j=0\) in \eqref{app:cells-eq-28a}, so per-shape optimization cannot supply a missing power. The original family is an allowed upper certificate; constant extra directions used as optional bounds cannot worsen it. Balancing \(T/M\) against \(M^{2+h}\) gives the stated time power. This is optimality of this \textbf{positive, shape-uniform, row-marginal proof interface}; it is not optimality of every sign-or-descend policy, scalar Gaussian pressure inequality, or use of Sperner's lemma. \end{proof}
+
+\subsection{Two limits for dual witnesses with three outcomes}\label{sec:dual-witness-limits}
+
+The dual game $D_3$ of Section~\ref{sec:pr-shared-innovation} asks for one innovation that is good against every price. Two natural shortcuts fail.
+The first replaces drift by geometry. Planar Brownian motion survives in a cone of opening angle $\alpha$ with tail exponent $\pi/(2\alpha)$ \citep{banuelos}, which falls from $1/2$ for a half-plane to $3/10$ for a cone of $300^\circ$. But staying in such a cone does not give a sign to any linear drift.
+
+\begin{proposition}[A walk in a cone of $300^\circ$]\label{prop:app-wedge-counterexample}
+In the barycentric tangent plane $H_0 = \{x \in \mathbb{R}^3 : x_1 + x_2 + x_3 = 0\}$, remove the closed $60^\circ$ Weyl chamber $W = \{x \in H_0 : x_1 \ge x_2 \ge x_3\}$.
+Consider the five-step walk in $H_0 \setminus W$:
+\[
+  x^{(1)} = (1, -1, 0), \quad
+  x^{(2)} = (0, -1, 1), \quad
+  x^{(3)} = (-1, 0, 1), \quad
+  x^{(4)} = (-1, 1, 0), \quad
+  x^{(5)} = (0, 1, -1).
+\]
+Then:
+\begin{enumerate}
+\item Every consecutive difference $x^{(k+1)} - x^{(k)}$ ($k = 1,2,3,4$) is a permutation of $(1, 0, -1)$, and every $x^{(k)}$ lies strictly outside the closed chamber $W$.
+\item The first, third, and fifth points are noncollinear in $H_0$ and satisfy $x^{(1)} + x^{(3)} + x^{(5)} = (0, 0, 0)$.
+\item No nonzero tangent covector $u \in H_0$ satisfies $\langle u, x^{(k)} \rangle \ge 0$ for all $k \in \{1, \dots, 5\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Direct inspection verifies $x^{(2)} - x^{(1)} = (-1,0,1)$, $x^{(3)} - x^{(2)} = (-1,1,0)$, $x^{(4)} - x^{(3)} = (0,1,-1)$, and $x^{(5)} - x^{(4)} = (1,0,-1)$.
+The points $x^{(1)}$ and $x^{(2)}$ violate $x_2 \ge x_3$, while $x^{(3)}$, $x^{(4)}$, and $x^{(5)}$ violate $x_1 \ge x_2$; hence none lies in $W$.
+Moreover, $x^{(1)} + x^{(3)} + x^{(5)} = (1-1+0,\; -1+0+1,\; 0+1-1) = (0,0,0)$, and $x^{(1)}, x^{(3)}$ are linearly independent and therefore span the two-dimensional plane $H_0$.
+If $u \in H_0$ satisfied $\langle u, x^{(k)} \rangle \ge 0$ for $k = 1, 3, 5$, then summing would give $\langle u, x^{(1)} \rangle = \langle u, x^{(3)} \rangle = \langle u, x^{(5)} \rangle = 0$, forcing $u = 0$.
+\end{proof}
+
+Scaling the walk of Proposition~\ref{prop:app-wedge-counterexample} by a small positive factor around the simplex centroid $(1/3, 1/3, 1/3)$ keeps every point strictly inside $\Delta_2$.
+Thus survival in a cone of $300^\circ$ does not imply a guard in a fixed half-plane, even when the initial direction is known.
+
+The second shortcut encodes the whole terminal field in one random variable of small entropy.
+
+\begin{theorem}[Codes of small entropy]\label{thm:app-terminal-code-obstruction}
+In the game $D_3$ suppose the entire terminal price field has the form $Z_p = f_p(J)$ for a single finite hidden random variable $J$, where each decoder satisfies $f_p(J) \in [-1, 1]^3$ and $H(J)$ denotes the Shannon entropy of $J$ in nats.
+Then on any such finite probability tree of horizon $T$,
+\[
+  \mathbb{E}\sum_{t=1}^{T} r_t
+  \le \mathbb{E}\sum_{t=1}^{T} r_t^+
+  \le 3\sqrt{2 T H(J)}.
+\]
+\end{theorem}
+
+In particular, a terminal lattice location on polynomially many sites, a terminal chamber indicator, or any polynomial-size record code has $H(J) = O(\log T)$ and therefore cannot by itself produce a $D_3$ exponent above $1/2$, even with arbitrary bounded nonlinear price decoders and full $S_3$-symmetric dynamics.
+Fields that depend on the path with high entropy are not covered.
+
+\begin{proof}
+At every tree entry at time $t$ with history $\mathcal{H}_t$, evaluate the infimum over legal prices at the legal test price $p = x_t$, which annihilates the drift term $(x_t - p) \cdot \mathbb{E}[Z_p \mid \mathcal{H}_t]$.
+Let $\pi_t = \mathrm{Law}(J \mid \mathcal{H}_t)$ be the conditional distribution of $J$ given $\mathcal{H}_t$.
+Because $x_t$ is $\mathcal{H}_t$-measurable and the next innovation $\xi_t$ is centered given $\mathcal{H}_t$ with $\|\xi_t\|_\infty \le 1$, expanding the price-specific decoder $f_{x_t}(J) \in [-1, 1]^3$ yields
+\begin{align*}
+  r_t
+  &\le \mathbb{E}\bigl[\xi_t \cdot f_{x_t}(J) \mid \mathcal{H}_t\bigr]
+   = \mathbb{E}\bigl[\xi_t \cdot \bigl(\mathbb{E}[f_{x_t}(J) \mid \mathcal{H}_{t+1}] - \mathbb{E}[f_{x_t}(J) \mid \mathcal{H}_t]\bigr) \mid \mathcal{H}_t\bigr] \\
+  &\le 3\, \mathbb{E}\bigl[\|\pi_{t+1} - \pi_t\|_1 \mid \mathcal{H}_t\bigr],
+\end{align*}
+where the factor $3$ accounts for the three coordinates of $f_{x_t}(J) \in [-1, 1]^3$ (under a separately normalized uniform innovation convention, the larger sup norm multiplies the bound by that extra constant).
+Because the right-hand side is nonnegative, the same upper bound holds for $r_t^+$.
+
+Extend any branch that terminates before time $T$ by constant post-terminal histories so that $\pi_{t+1} = \pi_t$ after stopping.
+By Pinsker's inequality, $\|\pi_{t+1} - \pi_t\|_1^2 \le 2\,\mathrm{KL}(\pi_{t+1} \| \pi_t)$.
+Taking expectations and summing over $t = 1, \dots, T$, the conditional Kullback--Leibler divergences telescope the conditional entropy drops:
+\[
+  \sum_{t=1}^{T} \mathbb{E}\bigl[\mathrm{KL}(\pi_{t+1} \| \pi_t)\bigr]
+  = \sum_{t=1}^{T} \bigl(H(J \mid \mathcal{H}_t) - H(J \mid \mathcal{H}_{t+1})\bigr)
+  = H(J \mid \mathcal{H}_1) - H(J \mid \mathcal{H}_{T+1})
+  \le H(J).
+\]
+Applying Cauchy--Schwarz over time and the tree expectation therefore yields
+\[
+  \mathbb{E}\sum_{t=1}^{T} r_t^+
+  \le 3 \sqrt{T \cdot \mathbb{E}\sum_{t=1}^{T} \|\pi_{t+1} - \pi_t\|_1^2}
+  \le 3 \sqrt{2 T \sum_{t=1}^{T} \mathbb{E}\bigl[\mathrm{KL}(\pi_{t+1} \| \pi_t)\bigr]}
+  \le 3\sqrt{2 T H(J)}. \qedhere
+\]
+\end{proof}

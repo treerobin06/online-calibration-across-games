@@ -1,0 +1,123 @@
+{
+  "certificate": {
+    "C": ".325",
+    "D": "52.73",
+    "H": ".43597",
+    "K_upper": "3.900",
+    "c": ".031356",
+    "e": ".151802",
+    "eta": ".000015",
+    "g": "1436009/2436009",
+    "gamma": ".28959",
+    "kappa": ".423009",
+    "long": [
+      "38.705",
+      ".48075",
+      ".89866"
+    ],
+    "mix": [
+      ".02149",
+      ".25581"
+    ],
+    "p": ".848198",
+    "power_loss": ".000039",
+    "q": "243597/200000",
+    "s": "436009/1000000",
+    "short": [
+      "3.4176",
+      ".73156",
+      "1.09815"
+    ],
+    "theorem": "binary-word-poisson-valleys",
+    "tiers": {
+      "0.5880": false,
+      "0.5890": false,
+      "0.5893": false,
+      "0.5895482568": true
+    }
+  },
+  "cutoff": "exp(43)*n",
+  "domain": "binary ordered-word/terminal calibration exponent",
+  "hashes": {
+    "CERT.json": "7d678862cb18f2f3e50bb42ed5721bb057059e244bd9f166f4973de99f82df76",
+    "PROOFS.md": "3ea1f61f81b8a7112c2e941868b12ffd23ee3c51b2c7560e0e5eb163c35663a1",
+    "REPORT.md": "452be80914eb38f248c05226b7b70b865ecab72672412c6a5aede5599a85c1ee",
+    "RUN_STATUS.txt": "83635c0e24e2cc2ce4ead4975e6e983780c1eea2b23de453a0a272b2790458ba",
+    "audit.log": "47368ae6204adffd15a97faaac7a175a9546c0d0ece2d52e84b0923c63f2f27b",
+    "audit_exact.py": "0b4e34d1d381d42c4d9adf3751c259a7e5b6a7e1c4ec7c4aab918674a283ee69",
+    "verify.log": "9b050bdc124420c66f31716fe887069876d6d7cdd72c22295b4ee09f6873cfdb",
+    "verify_O.log": "9b050bdc124420c66f31716fe887069876d6d7cdd72c22295b4ee09f6873cfdb",
+    "verify_s34_p2_push.py": "fe4468971c8c8769d88c8f7a2c303443c24dda2d10b13512f6e928f91fcd52e9"
+  },
+  "improvement": "16550000/296747308353",
+  "insertion_slack": "6403/8974812500",
+  "nonparametric_dc_no_go": {
+    "bridge_rectangles": 170,
+    "bridge_upper_ceil_billionths": 249995029,
+    "chord_lower_floor_billionths": 2205568,
+    "contradiction_lower_floor_billionths": [
+      8189006,
+      116880
+    ],
+    "g_at_or_below": "589/1000",
+    "game_lower_bound": false,
+    "scope": "P2 Eq10/Eq11 plus single bump split, endpoint/tiling norm, and original seventh-moment charge; arbitrary legitimate shapes and jointly varied coefficients"
+  },
+  "observed_dc_trap": {
+    "F_plus_enclosure_billionths": [
+      [
+        2779309,
+        2845835
+      ],
+      [
+        -843195881,
+        -843144942
+      ]
+    ],
+    "H": ".4351",
+    "omega": [
+      "0",
+      "3/40"
+    ]
+  },
+  "old_g": "71817/121817",
+  "p_star": "243597/287194",
+  "relaxed_Eq11_only": {
+    "arbitrary_profile_optimum": "undetermined",
+    "closed_form_cap": "PROOFS.md:975-981",
+    "each_applies_to": [
+      "DC-only infimum",
+      "all-frequency infimum"
+    ],
+    "new_bound": [
+      "28719/48719",
+      "1435957/2435957"
+    ],
+    "old_bound": [
+      "718123/1218123",
+      "359063/609063"
+    ]
+  },
+  "status": "PASS_WITH_SCOPE_BOUND",
+  "summary": "Certified mixed one-field upper 1436009/2436009; no g<=.5890 under the stated P2 Eq10/Eq11/private-tiling/seventh-moment architecture; .5893 open.",
+  "verification": {
+    "ast_assert": 0,
+    "audit_rc": 0,
+    "guarded_divisions": 1458440,
+    "guarded_powers": 506056,
+    "log_cmp_rc": 0,
+    "negative_controls": 22,
+    "normal_margin_floor_billionths": 853129,
+    "normal_rc": 0,
+    "normal_segments": 320,
+    "optimized_rc": 0,
+    "packing_depth": 10,
+    "packing_floor_billionths": 26729,
+    "packing_leaves": 125,
+    "runtime_inexact": 0,
+    "spectral_depth": 13,
+    "spectral_leaves": 754,
+    "spectral_min_floor_billionths": 92,
+    "spectral_scaled_tail_floor_billionths": 280340478
+  }
+}

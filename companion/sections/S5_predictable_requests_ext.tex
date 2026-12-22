@@ -1,0 +1,581 @@
+\section{Predictable Requests, Two-Round Separations, and Structural Break}\label{sec:comp-pr}
+
+This section supplies the remaining predictable-request theory omitted from Appendix~\ref{app:predictable-requests} of the main paper: the shared-innovation word for the full fractional game, separate predictable surcharges and adaptive transference, exact two-round separations for all class counts $k\ge3$ (with $V_2=O_2$ at $k=2$ treated in Section~\ref{app:two-rounds-binary}), the unified finite word matrix, the structural break at three classes, and the conditional suffix recursions.
+We keep the notation of Appendix~\ref{app:predictable-requests} ($k$ for the number of classes, $K$ for the polytopes $K_{p,v}$ below).
+
+\subsection{A shared-innovation word for the full fractional game}\label{sec:pr-shared-innovation}
+
+Consider a finite filtered probability tree. At the entry to round $t$, the history $\mathcal{H}_t$ includes a request $x_t \in P_k$. The transition discloses a vector $\xi_t \in \mathbb{R}^k$ satisfying
+\begin{equation}\label{eq:pr-innov}
+  \mathbb{E}_t \xi_t = 0, \qquad \sum_{i=1}^k \xi_{t,i} = 0, \qquad \|\xi_t\|_\infty \le 1,
+\end{equation}
+where $\mathbb{E}_t$ denotes expectation conditional on $\mathcal{H}_t$. Extra transition signals are allowed; all previous disclosures are retained at the next entry, and the final transition ends at $\mathcal{H}_{T+1}$. For every price $p \in P_k$, choose a terminal vector $Z_p \in [-1,1]^k$ that is Borel in $p$ on each terminal atom. Write $Z_{p,t} = \mathbb{E}_t Z_p$, define the half-oscillation seminorm $\rho(z) = (\max_i z_i - \min_i z_i)/2$, and set
+\begin{equation}\label{eq:pr-word-prices}
+  a_{p,t} = Z_{p,t} \cdot (x_t - p) + \mathbb{E}_t[\xi_t \cdot Z_{p,t+1}], \qquad
+  \eta_{p,t} = \mathbb{E}_t \rho(Z_{p,t+1}), \qquad
+  r_t = \inf_{p \in P_k} a_{p,t}.
+\end{equation}
+Since there are finitely many histories, $r_t$ is a well-defined number at each entry without measurable selection. The \emph{same} innovation $\xi_t$ tests every price. Define
+\[
+  D_k(T) = \sup \mathbb{E} \sum_{t \le \tau} r_t, \qquad 0 \le \tau \le T,
+\]
+where whether to emit a letter is known at its entry (allowing a random initial signal and empty words). Equivalently, one may sum positive parts $r_t^+ = (r_t)_+$: retaining only entries satisfying a predictable test, carrying the original entry history at each retained letter, and disclosing the intervening history through the next retained entry (or the end) preserves~\eqref{eq:pr-word-prices} by the tower property, since $\xi_t$ is known by the next retained entry. Stopping after a predictable count of retained hits likewise preserves~\eqref{eq:pr-word-prices}, disclosing the remaining latent tree after the last retained transition if needed.
+
+\begin{theorem}[Zero-log shared-innovation equivalence]\label{thm:pr-zero-log}
+For every $k \ge 2$ and $T \ge 1$,
+\begin{equation}\label{eq:pr-thm2}
+  F_T^{(k)} \le D_k(T) \le \frac{2k(k+1)}{k-1} F_T^{(k)}.
+\end{equation}
+Under the restriction $\tau = T$ and $x_t + \xi_t \in U_k$ with the signed sum in the definition, the supremum equals $F_T^{(k)}$ exactly. Moreover, if one instead fixes the innovation law to be $\xi_t = k(e_{J_t} - \mathbf{1}/k)$ with $J_t$ uniform on $\{1,\ldots,k\}$ given $\mathcal{H}_t$ (dropping the $\|\xi_t\|_\infty \le 1$ bound in~\eqref{eq:pr-innov}) and denotes the resulting value by $D_k^{\mathrm{unif}}(T)$, then both inequalities of~\eqref{eq:pr-thm2} hold with the exact same constants.
+\end{theorem}
+
+\begin{proof}
+\emph{From calibration to the word.} Fix a label prior and a price grid $P_{k,m}$. The optimal fractional value on the grid is the minimum over the product of allocation simplices of the maximum over terminal coordinate sign tables (indexed by the full label string and price) of the expected signed account. Finite bilinear minimax interchanges the allocation and sign choices; a mixture of sign tables is a table of terminal vectors $Z_p \in [-1,1]^k$. Minimizing independently at each prefix yields $\mathbb{E}\sum_{t=1}^T \min_{p \in P_{k,m}} a_{p,t}$ with $x_t = \mathbb{E}_t Y_t$ and $\xi_t = Y_t - x_t$. Extending $Z_p = Z_{R_m p}$ to all $p \in P_k$ decreases the prefix infimum by at most $k/m$. Taking the supremum over priors and letting $m \to \infty$ gives $F_T^{(k)} \le D_k(T)$. Conversely, on any categorical word, running a deterministic fractional policy on realized label prefixes yields expected signed cost dominating $\mathbb{E}\sum r_t$ and pathwise cost bounded by its worst-string guarantee, proving the exact restricted equality (including with extra signals).
+
+For uniform innovations, start from the same grid and label prior. Given $\mathcal{H}_t$ and $Y_t = e_i$, draw a supplementary index $J_t$ with probabilities
+\[
+  \Pr(J_t = j \mid Y_t = e_i, \mathcal{H}_t) = \frac{1 + 1_{\{i=j\}} - x_{t,j}}{k}.
+\]
+These probabilities are nonnegative, sum to $1$, make $J_t$ uniform given $\mathcal{H}_t$, and satisfy $\mathbb{E}[k(e_{J_t} - \mathbf{1}/k) \mid Y_t = e_i, \mathcal{H}_t] = e_i - x_t$. Retaining the actual labels as extra signals and keeping $Z_p$ dependent only on the actual labels leaves $J_t$ independent of future labels given the label prefix through $Y_t$, preserving every entry price $a_{p,t}$ in~\eqref{eq:pr-word-prices}.
+
+\emph{From the word to calibration.} In either version, set $v_t = x_t + \xi_t$. Then $\sum_i v_{t,i} = 1$ and $v_{t,i} \ge -1$ for every $i$. On each emitted letter, draw a physical label independently given the entire word tree realization with probabilities
+\[
+  y_t^* = \frac{v_t + \mathbf{1}}{k+1}.
+\]
+After the word ends at $\tau$, pad the remaining $T - \tau$ rounds by repeating a single fresh independent uniform class. For each price, every negative coordinate of its prefix ledger can only become more negative when the filler class differs from that coordinate. Because the $\ell_1$ norm of a zero-sum vector equals twice the sum of its negative parts, the conditional expected terminal cost is at least $(1 - 1/k)$ times the cost at $\tau$ for every continuation of a causal policy, handling even a hidden random stopping time $\tau$.
+
+Run a deterministic fractional policy of worst-case cost at most $F_T^{(k)} + \varepsilon$. For each physical price $q$ it uses, set $p' = (k+1)q - \mathbf{1}$ and choose a closest point $p \in P_k$ to $p'$ in $\ell_1$. Conditional on the word, replace the physical allocations by their conditional means $\lambda_t(q)$ over preceding simulated labels; these depend only on the word past, so the current simulated draw is independent of $\lambda_t$ given the word. Writing $B_q = \sum_{t \le \tau} \lambda_t(q)(v_t - p')$, conditional Jensen's inequality gives
+\[
+  \mathbb{E} \sum_q \|B_q\|_1 \le (k+1)\frac{k}{k-1}\bigl(F_T^{(k)} + \varepsilon\bigr).
+\]
+Since $x_t \in P_k$ and $\lambda_t(q)$ is predictable, $\mathbb{E} B_q = \mathbb{E} \sum_{t \le \tau} \lambda_t(q)(x_t - p')$. Whenever $\mathbb{E}\sum_{t \le \tau}\lambda_t(q) > 0$, the normalized \emph{expected} weighted center lies in $P_k$ (whereas a pathwise center using $v_t$ could lie outside $P_k$), so nearest-point optimality of $p$ gives
+\[
+  \|p - p'\|_1\,\mathbb{E}\sum_{t \le \tau} \lambda_t(q) \le \|\mathbb{E} B_q\|_1 \le \mathbb{E}\|B_q\|_1.
+\]
+Assigning $\lambda_t(q)$ to the projected price $p$ yields an expected $\ell_1$ norm at most twice the Jensen estimate above, and its signed cost against $Z$ dominates $\mathbb{E}\sum_{t \le \tau} r_t$. Letting $\varepsilon \downarrow 0$ establishes~\eqref{eq:pr-thm2}.
+\end{proof}
+
+\begin{remark}\label{rem:pr-averaging-subtlety}
+The conditional averaging of allocations $\lambda_t(q)$ in the proof of Theorem~\ref{thm:pr-zero-log} is specific to fractional policies: a point policy that uses simulated past draws to choose future prices cannot in general be averaged over its simulation history while remaining a point policy (see Section~\ref{sec:pr-structural-break} for an explicit finite counterexample).
+\end{remark}
+
+\subsection{Separate predictable surcharges, adaptive transference, and horizon-free criteria}\label{sec:pr-surcharges-transference}
+
+We now allow each price $p$ to receive its own nonnegative predictable surcharge $b_{p,t}$, subject to the conditional suffix budget
+\begin{equation}\label{eq:pr-surcharge-budget}
+  \mathbb{E}_t \sum_{s \ge t} b_{p,s}^2 \le 1 \qquad \text{for every price } p \text{ and reached entry},
+\end{equation}
+with terms after the end set to zero. Using bounded innovations~\eqref{eq:pr-innov}, define
+\[
+  r_t^+ = \Bigl[\inf_p \{a_{p,t} + b_{p,t} \eta_{p,t}\}\Bigr]_+, \qquad
+  D_k^+(T) = \sup \mathbb{E} \sum_{t \le \tau} r_t^+.
+\]
+The weight $\eta_{p,t} = \mathbb{E}_t \rho(Z_{p,t+1})$ vanishes on constant vectors (which test no direction on the simplex) and is essential to the proof below.
+
+\begin{theorem}[Relative surcharges]\label{thm:pr-surcharges}
+For any $m \ge kT$, set $Q = (m+1)^k$, $j = \lceil \log_2(4(k+3)TQ)\rceil$, and
+\[
+  A_k(j) = \frac{32k}{3(k-1)}\bigl(1 + k(1 + 32j)\bigr).
+\]
+Even when the infimum is restricted to $P_{k,m}$ and terminal fields are supplied only on $P_{k,m}$ (denoting the resulting value by $D_{k,m}^+(T)$),
+\begin{equation}\label{eq:pr-thm3}
+  F_T^{(k)} \le D_k^+(T) \le D_{k,m}^+(T) \le 6 + A_k(j) F_T^{(k)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The first two inequalities follow from~\eqref{eq:pr-thm2} and restriction to $P_{k,m}$. For the last inequality, retain only entries with $r_t^+ > 0$ and disclose terminal signals at exits with no further retained entries. Waiting until the next retained entry can only increase $\eta_{p,t}$ by conditional Jensen and the tower property, while preserving $a_{p,t}$ and~\eqref{eq:pr-surcharge-budget}; thus the original positive price $r_t^+$ remains a lower bound on $a_{p,t} + b_{p,t}\eta_{p,t}$ on the retained tree.
+
+At each transition draw an independent vector $\sigma_t \in \{-1, +1\}^k$ of fair signs, independent of the original tree and across steps, and set $U_t = (\sigma_t - \bar{\sigma}_t \mathbf{1})/2$, where $\bar{\sigma}_t = k^{-1}\sum_{i=1}^k \sigma_{t,i}$. For each grid price $p$, let $v = Z_{p,t+1}$ on the original tree, choose an index $i$ maximizing $|v_i - \bar{v}|$ with a fixed tie rule, and set $\theta_{p,t} = \operatorname{sgn}_+(v_i - \bar{v})\,\sigma_{t,i}$ (with $\operatorname{sgn}_+(0) = +1$). Conditional on the original transition,
+\begin{equation}\label{eq:pr-sigma-proj}
+  \mathbb{E}_\sigma \theta_{p,t} = 0, \qquad
+  \mathbb{E}_\sigma[\theta_{p,t}\, U_t \cdot v] = \frac{|v_i - \bar{v}|}{2} \ge \frac{\rho(v)}{2},
+\end{equation}
+so every price shares the same auxiliary noise $U_t$.
+
+Initialize $W_{p,1} = 1$ for every $p \in P_{k,m}$. Until the first exit of any $W_p$ from $[1/2, 3/2]$, update $W_p$ by adding $b_{p,t}\theta_{p,t}/(8j)$ on the transition; if an exit occurs, terminate the entire word immediately after that transition. Since $b_{p,t} \le 1$, all weights including the stopped value lie in $[3/8, 13/8]$. The stopped products $W_{p,t} Z_{p,t}/2$ are martingales in the enlarged filtration with terminal values in $[-1,1]^k$, because the weight increment is centered given the original transition and prior auxiliary signs, and whether the step is played was decided before both. Define the centered innovation
+\[
+  \widehat{\xi}_t = \xi_t + 32j\, U_t.
+\]
+On every played step, expanding the product and applying~\eqref{eq:pr-sigma-proj} with $W_{p,t} \in [1/2, 3/2]$ shows that the new signed price for each $p \in P_{k,m}$ is at least
+\[
+  \tfrac{1}{2}\bigl(W_{p,t} a_{p,t} + 2 b_{p,t} \eta_{p,t}\bigr) \ge \tfrac{1}{4} r_t^+ \ge \tfrac{3}{16} r_t^+,
+\]
+even when $a_{p,t} < 0$.
+
+To bound the exit probability, fix a price $p$. By~\eqref{eq:pr-surcharge-budget}, starting at any entry, the conditional probability that the cumulative squared surcharge reaches $2$ is at most $1/2$. Close a block upon its first crossing of $2$ (its sum is at most $3$ since $b^2 \le 1$) and start the next block at the following entry, where~\eqref{eq:pr-surcharge-budget} still holds. Thus $\Pr(\sum_t b_{p,t}^2 > 3j) \le 2^{-j}$. Conditional on any original path with $\sum_t b_{p,t}^2 \le 3j$, the unstopped signed partial sums of $b_{p,t}\theta_{p,t}$ are sums of independent fair signs with deterministic weights. Since $\cosh u \le \exp(u^2/2)$, $\exp(\lambda \sum b\theta - (\lambda^2/2)\sum b^2)$ is a nonnegative supermartingale; stopping at the first crossing of $4j$ with $\lambda = 4/3$ and applying the bound to both signs gives exceedance probability at most $2\exp(-8j/3) \le 2^{-j}$. A union bound over at most $Q$ grid prices loses at most $(k+3) T Q \, 2^{1-j} \le 1/2$ in original expected price because $r_t^+ \le k+3$.
+
+Extending the terminal vectors to all of $P_k$ by rounding to $P_{k,m}$ loses at most $kT/m \le 1$ in total signed price. The second half of the proof of Theorem~\ref{thm:pr-zero-log} applies verbatim to any innovation with $x_t + \widehat{\xi}_t \ge -B\mathbf{1}$ using physical label means $(x_t + \widehat{\xi}_t + B\mathbf{1})/(1 + kB)$, here with $B = 1 + 32j$. Hence
+\[
+  \tfrac{3}{16}\Bigl(\mathbb{E}\sum_{t \le \tau} r_t^+ - \tfrac{1}{2}\Bigr) - 1 \le \frac{2k(1+kB)}{k-1} F_T^{(k)},
+\]
+which yields~\eqref{eq:pr-thm3} because $1/2 + 16/3 < 6$. Moreover, repeating a single uniformly chosen class throughout gives $F_T^{(k)} \ge 2(1 - 1/k) \ge 1$, absorbing the additive constant $6$ in asymptotic bounds.
+\end{proof}
+
+\paragraph{A finite transference inequality for adaptive play.}
+Fix $m = kT$. For any prior on adaptive opponent tables over $P_{k,m}$ and any responding point policy on $P_{k,m}$ (represented behaviorally on finite histories), expose past pairs as $\mathcal{H}_t$ and the current pair on the transition, with $x_t = \mathbb{E}_t Y_t$ and $\xi_t = Y_t - x_t$. Form the terminal sign vectors
+\[
+  Z_{p,i} = \operatorname{sgn}_+\!\Bigl(\sum_{t : P_t = p} (Y_{t,i} - p_i)\Bigr),
+\]
+allowing arbitrary values in $[-1,1]$ on zero coordinates. Define
+\[
+  v_t = \mathbb{E}_t[(Y_t - P_t) \cdot Z_{P_t, t+1}], \qquad h_{p,t} = (v_t - a_{p,t})_+.
+\]
+Then $\mathbb{E} C = \mathbb{E}\sum_{t=1}^T v_t$ exactly, and for every predictable nonnegative surcharge $b$ satisfying~\eqref{eq:pr-surcharge-budget} on $P_{k,m}$,
+\begin{equation}\label{eq:pr-transfer-add}
+  \mathbb{E} C \le 6 + A_k(j) F_T^{(k)} + \mathbb{E}\sum_{t=1}^T \max_{p \in P_{k,m}} (h_{p,t} - b_{p,t}\eta_{p,t})_+,
+\end{equation}
+because $v_t \le \min_p (a_{p,t} + b_{p,t}\eta_{p,t})_+ + \max_p (h_{p,t} - b_{p,t}\eta_{p,t})_+$ and Theorem~\ref{thm:pr-surcharges} bounds the first sum. Taking $\sup_{\text{prior}} \inf_{\text{policy, tie signs, } b}$ of the last term alone gives an unconditional additive remainder for $V_T^{(k)}$ via finite minimax and $V^{(k)} \le V^{(k)}_{[m]}$.
+
+In multiplicative form, set $b_{p,t}^* = h_{p,t}/\eta_{p,t}$ (with $0/0 = 0$ and positive over zero equal to $+\infty$). If for every prior there exist a response and tie signs such that
+\begin{equation}\label{eq:pr-transfer-mult-cond}
+  \sup_{p, t, \text{ reached entries}} \mathbb{E}_t \sum_{s \ge t} (b_{p,s}^*)^2 \le R^2, \qquad R \ge 1,
+\end{equation}
+then applying Theorem~\ref{thm:pr-surcharges} with bets $b_{p,t}^*/R$ and auxiliary innovation amplitude $32jR$ (retaining only hits with $v_t > 0$, each at most $2$) yields
+\begin{equation}\label{eq:pr-transfer-mult}
+  V_T^{(k)} \le 6 + \frac{32k}{3(k-1)}\bigl(1 + k(1 + 32jR)\bigr) F_T^{(k)}.
+\end{equation}
+In particular, \eqref{eq:pr-transfer-mult-cond} with $R = O_k(L^a)$ would simultaneously give a degree-$(a+1)$ polylogarithmic transfer to $F^{(k)}, B^{(k)}, O^{(k)}$; no general bound on~\eqref{eq:pr-transfer-mult-cond} is assumed here.
+
+\begin{remark}[Local obstruction and tie-sign dependence]\label{rem:pr-local-obstruction}
+Take $k = 3$, $x = (1/3, 1/3, 1/3)$, and choose $p = x$ or $q = (1/2, 1/4, 1/4)$ equiprobably, independently of $Y \sim x$. On a transition, assign terminal vector $2Y - \mathbf{1}$ to the selected price and its negative to the unselected price; these are valid subgradients for a one-round account (including at the empty bucket). Then $v = 4/3$ while $a_p = a_q = 0$, and the vectors for $p$ and $q$ are statewise opposites with vanishing conditional mean, so no common centered innovation has strictly positive signed price for both fields simultaneously. Embedding this at the final round of any horizon (using a distinct price earlier) and setting zero signs at unused prices gives $\eta = 0$ and $h > 0$. This shows why~\eqref{eq:pr-transfer-mult-cond} must be existential over sign extensions, without implying game separation.
+\end{remark}
+
+\paragraph{A second same-dimensional transfer by information.}
+Let $\lambda_t$ be any deterministic fractional policy on a finite price dictionary with pathwise cost at most $R$, and draw $P_t \sim \lambda_t(Y_{<t})$ using fresh private coins. Against any adaptive opponent, let $S$ be any finite-valued terminal random variable (possibly randomized after play) indexing a sign table $s_p(S) \in [-1,1]^k$. Writing $L_p$ for the terminal point ledgers, define
+\[
+  \delta = \mathbb{E}\Bigl[C - \sum_p s_p(S) \cdot L_p\Bigr], \qquad
+  I_{\mathrm{act}} = \sum_{t=1}^T I(S; P_t \mid P_{<t}, Y_{\le t}),
+\]
+with natural logarithms.
+
+\begin{proposition}[Information transfer]\label{prop:pr-info-transfer}
+Under the setup above,
+\begin{equation}\label{eq:pr-info}
+  \mathbb{E} C \le R + \delta + 2\sqrt{2 T I_{\mathrm{act}}}, \qquad I_{\mathrm{act}} \le H(S).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+In the signed expansion $\sum_p s_p(S) \cdot L_p = \sum_{t=1}^T \sum_p 1_{\{P_t=p\}} s_p(S)\cdot(Y_t - p)$, replacing $1_{\{P_t=p\}}$ by $\lambda_t(p)$ gives a sum bounded pathwise by $R$. Conditional on $(P_{<t}, Y_{\le t})$, the marginal law of $P_t$ is $\lambda_t$. Since $s_p(S)\cdot(Y_t - p) \in [-2,2]$, the absolute difference between the joint expectation of $(S, P_t)$ and the product of its conditional marginals is at most $4\,\mathrm{TV}(P_{S, P_t}, P_S \otimes P_{P_t})$. For any finite distributions $P, Q$, grouping $\{P > Q\}$ and its complement gives a binary divergence lower bound by convexity of $u \log u$; this binary divergence has zero value and derivative at equality and second derivative $[u(1-u)]^{-1} \ge 4$, proving Pinsker's inequality $\mathrm{KL}(P\|Q) \ge 2\,\mathrm{TV}(P,Q)^2$. Applying Cauchy--Schwarz over histories and $t = 1, \ldots, T$ gives the first inequality in~\eqref{eq:pr-info}. Expanding the conditional entropy drops of $S$ in the order $Y_1, P_1, \ldots, Y_T, P_T$ gives $I_{\mathrm{act}} \le H(S)$.
+\end{proof}
+
+For example, if the terminal signs on occupied prices always extend to one of $M$ prescribed tables, picking the first valid extension gives $\delta = 0$ and $I_{\mathrm{act}} \le \ln M$ regardless of the number of distinct prices used; if the extension errs only on coordinates with total expected absolute balance $b$, then $\delta \le 2b$.
+
+\paragraph{Conditional suffix counts and a horizon-free exponent criterion.}
+Removing any horizon bound from the word class of~\eqref{eq:pr-innov}--\eqref{eq:pr-word-prices}, define for $u > 0$:
+\[
+  N_k(u) = \sup \mathbb{E}\#\{t : r_t \ge u\}, \qquad
+  N_k^+(u) = \sup \mathbb{E}\#\{t : r_t^+ \ge u\},
+\]
+taking the supremum over all finite words of arbitrary length and filtration.
+
+\begin{proposition}[Horizon-free exponent criterion]\label{prop:pr-horizon-free}
+For any fixed $g \in (0,1)$ and $p = 1/(1-g)$,
+\begin{equation}\label{eq:pr-horizon-equiv}
+  \sup_{T \ge 1} \frac{F_T^{(k)}}{T^g} < \infty
+  \quad\Longleftrightarrow\quad
+  \sup_{u > 0} u^p N_k(u) < \infty.
+\end{equation}
+Moreover, letting $\bar{g}_F = \limsup_{T \to \infty} (\log F_T^{(k)}) / \log T$, one has
+\begin{equation}\label{eq:pr-horizon-limsup}
+  \limsup_{u \downarrow 0} \frac{\log N_k(u)}{\log(1/u)}
+  = \limsup_{u \downarrow 0} \frac{\log N_k^+(u)}{\log(1/u)}
+  = \frac{1}{1 - \bar{g}_F},
+\end{equation}
+and $N_k(u), N_k^+(u) < \infty$ for every $u > 0$.
+\end{proposition}
+
+\begin{proof}
+The reverse implication in~\eqref{eq:pr-horizon-equiv} follows by layer-cake integration of $\min\{T, C u^{-p}\}$ over $u > 0$ together with~\eqref{eq:pr-thm2}: for $C > 0$, $\int_0^\infty \min\{T, C u^{-p}\}\,du = \frac{p}{p-1} C^{1/p} T^{1 - 1/p} = \frac{p}{p-1} C^{1/p} T^g$.
+
+For the forward implication, fix any finite tree and condition on a reached history (including the root) maximizing the conditional expected number $m_0$ of remaining counted hits (including the current hit if eligible). This conditional expectation dominates the unconditional count. On this conditional subtree, suppress non-hits as in Section~\ref{sec:pr-shared-innovation} and let $J$ be the retained count. Conditional on any hit, the expected number of strictly later hits is at most $m_0$, so counting chronological pairs gives $\mathbb{E} J^2 \le (1 + 2 m_0) m_0$. Stopping after the first $n = \lceil 2(1 + 2 m_0)\rceil$ hits retains expected count at least $m_0/2$, since $(J - n)_+ \le J^2/n$. Every retained hit keeps its threshold $u$, so
+\[
+  \frac{u m_0}{2} \le D_k(n)
+\]
+(and similarly $D_k^+(n)$ for the enhanced version). For $m_0 \ge 1$, we have $n \le 7 m_0$; by~\eqref{eq:pr-thm2}, a pure upper bound $F_T^{(k)} \le C_0 T^g$ yields $m_0 \le C_{k,g} u^{-p}$, while $m_0 < 1$ is trivial since prices are bounded by $k+3$. Taking the supremum over trees proves~\eqref{eq:pr-horizon-equiv}.
+
+Note that a subunit upper power holds elementarily: rounding the known conditional mean to $P_{k,m}$ with $m = \lceil T^{1/(k+1)}\rceil$ uses at most $(m+1)^{k-1}$ prices, incurs drift at most $kT/m$, and has expected centered noise at most $\sqrt{k(m+1)^{k-1}T}$ by orthogonality and Cauchy--Schwarz, giving $V_T^{(k)} = O_k(T^{k/(k+1)})$. For any $g \in (\bar{g}_F, 1)$, Theorem~\ref{thm:pr-surcharges} gives $D_k^+(T) = O_{k,g}(T^g)$ by absorbing the logarithm into a strictly smaller intermediate power, so the counting argument bounds both $\limsup$ quantities in~\eqref{eq:pr-horizon-limsup} above by $1/(1 - \bar{g}_F)$. For the reverse bound, note that $F_T^{(k)} \gtrsim \sqrt{T}$: on i.i.d.\ fair labels from classes $1$ and $2$, the first-coordinate drift at each price has constant sign, so~\eqref{eq:pr-slice-drift} and the triangle inequality lower-bound the expected cost by half the expected absolute sum of $T$ independent fair signs divided by $2$, whose second and fourth moments ($T$ and $3T^2 - 2T$) yield mean absolute value at least $\sqrt{T/3}$ by H\"older's inequality. If the first $\limsup$ in~\eqref{eq:pr-horizon-limsup} were strictly below $1/(1-\bar{g}_F)$, choosing $p > 1$ strictly between them would make $\sup_{u > 0} u^p N_k(u) < \infty$ (using finiteness at positive thresholds, monotonicity, and bounded prices), contradicting the definition of $\bar{g}_F$ via~\eqref{eq:pr-horizon-equiv}. Since $N_k^+ \ge N_k$, \eqref{eq:pr-horizon-limsup} follows.
+\end{proof}
+
+\subsection{Exact two-round separation across all class counts}\label{sec:pr-two-round}
+
+At horizon $T = 2$, the oblivious and adaptive point games separate strictly for every $k \ge 3$, and the fractional game separates strictly from both as soon as $k \ge 4$.
+
+\begin{theorem}[Two rounds]\label{thm:pr-two-round}
+For every $k \ge 3$,
+\begin{equation}\label{eq:pr-thm4}
+  B_2^{(k)} = O_2^{(k)} = \frac{4(k-1)}{k+1}, \qquad
+  V_2^{(k)} = \frac{4(k^2-1)}{k(k+2)}, \qquad
+  V_2^{(k)} - O_2^{(k)} = \frac{4(k-1)}{k(k+1)(k+2)} > 0.
+\end{equation}
+Moreover $F_2^{(3)} = 2 = O_2^{(3)}$, and for every $k \ge 4$
+\begin{equation}\label{eq:pr-f-upper}
+  F_2^{(k)} \le \frac{4k^2 - 8k + 6}{k^2} = O_2^{(k)} - \frac{2(k-3)}{k^2(k+1)} < O_2^{(k)} < V_2^{(k)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $n = k - 1$. We prove the four parts in turn.
+
+\paragraph{Part 1: Oblivious play ($B_2^{(k)} = O_2^{(k)} = 4n/(k+1)$).}
+Given first-round price $p \in P_k$ and first-round outcome $i$, set $u_i = 1 - p_i$. Against a second-round label distribution $b \in P_k$, playing any price different from $p$ incurs expected cost at least $2 u_i + 2(1 - \max_j b_j)$. Repeating $p$ incurs expected cost at least
+\begin{equation}\label{eq:pr-repeat-lb}
+  4 u_i - 4 \sum_{j \ne i} b_j p_j.
+\end{equation}
+Indeed, if the second label repeats $i$, the exact score is $4 u_i$; if the second label is $j \ne i$, twice the sum of negative parts on the remaining coordinates equals $4(1 - p_i - p_j) = 4 u_i - 4 p_j$, with equality whenever $p_i, p_j \le 1/2$.
+
+For the lower bound, let the first class $i$ be uniform on $\{1,\ldots,k\}$, and set $b_i = 2/(k+1)$ and $b_j = 1/(k+1)$ for all $j \ne i$. Then repeating $p$ costs at least $4 u_i - 4 u_i/(k+1) = 4k u_i/(k+1)$, while switching prices costs at least $2 u_i + 2(k-1)/(k+1) = 4k u_i/(k+1) + 2n p_i/(k+1) \ge 4k u_i/(k+1)$. Averaging over uniform $i$ gives $B_2^{(k)} \ge 4n/(k+1)$.
+
+For the upper bound, select the midpoint of a uniformly random edge of $P_k$ at round $1$. If $i$ is an endpoint of that edge, repeat the midpoint at round $2$. If $i$ is off the edge, repeat the midpoint with probability
+\[
+  \lambda = \frac{k(k-3)}{(k-2)(k+1)} \in [0,1)
+\]
+and otherwise report $e_i$. Every action used attains the lower bound~\eqref{eq:pr-repeat-lb} against the prior above. On any equal label string $(i,i)$, the expected cost is $2 + 2\lambda(k-2)/k = 4n/(k+1)$. By symmetry, all unequal strings $(i,j)$ ($j \ne i$) share the same expected cost; since the prior assigns positive mass to unequal strings and has overall average $4n/(k+1)$, their expected cost is also $4n/(k+1)$. Hence $B_2^{(k)} = O_2^{(k)} = 4n/(k+1)$.
+
+\paragraph{Part 2: Adaptive play ($V_2^{(k)} = 4(k^2-1)/(k(k+2))$).}
+For the upper bound, start at the uniform center $p = \mathbf{1}/k$. After observing $i$, repeat $\mathbf{1}/k$ with probability $k/(k+2)$ and report $e_i$ otherwise. Against either a repeat label or a distinct second label, the conditional expected score is $4(k^2 - 1)/(k(k+2))$.
+
+For the lower bound against the entire simplex $P_k$, draw the first class $i$ uniformly. After observing $(i, p)$, set
+\begin{equation}\label{eq:pr-adaptive-opp}
+  \begin{split}
+    m_i &= \frac{u_i}{n}, \qquad c_i = 1 + 2 m_i, \qquad
+    S_i = \sum_{j \ne i} (p_j - m_i)^2, \qquad \alpha = \frac{1}{2n+1}, \\
+    d_i &= \frac{u_i + 2\alpha S_i}{c_i}, \qquad
+    b_i = 1 - d_i, \qquad b_j = \frac{d_i}{n} + \alpha(m_i - p_j) \quad (j \ne i).
+  \end{split}
+\end{equation}
+All quantities are Borel functions of $(i, p)$. The probabilities $\{b_j : j \ne i\}$ sum to $d_i$ and are nonnegative because $b_j \ge m_i(1/c_i - \alpha n)$ and $c_i \le 2$ (using $c_i \alpha n \le 2n/(2n+1) < 1$). Moreover, since $S_i \le u_i^2(1 - 1/n)$, we have $2(1+1/n)S_i + c_i m_i \le m_i(1 + 2n u_i) \le (2n+1)m_i$, and hence
+\[
+  c_i(b_i - b_j) \ge p_i + m_i - \alpha\bigl(2(1 + 1/n)S_i + c_i m_i\bigr) \ge 0,
+\]
+so $b_i$ is maximal. Because $\sum_{j \ne i} b_j p_j = d_i m_i - \alpha S_i$, both the switch bound and the repeat bound~\eqref{eq:pr-repeat-lb} evaluate to $2 u_i + 2 d_i$.
+
+To average over $i$, let $\delta_i = p_i - 1/k$, $S = \sum_{i=1}^k \delta_i^2$, and $c_0 = 1 + 2/k$. Direct algebraic expansion gives
+\begin{equation}\label{eq:pr-adaptive-id}
+  S_i = S - \Bigl(1 + \frac{1}{n}\Bigr)\delta_i^2, \qquad
+  \frac{kn}{k+2} - \sum_{i=1}^k \frac{u_i}{c_i} = \frac{2}{n c_0^2} \sum_{i=1}^k \frac{\delta_i^2}{c_i}.
+\end{equation}
+We claim that
+\begin{equation}\label{eq:pr-adaptive-ineq}
+  \alpha \sum_{i=1}^k \frac{S_i}{c_i} \ge \frac{1}{n c_0^2} \sum_{i=1}^k \frac{\delta_i^2}{c_i}.
+\end{equation}
+For $n \ge 3$, note that $\sum_{i=1}^k S_i = (n - 1/n)S$ and $1 \le c_i \le 1 + 2/n$, so~\eqref{eq:pr-adaptive-ineq} follows from
+\[
+  \frac{n(n^2 - 1)}{(2n+1)(n+2)} \ge \frac{1}{c_0^2}.
+\]
+At $n = 3$ ($k = 4$), the left-hand side is $24/35 > 4/9 = 1/c_0^2$. For $n \ge 4$, the left-hand side is at least $1$ because $n^3 - 2n^2 - 6n - 2 > 0$ at $n = 4$ and is strictly increasing for $n \ge 4$.
+
+For $n = 2$ ($k = 3$), put $R_0 = \sum_{i=1}^3 1/(2 - p_i)$, $a = \sum_{i < j} p_i p_j$, and $b = p_1 p_2 p_3$. Here $c_i = 2 - p_i$, $c_0 = 5/3$, $\alpha = 1/5$, and $\sum_{i=1}^3 \delta_i^2 / c_i = 25 R_0 / 9 - 5$, while $S_i = S - \frac{3}{2}\delta_i^2$. Thus~\eqref{eq:pr-adaptive-ineq} is equivalent to
+\[
+  S R_0 \ge \frac{12}{5}\Bigl(\frac{25}{9} R_0 - 5\Bigr)
+  \quad\Longleftrightarrow\quad
+  R_0 \le \frac{6}{3 + a},
+\]
+using $S = 2/3 - 2a$. Substituting $R_0 = (8 + a)/(4 + 2a - b)$ reduces this to $a(1 - a) \ge 6b$, which holds because $a \le 1/3$ and $a \ge 9b$ (by $\sum_{i=1}^3 1/p_i \ge 9$ on the interior and directly on the boundary). Combining~\eqref{eq:pr-adaptive-opp}--\eqref{eq:pr-adaptive-ineq} yields $\sum_{i=1}^k d_i \ge kn/(k+2)$. Averaging $2 u_i + 2 d_i$ over uniform $i$ proves $V_2^{(k)} = 4(k^2 - 1)/(k(k+2))$. At $k = 3$, this gives $O_2^{(3)} = 2$ and $V_2^{(3)} = 32/15$, with gap $2/15$.
+
+\paragraph{Part 3: Fractional play at three classes ($F_2^{(3)} = 2$).}
+Let the first class $i \in \{1,2,3\}$ be uniform, repeated at round $2$ with probability $5/9$, and switching to each other class with probability $2/9$. Fix a fractional price $p \in P_3$ receiving initial mass $w > 0$. After observing first label $i$, write the second-round mass placed at $p$ as $w(t_i - 1)$ with $t_i \ge 1$, and set $x = p_i$. Since half the $\ell_1$ norm of a zero-sum vector is the sum of its positive coordinates, and on an unequal string $(i,j)$ only coordinates $i$ and $j$ can be positive, the conditional expected score at $p$ divided by $2w$ is
+\[
+  f_i(t) = \frac{5}{9} t(1 - x) + \frac{4}{9}(1 - t x)_+ + \frac{2}{9} \sum_{j \ne i} \bigl(t(1 - p_j) - 1\bigr)_+.
+\]
+Subtracting $\frac{4}{9}(t - 1)$ and multiplying by $9/2$ yields
+\begin{equation}\label{eq:pr-coordinate-cost}
+  g_i(t) = 2 + \Bigl(\frac{3}{2} - \frac{7}{2} x\Bigr)t + 2(t x - 1)_+ + \sum_{j \ne i}\bigl(1 - t(1 - p_j)\bigr)_+.
+\end{equation}
+We show that $\sum_{i=1}^3 g_i(t_i) \ge 15/2$ for all $t_1, t_2, t_3 \ge 1$.
+
+If $x \ge 3/7$, drop the sum in~\eqref{eq:pr-coordinate-cost} and minimize the remaining piecewise-linear function at $t = 1/x \ge 1$, giving
+\[
+  g_i(t) \ge \frac{3}{2}\Bigl(\frac{1}{x} - 1\Bigr) \ge \frac{9}{2} - 6x,
+\]
+where the second inequality is the tangent bound at $x = 1/2$.
+
+If $x \le 3/7$, drop $2(tx - 1)_+$ and replace the sum in~\eqref{eq:pr-coordinate-cost} by $(2 - t(1 + x))_+$ (since $\sum_{j \ne i}(1 - p_j) = 1 + x$), defining the lower bound $h(t) = 2 + (\frac{3}{2} - \frac{7}{2}x)t + (2 - t(1+x))_+$. On $t \in [1, 2/(1+x)]$, the slope of $h$ is $\frac{1}{2} - \frac{9}{2}x$, so $h(t)$ attains its minimum at $t = 1$ when $x \le 1/9$ and at $t = 2/(1+x)$ when $1/9 < x \le 3/7$. The resulting exact lower bounds are
+\[
+  h(1) = \frac{9}{2} - \frac{9}{2} x \qquad (x \le 1/9),
+  \qquad\text{and}\qquad
+  h\!\left(\frac{2}{1+x}\right) = \frac{5(1-x)}{1+x} \qquad (1/9 < x \le 3/7).
+\]
+For $x \le 1/9$, $h(1) = \frac{9}{2} - \frac{9}{2}x \ge \frac{9}{2} - 6x$ holds identically for all $x \ge 0$. For $1/9 < x \le 3/7$,
+\[
+  \frac{5(1-x)}{1+x} - \Bigl(\frac{9}{2} - 6x\Bigr) = \frac{(1 - 3x)(1 - 4x)}{2(1+x)},
+\]
+which is nonnegative except on the open interval $1/4 < x < 1/3$.
+
+If every coordinate satisfies $p_i \le 3/7$, then every coordinate satisfies $p_i \ge 1/7 > 1/9$, so convexity of $5(1-x)/(1+x)$ and Jensen's inequality give $\sum_{i=1}^3 g_i(t_i) \ge 3 \cdot \frac{5(1 - 1/3)}{1 + 1/3} = 15/2$. Otherwise, some coordinate satisfies $y \ge 3/7$. For any coordinate $x \in (1/4, 1/3)$, keep only the summand $(1 - t(1 - y))_+$ in~\eqref{eq:pr-coordinate-cost} and drop $2(tx - 1)_+$. With $B = \frac{3}{2} - \frac{7}{2}x > 0$, the minimum over $t \ge 1$ occurs at $t = 1$ or $t = 1/(1 - y)$, giving values $2 + B + y$ and $2 + B/(1 - y)$. Both are at least $\frac{9}{2} - 6x$, since $y \ge 3/7 > 1 - \frac{5}{2}x$ on $(1/4, 1/3)$ and $2 + \frac{7}{4}B \ge \frac{9}{2} - 6x$ (as $\frac{7}{4}(\frac{3}{2} - \frac{7}{2}x) = \frac{21}{8} - \frac{49}{8}x > \frac{5}{2} - 6x$ on $x < 1/3$). Summing the affine bound $\frac{9}{2} - 6p_i$ over $i = 1, 2, 3$ yields $\frac{27}{2} - 6 = 15/2$.
+
+Finally, any price used only in round $2$ incurs expected half-norm at least $4/9$ times its mass. Summing the subtracted linear terms contributes $4/9$ in expected half-norm across the round-$2$ unit mass, while the $g_i$ terms contribute at least $(2/9)(15/2)/3 = 5/9$, giving total expected cost at least $2(4/9 + 5/9) = 2$. Combined with $F_2^{(3)} \le O_2^{(3)} = 2$, this proves $F_2^{(3)} = 2$.
+
+\paragraph{Part 4: Strict fractional improvement for every $k \ge 4$.}
+Represent any symmetric allocation table by its payoff pair $(E, U)$ on equal and unequal strings. Any point mixture gives an allocation table via marginals whose point payoffs upper-bound $(E, U)$ coordinatewise. The two edge-midpoint policies from Part 1 with off-edge repetition rates $\lambda = 0$ and $\lambda = 1$ both achieve the weighted average $\frac{2E + nU}{k+1} = \frac{4n}{k+1}$, and for $k \ge 4$ their equal-string payoffs ($2$ and $4 - 4/k$) lie strictly on opposite sides of $4n/(k+1)$.
+
+Now define a genuinely fractional symmetric table: at round $1$, place mass $1/k$ on each of the $k$ permutations of $(1/3, 2/(3n), \ldots, 2/(3n))$. After observing label $i$, place mass $2/k$ on the price with heavy coordinate $i$, mass $1/(2k)$ on each of the remaining $k-1$ prices, and mass $(k-3)/(2k)$ on $e_i$ (total mass $1$). Its payoffs are
+\[
+  E = 3 - \frac{1}{k}, \qquad U = \frac{4k - 11 + 5/k}{k-1}.
+\]
+To verify its weighted average against the Part 1 prior ($b_i = 2/(k+1)$, $b_j = 1/(k+1)$), repeat the half-norm calculation of Part 3: subtracting $n(t - 1)/(k+1)$ and multiplying by $k + 1$ gives
+\[
+  n + (1 - k p_i) t + n(t p_i - 1)_+ + \sum_{j \ne i}\bigl(1 - t(1 - p_j)\bigr)_+.
+\]
+At the heavy coordinate ($p_i = 1/3$, $t = 3$) this equals $2$; at a light coordinate ($p_i = 2/(3n)$, $t = 3/2$) it equals $n + (k-3)/(2n)$, while the fresh vertex $e_i$ attains the subtracted linear rate exactly. Hence
+\begin{equation}\label{eq:pr-frac-gap}
+  \frac{2E + nU}{k+1}
+  = \frac{2}{k+1}\left(n + \frac{2 + n^2 + (k-3)/2}{k}\right)
+  = \frac{4n}{k+1} - \frac{k-3}{k(k+1)} < \frac{4n}{k+1}.
+\end{equation}
+Thus this fractional payoff pair lies strictly below the supporting line joining the two edge-policy payoff pairs. Explicitly, let $(E_0, U_0) = (2,\, 4(k-2)/(k-1))$ and $(E_1, U_1) = (4(k-1)/k,\, 4(k-2)/k)$ be the two edge-midpoint payoff pairs for $\lambda = 0$ and $\lambda = 1$, and form the convex combination with weights
+\[
+  w_0 = \frac{1}{k-2}, \qquad
+  w_1 = \frac{(k-1)(k-4)}{k(k-2)}, \qquad
+  w_{\mathrm{frac}} = \frac{2}{k},
+\]
+which are nonnegative for every $k \ge 4$ and satisfy $w_0 + w_1 + w_{\mathrm{frac}} = 1$. Direct rational algebra shows that both the equal-string and unequal-string mixture payoffs coincide and equal
+\[
+  F_2^{(k),\mathrm{ub}}
+  := w_0 E_0 + w_1 E_1 + w_{\mathrm{frac}} E
+  = w_0 U_0 + w_1 U_1 + w_{\mathrm{frac}} U
+  = \frac{4k^2 - 8k + 6}{k^2}
+  = O_2^{(k)} - \frac{2(k-3)}{k^2(k+1)} < O_2^{(k)}.
+\]
+Mixing the three allocation tables coordinatewise can only reduce costs by convexity, which proves~\eqref{eq:pr-f-upper}. The rational identities of this proof are also checked in Lean; see Appendix~\ref{app:lean-suite}.
+\end{proof}
+
+\subsection{One finite word matrix for all four values}\label{sec:pr-word-matrix}
+
+We next construct one finite rational matrix that recovers all four values $F^{(k)}, B^{(k)}, O^{(k)}, V^{(k)}$ without logarithmic loss. It keeps the dimension $k$, adds no auxiliary class, and contains no observation of prices by the opponent.
+
+Fix positive integer denominators $m, N, R$, and set $P = P_{k,m}$ with $D = |P|$. A \emph{column} is a presampled table
+\[
+  x : \bigcup_{s=0}^{T-1} [k]^s \longrightarrow P_{k,N},
+\]
+indexed only by label prefixes. At entry $t$, the column discloses $x_t = x(Y_{<t})$, the row outputs an allocation $z_t \in \Delta(P)$, and $Y_t$ is drawn with probabilities $x_t$. A \emph{pure row} is a deterministic table of allocations in $\Delta(P)$ with denominator $R$, indexed by $(x_{\le t}, Y_{<t})$; it sees the disclosed requests but never the full column or any sampled prices. A \emph{mixed row} is a lottery over pure rows drawn at the root. For $0 \le v \le T$, define the piecewise-linear concave envelope
+\begin{equation}\label{eq:pr-charge-f}
+  f(v) = \min\left\{v,\ \min_{0 \le j \le \lceil\log_2 T\rceil} \frac{2^j + 2^{-j} v}{2}\right\}, \qquad
+  A_p = \sum_{t=1}^T z_t(p)\bigl(1 - z_t(p)\bigr), \qquad
+  J = \sum_{p \in P} f(A_p).
+\end{equation}
+Then $f(v) = v$ on $[0,1]$, $\sqrt{v} \le f(v) \le \frac{5}{4}\sqrt{v}$ on $[1, T]$ (by choosing a dyadic $2^j \in [\sqrt{v}, 2\sqrt{v}]$ and AM--GM), and $f$ is concave, nondecreasing, and vanishes at $0$. For $\beta \ge 0$, the matrix entry is the column expectation of
+\begin{equation}\label{eq:pr-matrix-entry}
+  C(z,Y) + \beta J.
+\end{equation}
+Let $P_\beta$ and $M_\beta$ denote the pure-row and mixed-row minimax costs of this matrix (the worst column may be taken pure in either case). Set $c = 4 + 3k$, and let superscript $[m]$ indicate that the forecaster is restricted to $P_{k,m}$ (with arbitrary real allocation weights).
+
+\begin{theorem}[One matrix for four values]\label{thm:pr-word-matrix}
+With $e = kT^2/N$,
+\begin{equation}\label{eq:pr-thm5}
+  \begin{aligned}
+    F^{(k)}_{[m]} - e &\le M_0 \le P_0 \le F^{(k)}_{[m]} + \frac{2DT}{R}, \\
+    O^{(k)}_{[m]} - e &\le M_c \le O^{(k)}_{[m]} = B^{(k)}_{[m]}, \\
+    V^{(k)}_{[m]} - e &\le P_c \le V^{(k)}_{[m]}.
+  \end{aligned}
+\end{equation}
+For each fixed $k, m, T$, there exist finite denominators $N, R$ (and all their respective multiples) for which equality holds in all three lines: $M_0 = P_0 = F^{(k)}_{[m]}$, $M_c = O^{(k)}_{[m]} = B^{(k)}_{[m]}$, and $P_c = V^{(k)}_{[m]}$. Taking $m \to \infty$, $N \to \infty$, and $D/R \to 0$ yields
+\[
+  (M_0, P_0, M_c, P_c) \longrightarrow (F^{(k)}, F^{(k)}, B^{(k)} = O^{(k)}, V^{(k)}).
+\]
+Moreover, $c$ may be replaced by any larger value in the last two lines, and any fixed $\beta \in (0, c]$ yields the same limiting comparisons within a multiplicative factor $c/\beta$.
+\end{theorem}
+
+\begin{proof}
+We establish four steps: charge sufficiency, upper comparisons, lower comparisons, and exact finite denominators.
+
+\paragraph{Step 1: Why the charge $cJ$ suffices.}
+Fix a deterministic row. Upon disclosing $x_t$, draw $P_t \sim z_t$ and $Y_t \sim x_t$ independently given the past, allowing future requests $x_t$ to depend arbitrarily on past realized pairs while the row remains blind to sampled prices. For a fixed $p \in P$, the discrepancy increment $B_t = (1_{\{P_t = p\}} - z_t(p))(Y_t - p)$ is a martingale difference even if $Y_t$ is disclosed before $P_t$. Writing $a_t = z_t(p)(1 - z_t(p))$ and $A_t = \sum_{s \le t} a_s$ (known before the draw), we have $\mathbb{E}[\|B_t\|_1 \mid \mathcal{F}_{t-1}, Y_t] \le 4 a_t$ and $\mathbb{E}[\|B_t\|_2^2 \mid \mathcal{F}_{t-1}, Y_t] \le 2 a_t$.
+
+On $\{A_t \le 1\}$, summing the $\ell_1$ bound pays at most $4 \mathbb{E}\min(A_T, 1)$. On $\{A_t > 1\}$ (retaining the first crossing increment), repeating the proof of~\eqref{eq:pr-bdg-upper} with $Q_t^2 = \sum_{s \le t} a_s 1_{\{A_s > 1\}}$ yields an expected increase of at most $(Q_t - Q_{t-1}) + a_t 1_{\{A_t > 1\}}/Q_t$, bounding this martingale's expected $\ell_1$ norm by $3\sqrt{k}\,\mathbb{E}[\sqrt{A_T}\,1_{\{A_T > 1\}}]$. Combining both parts, summing over $p \in P$, and using $f(A_p) \ge \min(A_p, \sqrt{A_p})$ and $c = 4 + 3k \ge 4 + 3\sqrt{k}$ yields
+\begin{equation}\label{eq:pr-point-charge}
+  \mathbb{E} C_{\mathrm{point}} \le \mathbb{E}\bigl[C(z,Y) + c J\bigr].
+\end{equation}
+
+\paragraph{Step 2: Upper comparisons in~\eqref{eq:pr-thm5}.}
+For $P_0$, ignore the disclosed requests and round an optimal fractional policy on $P$ to denominator $R$ in the $D$-dimensional allocation simplex; each step alters the entire ledger array by at most $2D/R$ in $\ell_1$. For $M_c$, take an optimal mixture of pure point policies for $O^{(k)}_{[m]}$ ignoring all requests; every column generates a string independently of this mixture and $J = 0$.
+
+For $P_c$, let $U_s(L)$ be the finite adaptive point-game value on $P$ with $s$ rounds remaining and current ledger array $L$ (with terminal value $U_0(L) = \sum_p \|L_p\|_1$). Writing $E_p v$ for the array placing $v$ in account $p$ alone, finite simultaneous minimax gives the dynamic-programming recursion
+\begin{equation}\label{eq:pr-dp}
+  U_s(L) = \max_{x \in P_k} \min_{p \in P} \sum_{i=1}^k x_i U_{s-1}\bigl(L + E_p(e_i - p)\bigr).
+\end{equation}
+After disclosing $x_t$, choosing a price $p \in P$ attaining the inner minimum (with fixed ties) using the ledger computed from prior disclosures and labels defines a pure row with $J = 0$ whose expected continuation value never increases, proving $P_c \le V^{(k)}_{[m]}$.
+
+\paragraph{Step 3: Reverse comparisons and information order.}
+For $M_0$ and $M_c$, fix any label-string prior with true conditional means $x_t^*(Y_{<t})$ and replace each by $x_t = R_N x_t^*$, defining a single column. On this column, a mixed row at $\beta = 0$ can be averaged at each label prefix (since its root coin is independent of the string), yielding a deterministic fractional response by Jensen. At $\beta = c$, a mixed row is implemented by fresh point draws via~\eqref{eq:pr-point-charge} without averaging it into a fractional policy. Executing these responses under the original prior while coupling the true and rounded labels up to their first discrepancy (total variation at most $k/(2N)$ per step, so disagreement probability at most $kT/(2N)$ with cost in $[0, 2T]$) incurs error at most $e = kT^2/N$. Taking the worst prior yields $F^{(k)}_{[m]} - e \le M_0$ and $O^{(k)}_{[m]} - e \le M_c$.
+
+For $P_c$, fix a prior on adaptive opponent tables, round its true public-history conditional kernels to $P_{k,N}$, and run the price sampler of Step 1 for a fixed deterministic row against these rounded kernels. Disintegrating the visible trajectory $(x_t, Y_t)$ shows that, given the visible past, the next request $x_t$ has a finite conditional distribution and given $x_t$ the label has law $x_t$; presampling a request table at all visible histories reduces this to a mixture of columns (which may depend on the fixed row). The worst-column bound for that row applies to this mixture, and~\eqref{eq:pr-point-charge} bounds its point cost against the rounded kernels. Coupling back to the true kernels incurs error at most $e$, and finite minimax allows the response to know the prior, proving $V^{(k)}_{[m]} - e \le P_c$. (Because the column mixture depends on the row, the same argument with a privately mixed row does not prove $V^{(k)} \le M_c$.)
+
+\paragraph{Step 4: Exact finite denominators.}
+On the fixed rational grid $P_{k,m}$, the oblivious point game is a finite rational matrix game and hence has a rational optimal column prior (by solving LP vertices via rational elimination). For $F^{(k)}_{[m]}$, pairing each label string with all terminal sign tables gives a finite rational matrix whose pure rows are prefix assignment tables; a row mixture yields allocations at every prefix, so both the optimal string prior and optimal fractional allocations are rational. Similarly, the adaptive point game on $P_{k,m}$ has a rational maximizing prior on pure opponent tables, whose conditional kernels at reached histories are rational. Choosing $N$ divisible by all finitely many kernel denominators (putting off-path kernels at vertices) and $R$ divisible by the optimal fractional allocation denominators eliminates all rounding errors in Steps 2--3, yielding exact equalities.
+\end{proof}
+
+\subsection{A structural break at three classes}\label{sec:pr-structural-break}
+
+We now work exclusively with \emph{public label prefixes} in a categorical word (no auxiliary entry signals). For any label prior and terminal table $Z_p \in [-1,1]^k$ on label strings, write
+\[
+  x_t = \mathbb{E}[Y_t \mid Y_{<t}], \qquad
+  z_{p,t} = \mathbb{E}[Z_p \mid Y_{<t}], \qquad
+  a_{p,t} = \mathbb{E}[Z_p \cdot (Y_t - p) \mid Y_{<t}],
+\]
+distinguishing the drift $z_{p,t} \cdot (x_t - p)$ from the full conditional price $a_{p,t}$.
+
+\begin{theorem}[Interior suffix obstruction for $k \ge 3$]\label{thm:pr-structural-break}
+For $k \ge 3$, set $d = k - 1$, $u = 1/k$, $q = u \mathbf{1}$,
+\begin{equation}\label{eq:pr-thm6-consts}
+  \epsilon = \frac{1}{k(3d - 1)}, \qquad
+  \kappa = \frac{\epsilon}{6d}, \qquad
+  \gamma = \frac{(2d - 1)(d - 1)\epsilon}{d}, \qquad
+  c_k^* = \frac{\kappa \gamma}{4k} > 0.
+\end{equation}
+For every $T \ge 1$ and $\delta > 0$, there exist a presampled $(T + k + 2)$-label prior and a terminal table $Z_p \in [-1,1]^k$, together with a fixed set $\mathcal{J}$ of $k$ time indices within the last $k+2$ rounds, such that on every realized path:
+\begin{enumerate}
+  \item For every $t \le T$ and every contrast $v \in \mathbb{R}^k$ with oscillation $\max_i v_i - \min_i v_i = 1$,
+  \begin{equation}\label{eq:pr-straddle}
+    \min_{s \in \mathcal{J}} v \cdot (x_s - x_t) \le -\kappa, \qquad
+    \max_{s \in \mathcal{J}} v \cdot (x_s - x_t) \ge \kappa,
+  \end{equation}
+  and the same holds with $q$ in place of $x_t$. Thus even a direction chosen after observing the path fails every weak half-space suffix test at every early hit $t \le T$.
+  \item At every one of the last $k+2$ rounds, $a_{p,s} \ge 0$ for every $p \in P_k$; on the $k$ designated rounds $s \in \mathcal{J}$, the stronger separate drift condition $z_{p,s} \cdot (x_s - p) \ge 0$ also holds for every $p \in P_k$.
+  \item The early signed prices retain
+  \begin{equation}\label{eq:pr-retained-value}
+    \mathbb{E}\sum_{t=1}^T \inf_{p \in P_k} a_{p,t} \ge c_k^*\bigl(F_T^{(k)} - \delta\bigr).
+  \end{equation}
+\end{enumerate}
+By contrast, for $k = 2$, if the designated future means strictly straddle $q$ on every path and the separate drift condition holds at $q$ on those rounds, then $\inf_p a_{p,t} \le 0$ for every $t \le T$, making~\eqref{eq:pr-retained-value} impossible.
+\end{theorem}
+
+\begin{remark}[Scope of the obstruction]\label{rem:pr-obstruction-scope}
+Theorem~\ref{thm:pr-structural-break} shows that one-dimensional half-space suffix tests do not lift directly from $k = 2$ to $k \ge 3$: counting only unfiltered suffix half-space records sees at most $k+2$ surviving positions even with path-dependent directions, which cannot price $F_T^{(k)} \gtrsim \sqrt{T}$ up to polylogarithmic factors. It does \emph{not} establish an asymptotic exponent gap between games or rule out multiclass reductions using filtered subwords, altered word laws, or evolving vector posteriors.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pr-structural-break}]
+\emph{Step 1: The public suffix.}
+Sample a uniform marker class $I = i \in [k]$ as the first extra label (round $T+1$). For each $j \ne i$ in increasing order, sample a label with conditional mean $A_j = q + \epsilon(e_i - e_j)$ ($d$ rounds). Next sample a second marker class $H = l$ uniformly among $[k] \setminus \{i\}$, independently of the $A_j$ draws given $I = i$ (round $T + k + 1$). Finally, draw the last label (round $T + k + 2$) with conditional mean
+\begin{equation}\label{eq:pr-Cl}
+  C_l = q - \epsilon \sum_{j \ne i} c_j (e_i - e_j), \qquad c_l = 2d, \quad c_j = 1 \ (j \ne i, l).
+\end{equation}
+Then $C_{l,i} = u - (3d-1)\epsilon = 0$, $C_{l,l} = u + 2d\epsilon =: w$, and all other coordinates equal $u + \epsilon$, so all distributions are valid. Let $\mathcal{J}$ consist of the $d$ rounds with laws $A_j$ together with the final round $T + k + 2$. The marker $H$ discloses $C_l$ \emph{after} all $A_j$ rounds.
+
+For any contrast $v \in \mathbb{R}^k$ with oscillation $1$, set $b_j = v_i - v_j$ (so $b_i = 0$). If some $b_j \le -1/(3d)$, then $v \cdot (A_j - q) = \epsilon b_j \le -\epsilon/(3d)$. Otherwise every $b_j > -1/(3d)$ and some $b_{j^*} > 1 - 1/(3d)$, so $\sum_{j \ne i} c_j b_j \ge 1 - (3d - 1)/(3d) = 1/(3d)$, giving $v \cdot (C_l - q) \le -\epsilon/(3d)$. Applying the same argument to $-v$ gives both bounds relative to $q$ with margin $\epsilon/(3d) = 2\kappa$. Any early mean $x_t$ in the shrunken simplex $D = q + \kappa(P_k - q)$ shifts $v \cdot (x_s - x_t)$ by at most $\kappa$, proving~\eqref{eq:pr-straddle}.
+
+\emph{Step 2: Extending an arbitrary incoming terminal field.}
+Given a price $p \in P_k$ and any vector $\zeta \in [-1,1]^k$ measurable with respect to a latent prefix, set
+\begin{equation}\label{eq:pr-Zp-ext}
+  t_i = \frac{1 + \zeta_i}{2}\,1_{\{p_i \le u + \epsilon\}}, \qquad
+  Z_p' = t_I\bigl[(w - p_H) e_I + p_I e_H\bigr] \in [-1,1]^k.
+\end{equation}
+Averaging over $H$ given $I = i$ and the latent prefix yields
+\begin{equation}\label{eq:pr-Zp-avg}
+  \mathbb{E}[Z_p' \mid I = i, \text{latent prefix}] = t_i\bigl(\gamma e_i + (p_i/d)\mathbf{1}\bigr), \qquad
+  \gamma = \frac{dw - 1}{d} = \frac{(2d-1)(d-1)\epsilon}{d}.
+\end{equation}
+Checking the four suffix stages: on marker $I = i$, the expected signed payoff over $H$ is $t_i \gamma (1 - p_i) \ge 0$; on each $A_j$ round, both the drift and full price average to $t_i \gamma (u + \epsilon - p_i) \ge 0$ (since $t_i = 0$ if $p_i > u + \epsilon$); on marker $H = l$, $Z_p' \cdot (e_l - p) = t_i p_i (1 - w) \ge 0$; and on the final step, $Z_p' \cdot (C_l - p) = t_i[(w - p_l)(-p_i) + p_i(w - p_l)] = 0$. Hence Property~2 holds. Moreover, for every $y \in D = q + \kappa(P_k - q)$, \eqref{eq:pr-Zp-avg} gives
+\begin{equation}\label{eq:pr-D-proj}
+  \mathbb{E}_{I,H}[Z_p' \cdot (y - p)] = \frac{\gamma}{k} \sum_{i=1}^k t_i (y_i - p_i) \ge \frac{\gamma}{2k}\,\zeta \cdot (y - p),
+\end{equation}
+because every omitted term has $p_i > u + \epsilon > u + \kappa \ge y_i$ (so $y_i - p_i < 0$) and the constant vector $\mathbf{1}$ is orthogonal to $y - p$.
+
+\emph{Step 3: Transplanting the early law.}
+Take a categorical prior and terminal sign table $Z_b^0$ on $T$ labels $Y_1^0, \ldots, Y_T^0$ (without auxiliary signals) from Theorem~\ref{thm:pr-zero-log} achieving value at least $F_T^{(k)} - \delta$. For each $p \in P_k$, define its measurable $\ell_1$-nearest point $p^* = q + \kappa(b - q) \in D$ by lifting all coordinates below $a = (1 - \kappa)/k$ to $a$ and subtracting the total deficit from coordinates above $a$ in index order (never dropping below $a$). Setting $s_i = +1$ where $p_i < a$ and $s_i = -1$ elsewhere gives $s \cdot (y - p) \ge 2\sum_i (a - p_i)_+ = \|p - p^*\|_1$ for every $y \in D$. Using $\zeta = (Z_b^0 + s)/2$ in~\eqref{eq:pr-Zp-ext} and $y_t^* = q + \kappa(Y_t^0 - q) \in D$, we have pointwise
+\begin{equation}\label{eq:pr-transplant}
+  \zeta \cdot (y_t^* - p) \ge \frac{\kappa}{2}\, Z_b^0 \cdot (Y_t^0 - b).
+\end{equation}
+Conditional on $Y_{1:T}^0$, draw the first $T$ physical labels independently with probabilities $y_t^*$ (so their public prefix means lie in $D$ by convexity), then append the independent public suffix of Step 1. Define the public terminal table $Z_p$ as the conditional expectation of $Z_p'$ given the physical label string alone; this preserves all public-history conditional prices and drifts. Applying~\eqref{eq:pr-D-proj} and~\eqref{eq:pr-transplant} and conditioning down to $Y_{<t}$ (noting that prior physical labels carry no information about future $Y^0$ given $Y_{<t}^0$) yields
+\[
+  a_{p,t} \ge \frac{\kappa \gamma}{4k}\,\mathbb{E}\Bigl[\inf_{b' \in P_k} a_{b',t}^0 \,\Big|\, Y_{<t}\Bigr] \qquad (t \le T),
+\]
+proving~\eqref{eq:pr-retained-value}.
+
+\emph{Step 4: Impossibility at $k = 2$.}
+When $k = 2$, let $M_t = z_{q,t,1} - z_{q,t,2}$. At any designated round with $x_{s,1} > q_1$, the separate drift condition forces $M_s \ge 0$; at any designated round with $x_{s,1} < q_1$, it forces $M_s \le 0$. The first hitting times of these two events are stopping times in the entry filtration that occur on every positive-probability path. Optional stopping from any entry $t \le T + 1$ gives both $M_t \ge 0$ and $M_t \le 0$, hence $M_t = 0$ for all $t \le T + 1$. Consequently $a_{q,t} = \mathbb{E}_t[(Y_{t,1} - q_1) M_{t+1}] = 0$ for every $t \le T$, so $\inf_p a_{p,t} \le 0$.
+\end{proof}
+
+\begin{proposition}[Interior point extension and averaging obstruction]\label{prop:pr-interior-ext}
+Let $D = q + \kappa(P_k - q)$ and append the public suffix of Theorem~\ref{thm:pr-structural-break} to any (possibly adaptive) $T$-round prefix opponent whose conditional means lie in $D$. Then for every causal point or fractional policy,
+\begin{equation}\label{eq:pr-interior-point}
+  \mathbb{E} C_{T + k + 2} \ge \frac{\gamma(\epsilon - \kappa)}{2k}\,\mathbb{E} C_T.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $B_p$ be the realized prefix ledger and $n_p = \sum_{t \le T} z_t(p)$. For prices with $\max_i p_i \le u + \epsilon$, choose $t_i = 1_{\{B_{p,i} > 0\}}$ in~\eqref{eq:pr-Zp-ext}, yielding conditional expected signed prefix contribution $\gamma \|B_p\|_1 / (2k)$ by~\eqref{eq:pr-Zp-avg}. For prices with $\max_i p_i > u + \epsilon$, choose $t_i = 1_{\{p_i \le u + \epsilon\}}$; since the sum of coordinates over $\{p_i \le u + \epsilon\}$ equals minus the sum over $\{p_i > u + \epsilon\}$ and every early mean satisfies $x_{t,i} \le u + \kappa$, the expected signed prefix contribution from these prices is at least $\frac{\gamma}{k}(\epsilon - \kappa)\mathbb{E}\sum n_p$, and $\|B_p\|_1 \le 2 n_p$. Unused prices use the same rules with $B_p = 0$. All four suffix calculations after~\eqref{eq:pr-Zp-avg} remain nonnegative because the weights $t_i \ge 0$ are fixed before the fresh suffix and vanish where $p_i > u + \epsilon$. Summing over prices proves~\eqref{eq:pr-interior-point}.
+\end{proof}
+
+\begin{remark}[Finite obstruction to averaging point simulations]\label{rem:pr-point-avg-obstruction}
+In binary vector notation, forecast $(1/2, 1/2)$ at round $1$, simulate $Y_1 \sim (3/4, 1/4)$, and set $Y_2 = e_2$. If $Y_1 = e_1$, repeat $(1/2, 1/2)$; otherwise forecast $e_2$. The categorical calibration cost is $0$ or $1$ with expectation $1/4$. Replacing $Y_1$ in the ledger by its conditional mean $(3/4, 1/4)$ while retaining the simulated history for the round-$2$ price decision gives cost $1/2$ on \emph{both} paths. Thus the conditional allocation averaging used in Theorem~\ref{thm:pr-zero-log} cannot simply be applied to a single realized point-policy tape.
+\end{remark}
+
+\subsection{The common conditional suffix recursion}\label{sec:pr-suffix-recursion}
+
+Returning to the finite alphabets $P = P_{k,m}$ and $P_{k,N}$ of Section~\ref{sec:pr-word-matrix}, allow arbitrary real allocation weights in $\Delta(P)$ and let $P_\beta^*, M_\beta^*$ be the resulting values (the limits as $R \to \infty$ at fixed $m, N, T$, eliminating the $2DT/R$ term in~\eqref{eq:pr-thm5}).
+
+Any law $\mu$ on columns induces a finite visible word tree with entries $v = (x_{\le t}, Y_{<t})$, transition labels $Y_t$ with $\mathbb{E}_t Y_t = x_t$, and complete visible paths $\omega$. A \emph{tangent parameter table} $\theta$ assigns to every complete visible path $\omega$ and every price $p \in P$ a pair
+\[
+  (\alpha_p, \beta_p) \in \{(1, 0)\} \cup \{(2^{-j-1}, 2^{j-1}) : 0 \le j \le \lceil\log_2 T\rceil\}, \qquad
+  b_{p,t} \in [0,1],
+\]
+which may depend on the entire visible path $\omega$ (including the future). Define
+\[
+  B_\theta = \sum_{p \in P}\Bigl(\beta_p + \alpha_p \sum_{t=1}^T b_{p,t}^2\Bigr), \qquad
+  h_{p,t} = \mathbb{E}_t\bigl[\alpha_p(1 - 2 b_{p,t})\bigr].
+\]
+For any proposed entry floors $\{r_v\}$, define compact convex polytopes $K_{p,v} \subseteq [-1,1]^k$ by backward induction on the visible tree: at terminal nodes set $K_{p,v} = [-1,1]^k$, and at each nonterminal entry $v$ of round $t$ with positive-probability children $w$, transition probabilities $\pi_{vw}$, and edge labels $Y_{vw}$, set
+\begin{equation}\label{eq:pr-polytope-rec}
+  K_{p,v} = \left\{ \sum_w \pi_{vw} z_w : z_w \in K_{p,w},\ \sum_w \pi_{vw} z_w \cdot (Y_{vw} - p) \ge r_v - \beta h_{p,t}(v) \right\}.
+\end{equation}
+Call $r$ \emph{feasible} if $K_{p,v} \ne \emptyset$ at every initial entry $v$ for every $p \in P$, and define
+\begin{equation}\label{eq:pr-dual-D}
+  \mathcal{D}_\beta(\mu, \theta) = \beta\,\mathbb{E}_\mu B_\theta + \sup_{r \text{ feasible}} \sum_v \Pr_\mu(v)\, r_v.
+\end{equation}
+
+\begin{theorem}[Order of two choices]\label{thm:pr-order-of-two-choices}
+Exactly, for every fixed $k, m, N, T$,
+\begin{equation}\label{eq:pr-thm7}
+  \begin{split}
+    P_0^* = M_0^* &= \sup_\mu \mathcal{D}_0(\mu), \\
+    M_c^* &= \sup_\mu \inf_\theta \mathcal{D}_c(\mu, \theta), \\
+    P_c^* &= \inf_\theta \sup_\mu \mathcal{D}_c(\mu, \theta).
+  \end{split}
+\end{equation}
+Hence in the grid limit of Theorem~\ref{thm:pr-word-matrix}, $F^{(k)}$, $B^{(k)} = O^{(k)}$, and $V^{(k)}$ are governed by the exact same vector suffix polytope recursion~\eqref{eq:pr-polytope-rec}, differing solely in whether $\theta$ is absent, chosen after $\mu$, or chosen before $\mu$.
+\end{theorem}
+
+\begin{proof}
+For every $z \in [0,1]$, $z(1 - z) = \min_{b \in [0,1]} \{b^2 + (1 - 2b)z\}$ with slack $(b - z)^2$. Hence $B_\theta + \sum_{p,t} \alpha_p(1 - 2b_{p,t}) z_t(p) \ge J$ pathwise for every $\theta$, and for any fixed deterministic row a single table $\theta$ attains equality on \emph{all} paths simultaneously by taking $b_{p,t} = z_t(p)$ and selecting the minimizing line of~\eqref{eq:pr-charge-f} at each terminal $A_p$. In the pure problem $P_c^*$, we may therefore minimize jointly over the row and $\theta$ before taking $\sup_\mu$. In the mixed problem $M_c^*$, finite column minimax first yields $\sup_\mu$ of the best deterministic row for $\mu$, which then chooses its optimal $\theta$, producing $\sup_\mu \inf_\theta$.
+
+With $\theta$ fixed, the linearized upper objective is convex in the row and linear in $\mu$, so finite-net minimax interchanges the row infimum and $\sup_\mu$ even in the pure problem. Finally, at fixed $(\mu, \theta)$, introducing terminal coordinate signs $Z_p \in [-1,1]^k$ and applying bilinear minimax makes the objective affine in the allocation at each entry $v$, with minimum $\min_{p \in P}\{\mathbb{E}_t[Z_p \cdot (Y_t - p)] + \beta h_{p,t}(v)\}$. Existence of terminal vectors $Z_p \in [-1,1]^k$ paying every floor $r_v$ is equivalent to nonemptiness of $K_{p,v}$ in~\eqref{eq:pr-polytope-rec} at every root entry: necessity is the tower property, and sufficiency follows by picking a root vector in each $K_{p,v}$ and inductively selecting child witnesses (every node has a unique parent, and distinct prices are decoupled once $r$ is fixed). This proves~\eqref{eq:pr-dual-D} and~\eqref{eq:pr-thm7}.
+\end{proof}
+
+\begin{remark}[Connection with scalar suffix records]\label{rem:pr-scalar-records}
+If one replaces the edge test in~\eqref{eq:pr-polytope-rec} by the separate zero-drift constraint $z_v \cdot (x_v - p) \ge 0$ in one dimension ($k = 2$), the attainable scalar interval at an entry is exactly $[-\Pr(\text{no future } x_s > p \mid \text{entry}),\ \Pr(\text{no future } x_s < p \mid \text{entry})]$, attained by the indicators of those two events (and filled by convexity). In contrast, \eqref{eq:pr-polytope-rec} includes the covariance with the current outcome $Y_{vw}$, and Theorem~\ref{thm:pr-structural-break} shows why replacing the vector polytopes $K_{p,v}$ by fixed half-space record probabilities loses essential information for $k \ge 3$.
+\end{remark}
+
+\subsection{A second exact test using only two conditional continuations}\label{sec:pr-two-continuations}
+
+On the same finite visible tree of Section~\ref{sec:pr-suffix-recursion}, let $g$ be an arbitrary (possibly non-causal, hindsight-dependent) assignment mapping each complete visible path $\omega$ and round $t$ to $g_t(\omega)$ in either $\mathcal{F} = \Delta(P)$ or the vertex set $\mathcal{P} = \{\delta_p : p \in P\}$. Given a column law $\mu$ and a realized entry at round $t$, draw an independent second completion $\omega_t'$ from the conditional law of the full visible path under $\mu$ given $(x_{\le t}, Y_{<t})$, and define
+\begin{equation}\label{eq:pr-two-cont}
+  A_\mu(g) = \sum_{t=1}^T \mathbb{E}_\mu \|g_t(\omega) - g_t(\omega_t')\|_1, \qquad
+  L_\mu(g) = \mathbb{E}_\mu C(g, Y) + 4 A_\mu(g),
+\end{equation}
+where the $\ell_1$ norm is over price coordinates. For $g : \mathcal{P}$, the $t$-th summand of $A_\mu(g)$ is twice the conditional probability that two independent continuations select different prices for round $t$.
+
+\begin{theorem}[Two-continuation characterization]\label{thm:pr-two-continuations}
+For every fixed $k, m, N, T$, the exact values in~\eqref{eq:pr-thm7} satisfy
+\begin{equation}\label{eq:pr-thm8}
+  \begin{split}
+    P_0^* = M_0^* &= \inf_{g : \mathcal{F}} \sup_\mu L_\mu(g) = \sup_\mu \inf_{g : \mathcal{F}} L_\mu(g), \\
+    M_c^* &= \sup_\mu \inf_{g : \mathcal{P}} L_\mu(g), \\
+    P_c^* &= \inf_{g : \mathcal{P}} \sup_\mu L_\mu(g).
+  \end{split}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We first identify $M_c^*$ and $P_c^*$ with the mixed and pure point-row values on the finite request alphabet $P_{k,N}$. For any fixed column law $\mu$, \eqref{eq:pr-point-charge} converts any allocation row into a mixture of point rows with at most the same charged cost, so the best point value for $\mu$ equals the best charged allocation value, identifying the mixed point optimum with $M_c^*$. For the pure point value, allowing a request controller to observe past prices produces a finite perfect-information game with chance moves, whose value is attained by a deterministic row via backward induction (randomization cannot help). Since a deterministic row's past prices are determined by past disclosures and labels, the controller's worst response is a column, and conversely every deterministic policy using past actions reduces to a row. Applying~\eqref{eq:pr-point-charge} and the visible-history disintegration of Section~\ref{sec:pr-word-matrix} bounds this perfect-information value above by $P_c^*$, while $J = 0$ on point rows gives the reverse inequality.
+
+Every causal row $g$ satisfies $A_\mu(g) = 0$ for all $\mu$, giving $\le$ in every equality of~\eqref{eq:pr-thm8}. Conversely, fix any assignment $g$ and any law $\mu$. The causal conditional expectation $b_t = \mathbb{E}_\mu[g_t \mid x_{\le t}, Y_{<t}]$ satisfies
+\begin{equation}\label{eq:pr-jensen-cont}
+  \mathbb{E}_\mu \sum_{t=1}^T \|b_t - g_t\|_1 \le A_\mu(g)
+\end{equation}
+by conditional Jensen with the independent copy $\omega_t'$. Replacing $g$ by $b$ changes $C(\cdot, Y)$ by at most $2\sum_t \|b_t - g_t\|_1$. When $g$ is vertex-valued ($g : \mathcal{P}$), rounding $b_t$ to a vertex of a largest component yields a causal point row $\tilde{b}_t$ with $\|\tilde{b}_t - g_t\|_1 \le 2\|b_t - g_t\|_1$ (since on a mismatch, the component of $b_t$ at $g_t$ is at most $1/2$), changing $C(\cdot, Y)$ by at most $4\sum_t \|b_t - g_t\|_1$. This proves the reverse inequality for every fixed $\mu$.
+
+When $g$ must work uniformly over all $\mu$, minimize over causal allocations $b$ the worst-case expectation $\sup_\mu \mathbb{E}_\mu[C(g, Y) + 4\sum_t \|b_t - g_t\|_1]$. Because this objective is convex in $b$ and linear in $\mu$, minimax together with~\eqref{eq:pr-jensen-cont} produces a single causal allocation $b$ with worst-case value at most $\sup_\mu L_\mu(g)$. In the vertex case, rounding $b_t$ to its largest-component vertex gives a single deterministic causal point row of cost at most $\sup_\mu L_\mu(g)$, without ever interchanging the extrema in the vertex problem itself.
+\end{proof}
+

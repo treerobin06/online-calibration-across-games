@@ -1,0 +1,599 @@
+\section{Lower-Bound Method Ceilings}\label{sec:comp-lb-ceilings}
+
+This section proves the four lower-bound method ceilings summarized in Section~\ref{sec:obstructions} of the main paper: the dimension-free ceiling $0.5804$ for the conditional order-moment method, the matching ceiling for fair valley trees on public terrain, the ceiling $0.6497$ (and non-improvement under tilts $\vartheta>1$) for layer-by-layer ternary product-witness trees, and the ceiling $0.6488$ for radial digits.
+
+\subsection{A dimension-free ceiling for the order-moment method}\label{app:memory-sec8}
+
+This section is independent of the lower certificate and uses the conditional Ornstein--Uhlenbeck pair $(X,Y)$ and survival event $\mathcal A_T$ defined in Appendix~\ref{app:binary-lower}. Write
+\[
+\begin{gathered}
+ g_0=\frac{1451}{2500}=0.5804,\quad q_0=\frac{1}{2(1-g_0)}=\frac{1250}{1049},\\
+ v=q_0/2,\quad k=10-14g_0,\quad \alpha_0=kv/2=7/4-q_0 .
+\end{gathered}
+\]
+For every fixed $0<\varepsilon<K$ there is a finite constant
+$c_{\varepsilon,K}$ such that
+\begin{equation}\label{app:memory-eq21}
+ \mathbb E_X\Pr(\mathcal A_T\mid X)^{q_0}
+ \le c_{\varepsilon,K}\,e^{-\alpha_0 T} \qquad(T>0).
+\end{equation}
+For $q\ge q_0$ the left side with exponent $q$ can only decrease,
+whereas $7/4-q\le\alpha_0$. Thus no trial giving \eqref{app:memory-eq14} can meet \eqref{app:memory-eq17}
+at or above $g_0$, in any dimension. This ceiling applies only to the conditional-OU order-moment method. It is
+not an upper bound on $g_*$ and makes no claim about other ways to obtain a tree.
+
+\subsubsection{A posterior on a finite mesh}\label{app:memory-sec8-1}
+
+Observe $X$ and impose the two interval restrictions of $\mathcal A_T$
+at mesh times $jT/n$ only. Given observations through the current time,
+let $\lambda$ be the unnormalized law of $r=X-Y$ weighted by survival
+so far. Its mass $p$ is the conditional mesh survival probability.
+The probability law $\nu=\lambda/p$ for $p>0$ is supported in
+$[\varepsilon,K]$ and is log-concave. Indeed at time zero it is a
+normal truncated to an interval, since $W=2X-r$. Each update scales
+and shifts the old variable, convolves it with an independent normal
+and restricts it to another interval. Conditioning on the next $X$
+observation gives no extra information about the old $Y$ given the
+past $X$.
+
+For an elementary justification of log-concavity under convolution,
+let the old density $f$ be smooth and positive inside its bounded
+support interval $[l,h]$, with finite one-sided values and log-concave
+there. These properties hold at each nonempty update. At argument $x$
+the second log derivative of its Gaussian convolution of variance $a$
+equals $-1/a+\operatorname{Var}_\rho(r)/a^2$, with
+$\rho(r)\propto f(r)\exp(-(x-r)^2/(2a))$ on this interval.
+Integration by parts gives
+$\int(r-\bar r)\rho'(r)dr=[(r-\bar r)\rho(r)]_l^h-1\ge-1$
+for the $\rho$-mean $\bar r$. The same integral is at most
+$-\operatorname{Var}_\rho(r)/a$ since $(\log f)'$ is decreasing,
+using the covariance of oppositely monotone functions. This proves
+the required sign. Affine changes and restriction to intervals preserve
+log-concavity. A zero measure contributes nothing thereafter.
+
+\subsubsection{Kernel drift before endpoint restriction}\label{app:memory-sec8-2}
+
+Let $r,s$ be independent under $\nu$, with common mean $m$. Use
+$S=r+s,\ t=(r-s)/S,\ z=t^2$ for this section only. Let $w,p_1,p_2,p_3,p_4$
+be the polynomials of degree ten with the following coefficients, listed in
+ascending powers and in units of $10^{-12}$:
+{\footnotesize
+\begin{align*}
+w:\ &1000000000000,\,-18430707768,\,44712345709,\,94700782316,\,-448832357537,\,459924208687,\\
+ &1130389543238,\,-3951665634889,\,5000000000000,\,-3027592151830,\,731645169433;\\
+p_1:\ &1522246183,\,141972808,\,106890872,\,68847647,\,56213988,\,124152130,\\
+ &109197956,\,-233608199,\,-217679872,\,279684496,\,290883798;\\
+p_2:\ &159030317,\,-29561287,\,11786947,\,11716493,\,-667026,\,-18622696,\\
+ &24574652,\,19815410,\,-46139072,\,-28473934,\,47627366;\\
+p_3:\ &374078475104,\,-327044952650,\,-20542809722,\,-7668699966,\,-4054902223,\,-3004984158,\\
+ &{-}2167710866,\,588080983,\,587475724,\,-3356847467,\,-2825965595;\\
+p_4:\ &{-}728735274338,\,-91479708383,\,-51494793762,\,-35931347843,\,-28569572757,\,-30393397413,\\
+ &{-}22172341311,\,13757428396,\,1608026036,\,-63495741858,\,-48386145197.
+\end{align*}}
+Define
+\[
+\begin{gathered}
+ h(z)=\tfrac14(1-z)w(1-z),\qquad H(r,s)=S^k h(z),\\
+ N(\lambda)=\iint H(r,s)\,d\lambda(r)d\lambda(s).
+\end{gathered}
+\]
+The sign test below ensures $w>0$ on $[0,1]$. Thus $H$ has positive
+minimum and finite maximum on $[\varepsilon,K]^2$. Write
+\[
+\begin{aligned}
+ J&=H_r+H_s=S^{k-1}j(z),\\
+ j&=2kh-4zh',\\
+ G&=H_{rr}+H_{ss}+H_{rs}=S^{k-2}a(z),\\
+ a&=3k(k-1)h+(2-6(2k-3)z)h'+4z(1+3z)h'' .
+\end{aligned}
+\]
+The second differential operator is $3\partial_S^2+\partial_{r-s}^2$
+in the sum and difference coordinates. This gives both identities
+by direct differentiation.
+
+Consider one step of length $\Delta$. Extend $H$ to a nonnegative
+smooth compactly supported function agreeing with it near the support
+square, by cutting off within the positive quadrant. Propagate first
+without the next interval restriction, using this extension. Restricting
+afterwards can only decrease $N^v$. Given the shared upper increment
+$\xi\sim N(0,1)$, the two propagated coordinates are
+\[
+ e^{-\Delta/2}(r,s)+
+ \sqrt{1-e^{-\Delta}}\,(\xi-\eta_1,\xi-\eta_2),
+\]
+where the $\eta_i$ are independent standard normals independent of
+$\xi,r,s$. Thus the new unrestricted $N$ divided by $p^2$ is the
+conditional expectation of the extension given $\xi$. Its expectation
+equals
+\[
+ \mathbb E H+\Delta(\mathbb E G-k\mathbb E H/2)+O(\Delta^{3/2}),
+\]
+by the variances $2,2$, covariance one, and homogeneity. Its first
+random increment is $\sqrt{\Delta}\,\xi\mathbb E J$ up to an
+$O(\Delta(1+|\xi|^2))$ error by bounded second derivatives. In
+particular the expected squared increment is
+$\Delta(\mathbb E J)^2+O(\Delta^{3/2})$. Here the expectations of
+$H,J,G$ refer to the current independent pair.
+
+Since $\mathbb E H$ is uniformly bounded below, Taylor expansion of
+the power $v$ is uniform. More explicitly on $|\xi|\le\Delta^{-1/8}$
+the change is uniformly small and its third absolute moment is
+$O(\Delta^{3/2})$. On the complement Gaussian tails and boundedness
+of the extension give smaller errors, even for the fractional power.
+Consequently the conditional expected next $N^v$ divided by the
+current $N^v$ is at most
+\begin{equation}\label{app:memory-eq22}
+ 1+\Delta\left[-kv/2+v\,\frac{\mathbb E G}{\mathbb E H}
+ +\frac{v(v-1)}2\left(\frac{\mathbb E J}{\mathbb E H}\right)^2\right]
+ +O_{\varepsilon,K}(\Delta^{3/2}).
+\end{equation}
+The constant depends also on the fixed kernel, uniformly over all
+posterior laws.
+
+Put $D_0=1911/1000$, $B_0=(1-v)D_0$ and $C_0=(1-v)D_0^2/2$.
+Upper bound the concave quadratic $-(1-v)d^2/2$ by its tangent at
+$D_0$, with $d=m\mathbb E J/\mathbb E H$. The bracket in \eqref{app:memory-eq22} is at
+most $-\alpha_0$ if
+\begin{equation}\label{app:memory-eq23}
+            \mathbb E[-m^2 G+B_0 m J-C_0 H]\ge0.
+\end{equation}
+
+\subsubsection{Two inequalities for a log-concave density}\label{app:memory-sec8-3}
+
+For any differentiable $\psi(r,s)$ decreasing in $r$ one has
+$\mathbb E[(m-r)\psi]\ge0$, by conditioning on $s$ and comparing
+two independent copies of $r$. For $\psi$ increasing in $r$ we have
+\begin{equation}\label{app:memory-eq24}
+ \mathbb E[(m-r)\psi+mr\partial_r\psi]\ge0.
+\end{equation}
+To see this let $f$ now denote the density of $\nu$ on $[l,h]$
+and let $Q(r)=\int_l^r(m-u)f(u)\,du$. This vanishes at both endpoints.
+The difference $mr f(r)-Q(r)$ has derivative
+$r f(r)(1+m(\log f)'(r))$. Since $r>0$ and $(\log f)'$ is decreasing,
+the derivative can only change sign from positive to negative.
+Both endpoint differences are nonnegative. Integrating by parts
+against $\partial_r\psi\ge0$ gives \eqref{app:memory-eq24}.
+
+Conditionally on $S$, the density of $t$ is proportional to
+$f(S(1+t)/2)\allowbreak f(S(1-t)/2)$ on its support in $[-1,1]$.
+It is even and log-concave, hence nonincreasing in $|t|$. By writing
+such a density as an integral of its superlevel indicators, any
+function with nonnegative integral on every symmetric interval
+$[-c,c]$ has nonnegative conditional mean.
+
+\subsubsection{Rational polynomial verification over the entire domain}\label{app:memory-sec8-4}
+
+Use the functions
+\[
+ \psi_- = 2s S^{k-2}p_1(t)+m S^{k-2}p_2(t),\qquad
+ \psi_+ = S^{k-1}p_3(t)+m S^{k-2}p_4(t).
+\]
+For a factor $S^e p(t)$ its $r$ derivative is
+$S^{e-1}d_e p$ where $d_e p=e p+(1-t)p'$. The exact sign checks
+are $-d_{k-2}p_1,-d_{k-2}p_2,d_{k-1}p_3,d_{k-2}p_4>0$ on $[-1,1]$.
+Thus the expected quantities $(m-r)\psi_-$ and
+$(m-r)\psi_++mr\partial_r\psi_+$ are nonnegative. Subtract both
+from the integrand in \eqref{app:memory-eq23}. With $R_0=(1+t)/2$, $S_0=(1-t)/2$,
+$y=m/S$, the result divided by $S^k$ is $A y^2+B y+C$ with
+\[
+\begin{aligned}
+ A&=-a(t^2)-p_2-p_4-R_0 d_{k-2}p_4,\\
+ B&= B_0 j(t^2)-2S_0p_1+R_0p_2-p_3-R_0d_{k-1}p_3+R_0p_4,\\
+ C&=-C_0 h(t^2)+2R_0S_0p_1+R_0p_3.
+\end{aligned}
+\]
+Average each coefficient over $[-c,c]$, replacing $t^{2i}$ by
+$(c^2)^i/(2i+1)$ and odd powers by zero. Write the resulting
+polynomials as $\bar A,\bar B,\bar C$. For all $c^2\in[0,1]$,
+$\bar A,\bar C\ge0$ and either $\bar B\ge0$ or
+$4\bar A\bar C-\bar B^2\ge0$. Thus the averaged quadratic is
+nonnegative for every $y\ge0$. Both $S^k$ and $y$ are fixed when
+conditioning on $S$. The symmetric interval argument proves \eqref{app:memory-eq23}.
+
+All the polynomial assertions in this section are finite rational
+tests. For $p(x)=\sum_{j=0}^n a_j x^j$
+on $[0,1]$ the Bernstein coefficients are
+$b_i=\sum_{j\le i}\binom ij a_j/\binom nj$ by binomial expansion.
+They bound the values because the Bernstein basis is nonnegative
+and sums to one. The sign tests on $[-1,1]$ first substitute $2x-1$.
+Inconclusive intervals split at the midpoint by repeated adjacent
+averages of coefficients, equivalently substituting $x/2,(1+x)/2$
+in the two children. Positive common integer scalings preserve signs.
+The successful intervals, with their endpoints, cover $[0,1]$.
+
+Finally iterate \eqref{app:memory-eq22} for $\Delta=T/n$ at fixed $T$. Initially
+$N^v\le(\max H)^v$ on the support square, and at the end
+$N^v\ge(\min H)^v p^{2v}$. Full continuous survival implies mesh
+survival. Conditioning on the entire $X$ gives the same mesh probability
+as conditioning on mesh observations, since $Y$ is independent.
+Using $(1-\alpha_0\Delta+O(\Delta^{3/2}))^n\to e^{-\alpha_0 T}$
+proves \eqref{app:memory-eq21}. The ratio of the kernel extrema is independent of $T$.
+
+\subsection{A ceiling for fair valley trees on public terrain}\label{app:terrain-statement}
+
+The words of Section~\ref{app:memory-sec2} walk on a random terrain of independent slopes.  Suppose that this terrain is revealed at the start.  We show that the scores of such words grow at most at the rate that corresponds to $g=0.5804$, whatever comparison is used to bound them.
+
+Set
+\[
+ q=\frac{1250}{1049},\qquad s=2q-2=\frac{402}{1049},\qquad
+ a=\frac74-q=\frac{2343}{4196}.
+\]
+Thus $1/2<a<3/5$, $3/2-2a=s$, and
+\[
+ g(s)=1-\frac{1}{2q}=\frac{1451}{2500}=0.5804.
+\]
+
+Let $I=\{1,\ldots,n\}$, with exterior sites $0$ and $n+1$.  Mark a fixed starting site $c$, give it peak slopes $+,-$, and choose the remaining $n-1$ slopes independently and fairly.  Reveal this public profile.  At each peak emit its site, lower it by two, choose a side by a new fair coin, and slide uphill to the next peak; stop before emitting the first site outside $I$, allowing a slide to be truncated on exit.  Let $Z(n,c)$ be the sum over reaches of the $q$-th power of the product of the two exact conditional strict-suffix probabilities, including empty suffixes.  Expanding histories into a tree or merging them into a Markov state gives the same probabilities.
+
+\begin{theorem}[Rate ceiling for public terrain]\label{app:terrain-rate}
+Uniformly in $c$,
+\[
+ Z(n,c)\le n^{s+o(1)}.
+\]
+The same bound holds for an arbitrary deterministic cap $H$ on word length, uniformly in $H$, and for an independently publicly chosen mixture of initial sites and caps.
+\end{theorem}
+
+Consequently the fixed-point rate threshold
+\[
+ \inf\left\{u:\limsup_{n\to\infty}
+ \frac{\log\bigl(\sup_{c,H}Z_u(n,c,H)\bigr)}{\log n}\le u\right\}
+\]
+corresponds to $g\le0.5804$ for this family, where $q=1+u/2$ in the definition of $Z_u$.  This does not show $Z_s(n,c,H)\le n^s$ at every $n$, because factors $n^{o(1)}$ remain.  A single finite overshoot could be substituted into itself, but the result would no longer be a word of this family.
+
+\subsubsection{The suffix probabilities}\label{app:terrain-suffix}
+
+At peak $i$, let $d_-=i-1$ and $d_+=n-i$.  Write $L,R$ for exterior slope strings in the two outward orientations, of lengths $d_-$ and $d_+$.  Exclude the two fixed central slopes.  For a sign string $B$, define
+\[
+ F(B)=\Pr_V\!\left[V_j\le \sum_{r=1}^{j}B_r,\ 1\le j\le |B|\right],
+\]
+where $V$ is a fresh simple walk.  Let $A(B)$ denote that $B$ consists entirely of plus signs, including the empty string.  The exact uncapped conditional law at a state is
+\begin{equation}\label{app:terrain-suffix-law}
+ p^+=\begin{cases}
+ 1,&A(L),\\
+ F(R)/2,&\text{otherwise},
+ \end{cases}
+ \qquad
+ p^-=\begin{cases}
+ 1,&A(R),\\
+ F(L)/2,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+
+Indeed, after lowering, the opposite hill has no intervening peak exactly when $A$ holds.  If the right excursion crosses back through $i$ before exiting right, the left slope incident to $i$ has not changed since the initial lowering, so $i$ cannot be a landing peak on this first return.  The slide must continue up the untouched opposite hill to its first peak or out of $I$.  If the left hill is empty, a first left choice or a later first return exits without a forbidden emitted letter; if it has a peak, a left first choice or first return gives a forbidden letter.  Success is then exactly the strict-suffix event with radius $d_++1$, proving \eqref{app:terrain-suffix-law}; reflection proves the other sign.  The future randomness in the two probabilities need not be coupled: they are two conditional numbers at the same state.
+
+\subsubsection{The arrival law by time reversal}\label{app:terrain-arrival}
+
+Use the unnormalized measure
+\[
+ \pi(i,M)=2^{-(n-1)}
+\]
+on each pair consisting of a peak $i$ and a compatible binary slope mask $M$.  It has mass one at each location.  Let $K$ be the substochastic transition matrix of the killed forward chain.  With respect to $\pi$, its transpose $K^*$ chooses a side fairly, slides down from the current peak to the nearest trough, raises that trough by two, and marks it; exit is killed.  This undoes the swap of one $+,-$ to $-,+$, with a monotone intervening hill.  Every forward edge has exactly one inverse of weight $1/2$.  On the whole line, the map
+\[
+ (h,i)\longmapsto(-h+2\mathbf 1_i,i)
+\]
+conjugates the reverse chain to the forward chain.  Viewed from the peak at deterministic times, exterior signs are therefore iid under an iid start.  No reversibility of the forward rule itself is asserted.
+
+Write
+\[
+ G_c^*(i,M)=\sum_{t\ge0}(K^{*t}\mathbf 1_{i=c})(i,M),
+\]
+the expected number of visits to $c$ before killing in the reverse chain started at $(i,M)$.  The exact forward occupation mass is
+\begin{equation}\label{app:terrain-green}
+ \mu_c(i,M)=\pi(i,M)G_c^*(i,M).
+\end{equation}
+This follows by transposing each finite power from the initial measure $\pi\mathbf 1_{i=c}$.  The joint arrival distribution of $(p^+,p^-)$ is the pushforward of \eqref{app:terrain-green} through \eqref{app:terrain-suffix-law}, normalized by expected word length, or restricted to one site and divided by its expected visit count.  It is not the pushforward of a product of unweighted fair-ray laws.  A common absolute height cancels from slope formulas, but occupation weight and opposite-side exit exceptions do not cancel.
+
+For deterministic cap $H$ there is an exact time-indexed joint law.  Fix comparison site $x$ and sign $d$, put $U_0^{x,d}\equiv1$, and define
+\begin{equation}\label{app:terrain-cap-rec}
+ U_{h+1}^{x,d}(z)=1-(K\mathbf 1)(z)+
+ \sum_{w:\,d(i_w-x)>0}K(z,w)U_h^{x,d}(w).
+\end{equation}
+At time $t<H$ the unnormalized mass of $z$ is
+$\pi(z)(K^{*t}\mathbf 1_{i=c})(z)$.  Push it through
+\[
+ \bigl(U_{H-1-t}^{i_z,+}(z),U_{H-1-t}^{i_z,-}(z)\bigr),
+\]
+sum over $t$, and normalize if a probability measure is desired.  This remains exact on the final entry; the capped moment is bounded below without assuming a product law.
+
+For sufficiently large $n$, finitely many smaller values can be absorbed into constants for rate bounds.  Either killed chain has at most $Cn^2$ interior states along a sampled path, counting multiplicity: the height at each interior site stays within its distance of the fixed exterior height at $0$, and every change at a site has the same sign and size two.  For the reverse rule, count the initial visit separately.  The final exiting slide does not alter an exterior anchor before the count stops.
+
+\begin{lemma}[Integrated reverse Green bound]\label{app:terrain-green-bound}
+For every $B>0$ and every $0\le f_i(M)\le1$,
+\begin{equation}\label{app:terrain-green-integrated}
+ \sum_M\pi(i,M)G_c^*(i,M)f_i(M)
+ \le C_B\sqrt{n\log(n+2)}\,\mathbb E_{\pi_i}f_i+O_B(n^{-B}).
+\end{equation}
+\end{lemma}
+
+The initial reverse state has fixed site $i$ and random mask with law $\pi_i$.  Extend it outside $I$ with independent signs and couple to the unrestricted reverse walk.  Except on an event of probability $O(n^{-B-3})$, simultaneously for every deterministic time through $Cn^2$ every height within distance $n+2$ of the current peak differs from peak height by at most $C_B\sqrt{n\log(n+2)}$.  This follows from deterministic-time stationarity, a union over sites and times, and the fair-sign estimate
+\[
+ 2\exp\!\left(-\frac{u^2}{2l}\right),
+ \qquad \cosh t\le e^{t^2/2},
+\]
+for $l$ signs; the central edge costs only a constant.  The statement also holds at the random last interior visit because the event is simultaneous.  Until then anchor $0$ is unchanged, and both $c$ and $0$ lie in the controlled window at first and last interior times.  The total height increase at $c$, twice its reverse-arrival count apart from a possible initial mark, is $O(\sqrt{n\log n})$.  On the exceptional event bound the count by $Cn^2$.  Multiplying by nonnegative $f$ at the initial reverse state proves \eqref{app:terrain-green-integrated}.  This is not a uniform Green bound for each fixed mask.
+
+\subsubsection{The order moment of discrete walks}\label{app:terrain-order}
+
+For a simple-walk upper sign string, put
+\[
+ S_N(q)=\mathbb E_U F(U_{1:N})^q.
+\]
+We prove $S_N(q)\le N^{-a+o(1)}$, not a matching lower bound.
+
+The estimate \eqref{app:memory-eq21}, with its proof, gives a prefactor at most $(\max H/\min H)^v$ on $[e,K]^2$, where $v=q/2$.  Mesh errors vanish by first taking the mesh limit for each fixed triple $e,K,T$; no uniform mesh error in all triples is required.  With
+\[
+ H(r,u)=ru(r+u)^{k-2}w\!\left(\frac{4ru}{(r+u)^2}\right),
+ \qquad k=10-14g_0\in(1,2),
+\]
+where $w$ has finite positive minimum and maximum on $[0,1]$, the prefactor grows polynomially in $K$ for fixed $0<e<1$: its maximum is at most $CK^k$, and its minimum is at least $ce^2(2K)^{k-2}$.  Put $K=T+2$.  By splitting into unit intervals, Gaussian starting tails, the OU Brownian representation, and reflection,
+\[
+ \Pr\left(\max_{0\le t\le T}\{|X_t+Y_t|,|X_t-Y_t|\}\ge K\right)
+ =O\bigl((T+1)e^{-cK^2}\bigr).
+\]
+Since $q>1$, the $q$-th moment of the conditional probability of this exceptional event is bounded by its ordinary probability.  Thus, for stationary independent $X,Y$,
+\begin{equation}\label{app:terrain-ou-strict}
+ \mathbb E_X\Pr\bigl(X-Y>e\text{ on }[0,T]\mid X\bigr)^q
+ \le e^{-aT+o_e(T)}.
+\end{equation}
+
+For fixed $0<e<1$, relax the event to $X-Y\ge-e$.  Shift the entire independent lower OU path down by $3e$ to obtain an event with gap strictly above $e$.  For fixed $p>1$, conditional H\"older bounds the original probability by the unshifted strict-gap probability to power $1/p$, times $\exp(V/(2(p-1)))$, with $V\le9e^2(1+T/4)$.  On a mesh of step $d$, the squared norm of the shift in independent standard innovations is
+\[
+ 9e^2\left[1+\sum_j\frac{1-e^{-d/2}}{1+e^{-d/2}}\right],
+\]
+at most the stated value, so the Gaussian density has the required H\"older norm.  Increasing nested meshes extends the bound to the full path: use shifted closed gap at least $2e$ on the mesh and continuity to obtain a subset with gap greater than $e$.  This works for each fixed continuous $X$.  Raise to $q$, average, and use concavity of power $1/p$.  The relaxed rate is bounded above in log mass per time by
+\begin{equation}\label{app:terrain-ou-relaxed}
+ -\frac ap+\frac{9qe^2}{8(p-1)}.
+\end{equation}
+Choose $p=1+e$, then let $e$ decrease to zero.  This compares conditional moments and does not substitute an annealed gap event.
+
+For large $N$, let $M=\lceil(\log N)^{16}\rceil<N$.  On each of two independent Brownian motions mark the first successive displacements of size one.  Embedded signs are fair iid, and iid durations have mean one and an exponential tail.  For every integer $M\le j\le N$, the clock differs from $j$ by at most $j^{3/4}$ except with probability $2\exp(-cj^{1/2})$, by an exponential Markov bound for centered durations with parameter proportional to $j^{-1/4}$ and a local log moment generating function of order $O(t^2)$.  On the interval of radius $j^{3/4}+2$ around $j$, Brownian motion differs from its value at $j$ by at most $j^{7/16}$ except with probability $C\exp(-cj^{1/8})$, by reflection on both sides.  A union over $j$ and both drivers costs $O_A(N^{-A})$ for every fixed $A$.  Hence, on good paths, discrete order at all $j$ implies $B_1(t)-B_2(t)\ge-e\sqrt t$ on $[M,N]$ for fixed $e$ and large $N$.  Each coupling is performed only within its own driver.  For fixed upper Brownian driver, average over the lower: conditional discrete order is bounded by relaxed Brownian order plus upper and lower bad indicators.  The left-hand distribution remains the original conditional order probability.  Use
+\[
+ (x+y+z)^q\le3^{q-1}(x^q+y^q+z^q),
+\]
+then average.  This justifies the coupling for fractional moments.
+
+Under $t=Me^u$, the independently normalized variables $B_j(t)/\sqrt t$ have the stationary OU law over duration $T=\log(N/M)\sim\log N$; their values at $M$ are independent normals.  Apply \eqref{app:terrain-ou-relaxed} and send $e$ to zero to obtain
+\begin{equation}\label{app:terrain-discrete-order}
+ S_N(q)\le N^{-a+o(1)}.
+\end{equation}
+Equivalently, $S_l(q)\le C_\epsilon(1+l)^{-a+\epsilon}$ for each fixed $\epsilon>0$.
+
+\subsubsection{The tree without a cap}\label{app:terrain-exit}
+
+On every forward sample path the number of visits to site $i$ is at most $1+\min(i,n+1-i)$: height drops by two at every departure, and its distance from the nearer fixed exterior height never exceeds the distance to that exterior site.  Sites at distance $O(\log n)$ from either edge therefore contribute $O(\log^2 n)$ to $Z$, with no restriction on suffix probabilities.  This handles empty suffixes and large opposite-side exit probabilities without claiming that \eqref{app:terrain-suffix-law} factors there.
+
+For remaining sites, apply \eqref{app:terrain-green-integrated} to the two monotone-ray exceptions in \eqref{app:terrain-suffix-law}.  Their entire cost is $o(1)$ if the edge-strip width is a sufficiently large multiple of $\log n$, because $\pi_i(A(L))=2^{-d_-}$ and symmetrically on the right.  For all other states, \eqref{app:terrain-green-integrated} and iid signs under the reference law $\pi_i$, rather than the arrival law, give
+\begin{equation}\label{app:terrain-convolution}
+ Z(n,c)\le O(\log^2 n)+C\sqrt{n\log n}
+ \sum_{i=1}^n S_{i-1}(q)S_{n-i}(q).
+\end{equation}
+For $i\le(n+1)/2$, the long factor is at most $C_\epsilon n^{-a+\epsilon}$ and the short-factor sum is $O_\epsilon(n^{1-a+\epsilon})$, since $a<1$; reflect the other half.  With \eqref{app:terrain-discrete-order} this proves Theorem~\ref{app:terrain-rate} for words without a cap.  Occupation and a possibly singular edge layer were not discarded.
+
+\subsubsection{Caps on the length}\label{app:terrain-cap}
+
+A cap can increase exact suffix probabilities, so later summands cannot simply be deleted.  Couple to the infinite stationary-in-peak-coordinates forward chain starting at $c$, ignoring it after exit when computing the word.  Caps beyond $Cn^2+1$ are redundant.  With probability at least $1-O_B(n^{-B})$, simultaneously for deterministic times through $2Cn^2+4$ and dyadic $r\le2(n+2)$, all heights at distance at most $2r+4$ from the current peak are within $C_B\sqrt{r\log(n+2)}+C_B$ of that peak.  This follows from the sign bound and the union argument above; enlarge constants for small $r$.
+
+On this good event, a contiguous stretch of arrivals confined to a strip of width $r$ immediately to one side of a starting peak $x$, with no later visits to $x$ before return or exit, lasts at most
+\[
+ C'_B r^{3/2}\sqrt{\log(n+2)}+C'_B.
+\]
+Use $x$ as fixed anchor after its initial lowering, compare initial and final heights site by site to this anchor, and count decreases of two at each departure.  An unlowered final entry or initial departure changes the bound by only a constant.  This elementary path estimate avoids any appeal to a meander or local-time scaling limit.
+
+At active deterministic entry time $t$, put $h=H-1-t$.  When $h=O(\sqrt{\log n})$, charge one per time.  Otherwise let $R$ be the largest dyadic radius no greater than $n$ satisfying
+\[
+ C'_B R^{3/2}\sqrt{\log(n+2)}+C'_B+3<h,
+\]
+increasing $C'_B$ if necessary.  Apart from the largest dyadic $R$, the number of such times for a fixed $R$ is $O(R^{3/2}\sqrt{\log n})$.  For either side use excursion radius $r_\pm=\min(R,d_\pm+1)$.  Unless the opposite-side downhill-to-exit exception in \eqref{app:terrain-suffix-law} occurs, a successful capped suffix must reach this directional radius on the initial excursion or remain strictly on that side in a strip of width at most $R$ until the cap.  If it exits before the cap in the successful direction, it reached the appropriate radius; a first return yielding opposite exit is already covered by the exception.  The long confinement alternative is impossible on the good event.  The coin test for reaching the directional radius has conditional probability
+\[
+ F(\text{first }r_\pm-1\text{ signs})/2.
+\]
+
+The two conditional probabilities are bounded by these ray probabilities, fixed-profile exit exceptions, and conditional failure probability of the simultaneous good event.  Products and $q$-th powers cost at most a constant times the sum of error probabilities because $u\mapsto u^q$ is $q$-Lipschitz on $[0,1]$.  Over all $t$, the last error costs $O(n^2n^{-B})$ by the tower property.  Sites within $C_0\log n$ of a boundary still have pathwise charge $O(\log^2 n)$; at other sites rare empty-direction hills cost $o(1)$ by \eqref{app:terrain-green-integrated} applied to all-time occupation.  No future information is revealed by this device.
+
+It remains to sum truncated-ray products.  Put $D\le\min(d_-+1,d_++1)<2D$ into dyadic shells, splitting left and right halves.  If $D<R$, shorten tested rays to lengths of order $D$ and $R$ respectively: the long distance is at least $n/2$, and losing a constant factor costs nothing by \eqref{app:terrain-discrete-order}.  Choose lengths, for example, $\max(0,\lfloor D/2\rfloor-1)$ and $\max(0,\lfloor R/2\rfloor-1)$ in the relevant orientations.  If $D\ge R$, take both of order $R$.  Let $b=a-\epsilon\in(1/2,3/5)$ for sufficiently small fixed $\epsilon>0$.
+
+For $D<R$, the expected sum on a shell of times and sites is bounded, up to polylogarithmic factors and negligible errors, by
+\begin{equation}\label{app:terrain-shell}
+ \min(R^{3/2},D\sqrt n)D^{-b}R^{-b}.
+\end{equation}
+The first bound uses the deterministic-time stationary law of the unrestricted chain: drop killed, history, and position indicators, after which the two shell-shortened rays are independent in peak coordinates.  The second uses only all-time occupation \eqref{app:terrain-green-integrated} for at most $O(D)$ fixed sites.  These are alternative estimates, not a conditional independence assertion.  Set $D_*=R^{3/2}/\sqrt n$.  The two branches increase and then decrease as $D$ passes $D_*$, so their maximum over positive real $D$ is
+\[
+ n^{b/2}R^{(3-5b)/2}\le n^{3/2-2b},
+\]
+also when $D_*<1$.  For $D\ge R$, use the time estimate $O(R^{3/2-2b})$.  On the top $R$ shell, the time window can be longer, but $R\asymp n$ and the spatial bound is
+\[
+ O(\sqrt nD^{1-b}n^{-b})=O(n^{3/2-2b})\quad(D<R),
+\]
+while for $D\ge R$ at most $n$ sites contribute $O(\sqrt nR^{-2b})$.  There are $O(\log^2 n)$ shells.  Sending $\epsilon$ to zero proves the uniform claim.  This argument concerns deterministic early termination, not arbitrary history-dependent thinning or ending a tree on a favorable observed event.
+
+\subsection{The ceiling 0.6497}\label{comp:tree-ceiling-subsec}
+\begin{theorem}[Ceiling for trees with product witnesses]\label{app:tree-ceiling}
+Consider proofs of the following kind: a fair center branch, a finite set of hidden return biases, arbitrary correlation gain, product directional witnesses charged layer by layer, path-entropy counting, a peak-walk horizontal rate, and the ledger transfer of Section~\ref{app:tree-transfer}.  Allow arbitrary finite state sets, arbitrary central widths, arbitrary mixtures, independent products, and regrouping into any fixed macro-block length without changing the witnesses or their accounting.  Even when center space is free, require only that the total spatial rate cover the auxiliary frequency of active flanks, with at least one bit per active flank on average.  Every exponent certified in this way is strictly less than
+\begin{equation}\label{eq:tree-4}
+ \frac{6497}{10000}=0.6497.
+\end{equation}
+\end{theorem}
+
+We prove Theorem~\ref{app:tree-ceiling}.  A state has a hidden return bias $x\in(-1/2,1/2)$.  The fair center emits one occurrence, resets the return bias to zero, and supplies a fair sign.  A state may have any gain $d\geq0$ with $|x|+d\leq1/2$; on side $t=\pm1$ the conditional mean next bias is $x+td$.  Active successor states may be mixed arbitrarily, and inactive terminations may be represented by terminal sign bias $\pm1/2$.  Expected active child counts include the fair factor $1/2$.  The directional witness is the product witness: the center cost for direction $s$ is $-\log_2(1/2+sx+d)$ and the flank cost is zero, with bounded terminal terms.  The two-sided charge is the larger averaged directional cost.  The peak-walk rates are
+\begin{equation}\label{eq:tree-32}
+ a=\frac32-\theta^2K,\qquad e=\frac32-(\theta-1/2)K,\qquad
+ \frac12\leq\theta\leq1.
+\end{equation}
+The transfer is the two-coordinate expression $(1+U)/(2+U)$ with $U=a/e-2s$.
+
+Center widths may be arbitrary and center space may be free.  The only geometric requirement retained is that the total spatial rate cover the auxiliary frequency of active flanks, at least one bit per active flank.  For the centered reflection-symmetric interval geometry, the center contribution is nonnegative and, conditional on either side, Jensen gives the flank contribution at least one bit because $J=(1-\lambda Z)/2$ and $\mathbb EZ\geq0$.  We do not replace another geometry or another path tilt by one satisfying this requirement.
+
+Set
+\[
+ V(x)=1-4x^2,\qquad v=V(x),\qquad
+ b=\frac{81}{2000},\quad r=\frac{711}{25000},\quad q=\frac{11}{4},
+ \quad G=(1/2+d)^2-x^2.
+\]
+The active flank potential obeys
+\begin{equation}\label{eq:tree-33}
+ \frac12[V(x+d)+V(x-d)]=V(x)-4d^2.
+\end{equation}
+Because $4d(1-d)\leq v\leq1$, it is enough to verify
+\begin{equation}\label{eq:tree-34}
+ L G^q\leq rv+4d^2,\qquad G^q\leq v,\qquad L=1+r<2^b.
+\end{equation}
+At the smaller endpoint $v=4d(1-d)$, $G=2d$ and $G^q\leq4d^2\leq v$.  At $v=1$, $G^q\leq1$.  For the remaining inequality set $y=2d$ and square the nonnegative sides:
+\begin{equation}\label{eq:tree-35}
+ H(y)=(r+y^2)^2-L^2\left(\frac{1+y}{2}\right)^{11}\geq0,\qquad0\leq y\leq1.
+\end{equation}
+The polynomial vanishes at $y=1$.  Divide by $1-y$ and use exact Bernstein subdivision: the quotient has degree ten, and bisection ends with six intervals of depth at most five, on each of which all Bernstein coefficients are positive.  To recompute the quotient: the coefficient of $y^i$ in the quotient is the prefix sum of the coefficients of $H$ through $i$ for $0\leq i\leq10$, and multiplication by $1-y$ recovers $H$ identically.  This proves \eqref{eq:tree-34} on the entire interval.
+
+Multiplying \eqref{eq:tree-34} by the active successor masses gives the discounted row
+\begin{equation}\label{eq:tree-36}
+ G^qV(0)+2^{-b}\sum_{\text{active flank }a}b_aV(x_a)\leq V(x).
+\end{equation}
+For any auxiliary path probabilities $Q_a$, the log-sum inequality yields
+\begin{equation}\label{eq:tree-37}
+ \sum_aQ_a\log_2(b_a/Q_a)\leq
+ b+Q_0q\log_2(1/G)+\log_2V(x)-\sum_aQ_a\log_2V(x_a).
+\end{equation}
+Zero-mass branches are omitted.  The endpoint potential terms telescope.  For a fixed finite state set their residual is bounded and disappears per digit; in stationarity it cancels exactly.  The same conclusion holds for a sequence of state sets when each finite state set is taken to its depth limit first.  It does not cover a nonstationary sequence whose endpoint term remains linear.
+
+Only active flanks pay the $b$ discount.  Hence, with $R$ the spatial rate and $S$ the two-sided guard rate,
+\begin{equation}\label{eq:tree-38}
+ w\leq bR+2qS,\qquad
+ s=\frac{S}{R+S}\geq\frac{z-b}{2q-b},\qquad z=\frac{a-1}{e}.
+\end{equation}
+This remains valid with unused budget, independent products, mixtures in budget, and fixed regrouping into any macro-block length: \eqref{eq:tree-36} iterates by positivity at every history, with the discount on the actual flank digits. The argument therefore allows arbitrary finite state sets, arbitrary correlation gains, arbitrary central widths, and all fixed macro-block regroupings, but not a fresh joint witness that avoids returning the sign at each center, a reduced spatial bill, or a different ledger transfer.
+
+To obtain the strict numerical ceiling, let $\beta_*=6497/10000$ and $u_*=(2\beta_*-1)/(1-\beta_*)$.  Put
+\[
+ D=u_*(2q-b)-2b,\qquad E=2q-b-2.
+\]
+It suffices to show $De-Ea-2>0$, which forces $U<u_*$.  The walk bounds give
+\[
+ \frac1{2+\theta^2}\leq K\leq\frac12.
+\]
+After clearing positive denominators, the two endpoint expressions in $K$ are quadratics with positive leading coefficients and discriminants
+\[
+ -\frac{41884974147}{24542018000000},\qquad
+ -\frac{25545138717853}{49084036000000}.
+\]
+They are strictly positive for all $\theta\in[1/2,1]$ and all allowed $K$.  Consequently every such power is strictly below $6497/10000$.
+
+\paragraph{Tilts above one.}
+Section~\ref{subsec:theta-gt-1-slice} constructs horizontal words for tilts $\theta\in(1,2)$. They do not raise the ceiling.
+
+\begin{theorem}\label{thm:tilt-above-one-obstruction}
+Let $\theta>1$ and suppose that the horizontal words of Section~\ref{subsec:theta-gt-1-slice} have the rates $a=\frac32-\theta^2K>1$ and $e=\frac32-(\theta-\frac12)K$ for a limit $K\in[1/(2\theta+1),1/2]$. Then every exponent certified in the way described in Theorem~\ref{app:tree-ceiling} is strictly less than $6497/10000$. The condition $a>1$ is possible only for $\theta<(1+\sqrt3)/2$.
+\end{theorem}
+
+\begin{proof}
+It suffices again to show $De-Ea-2>0$. This expression is affine in $K$. At $K=1/(2\theta+1)$, multiplied by $2\theta+1$, it is
+\[
+ E\theta^2+(2D-3E-4)\theta+\left(2D-\tfrac32E-2\right),
+\]
+with leading coefficient $E=6919/2000>0$ and discriminant $-\frac{2861235351053}{9816807200000}$. At $K=1/2$ it is
+\[
+ \tfrac E2\theta^2-\tfrac D2\theta+\left(\tfrac74D-\tfrac32E-2\right),
+\]
+with discriminant $-\frac{25545138717853}{49084036000000}$. Both quadratics are therefore positive for every real $\theta$. The condition $a>1$ means $K<1/(2\theta^2)$, which is compatible with $K\geq1/(2\theta+1)$ only when $2\theta^2<2\theta+1$.
+\end{proof}
+
+The ceiling does not cover potentials that depend on two coordinates jointly, blocks with fresh joint witnesses that do not return a sign at every center, other horizontal visit or guard rates, a smaller spatial charge, or a transfer that improves the term $2s$.
+
+\subsection{The ceiling 0.6488 for radial digits}\label{app:radial-ceiling}
+\begin{theorem}\label{thm:radial-ceiling}
+Replace the vertical tree by words of radial digits, defined below, and allow any predictable tilt $\theta\in[1/2,1]$ of the upper walk. Every exponent certified by the transfer of Section~\ref{app:tree-transfer} is strictly less than $\gfMultKThreeCeilTilt=0.6488$.
+\end{theorem}
+The tilt may now depend on the past, but it is fixed before the next step, so no increment of $\theta$ enters the drifts~\eqref{eq:tree-16} and the argument for them is unchanged.
+For a bounded function $f$ of the history let $I(f)$ be a limit of $\frac1{\log N}\mathbb E_Q\sum_{j<N}b_j^2f_j$ along a common subsequence.
+Then $I$ is positive and linear, the drift of $\log S$ gives $I(F)=1/2$, and the rates of the horizontal words are
+\[
+ a=\tfrac32-I(\theta^2),\qquad r=\tfrac12-I(\theta-\tfrac12),\qquad e=1+r .
+\]
+Put $K_0=I(1)>0$ and
+$t_0=\sqrt{I(\theta^2)/K_0}\in[1/2,1]$. Weighted Cauchy--Schwarz
+gives $I(\theta)\le K_0t_0$. Since $F\le1+\theta^2/2$ and $I(F)=1/2$,
+$K_0\ge1/(2+t_0^2)$, and since $F\ge1$, $K_0\le1/2$. Hence
+\[
+ a=3/2-K_0t_0^2,\qquad r\ge1/2-(t_0-1/2)K_0\ge0 .
+\]
+
+\paragraph{Radial digits.}
+Enlarge the vertical alphabet to $m\ge2$ visits per digit. At a prefix
+use the radial sequence $0,S_1,2S_2,\ldots,(m-1)S_{m-1}$.
+The sign $S_1$ is fair; given the preceding sign, step $i\ge2$ retains
+it with prescribed probability $q_i\in(0,1)$ using fresh randomness.
+Different temporal symbols have disjoint signed-rank supports.
+Independent prefix seeds and lexicographic strings of constant composition
+work as in Section~\ref{app:classes-lower-sec7}, now with radix $m$.
+
+Given a temporal digit, its guard $g_j$ is the lesser of the two
+probabilities that \emph{all} remaining ranks lie strictly on the
+designated side. Increasing absolute radii put every future positive
+rank above, and every future negative rank below, the current one.
+Consequently
+\[
+ g_0=\tfrac12\prod_{i=2}^{m-1}q_i,\quad
+ g_j=\min(q_{j+1},1-q_{j+1})\prod_{i=j+2}^{m-1}q_i
+       \quad(1\le j<m-1),\quad g_{m-1}=1 .
+\]
+Only revealed prefix signs are conditioned on. Testing at the current
+string's prefixes suffices by the first different temporal digit, even
+after constant-composition pruning. The specified guard cost $S$ sums
+$-\log_2g_j$ across the string. The registered alphabet allows one rank
+at a zero and two at each other digit. If $n_j$ are the temporal counts
+at length $d$ and $M$ strings are retained, its size is $M2^{d-n_0}$:
+distinct temporal strings have disjoint supports and coordinate signs
+are independent across one string's strict prefixes.
+
+\paragraph{The digit inequality.}
+Put $b_0=59/1000$, $h_0=917/200$, $c_0=b_0+h_0$, $x=2^{-c_0}$,
+and $y=2^{-b_0}$. The integer inequalities
+$25^{1000}<24^{1000}2^{59}$ and $24^{200}<2^{917}$ imply $x+y\le1$;
+also $c_0>1$. Write $l_0=0$ and $l_j=1$ for $j>0$. We claim
+\[
+ Z_m=\sum_j2^{-b_0l_j}g_j^{c_0}\le1 .
+\]
+The base case is $Z_2=x+y$. Appending a signed radius with persistence
+$q$ multiplies all old nonterminal guards by $q$, changes the old
+terminal guard to $\min(q,1-q)$, and adds a terminal visit of cost
+$l=1$. Therefore
+\[
+ Z_{m+1}=q^{c_0}(Z_m-y)+y\min(q,1-q)^{c_0}+y .
+\]
+For $q\le1/2$ this is at most $q^{c_0}+y\le1$. On $[1/2,1]$ the
+upper bound $(1-y)q^{c_0}+y(1-q)^{c_0}+y$ is convex, with endpoint
+values $x+y$ and $1$. This proves the claim, also for a different
+persistence at each transition.
+
+Expand the product of $Z_m$ over $d$ digits. By composition, every
+retained word has $L=d-n_0$ nonzero digits and the same guard cost $S$,
+so $1\ge M2^{-b_0L-c_0S}$. Write $W=\log_2M$, with $E$ the spatial-plus-guard
+budget in bits. Then $E\ge W+L+S$ and
+$W\le b_0L+(b_0+h_0)S$. These inequalities add for independent
+products. Eliminating $L$ gives
+\[
+ 2S\ge A_0W-B_0E,\qquad A_0=2118/4585,\quad B_0=118/4585 .
+\]
+Normalize the costs by $\log_2 n$ and pass to limits with vanishing
+errors. We need $W\ge a-1$ to cover the visits and $E\ge1+r$.
+Since $A_0<1$,
+\[
+ U_*=(a-2S)/E\le B_0+\frac{(1-A_0)a+A_0}{1+r}.
+\]
+Insert the dominating comparison pair above. Set
+$P=3(1-A_0)/2$ and $J=(3-A_0)/2$. The derivative in $K_0$ of the
+fractional term has numerator $-Pt_0^2+Jt_0-J/2<0$, since $2P>J>0$.
+Substituting the lower bound $K_0=1/(2+t_0^2)$ therefore bounds the
+fractional term above by
+\[
+ \frac{3-A_0+(1+A_0)t_0^2/2}{7/2-t_0+3t_0^2/2}.
+\]
+Let $v_0=(2(811/1250)-1)/(1-811/1250)-B_0$. To bound the last fraction
+strictly by $v_0$, it suffices to show
+$\alpha_0t_0^2-v_0t_0+\kappa_0>0$. In fact
+\[
+ \alpha_0=(3v_0-1-A_0)/2>0,\quad
+ \kappa_0=7v_0/2-3+A_0,\quad
+ 4\alpha_0\kappa_0-v_0^2=\frac{9373794156}{4051424224225}>0 .
+\]
+The interval for $t_0$ is compact, so the strict gap is uniform. The
+rate $(1+U_*)/(2+U_*)$ increases in the positive-numerator range;
+nonpositive numerators do not improve the lower power. Thus the exponent stays strictly below $811/1250=0.6488$. \qed

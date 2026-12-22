@@ -1,0 +1,577 @@
+{
+  "ast_audit": {
+    "assert_violations": 0,
+    "ast_div_violations": 0,
+    "float_violations": 0,
+    "passed": true
+  },
+  "instance_count": 20,
+  "instances": [
+    {
+      "D": "78",
+      "M0_cutoff": "50",
+      "exponent_hi": "771764234917/1000000000000",
+      "key": "K4",
+      "kind": "K",
+      "literal_v6_ok": true,
+      "m": 4,
+      "passed": true,
+      "qu0_plus_delta_hi": "169969/100000",
+      "reasons": []
+    },
+    {
+      "D": "88",
+      "M0_cutoff": "50",
+      "exponent_hi": "812499980469/1000000000000",
+      "key": "K5",
+      "kind": "K",
+      "literal_v6_ok": true,
+      "m": 4,
+      "passed": true,
+      "qu0_plus_delta_hi": "166667/125000",
+      "reasons": []
+    },
+    {
+      "D": "96",
+      "M0_cutoff": "50",
+      "exponent_hi": "420622484391/500000000000",
+      "key": "K6",
+      "kind": "K",
+      "literal_v6_ok": true,
+      "m": 3,
+      "passed": true,
+      "qu0_plus_delta_hi": "1187531/1000000",
+      "reasons": []
+    },
+    {
+      "D": "124",
+      "M0_cutoff": "50",
+      "exponent_hi": "902168649507/1000000000000",
+      "key": "K10",
+      "kind": "K",
+      "literal_v6_ok": true,
+      "m": 3,
+      "passed": true,
+      "qu0_plus_delta_hi": "1014567/1000000",
+      "reasons": []
+    },
+    {
+      "D": "276",
+      "M0_cutoff": "50",
+      "exponent_hi": "196007347349/200000000000",
+      "key": "K50",
+      "kind": "K",
+      "literal_v6_ok": true,
+      "m": 3,
+      "passed": true,
+      "qu0_plus_delta_hi": "947291/1000000",
+      "reasons": []
+    },
+    {
+      "D": "390",
+      "M0_cutoff": "50",
+      "exponent_hi": "247501608269/250000000000",
+      "key": "K100",
+      "kind": "K",
+      "literal_v6_ok": true,
+      "m": 3,
+      "passed": true,
+      "qu0_plus_delta_hi": "238773/250000",
+      "reasons": []
+    },
+    {
+      "D": "1234",
+      "M0_cutoff": "50",
+      "exponent_hi": "199800004031/200000000000",
+      "key": "K1000",
+      "kind": "K",
+      "literal_v6_ok": true,
+      "m": 3,
+      "passed": true,
+      "qu0_plus_delta_hi": "981813/1000000",
+      "reasons": []
+    },
+    {
+      "D": "3900",
+      "M0_cutoff": "50",
+      "exponent_hi": "15623437501/15625000000",
+      "key": "K10000",
+      "kind": "K",
+      "literal_v6_ok": true,
+      "m": 3,
+      "passed": true,
+      "qu0_plus_delta_hi": "124229/125000",
+      "reasons": []
+    },
+    {
+      "D": "39000",
+      "M0_cutoff": "50",
+      "exponent_hi": "999999000001/1000000000000",
+      "key": "K1000000",
+      "kind": "K",
+      "literal_v6_ok": true,
+      "m": 3,
+      "passed": true,
+      "qu0_plus_delta_hi": "499683/500000",
+      "reasons": []
+    },
+    {
+      "D": "46",
+      "M0_cutoff": "50",
+      "exponent_hi": "295254684647/500000000000",
+      "key": "R1",
+      "kind": "R",
+      "literal_v6_ok": true,
+      "m": 7,
+      "passed": true,
+      "qu0_plus_delta_hi": "3082233/1000000",
+      "reasons": []
+    },
+    {
+      "D": "65",
+      "M0_cutoff": "50",
+      "exponent_hi": "441269111343/1000000000000",
+      "key": "R3/2",
+      "kind": "R",
+      "literal_v6_ok": true,
+      "m": 9,
+      "passed": true,
+      "qu0_plus_delta_hi": "4096247/1000000",
+      "reasons": []
+    },
+    {
+      "D": "78",
+      "M0_cutoff": "50",
+      "exponent_hi": "35576984251/100000000000",
+      "key": "R2",
+      "kind": "R",
+      "literal_v6_ok": true,
+      "m": 11,
+      "passed": true,
+      "qu0_plus_delta_hi": "2552239/500000",
+      "reasons": []
+    },
+    {
+      "D": "97",
+      "M0_cutoff": "50",
+      "exponent_hi": "8089729371/31250000000",
+      "key": "R3",
+      "kind": "R",
+      "literal_v6_ok": true,
+      "m": 15,
+      "passed": true,
+      "qu0_plus_delta_hi": "3556881/500000",
+      "reasons": []
+    },
+    {
+      "D": "152",
+      "M0_cutoff": "50",
+      "exponent_hi": "45649280289/500000000000",
+      "key": "R10",
+      "kind": "R",
+      "literal_v6_ok": true,
+      "m": 43,
+      "passed": true,
+      "qu0_plus_delta_hi": "10564519/500000",
+      "reasons": []
+    },
+    {
+      "D": "193",
+      "M0_cutoff": "50",
+      "exponent_hi": "4003247079/100000000000",
+      "key": "R24",
+      "kind": "R",
+      "literal_v6_ok": true,
+      "m": 99,
+      "passed": true,
+      "qu0_plus_delta_hi": "393067/8000",
+      "reasons": []
+    },
+    {
+      "D": "195",
+      "M0_cutoff": "53",
+      "exponent_hi": "38490387613/1000000000000",
+      "key": "R25",
+      "kind": "R",
+      "literal_v6_ok": false,
+      "m": 103,
+      "passed": true,
+      "qu0_plus_delta_hi": "25566751/500000",
+      "reasons": []
+    },
+    {
+      "D": "258",
+      "M0_cutoff": "203",
+      "exponent_hi": "1237684633/125000000000",
+      "key": "R100",
+      "kind": "R",
+      "literal_v6_ok": false,
+      "m": 403,
+      "passed": true,
+      "qu0_plus_delta_hi": "201135831/1000000",
+      "reasons": []
+    },
+    {
+      "D": "364",
+      "M0_cutoff": "2003",
+      "exponent_hi": "499500749/500000000000",
+      "key": "R1000",
+      "kind": "R",
+      "literal_v6_ok": false,
+      "m": 4003,
+      "passed": true,
+      "qu0_plus_delta_hi": "2001136543/1000000",
+      "reasons": []
+    },
+    {
+      "D": "470",
+      "M0_cutoff": "20003",
+      "exponent_hi": "49995001/500000000000",
+      "key": "R10000",
+      "kind": "R",
+      "literal_v6_ok": false,
+      "m": 40003,
+      "passed": true,
+      "qu0_plus_delta_hi": "10000568307/500000",
+      "reasons": []
+    },
+    {
+      "D": "682",
+      "M0_cutoff": "2000003",
+      "exponent_hi": "1/1000000",
+      "key": "R1000000",
+      "kind": "R",
+      "literal_v6_ok": false,
+      "m": 4000003,
+      "passed": true,
+      "qu0_plus_delta_hi": "2000001136621/1000000",
+      "reasons": []
+    }
+  ],
+  "instances_passed": 20,
+  "integrity": {
+    "manifest_ok": true,
+    "passed": true,
+    "proofs_md_sha256": "4bc0900c625db9ff8484d13467f7d72d7b1f3dfd2fbe74f548f99e8f58445a86",
+    "reasons": [],
+    "unified_theory_sha256": "b7e71a39f779de935785d819e0d100f358d3dd369cbed7b3f27b3fed089d2cff"
+  },
+  "lemma_m": {
+    "cap_factor_lo": "258993/500000",
+    "passed": true,
+    "r1_lo": "82559/200000",
+    "r2_lo": "66553/500000",
+    "reasons": [],
+    "twice_kstar2_lo": "241777/125000",
+    "v5_factor_hi": "2147311/500000"
+  },
+  "negative_control_count": 27,
+  "negative_controls": [
+    {
+      "expected_reason": "THM_II4P_MIN_M0_FAIL",
+      "name": "ii4p_min_M0_below_50",
+      "observed_reasons": [
+        "THM_II4P_MIN_M0_FAIL"
+      ],
+      "rejected_as_expected": true
+    },
+    {
+      "expected_reason": "THM_II4P_H_UPPER_FAIL",
+      "name": "ii4p_H_exceeds_half",
+      "observed_reasons": [
+        "THM_II4P_H_UPPER_FAIL",
+        "THM_II4P_TAIL_EXPONENT_FAIL",
+        "THM_II4P_TAIL_EXPONENT_FAIL",
+        "THM_II4P_TAIL_EXPONENT_FAIL",
+        "THM_II4P_TAIL_EXPONENT_FAIL",
+        "THM_II4P_TAIL_EXPONENT_FAIL",
+        "THM_II4P_TAIL_EXPONENT_FAIL"
+      ],
+      "rejected_as_expected": true
+    },
+    {
+      "expected_reason": "LEMMA_M_ANCHOR1_FAIL",
+      "name": "lm_anchor1_too_high",
+      "observed_reasons": [
+        "LEMMA_M_ANCHOR1_FAIL",
+        "LEMMA_M_ANCHOR2_FAIL"
+      ],
+      "rejected_as_expected": true
+    },
+    {
+      "expected_reason": "LEMMA_M_ANCHOR2_FAIL",
+      "name": "lm_anchor2_too_high",
+      "observed_reasons": [
+        "LEMMA_M_ANCHOR2_FAIL"
+      ],
+      "rejected_as_expected": true
+    },
+    {
+      "expected_reason": "LEMMA_M_ANCHOR3_FAIL",
+      "name": "lm_anchor3_too_high",
+      "observed_reasons": [
+        "LEMMA_M_ANCHOR3_FAIL"
+      ],
+      "rejected_as_expected": true
+    },
+    {
+      "expected_reason": "LEMMA_M_TANH2_FAIL",
+      "name": "lm_tanh2_too_high",
+      "observed_reasons": [
+        "LEMMA_M_TANH2_FAIL"
+      ],
+      "rejected_as_expected": true
+    },
+    {
+      "expected_reason": "LEMMA_M_V5_FACTOR_FAIL",
+      "name": "lm_v5_factor_too_low",
+      "observed_reasons": [
+        "LEMMA_M_V5_FACTOR_FAIL"
+      ],
+      "rejected_as_expected": true
+    },
+    {
+      "expected_reason": "THM_A_D_COEFF_FAIL",
+      "name": "ta_d_coeff_too_small",
+      "observed_reasons": [
+        "THM_A_D_COEFF_FAIL"
+      ],
+      "rejected_as_expected": true
+    },
+    {
+      "expected_reason": "THM_A_D_FLOOR_FAIL",
+      "name": "ta_D_floor_too_small",
+      "observed_reasons": [
+        "THM_A_D_FLOOR_FAIL"
+      ],
+      "rejected_as_expected": true
+    },
+    {
+      "expected_reason": "THM_A_DELTA_COEFF_FAIL",
+      "name": "ta_delta_coeff_too_small",
+      "observed_reasons": [
+        "THM_A_DELTA_COEFF_FAIL"
+      ],
+      "rejected_as_expected": true
+    },
+    {
+      "expected_reason": "THM_A_V4_PLUS_FAIL",
+      "name": "ta_C_K_too_small_v4_fail",
+      "observed_reasons": [
+        "THM_A_V4_PLUS_FAIL"
+      ],
+      "rejected_as_expected": true
+    },
+    {
+      "expected_reason": "THM_A_V5_BUDGET_FAIL",
+      "name": "ta_C_K_too_large_v5_fail",
+      "observed_reasons": [
+        "THM_A_V5_BUDGET_FAIL"
+      ],
+      "rejected_as_expected": true
+    },
+    {
+      "expected_reason": "THM_B_SFLOOR_FAIL",
+      "name": "tb_sfloor_too_high",
+      "observed_reasons": [
+        "THM_B_SFLOOR_FAIL"
+      ],
+      "rejected_as_expected": true
+    },
+    {
+      "expected_reason": "THM_B_D_BOUND_FAIL",
+      "name": "tb_d_bound_fail",
+      "observed_reasons": [
+        "THM_B_D_BOUND_FAIL",
+        "THM_B_RHO_THIRD_FAIL",
+        "THM_B_1MP_FAIL",
+        "THM_B_1MINVQ_FAIL"
+      ],
+      "rejected_as_expected": true
+    },
+    {
+      "expected_reason": "THM_B_D_FLOOR_FAIL",
+      "name": "tb_D_floor_too_small",
+      "observed_reasons": [
+        "THM_B_D_FLOOR_FAIL"
+      ],
+      "rejected_as_expected": true
+    },
+    {
+      "expected_reason": "THM_B_V4_PLUS_FAIL",
+      "name": "tb_C_R_too_small_v4_fail",
+      "observed_reasons": [
+        "THM_B_V4_PLUS_FAIL"
+      ],
+      "rejected_as_expected": true
+    },
+    {
+      "expected_reason": "THM_B_V5_BUDGET_FAIL",
+      "name": "tb_C_R_too_large_v5_fail",
+      "observed_reasons": [
+        "THM_B_V5_BUDGET_FAIL"
+      ],
+      "rejected_as_expected": true
+    },
+    {
+      "expected_reason": "OBS_B0_RLO_BELOW_50_FAIL",
+      "name": "b0_rlo_actually_above_50",
+      "observed_reasons": [
+        "OBS_B0_RLO_BELOW_50_FAIL"
+      ],
+      "rejected_as_expected": true
+    },
+    {
+      "expected_reason": "OBS_B0_RHI_ABOVE_50_FAIL",
+      "name": "b0_rhi_actually_below_50",
+      "observed_reasons": [
+        "OBS_B0_RHI_ABOVE_50_FAIL"
+      ],
+      "rejected_as_expected": true
+    },
+    {
+      "expected_reason": "OBS_B0_SHI_LOWER_FAIL",
+      "name": "b0_s_hi_invalid_lower",
+      "observed_reasons": [
+        "OBS_B0_SHI_LOWER_FAIL"
+      ],
+      "rejected_as_expected": true
+    },
+    {
+      "expected_reason": "V2_RHO_GE_KAPPA",
+      "name": "inst_k4_v2_rho_exceeds_kappa",
+      "observed_reasons": [
+        "V2_RHO_GE_KAPPA",
+        "V1_PACKING_FAIL",
+        "V4_PLUS_ZERO_MODE_FAIL",
+        "V4_PLUS_RANGE_FAIL",
+        "V4_PLUS_DW2_FAIL",
+        "V5_PAYMENT_FAIL",
+        "LEMMA_II6_FAIL"
+      ],
+      "rejected_as_expected": true
+    },
+    {
+      "expected_reason": "V3_SCALAR_FAIL",
+      "name": "inst_k4_v3_D_below_4",
+      "observed_reasons": [
+        "V3_SCALAR_FAIL",
+        "V5_PAYMENT_FAIL"
+      ],
+      "rejected_as_expected": true
+    },
+    {
+      "expected_reason": "V5_PAYMENT_FAIL",
+      "name": "inst_k4_v5_D_too_small",
+      "observed_reasons": [
+        "V5_PAYMENT_FAIL"
+      ],
+      "rejected_as_expected": true
+    },
+    {
+      "expected_reason": "LEMMA_II6_FAIL",
+      "name": "inst_k4_lemma_ii6_q_too_large",
+      "observed_reasons": [
+        "LEMMA_II6_FAIL"
+      ],
+      "rejected_as_expected": true
+    },
+    {
+      "expected_reason": "V6_CUTOFF_FAIL",
+      "name": "inst_r25_literal_v6_50_rejected",
+      "observed_reasons": [
+        "V6_CUTOFF_FAIL"
+      ],
+      "rejected_as_expected": true
+    },
+    {
+      "expected_reason": "V6_CUTOFF_FAIL",
+      "name": "inst_r1m_cutoff_too_small",
+      "observed_reasons": [
+        "V6_CUTOFF_FAIL"
+      ],
+      "rejected_as_expected": true
+    },
+    {
+      "expected_reason": "BASELINE_R_NOT_BEATEN",
+      "name": "inst_r2_baseline_not_beaten",
+      "observed_reasons": [
+        "LEMMA_II5_Q_MISMATCH",
+        "BASELINE_R_NOT_BEATEN"
+      ],
+      "rejected_as_expected": true
+    }
+  ],
+  "negative_controls_rejected": 27,
+  "obstruction_b0": {
+    "g_at_24_hi": "49133371/1000000",
+    "g_at_hi_lo": "50",
+    "g_at_lo_hi": "50",
+    "passed": true,
+    "r_hi": "122166433/5000000",
+    "r_lo": "48866573/2000000",
+    "reasons": []
+  },
+  "status": "PASS_ALL_UNIFORM_AND_INSTANCES",
+  "theorem": "GF1_V59_UNIFORM_INFINITE_FAMILY_VALLEY_THEOREMS_SEALED",
+  "theorem_a_uniform": {
+    "dw2_hi": "2817/1000000",
+    "passed": true,
+    "reasons": [],
+    "v4_margin_ratio_lo": "563401/500000"
+  },
+  "theorem_b_uniform": {
+    "dw2_hi": "27/10000",
+    "passed": true,
+    "reasons": [],
+    "v4_margin_ratio_lo": "1179423/1000000"
+  },
+  "theorem_ii4_prime": {
+    "checked_cutoffs": [
+      {
+        "M0": "50",
+        "ell_n_threshold": "106",
+        "excess_decay_lo": "26",
+        "moment_order_k": 51,
+        "tail_exp_hi": "-76"
+      },
+      {
+        "M0": "53",
+        "ell_n_threshold": "112",
+        "excess_decay_lo": "55/2",
+        "moment_order_k": 54,
+        "tail_exp_hi": "-161/2"
+      },
+      {
+        "M0": "203",
+        "ell_n_threshold": "412",
+        "excess_decay_lo": "205/2",
+        "moment_order_k": 204,
+        "tail_exp_hi": "-611/2"
+      },
+      {
+        "M0": "2003",
+        "ell_n_threshold": "4012",
+        "excess_decay_lo": "2005/2",
+        "moment_order_k": 2004,
+        "tail_exp_hi": "-6011/2"
+      },
+      {
+        "M0": "20003",
+        "ell_n_threshold": "40012",
+        "excess_decay_lo": "20005/2",
+        "moment_order_k": 20004,
+        "tail_exp_hi": "-60011/2"
+      },
+      {
+        "M0": "2000003",
+        "ell_n_threshold": "4000012",
+        "excess_decay_lo": "2000005/2",
+        "moment_order_k": 2000004,
+        "tail_exp_hi": "-6000011/2"
+      }
+    ],
+    "passed": true,
+    "reasons": []
+  }
+}

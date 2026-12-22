@@ -1,0 +1,77 @@
+{
+  "angle_squared_slack": "478/28561",
+  "capacities": 300,
+  "charge_floor": "5/9",
+  "cone_costs": [
+    [
+      "-1/4",
+      "-1/4",
+      "-1/4"
+    ],
+    [
+      "-81/8",
+      "-21/8",
+      "-21/8"
+    ],
+    [
+      "-3/2",
+      "-3/2",
+      "-3/2"
+    ],
+    [
+      "-3/8",
+      "-15/8",
+      "-15/8"
+    ]
+  ],
+  "cone_rays": [
+    [
+      1,
+      0
+    ],
+    [
+      16,
+      3
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "coupon_checks": 76050,
+  "dyadic_shapes": 2600,
+  "exact_interp": {
+    "N": 16,
+    "T": 1024,
+    "b": 8
+  },
+  "guard_threshold": "1133/192372",
+  "hypothetical_power": "132453/202153",
+  "no_loss_range": [
+    "2663/4057",
+    "44/67"
+  ],
+  "pure_polynomial_endpoint_claimed": false,
+  "signed_paths": 81,
+  "signed_witness": {
+    "end_abs": "10/9",
+    "harm": "22/81",
+    "mass": "1",
+    "miss": "32/27",
+    "root_score": "4232/1215",
+    "signed_drift": "-22/81",
+    "tagged": "22/27",
+    "terminal_signed": "68/81"
+  },
+  "star": {
+    "directions": 624,
+    "mean_children": "5/2",
+    "min_root_one_sided": "1/6",
+    "paths": 9
+  },
+  "upper_limsup": "46/81"
+}

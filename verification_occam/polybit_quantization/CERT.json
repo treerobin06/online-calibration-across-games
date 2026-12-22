@@ -1,0 +1,62 @@
+{
+  "module": "v59_polybit_v3",
+  "status": "CERTIFIED_PASS",
+  "references_read_only": [
+    "v3_final_package/modules/02_f2_u34_mixture_058949_wall/PROOFS.md",
+    "v3_final_package/modules/12_f4_u4_g4_unconditional/PROOFS_G4_UNCONDITIONAL.md",
+    "v4_occam_and_paradigm/runs/v4_f2_nongauss/PROOFS.md",
+    "v4_occam_and_paradigm/v4_occam/GF1_UNIFIED_THEORY.md"
+  ],
+  "theorem_a_polybit": {
+    "u34_exponent_exact": "1436009/2436009",
+    "zero_fbm_exponent_exact": "3/5",
+    "zou_polybit_exponent_exact": "500/779",
+    "zou_nonconstructive_exponent_exact": "3000/4703",
+    "noarov_ub_exponent_exact": "200/329",
+    "exact_gaps": {
+      "zou_polybit_minus_u34": "5229131/99876369",
+      "zou_ub_minus_u34": "554476673/11456550327",
+      "three_fifths_minus_u34": "127982/12180045",
+      "zou_polybit_minus_three_fifths": "163/3895",
+      "zou_ub_minus_three_fifths": "891/23515"
+    },
+    "native_grid_bits": "m0 = ceil(log2(T)/2), N0 = 2^m0 + 1 <= 2*sqrt(T) + 1",
+    "general_grid_bits": "m1 = ceil(log2(T)), additive_error <= 1/2 (nearest) or <= 1 (floor/memoized)",
+    "behavioral_prob_bits": "b0 = ceil(log2(T^2 * N0)) - 1 = O(log T), additive_error <= 1/2",
+    "per_round_indep_rand_round_failure": {
+      "mechanism": "bucket splitting on exact-bucket l1 calibration",
+      "counterexample": "even T=2k, y_t = t mod 2, p_t = 1/2 + 2^-(m+1), theta = 1/2",
+      "original_error": "T * 2^-(m+1)",
+      "indep_rand_lower_bound": "E[Cal_T] > sqrt(T) / (4*sqrt(3)), independent of m"
+    },
+    "time_complexity_honest": "Non-constructive / exp(T) preprocessing via finite minimax; O(log T) forecast bits and O(log T) sampling bits per round",
+    "u34_log_exponent_exact": "3436009/2436009"
+  },
+  "theorem_b_polytime": {
+    "algorithm": "Finite-Precision Dyadic Smooth-l1 Defensive Forecaster (Finite-Precision Algorithm B)",
+    "exponent_exact": "2/3",
+    "explicit_bound": "(n+1)*sigma_hat + T/n + T/(2*sigma_hat) + (17/16)*T*2^(-b_quant) <= T/n + sqrt(2*(n+1)*T) + 5/16 < (1 + sqrt(6))*T^(2/3) + 1",
+    "per_round_time": "O(log T) integer/rational ops via binary search on sign of B_j",
+    "forecast_bits": "ceil(log2(T)/3) + 1",
+    "randomness_bits_per_round": "b_quant(T) = ceil(log2(T)) + 2",
+    "sqrt_precision_bits": "b_sqrt(T) = b_quant(T) + 4 = ceil(log2(T)) + 6",
+    "finite_precision_mixing_error": "|q_hat - q| < 2^(-(b_quant(T) + 5)) < 2^(-(b_quant(T) + 1))",
+    "space": "O(T^(1/3))",
+    "external_remark_X": "Pairing concurrent Noarov (arXiv:2612.31356v1, X) anytime O(log t)-time compiler with U34 g_* <= 1436009/2436009 gives T^(1436009/2436009 + o(1)) in O(log t) time, outside self-contained GF1 proofs"
+  },
+  "verification": {
+    "script": "verify_v59_polybit.py",
+    "ast_purity": {
+      "float_count": 0,
+      "assert_count": 0,
+      "ast_div_count": 0
+    },
+    "byte_identical_B_vs_BO": true,
+    "negative_controls_rejected": 28,
+    "openai_mutations_caught": "19/19",
+    "proofs_sha256": "0a68039db2e90c2b9ff7b25b3507be9b1a026d9d0fea1828b084c8d21ed0ed0f",
+    "live_cert_binding": true,
+    "hardcoded_sqrt_bits_removed": true,
+    "exact_schedule_locked": true
+  }
+}

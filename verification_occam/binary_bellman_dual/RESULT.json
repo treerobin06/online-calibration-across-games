@@ -1,0 +1,572 @@
+{
+  "status": "FINITE_BOUND_AND_CLASS_OBSTRUCTIONS",
+  "no_asymptotic_improvement": true,
+  "restricted_optimality": "all homogeneous nondecreasing concave edge prices; heterogeneous total exact only at odd n",
+  "target_U34_rhs_comparison_only": true,
+  "U34_rhs_applies_at_U34_self_q": true,
+  "scale": 1000000000000,
+  "one_step": {
+    "4": {
+      "exact_power_contacts": 14,
+      "atomic_spline_contacts": 2,
+      "positive_spline_slack_at_smaller_mass": 12,
+      "whole_law_spline_checks": 44
+    },
+    "5": {
+      "exact_power_contacts": 21,
+      "atomic_spline_contacts": 3,
+      "positive_spline_slack_at_smaller_mass": 18,
+      "whole_law_spline_checks": 55
+    },
+    "6": {
+      "exact_power_contacts": 28,
+      "atomic_spline_contacts": 4,
+      "positive_spline_slack_at_smaller_mass": 24,
+      "whole_law_spline_checks": 66
+    },
+    "8": {
+      "exact_power_contacts": 42,
+      "atomic_spline_contacts": 6,
+      "positive_spline_slack_at_smaller_mass": 36,
+      "whole_law_spline_checks": 88
+    },
+    "12": {
+      "exact_power_contacts": 70,
+      "atomic_spline_contacts": 10,
+      "positive_spline_slack_at_smaller_mass": 60,
+      "whole_law_spline_checks": 132
+    }
+  },
+  "genuine_posterior_reveals": {
+    "4": {
+      "finite_posterior_splits": 4,
+      "symmetric_weak_splits": 24
+    },
+    "5": {
+      "finite_posterior_splits": 6,
+      "symmetric_weak_splits": 36
+    },
+    "6": {
+      "finite_posterior_splits": 8,
+      "symmetric_weak_splits": 48
+    },
+    "8": {
+      "finite_posterior_splits": 12,
+      "symmetric_weak_splits": 72
+    },
+    "12": {
+      "finite_posterior_splits": 20,
+      "symmetric_weak_splits": 120
+    }
+  },
+  "upward_feature_probes_count_and_max_active_pivots": {
+    "4": [
+      20,
+      2
+    ],
+    "5": [
+      30,
+      2
+    ],
+    "6": [
+      42,
+      2
+    ],
+    "8": [
+      72,
+      2
+    ],
+    "12": [
+      156,
+      2
+    ]
+  },
+  "q_target_table": {
+    "4": {
+      "power_upper_enclosure": [
+        1340871213835,
+        1340871213836
+      ],
+      "spline_upper_enclosure": [
+        1366518934159,
+        1366518934160
+      ],
+      "affine_upper_enclosure": [
+        1370336839724,
+        1370336839725
+      ],
+      "U34_numeric_rhs_enclosure": [
+        1830221171141,
+        1830221171142
+      ]
+    },
+    "5": {
+      "power_upper_enclosure": [
+        1454494951780,
+        1454494951781
+      ],
+      "spline_upper_enclosure": [
+        1488691912213,
+        1488691912214
+      ],
+      "affine_upper_enclosure": [
+        1555505259586,
+        1555505259587
+      ],
+      "U34_numeric_rhs_enclosure": [
+        2017238334309,
+        2017238334310
+      ]
+    },
+    "6": {
+      "power_upper_enclosure": [
+        1568118689725,
+        1568118689726
+      ],
+      "spline_upper_enclosure": [
+        1610864890266,
+        1610864890267
+      ],
+      "affine_upper_enclosure": [
+        1740673679448,
+        1740673679449
+      ],
+      "U34_numeric_rhs_enclosure": [
+        2184142393876,
+        2184142393877
+      ]
+    },
+    "7": {
+      "power_upper_enclosure": [
+        1681742427670,
+        1681742427671
+      ],
+      "spline_upper_enclosure": [
+        1733037868319,
+        1733037868320
+      ],
+      "affine_upper_enclosure": [
+        1925842099310,
+        1925842099311
+      ],
+      "U34_numeric_rhs_enclosure": [
+        2335986622264,
+        2335986622265
+      ]
+    },
+    "8": {
+      "power_upper_enclosure": [
+        1795366165616,
+        1795366165617
+      ],
+      "spline_upper_enclosure": [
+        1855210846373,
+        1855210846374
+      ],
+      "affine_upper_enclosure": [
+        2111010519172,
+        2111010519173
+      ],
+      "U34_numeric_rhs_enclosure": [
+        2476026920020,
+        2476026920021
+      ]
+    },
+    "9": {
+      "power_upper_enclosure": [
+        1908989903561,
+        1908989903562
+      ],
+      "spline_upper_enclosure": [
+        1977383824426,
+        1977383824427
+      ],
+      "affine_upper_enclosure": [
+        2296178939034,
+        2296178939035
+      ],
+      "U34_numeric_rhs_enclosure": [
+        2606503559214,
+        2606503559215
+      ]
+    },
+    "10": {
+      "power_upper_enclosure": [
+        2022613641506,
+        2022613641507
+      ],
+      "spline_upper_enclosure": [
+        2099556802479,
+        2099556802480
+      ],
+      "affine_upper_enclosure": [
+        2481347358896,
+        2481347358897
+      ],
+      "U34_numeric_rhs_enclosure": [
+        2729034336726,
+        2729034336727
+      ]
+    },
+    "11": {
+      "power_upper_enclosure": [
+        2136237379451,
+        2136237379452
+      ],
+      "spline_upper_enclosure": [
+        2221729780533,
+        2221729780534
+      ],
+      "affine_upper_enclosure": [
+        2666515778758,
+        2666515778759
+      ],
+      "U34_numeric_rhs_enclosure": [
+        2844831730109,
+        2844831730110
+      ]
+    },
+    "12": {
+      "power_upper_enclosure": [
+        2249861117396,
+        2249861117397
+      ],
+      "spline_upper_enclosure": [
+        2343902758586,
+        2343902758587
+      ],
+      "affine_upper_enclosure": [
+        2851684198620,
+        2851684198621
+      ],
+      "U34_numeric_rhs_enclosure": [
+        2954831607058,
+        2954831607059
+      ]
+    },
+    "13": {
+      "power_upper_enclosure": [
+        2363484855341,
+        2363484855342
+      ],
+      "spline_upper_enclosure": [
+        2466075736639,
+        2466075736640
+      ],
+      "affine_upper_enclosure": [
+        3036852618482,
+        3036852618483
+      ],
+      "U34_numeric_rhs_enclosure": [
+        3059773838963,
+        3059773838964
+      ]
+    },
+    "14": {
+      "power_upper_enclosure": [
+        2477108593286,
+        2477108593287
+      ],
+      "spline_upper_enclosure": [
+        2588248714693,
+        2588248714694
+      ],
+      "affine_upper_enclosure": [
+        3222021038344,
+        3222021038345
+      ],
+      "U34_numeric_rhs_enclosure": [
+        3160255084323,
+        3160255084324
+      ]
+    },
+    "15": {
+      "power_upper_enclosure": [
+        2590732331232,
+        2590732331233
+      ],
+      "spline_upper_enclosure": [
+        2710421692746,
+        2710421692747
+      ],
+      "affine_upper_enclosure": [
+        3407189458206,
+        3407189458207
+      ],
+      "U34_numeric_rhs_enclosure": [
+        3256764637615,
+        3256764637616
+      ]
+    },
+    "16": {
+      "power_upper_enclosure": [
+        2704356069177,
+        2704356069178
+      ],
+      "spline_upper_enclosure": [
+        2832594670799,
+        2832594670800
+      ],
+      "affine_upper_enclosure": [
+        3592357878068,
+        3592357878069
+      ],
+      "U34_numeric_rhs_enclosure": [
+        3349709535292,
+        3349709535293
+      ]
+    }
+  },
+  "q_U34_self_table": {
+    "4": {
+      "power_upper_enclosure": [
+        1340026052344,
+        1340026052345
+      ],
+      "spline_upper_enclosure": [
+        1365778113516,
+        1365778113517
+      ],
+      "affine_upper_enclosure": [
+        1369588302199,
+        1369588302200
+      ],
+      "U34_numeric_rhs_enclosure": [
+        1830221171141,
+        1830221171142
+      ]
+    },
+    "5": {
+      "power_upper_enclosure": [
+        1453368069792,
+        1453368069793
+      ],
+      "spline_upper_enclosure": [
+        1487704151355,
+        1487704151356
+      ],
+      "affine_upper_enclosure": [
+        1554382453299,
+        1554382453300
+      ],
+      "U34_numeric_rhs_enclosure": [
+        2017238334309,
+        2017238334310
+      ]
+    },
+    "6": {
+      "power_upper_enclosure": [
+        1566710087240,
+        1566710087241
+      ],
+      "spline_upper_enclosure": [
+        1609630189194,
+        1609630189195
+      ],
+      "affine_upper_enclosure": [
+        1739176604398,
+        1739176604399
+      ],
+      "U34_numeric_rhs_enclosure": [
+        2184142393876,
+        2184142393877
+      ]
+    },
+    "7": {
+      "power_upper_enclosure": [
+        1680052104688,
+        1680052104689
+      ],
+      "spline_upper_enclosure": [
+        1731556227033,
+        1731556227034
+      ],
+      "affine_upper_enclosure": [
+        1923970755498,
+        1923970755499
+      ],
+      "U34_numeric_rhs_enclosure": [
+        2335986622264,
+        2335986622265
+      ]
+    },
+    "8": {
+      "power_upper_enclosure": [
+        1793394122136,
+        1793394122137
+      ],
+      "spline_upper_enclosure": [
+        1853482264872,
+        1853482264873
+      ],
+      "affine_upper_enclosure": [
+        2108764906598,
+        2108764906599
+      ],
+      "U34_numeric_rhs_enclosure": [
+        2476026920020,
+        2476026920021
+      ]
+    },
+    "9": {
+      "power_upper_enclosure": [
+        1906736139584,
+        1906736139585
+      ],
+      "spline_upper_enclosure": [
+        1975408302711,
+        1975408302712
+      ],
+      "affine_upper_enclosure": [
+        2293559057698,
+        2293559057699
+      ],
+      "U34_numeric_rhs_enclosure": [
+        2606503559214,
+        2606503559215
+      ]
+    },
+    "10": {
+      "power_upper_enclosure": [
+        2020078157033,
+        2020078157034
+      ],
+      "spline_upper_enclosure": [
+        2097334340550,
+        2097334340551
+      ],
+      "affine_upper_enclosure": [
+        2478353208797,
+        2478353208798
+      ],
+      "U34_numeric_rhs_enclosure": [
+        2729034336726,
+        2729034336727
+      ]
+    },
+    "11": {
+      "power_upper_enclosure": [
+        2133420174481,
+        2133420174482
+      ],
+      "spline_upper_enclosure": [
+        2219260378389,
+        2219260378390
+      ],
+      "affine_upper_enclosure": [
+        2663147359897,
+        2663147359898
+      ],
+      "U34_numeric_rhs_enclosure": [
+        2844831730109,
+        2844831730110
+      ]
+    },
+    "12": {
+      "power_upper_enclosure": [
+        2246762191929,
+        2246762191930
+      ],
+      "spline_upper_enclosure": [
+        2341186416228,
+        2341186416229
+      ],
+      "affine_upper_enclosure": [
+        2847941510997,
+        2847941510998
+      ],
+      "U34_numeric_rhs_enclosure": [
+        2954831607058,
+        2954831607059
+      ]
+    },
+    "13": {
+      "power_upper_enclosure": [
+        2360104209377,
+        2360104209378
+      ],
+      "spline_upper_enclosure": [
+        2463112454067,
+        2463112454068
+      ],
+      "affine_upper_enclosure": [
+        3032735662097,
+        3032735662098
+      ],
+      "U34_numeric_rhs_enclosure": [
+        3059773838963,
+        3059773838964
+      ]
+    },
+    "14": {
+      "power_upper_enclosure": [
+        2473446226825,
+        2473446226826
+      ],
+      "spline_upper_enclosure": [
+        2585038491906,
+        2585038491907
+      ],
+      "affine_upper_enclosure": [
+        3217529813196,
+        3217529813197
+      ],
+      "U34_numeric_rhs_enclosure": [
+        3160255084323,
+        3160255084324
+      ]
+    },
+    "15": {
+      "power_upper_enclosure": [
+        2586788244273,
+        2586788244274
+      ],
+      "spline_upper_enclosure": [
+        2706964529745,
+        2706964529746
+      ],
+      "affine_upper_enclosure": [
+        3402323964296,
+        3402323964297
+      ],
+      "U34_numeric_rhs_enclosure": [
+        3256764637615,
+        3256764637616
+      ]
+    },
+    "16": {
+      "power_upper_enclosure": [
+        2700130261721,
+        2700130261722
+      ],
+      "spline_upper_enclosure": [
+        2828890567584,
+        2828890567585
+      ],
+      "affine_upper_enclosure": [
+        3587118115396,
+        3587118115397
+      ],
+      "U34_numeric_rhs_enclosure": [
+        3349709535292,
+        3349709535293
+      ]
+    }
+  },
+  "q52_a_basis": [
+    "1/62",
+    "2/31"
+  ],
+  "q52_c_basis": [
+    "0",
+    "1/8"
+  ],
+  "q52_spline_a_basis": [
+    "0",
+    "8/97"
+  ],
+  "last_test_mass": "1/18446744073709551616",
+  "last_contact_times_1_over_c": "1/1461501637330902918203684832716283019655932542976",
+  "all_n_g_target_proved": false,
+  "actual_diffusion_limit_claim": false
+}

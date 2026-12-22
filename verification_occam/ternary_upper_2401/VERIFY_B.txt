@@ -1,0 +1,9 @@
+PASS pure power 2401/3401 < 353/500 (0.7060) < 4807/6807 < 24061/34061
+PASS inner power 48019/68019 with (1 + log 2T)^8 absorbed strictly into 2401/3401
+PASS P2 (V1)-(V6) symmetric valley q = 139/100 m = 5 V1_leaves 179 V3_segs 128 V4_leaves 132
+PASS P2 min slacks x1e9 floored: V1 1201 V3 2313717 V4 147092 V4_tail 395791383 V6 3662
+PASS P4 Occam 2-pair r=1 bare-Gaussian (1a) + 220 shape margins, minima 2/625 61/20000
+PASS martingale, off-row transverse stop (r=1), and 321-history fixed-point checks
+PASS rejected 43 semantic negative controls
+PASS CERT.json, RESULT.json, and upstream SHA-256 hashes cross-checked
+Scope: finite exact-rational certificate. Uniform analytic arguments are in PROOFS.md.

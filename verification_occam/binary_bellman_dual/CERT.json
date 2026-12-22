@@ -1,0 +1,59 @@
+{
+  "format": "v52.edge.dual.1",
+  "q_target": "500/411",
+  "q_U34_self": "2436009/2000000",
+  "q_U34_import_min": "243597/200000",
+  "s_U34": "436009/1000000",
+  "g_U34": "1436009/2436009",
+  "g_target": "589/1000",
+  "spline_hinge": "1/2",
+  "spline_b": "1/32",
+  "spline_a_over_c": "64/97",
+  "q_sharp_replay": "5/4",
+  "q_power_closed": [
+    "1",
+    "3/2"
+  ],
+  "q_spline_closed": [
+    "6/5",
+    "3/2"
+  ],
+  "jump_exponents": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "probe_n": [
+    4,
+    5,
+    6,
+    8,
+    12
+  ],
+  "finite_n": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "decimal_scale": 1000000000000,
+  "stop_price": "1",
+  "other_edges": "unchanged_on_sharp_witness",
+  "q52_field": "rational_plus_rational_times_sqrt2",
+  "intervals": "inclusive_letter_extrema",
+  "source_v4": "1639554629df981cb5f312a7d78404c3a1ee32aa4fd194b543cdb7ef54666cd3",
+  "source_U34": "3ea1f61f81b8a7112c2e941868b12ffd23ee3c51b2c7560e0e5eb163c35663a1"
+}

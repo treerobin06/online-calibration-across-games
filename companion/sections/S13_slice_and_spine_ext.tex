@@ -1,0 +1,226 @@
+\section{Slice Potentials, Single-Tilt Ceiling, Finite Fans, and Binary Hidden Spine}\label{sec:comp-slice-spine-ext}
+This section provides the full 88-coefficient table of the two degree-eight slice potentials $\phi,\psi$ (Appendix~\ref{app:three-exponents}), the single-tilt ceiling $\gfSliceSingleTiltCeilingFrac$, the finite-fan theorem for $m$ fixed segments, and the hidden-spine lower-bound refinement for binary outer $\ell_r$ norms ($r>1$).
+
+\subsection{Full coefficients of the two degree-eight slice potentials}\label{comp:slice-coeffs}
+\begin{table}[!ht]
+\centering
+\footnotesize
+\caption{The coefficients $c_{ij}$ in $10^{11}w=\sum_{1\le i+j\le8}c_{ij}Y^iZ^j$ for the two potentials $w=\phi$ and $w=\psi$. Row $j$ lists them for increasing $i$; the constant term is absent, so row $0$ starts at $i=1$.}
+\label{comp:slice-potentials}
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{0.9\linewidth}@{}}
+\toprule
+$j$ & $\phi$ \\
+\midrule
+0 & $-6238293866$, $387087938$, $-193728047$, $-633230616$, $20878122$, $-1432488522$, $-2358486904$, $-2053179578$ \\
+1 & $1170869765$, $2024295566$, $-430916996$, $-1523730826$, $-2231395548$, $-5149624566$, $-9093991834$, $-4399952267$ \\
+2 & $175600019$, $-676713289$, $-1143745296$, $-4939247497$, $-11101012974$, $-18491270382$, $-10360196406$ \\
+3 & $-600633073$, $-356625393$, $-5037950491$, $-14675839712$, $-25000000000$, $-18198901445$ \\
+4 & $54036083$, $-2472241138$, $-13113529519$, $-25000000000$, $-19132968876$ \\
+5 & $-500494770$, $-6147333687$, $-17177565327$, $-14816474918$ \\
+6 & $-1110251719$, $-7584949197$, $-8463925987$ \\
+7 & $-1569084996$, $-3670119729$ \\
+8 & $-805790846$ \\
+\midrule
+$j$ & $\psi$ \\
+\midrule
+0 & $-5165217055$, $-768975470$, $393476528$, $13568061$, $-1274444639$, $601828789$, $-1346972370$, $-2143806128$ \\
+1 & $-365106761$, $713502938$, $2520523092$, $-2442525132$, $-6964239045$, $5410521984$, $-7519232437$, $-11540943768$ \\
+2 & $903879408$, $2376359194$, $-8856518286$, $-11886766179$, $16687973808$, $-19046351641$, $-25000000000$ \\
+3 & $576316892$, $-9517948151$, $-8123573979$, $25000000000$, $-25000000000$, $-23426550792$ \\
+4 & $-3429616665$, $-2655987453$, $22599639016$, $-16945006057$, $1279385288$ \\
+5 & $-614460497$, $13621890350$, $-6268039739$, $25000000000$ \\
+6 & $4027571253$, $-2200795654$, $24101693933$ \\
+7 & $-647174027$, $9135007343$ \\
+8 & $891548782$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{How far one tilt can go}
+
+The proof ends on the edge $a=1$, and the exponent there depends only on the tilt.
+This limits what better potentials could add.
+
+\begin{theorem}[Ceiling for one tilt]\label{thm:slice-single-tilt-ceiling}
+Let $C$ be the function in~\eqref{eq:slice-edge}.
+\begin{enumerate}[label=(\alph*)]
+\item Suppose that $\theta_N\in[\frac54,2)$, $\theta_N\to t<2$, and $k_N(\theta_N)\to K$ along a sequence of odd $N$, with $a_t(K)=1$. Then $\theta_-<t<\theta_+$, and
+\[
+  C(t)\in\left[\gfSliceLoFrac,\ \gfSliceCritHiFrac\right]\subset(0.641904,\,0.641999).
+\]
+\item For every $\theta\in[\frac54,2)$ and every $K$ with $a_\theta(K)>1$ and $r_\theta(K)>0$, the exponent proved by~\eqref{eq:slice-ratio} is less than
+\[
+  C(\theta)\le C\left(\tfrac54\right)=\gfSliceSingleTiltCeilingFrac<0.642046<\gfSliceHiFrac .
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Consider first $\theta\in[\frac54,\theta_-]$. For fixed $(x,u)$ the expression $F_\theta+\mathcal L_\theta\phi$ is affine in $\theta$, so $F_\theta+\mathcal L_\theta\phi-\theta^2$ is concave. By~\eqref{eq:theta-bernstein-phi} it is positive on $\Omega$ at both ends, and by compactness it is at least some $\varepsilon>0$ on $\Omega\times[\frac54,\theta_-]$.
+Lemma~\ref{lem:slice-potential}(i) with $c_\theta=\theta^2+\varepsilon$ makes every limit of $a_N(\theta_N)$ exceed one if $t\le\theta_-$.
+Here and below, if the $\theta_N$ approach an end of the interval from outside, we apply the lemma on a slightly larger interval, on which the strict inequalities persist.
+
+Now let $\theta\in[\theta_+,2)$. The expression $h+2\theta_+(\theta-\theta_+)-(F_\theta+\mathcal L_\theta\psi)$ is affine in $\theta$ and positive on $\Omega$ at $\theta_+$ and at $2$ by~\eqref{eq:theta-bernstein-psi}. Since $\theta^2\ge\theta_+^2+2\theta_+(\theta-\theta_+)>h+2\theta_+(\theta-\theta_+)$, we get $F_\theta+\mathcal L_\theta\psi\le\theta^2-\varepsilon$ on $\Omega$ for some $\varepsilon>0$.
+Lemma~\ref{lem:slice-potential}(ii) on compact subintervals makes every limit of $a_N(\theta_N)$ less than one if $t\ge\theta_+$.
+So $a_t(K)=1$ forces $\theta_-<t<\theta_+$. On this interval $r_0$ increases and $C$ decreases, and $C(\theta_+)$ and $C(\theta_-)$ are the stated fractions.
+
+(b) The determinant~\eqref{eq:slice-wronskian} is concave in $\theta$, with the values $\frac{11}{32}$ at $\frac54$ and $\frac14$ at $2$. It is therefore positive on $[\frac54,2]$, and the exponent $(2a+r)/(3a+2r)$ increases with $K$. The condition $a_\theta(K)>1$ means $K<1/(2\theta^2)$, so the exponent is less than its value $C(\theta)$ at $K=1/(2\theta^2)$. Since $r_0$ increases for $\theta>1$, $C(\theta)\le C(\frac54)$.
+\end{proof}
+
+Theorem~\ref{thm:slice-single-tilt-ceiling} is about the rates of one tilted peak walk with a tilt in $[\frac54,2)$.
+It does not bound the slice game from above, where the upper bound remains $\gfSliceHiFrac$, and it does not cover other words.
+The same tilts do not help the unrestricted ternary bound (companion technical report, Section~9).
+
+
+\subsection{Moving among a few segments does not help}\label{sec:fan}
+
+Can an opponent beat the exponent of a single slice by moving the visible conditional mean among a small fixed family of segments in $\Delta_2$? The next theorem says no.
+
+\begin{theorem}[Finite fans]\label{thm:app-finite-fan}
+Fix a known label law on $\{e_1, e_2, e_3\}^T$ and suppose that on every round $t \in \{1, \dots, T\}$, the observable-prefix conditional mean $\mathbb{E}[Y_t \mid Y_{1:t-1}]$ lies within $\ell_1$ distance $\varepsilon \ge 0$ of at least one of $m$ fixed line segments $I_1, \dots, I_m \subset \Delta_2$.
+(The same conclusion holds if the conditional mean and active segment are publicly revealed before round $t$, with $Y_t$ centered relative to the enlarged filtration.)
+Then for every $\beta \in (g_{\mathrm{slice}}, 1)$, there exists a constant $C_\beta$ independent of $m$, $T$, and the segments, and a point forecasting response of expected $\ell_1$ calibration cost
+\[
+  \mathbb{E}\sum_{q \in \Delta_2} \|B_q\|_1 \le \varepsilon T + C_\beta\, m^{1-\beta} T^\beta.
+\]
+In particular, any $\beta > 9/14$ suffices.
+Consequently, if $\varepsilon = 0$ and $m = T^{\kappa + o(1)}$, achieving a lower-bound exponent $13/20$ requires $\kappa \ge 1/50$.
+\end{theorem}
+
+The theorem bounds the response to a known law whose conditional means given the visible past lie near the segments. It is not an upper bound for the unrestricted game. The condition $\kappa \ge 1/50$ is necessary and need not be sufficient.
+
+\begin{proof}
+At each round $t$, project the observable conditional mean $\mu_t = \mathbb{E}[Y_t \mid \mathcal{F}_{t-1}]$ onto a nearest segment $I_{i_t}$ (breaking ties measurably) to obtain a proxy mean $\tilde{\mu}_t \in I_{i_t}$ with $\|\mu_t - \tilde{\mu}_t\|_1 \le \varepsilon$.
+Parameterize each segment $I_i = \{p_i(s) = (1-s)A_i + s B_i : s \in [0, 1]\}$; the map $s \mapsto p_i(s)$ is $\ell_1$-Lipschitz with constant $\|A_i - B_i\|_1 \le 2$.
+
+Run an independent virtual scalar controller on each line $I_i$ using the deterministic $H_2^V$ controller of Appendix~\ref{app:predictable-requests} with per-line doubling epoch budgets $1, 2, 4, \dots$.
+For the analysis, split physical exact prices into virtual buckets indexed by line $i$, epoch $k$, and scalar price $s$; whenever two virtual buckets share the same physical price in $\Delta_2$, pooling them can only reduce the true $\ell_1$ ledger norm by the triangle inequality.
+The word problem behind the $H_2^V$ controller allows words of any length up to the budget and charges surviving placements through the actual last request. Hence every epoch on line $i$, completed or not, satisfies its drift bound and its bound on $\sum \sqrt{N_q}$ on the realized prefix, where $N_q$ counts the uses of the scalar price $q$ in that epoch.
+Let $N_i$ be the total number of rounds routed to line $i$, so $\sum_{i=1}^m N_i = T$.
+Summing the geometric epoch budgets on line $i$ bounds both the proxy drift and the square-root bucket sum on line $i$ by $O_\beta(N_i^\beta)$.
+
+To pass from the proxy means $\tilde{\mu}_t$ to the true categorical outcomes $Y_t$, decompose $Y_t - q = (Y_t - \mu_t) + (\mu_t - \tilde{\mu}_t) + (\tilde{\mu}_t - q)$.
+The proxy discrepancy $(\mu_t - \tilde{\mu}_t)$ adds at most $\varepsilon$ per round summed across all virtual buckets, contributing at most $\varepsilon T$ in total.
+For the centered noise $Y_t - \mu_t$, each virtual bucket is predictable, so the standard martingale variance inequality gives
+\[
+  \mathbb{E}\Bigl\|\sum_{t \in \text{bucket}} (Y_t - \mu_t)\Bigr\|_1 \le b_3\, \mathbb{E}\sqrt{N_{\text{bucket}}}
+\]
+without conditioning on the future bucket count $N_{\text{bucket}}$, where $b_3$ is an absolute constant.
+Summing over all virtual buckets and lines yields total expected cost at most
+\[
+  \varepsilon T + C_\beta \sum_{i=1}^{m} \mathbb{E}[N_i^\beta]
+  \le \varepsilon T + C_\beta\, m^{1-\beta} T^\beta
+\]
+by H\"older's inequality (since $\beta \in (0,1)$ and $\sum_{i=1}^m N_i = T$).
+The forecaster is not restricted to the segments; the constructed response chooses to stay on them, and the angles between the segments, their intersections, and the switching times play no role.
+
+Finally, when $\varepsilon = 0$ and $m = T^{\kappa + o(1)}$, taking $\beta$ arbitrarily close to $9/14 \ge g_{\mathrm{slice}}$ yields exponent $\frac{9}{14} + \kappa\bigl(1 - \frac{9}{14}\bigr) = \frac{9}{14} + \frac{5}{14}\kappa$.
+Forcing this to be at least $13/20$ requires $\frac{5}{14}\kappa \ge \frac{13}{20} - \frac{9}{14} = \frac{1}{140}$, i.e., $\kappa \ge 1/50$.
+\end{proof}
+
+\paragraph{Visible and hidden mixtures.}
+A hidden index behaves differently from a visible fan.
+Any conditional mean $p \in \Delta_2$ lying in the convex hull of a fixed finite collection of component means can be realized by sampling a hidden component index with barycenter $p$ freshly at each prefix and then sampling a categorical label; this reproduces the exact marginal label tree with observable mean $p$.
+In the active phase of the law behind Theorem~\ref{app:tree-main}, every scheduled mean satisfies $p_i \ge 1/8$ for $i \in \{1,2,3\}$.
+Introduce the three $120^\circ$-separated interior vertices
+\[
+  v_1 = \left(\frac{14}{16}, \frac{1}{16}, \frac{1}{16}\right),
+  \qquad
+  v_2 = \left(\frac{1}{16}, \frac{14}{16}, \frac{1}{16}\right),
+  \qquad
+  v_3 = \left(\frac{1}{16}, \frac{1}{16}, \frac{14}{16}\right),
+\]
+each lying on its own centroid-to-vertex ray.
+The mixture weights $\lambda_i = (16 p_i - 1)/13$ satisfy $\lambda_i \ge 1/13 > 0$, $\sum_{i=1}^3 \lambda_i = 1$, and $\sum_{i=1}^3 \lambda_i v_i = p$.
+Fresh independent conditional draws of the latent index reproduce the active label distribution of that law, including conditional independence given the schedule.
+Yet if the latent index were disclosed before prediction, forecasting $v_i$ on active dates would create only three predictable centered ledgers; since the trace of the categorical covariance matrix is at most $1$, Cauchy--Schwarz bounds their expected $\ell_1$ sum by $3\sqrt{T}$ (and on a disclosed padding phase, the first repeated vertex costs at most $2$ while all subsequent repeats are forecast with zero error).
+
+Three conclusions follow.
+A hard hidden mixture over a small fan does not show that visible rotation amplifies noise.
+A forecaster that relies on hidden means does not give a legal upper bound.
+A lower bound proved for forecasters confined to a selected line, or scored separately across equal prices, does not give a lower bound for the unrestricted game.
+
+
+\subsection{A better lower bound from a hidden spine}\label{sec:kr-spine}
+
+For $r>1$ let $b_r$ be the unique root $g$ in $(1/(r+1),(1+1/r)/(r+2))$ of
+\begin{equation}\label{eq:kr_L}
+ 2^{-1/(rE)}+2^{-a/E}=1,\qquad a=(r+1)g-1,\quad E=1+\tfrac1r-(r+2)g .
+\end{equation}
+Both terms decrease in $g$, and their sum falls from $1+2^{-(r+1)}$ to $0$.
+
+\begin{theorem}[Hidden spine]\label{thm:hidden-spine}
+For every $r>1$ and every $b<b_r$ there is $c>0$ with $V_{T,r}\ge O_{T,r}=B_{T,r}\ge cT^b$ for all large $T$. The powers in Table~\ref{tab:kr-spine-exp} are admissible. In particular $0.339534857657412<b_2<0.339534857657413$.
+\end{theorem}
+
+For \(0<p<1\) let \(h=-p\log p-(1-p)\log(1-p)\), \(k=h+(1-p)\log2\), and \(j=h-p\log2\). We prove the bound for every
+\[
+ b<F_r(p)=\frac{k+j/r}{h+(r+1)k}\qquad\text{with }j>0,
+\]
+and then maximize over $p$.
+
+\begin{table}[ht]\centering\caption{Lower powers from the hidden spine.}\label{tab:kr-spine-exp}\begin{tabular}{@{}ccc@{}}\toprule
+\(r\)&\(p\)&Lower power\\\midrule
+\(3/2\)&\(1528319/13268118\)&\(0.415100200115334\)\\
+\(2\)&\(8587907/98831165\)&\(0.339534857657412\)\\
+\(3\)&\(3608135/74097363\)&\(0.251376486878229\)\\
+\(4\)&\(1137011/42768760\)&\(0.200371406776188\)\\\bottomrule
+\end{tabular}\end{table}
+
+\paragraph{A random ordered board.}
+For \(m\ge1,0\le l\le m\), visit one cell at \(l=0,m\). Otherwise lay out a central board \((m-1,l-1)\) with two disjoint flanking boards \((m-1,l)\); execute the central board, then execute the right or left flank according to an independent fair sign. These private coins are presampled by time address, not inferred from bits. Every completed trajectory visits \(N=\binom ml\) distinct ordered cells; the physical alphabet has size at most \(K=\binom ml 2^{m-l}\) by \(W=W_c+2W_f\) with boundary one. Pad unused ranks. Each time address \(j\in\{1,\ldots,N\}\), ordered central then flank, has a deterministic sequence of central/flank choices, independent of the physical flank selected.
+
+For a sign \(s\), require that after every central choice along \(j\), the coin following that central board is \(s\); flank choices impose nothing. The constrained coins of this sufficient event \(E_j(s)\) have not influenced geometry or outcomes through visit \(j\). All later cells then lie strictly on its \(s\)-side, by the first differing central/flank choice. Its probability \(q_j=2^{-a_j}\ge2^{-l}\), where \(a_j\) counts true central choices. Set \(J=\sum_j q_j\), so \(N\ge J\ge N2^{-l}\), and write \(\nu_j=q_j/J\). Fix a finite base with \(J>1\). At depth \(d\) take independent copies at every node, even unexecuted virtual ones. A prefix \(v\) of \(i\) time ordinals has \(Q_v=\prod_{j\text{ along }v}q_j\). Its sufficient event \(E_v(s)\) conjoins the \(i\) base events, whose constrained coins are independent and unused through the end of its subtree. On this event all later visited depth-\(i\) cells outside \(v\) are strictly on the \(s\)-side of its physical cell. This remains true if the truncations below omit portions; eligibility need not cover all actual records.
+
+In the full virtual tree let \(M_i\) count depth-\(i\) prefixes eligible for either sign. For fixed sign the eligible population starts at \(Z_0=1\). Each eligible parent has an independent child count in \([0,N]\) with mean \(J\), by linearity despite within-board dependence. For \(d\ge1\) put \(L=d+1\) and \(b_t=L^4[J(1+1/d)]^t\). Conditional on \(Z_t\le b_t\), the probability of \(Z_{t+1}>b_{t+1}\) is at most \(\exp(-2J^2b_t/(N^2d^2))\). Indeed for \(X\in[0,N]\), the second derivative of \(\log\E e^{\lambda X}\) is a tilted variance at most \(N^2/4\) by the squared distance from \(N/2\). Taylor integration bounds the centered moment generating function by \(e^{\lambda^2N^2/8}\). Multiply across parents and optimize Markov's bound at excess at least \(Jb_t/d\); zero parents pose no problem. Thus, simultaneously for \(0\le i\le d\),
+\begin{equation}\label{eq:kr-pop}
+ M_i\le2eL^4J^i\quad\text{except with probability at most } 2d\exp(-2J^2d^2/N^2).
+\end{equation}
+This counts virtual geometry only, not flags or the policy.
+
+\paragraph{The prior.}
+Let \(R=K^d,\ U_i=RJ^{(d-i)/r},\ n=\lceil R^{r+1}\rceil,\ D=NK^{r+1}\). The root physical interval is \([1/3,2/3]\), but the root measures \([0,1]\). Partition each physical interval's centered fraction \(d/L\) into \(K\) equal consecutive children with half-open ties. The depth-\(i\) width is \(w_i=(d/(LK))^i/3\ge1/(12K^i)\) since \((1+1/d)^d<4\). A leaf uses its midpoint \(\theta\). A price outside its active depth-\(i\) child for \(i\ge1\) has distance at least \(\delta_i=1/(24LK^i)\) from \(\theta\): descendants occupy the centered fraction of an internal child, and a leaf midpoint has the larger half-width margin.
+
+Independently per leaf, choose with equal probabilities length zero, length \(n\), or a uniform length in \(\{0,\ldots,n-1\}\). Use that many independent Bernoulli\((\theta)\) innovations (all uniforms may be presampled). Independently flag each internal node with probability \(\eta=1/L\). On ordinary entry an unflagged node processes all children in prescribed order and ordinary mode. A flagged node samples a full descendant time address from the product of \(\nu\) and runs a prefix through that leaf's end. On the guided path execute earlier siblings in ordinary mode, enter the chosen child in guided mode with the remaining address, then go no further when it returns. Ignore flags on proper guided-path nodes; off-path subtrees use ordinary flags. Use the usual leaf length. A flagged root follows the same rule. At root end pad to \(T\) with a repeated independent fair bit, choosing \(d\) with \(N^dn\le T\). Presample geometry, flags, probe addresses, lengths, bits, and suffix bit before any prediction. Reveal only the successive bits; neither durations, means, flags, nor addresses are side information. The prior does not depend on the policy.
+
+For a policy knowing this prior, let \(x=\E C_{T,r}\) and \(C_*\) be the norm at actual root end. A constant suffix protects either the positive or negative part coordinatewise with equal probabilities. Their norms sum to at least the full norm, so \(\E C_*\le2x\). In one comparison experiment draw an independent product-\(\nu\) address and run a guided prefix from the root through its leaf. Let \(v_i\) be the expected restricted norm at the selected leaf's end in its depth-\(i\) ancestor (whole ledger at \(i=0\)). Before it, earlier off-spine siblings run in ordinary mode; the policy sees no hypothetical flag. Along this same spine, entering, fictitious full-end, and uniform pre-round norms at each ancestor have expectations at most \(3v_i\): extend the selected leaf to \(n\) independent Bernoulli\((\theta)\) dates, couple rule and tape through the realized length, and apply the three-part mixture. Even the extension fits within \(N^dn\le T\).
+
+\paragraph{Localization at a common leaf time.}
+Select each virtual prefix \(v\) of depth \(i\) in the actual run if all \(i\) proper ancestors are normal and \(v\) is flagged (omit the latter test at a leaf). It is then reached and its end is its own sampled leaf endpoint. Its probability \(\rho_i=(1-\eta)^i\eta\) for \(i<d\), or \(\rho_d=(1-\eta)^d\), is at least \(1/(4L)\). Selection concerns independent flags only. Conditional on it, the history through the endpoint has the comparison law conditional on its first \(i\) indices equaling \(v\): earlier ordinary siblings run in both, and only unexecuted later siblings distinguish normal and guided ancestors. Inside \(v\) the independent probe draws the remaining \(\nu\)-indices and ignores spine flags. This identity allows zero lengths and policies that try to infer hidden truncations.
+
+At each selected endpoint choose the sign \(s_v\) whose restricted ledger part has larger norm \(z_v\ge2^{-1/r}\|B_{\rm cell}\|_r\). For \(z_v>0\) freeze \(w_p=((s_vB_p)_+/z_v)^{r-1}\) on that cell, zero elsewhere; at zero take the zero vector. It is nonnegative with dual norm at most one, and \(Z_v=s_v\sum_pw_pB_p\) starts at \(z_v\). Conditional on endpoint history, including used flags, past geometry, and policy tape but not unused ancestor coins, \(E_v(s_v)\) has probability \(Q_v\). Earlier ordinary sibling subtrees do not expose a coin drawn after the child containing \(v\). Then condition on the entire hidden schedule, lengths, and endpoint history. Through board end, future bits are fresh Bernoulli innovations with known means. On eligibility \(E_v(s_v)\), signed updates on this support have nonnegative conditional drift, and elsewhere zero increment. Sum to board end, average future increments and then starting terms, and use the address weights \(Q_v/J^i\):
+\begin{equation}\label{eq:kr-probe}
+ \sum_v\E[\mathbf1_{\rm selected}\mathbf1_{E_v(s_v)} Z_v(\mathrm{end})]
+ \ge 2^{-1/r}\rho_iJ^iv_i .
+\end{equation}
+No drift is conditioned on a future ledger fact. At each fixed depth the cells are disjoint, so pathwise the random sum is at most \(M_i^{1-1/r}C_*\), even if some terms are negative. Deterministically \(M_i\le N^d,\ C_*\le N^dn\). The exceptional contribution in \eqref{eq:kr-pop} is at most \(N^{2d}n\,2d\exp(-2J^2d^2/N^2)\le1\) for sufficiently large \(d\) with fixed base. Thus \eqref{eq:kr-pop}, \eqref{eq:kr-probe}, and \(\E C_*\le2x\) imply simultaneously for all \(i\), with e.g. \(A_r=16(2e+1)\),
+\begin{equation}\label{eq:kr-chain}
+ v_i\le A_rL^5(x+1)J^{-i/r}.
+\end{equation}
+Thus a small terminal risk controls all ancestors of one interior leaf with only a polynomial loss.
+
+\paragraph{First-moment clock for every \(r>1\).}
+We claim that some \(v_i>\epsilon U_i\), with \(\epsilon=[4096(J+1)L^2]^{-1}\). Otherwise, in the guided extension all beginning, full-end, and uniform pre-round group norms have expectations at most \(3\epsilon u\). The groups are the leaf with \(u=R\) and, for \(1\le i\le d\), the depth-\((i-1)\) measuring set less its active depth-\(i\) child with \(u=U_{i-1}\); use domination by the ancestor norm. This is one coupled path of \(n\) dates.
+
+In each group credit the first \(m'=\lceil u^r\rceil\) distinct prices touched and all returns. Decide after the price but before the bit. Write \(Q=(m')^{1-1/r}\le2u^{r-1}\), \(\sigma_p=\operatorname{sign}(\theta-p)\), choosing plus at zero. Convexity and favorable drift make the expected increment of \((\sigma_pB_p)_+\) nonnegative on credits. At first touch with \(|B_p(\mathrm{start})|\le1/32\), the expected increment is at least \((1/3)(1/3-1/32)-1/32>1/16\). At most \(\min\{m',(32\|B_{\mathrm{start,group}}\|_r)^r\}\le32Q\|B_{\mathrm{start,group}}\|_r\) first touches violate this. Telescoping each credited price costs at most \(Q\|B_{\mathrm{end,group}}\|_r\) by H\"older. Thus \(\E\min(\#\mathrm{distinct},m')\le144\epsilon uQ\). Since \(u\le(m')^{1/r}\), \(\Pr(\#\mathrm{distinct}>m')\le144\epsilon\). Noncredited dates have total expected count at most \(144\epsilon Ln\); drift is not conditioned on terminal support.
+
+On credited shell \(i\) dates \(\sigma_p B_p\) gains at least \(\delta_i\) in expectation. Telescoped gains are bounded in expectation by \(Q\E(\|B_{\mathrm{start,group}}\|_r+\|B_{\mathrm{end,group}}\|_r)\le12\epsilon u^r\). The expected count is at most \(288\epsilon LK^iU_{i-1}^r\le288\epsilon LJR^{r+1}\) since \(K^iJ^{d-i}\le K^d=R\).
+
+Inside, put \(a=R+1\) and use \(\phi(z)=z^2\) for \(|z|\le a\) with tangent extension \(2a|z|-a^2\) otherwise. The convex \(\psi_p(z)=\phi(z)+2a\sigma_pz\) is nondecreasing in the oriented coordinate and satisfies \(|\psi_p(z)|\le4a|z|\). Expected gain is nonnegative. If the pre-round local norm is at most \(R\), both successors lie in the quadratic region and the expected gain is at least \(\theta(1-\theta)\ge2/9\) since \((B_p+a\sigma_p)(\theta-p)\ge0\). Total telescoped gain is at most \(4aQ\cdot6\epsilon R\le96\epsilon R^{r+1}\) in expectation. By the uniform pre-round bound and Markov there are at most \(3\epsilon n\) expected dates with local norm \(>R\), hence at most \(435\epsilon n\) expected inside credited dates. Counting every date yields \(1\le\epsilon(144L+288LdJ+435)<1\), a contradiction. No \(r\)-th moment of \(x\) or quadratic uniform convexity is used.
+
+By \eqref{eq:kr-chain} and \(U_i=RJ^{(d-i)/r}\), we have \(x+1\ge c_{r,J}RJ^{d/r}/L^7\). Choose the largest \(d\) with \(N^d\lceil(K^d)^{r+1}\rceil\le T\); then \(D^d>T/(2D)\) and \(d=O(\log(2T))\). Absorbing the additive one eventually gives
+\[
+ \E C_{T,r}\ge \frac{cT^g}{[\log(2T)]^7},\qquad
+ g=\frac{\log K+(\log J)/r}{\log N+(r+1)\log K}.
+\]
+One law works even for a policy that knows it, and \(B=O\le V\) by Section~\ref{app:outer-two-sec1}.
+
+\paragraph{The best board.}
+For rational \(p=z/b\), take \(b\mid m\), \(l=mp\). The binomial probability at its mode \(l\) is in \([1/(m+1),1]\) by successive-term ratios, so \(h-\log(m+1)/m\le(\log N)/m\le h\). The same additive correction relates \((\log K)/m\) to \(k\) and \(\log(N2^{-l})/m\) to \(j\). With \(j>0\) choose the finite base large enough before choosing depth; every \(b'<F_r(p)\) follows. Continuity handles real \(p\). No bound without logarithms is claimed at the limiting exponent itself.
+
+For \(g>1/(r+1)\) put \(a=(r+1)g-1\) and \(E=1+1/r-(r+2)g\). When \(E>0\), the sign of \(F_r(p)-g\) is the sign of
+\[
+ h+p\log v+(1-p)\log z,\qquad v=2^{-1/(rE)},\quad z=2^{-a/E}.
+\]
+The maximum is \(\log(v+z)\) at \(p=v/(v+z)\), by entropy differentiation or weighted AM--GM. Positivity implies \(j/r>gh+ak>0\). At \(g=1/(r+1)\) one has \(v=2^{-(r+1)}\) and \(z=1\); both weights decrease to zero as \(g\) rises to \((1+1/r)/(r+2)\). Thus \(v+z=1\) has a unique root, namely \(b_r>1/(r+1)\). Table~\ref{tab:kr-spine-exp} gives four powers proved in this way.

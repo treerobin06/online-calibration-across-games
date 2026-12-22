@@ -1,0 +1,752 @@
+\section{The Binary Lower Bound}\label{app:binary-lower}
+This appendix proves Theorem~\ref{thm:lower5coord}.
+Two method-level ceilings showing that this order-moment approach and fair valley trees on public terrain both stop before $g=0.5804$ are proved in the companion technical report (Section~9).
+
+\subsection{Statement and organization}\label{app:memory-sec1}
+
+Let $[n]$ have its usual order. A finite probability tree emits a word.
+At each reached arrival $v$ its symbol and the history through entry are
+known. Entry signals may refine the past. Random decisions about the future
+need not be disclosed at entry. Repetitions, empty continuations and empty
+words are allowed. Write $\rho_v$ for reach probability and $p_v^+,p_v^-$
+for the conditional chances that \emph{every} later letter is, respectively,
+strictly larger or strictly smaller. Both events hold for an empty suffix.
+Ignore vertices of reach zero. For $0\le s\le1$ define
+\[
+\begin{gathered}
+q=1+s/2,\qquad Z_s=\sum_v \rho_v(p_v^+p_v^-)^q,\\
+D_s(n)=\sup Z_s,\qquad g(s)=\frac{1+s}{2+s}=1-\frac1{2q}.
+\end{gathered}
+\]
+Let $s_*$ be the smallest $s$ passing $D_s(n)\le n^s$ for all $n\ge2$,
+and $g_*=g(s_*)$. This minimum exists. The expected number of strict
+suffix minima is $\sum_v\rho_v p_v^+\le n$, so $s=1$ passes. Each
+finite constraint is closed and passes at every larger exponent once
+it passes. A violation by one finite tree therefore implies $s_*>s$.
+
+\begin{theorem}[Lower bound from conditional memory]\label{app:memory-main}
+Let $q$ and $s$ be the rational numbers displayed in Section~\ref{app:memory-sec6}. Then $D_s(n)/n^s\to\infty$ and
+\[
+g_*>\frac{24216785303321}{41731742120121}>0.5802965 .
+\]
+For some $\eta>0$ and all sufficiently large integer horizons $T$ the
+four binary costs defined in Section~\ref{sec:games} satisfy
+\[
+\Omega(T^{g(s)+\eta})\ \le\ F_T\ \le\ B_T=O_T\ \le\ V_T .
+\]
+\end{theorem}
+
+The companion technical report (Section~9) bounds the reach of the conditional order-moment
+test. It places no upper bound on $g_*$.
+
+A simple example fixes the information convention. Emit 2, then emit 1
+or 3 by an independent fair coin. At 2 the product is $1/4$, and the
+terminal product is one. Revealing the coin at the first entry changes
+the first product to zero. The walk below also uses a coin \emph{after}
+entry. All selections in the final game reduction use only entry data.
+
+The proof combines a stationary peak walk, a coupling in blocks, a quadratic conditional change of Gaussian law with a matrix norm
+bound, and a translated Hermite trial function. We use elementary integration and probability,
+finite-dimensional linear algebra, Brownian motion with continuous paths
+and independent normal increments, and the finite matrix minimax theorem.
+
+\subsection{How an order moment gives a finite violation}\label{app:memory-sec2}
+
+For independent simple symmetric walks $U,V$ from zero put
+\[
+S_N(q)=\mathbb E_U\Pr_V(V_i\le U_i\ \text{for }1\le i\le N\mid U)^q .
+\]
+We first show, for $m\ge2$, that
+\begin{equation}\label{app:memory-eq1}
+ D_s(2m-1)\ \ge\ c_q\,\frac{m^{3/2}}{1+\log m}\,S_{2m-1}(q)^2.
+\end{equation}
+All walk constants in this section are absolute unless subscripted.
+
+\subsubsection{Stationary exterior signs}\label{app:memory-sec2-1}
+
+Use heights on $\mathbb Z$ with slopes $a_j=h_{j+1}-h_j\in\{-1,1\}$.
+At the initial position zero fix $a_{-1}=1,a_0=-1$. All exterior
+slopes are independent fair signs. From the current peak $P_t$ lower
+its height by two, toss a fresh fair coin, and slide uphill on that
+side to the next peak $P_{t+1}$. Begin at $P_0=0$.
+
+The slopes viewed from the current peak have the initial distribution
+at every deterministic time. For a right move of length $j$ the
+exterior signs on the right started with $j-1$ pluses followed by a
+minus, of probability $2^{-j}$. The new central slopes are fixed. In
+the original orientation the new exterior signs read from near to far
+on the left start with $j-1$ pluses followed by one minus, then fresh
+fair signs. Mixing over $j$ produces independent fair signs, independently
+of the unused right tail. Reflecting positions and negating slopes
+handles the other direction. This proves stationarity by induction,
+almost sure existence at every finite time, and
+$\Pr(|P_{t+1}-P_t|=j)=2^{-j}$.
+
+\subsubsection{Excursions and skipped sites}\label{app:memory-sec2-2}
+
+\begin{lemma}[Excursion probabilities]\label{app:memory-excursion}
+In current local coordinates let $E_r^+$ mean that some subsequent
+position is at least $r$ before any subsequent position is nonpositive.
+Let $E_r^-$ be the reflected event, and $p_r^\pm$ their conditional
+probabilities given the profile and past. For every integer $r\ge1$,
+\begin{equation}\label{app:memory-eq2}
+ p_r^+=\frac12\Pr_\zeta\left\{
+   \sum_{j=1}^i\zeta_j\le\sum_{j=1}^i a_j\quad(1\le i<r)\right\} ,
+\end{equation}
+where the $\zeta_j$ are independent fair signs. The left formula uses
+outward slopes $-a_{-1-j}$.
+
+\end{lemma}
+
+\begin{proof}
+Require a right first move. Stop slides at the endpoints
+of $[0,r]$, force a move back after lowering at $r$, and end on return
+to zero. Before the first endpoint encounter this has exactly the
+original decisions, with overshoots recorded at the endpoint. If $N_j$
+counts departures up to a given time, including the initial one at zero,
+edge $j$ has slope $a_j+2N_j-2N_{j+1}$. Thus $N_1\le1$ and
+$N_{j+1}\le N_j+1$. The total possible number of departures is bounded
+and every nonterminal move is defined. At return edge zero has slope
+$-1$, so $N_1=1$.
+
+A right crossing of edge $j$ leaves its slope $+1$. At the first crossing
+back the slope is $-1$. In between, only a departure at $j+1$ can
+change it, and exactly one is necessary, including a departure making
+the crossing back. Hence a skipped site visited only in transit cannot
+be omitted from the counts if the walk ever crosses into it from the
+left. A zero count forces all farther counts to be zero.
+
+At the last departure from an interior $j$ with $N_j>0$, a left choice
+leaves the final right edge slope $+1$. A later crossing of edge $j-1$
+from the left would force another departure at $j$ by the preceding
+crossing argument. A right choice leaves final slope $-1$ after the
+necessary return crossing, which must land strictly left of $j$. Again
+there is no later reentry. Thus the final slope $\zeta_j$ up to extinction
+is the sign specified by the last coin at $j$, and
+$N_{j+1}=N_j+(a_j-\zeta_j)/2$.
+To justify freshness, give each interior site its own independent stack
+of coins. Beginning at $N_1=1$, the index $N_j$ is determined entirely
+by the fixed profile and the stacks at strictly smaller positive sites.
+Consequently the indicated coin at $j$ is fair and independent of all
+previously selected ones. Extend by independent signs after extinction.
+Reaching $r$ means $N_r>0$, equivalent to the stated partial sums, since
+their differences are even. This also includes $r=1$.
+\end{proof}
+
+Independence of the exterior halves at each fixed time now gives
+\begin{equation}\label{app:memory-eq3}
+ \mathbb E(p_r^+p_r^-)^q=4^{-q} S_{r-1}(q)^2.
+\end{equation}
+Also $\Pr(E_r^\pm)\le r^{-1/2}$. Indeed the difference of the walks in
+\eqref{app:memory-eq2} divided by two has step probabilities $1/4,1/2,1/4$ at $-1,0,1$.
+Reflecting after the first hit of $-1$ subtracts from the nonnegative
+endpoint probability the chance of ending at most $-2$. By symmetry
+this leaves the masses at 0 and 1, each at most
+$4^{-l}\binom{2l}{l}\le(l+1)^{-1/2}$ at $l=r-1$. Pairing two fair signs
+gives this binomial law and the bound follows by induction from the
+ratio $(2l+1)/(2l+2)$. Multiply by the first coin probability.
+
+\subsubsection{Segment cost}\label{app:memory-sec2-3}
+
+On times $0,\ldots,H_0-1$ start a segment at zero and each new segment
+at the first time $v$ with $|P_v-P_u|\ge m$ after its predecessor's
+start $u$. The old segment excludes $v$. Let $L_0$ count segments.
+Record $P_t-P_u+m$ in the current segment. Conditional on a start time
+and a window of slopes of radius $4m$ there, this is a finite law on
+$[2m-1]$. The window suffices to decide slides truncated on exit and
+to compute \eqref{app:memory-eq2} for radius $2m$ throughout the segment. Future coins
+are fresh by partitioning over each possible start time and its past.
+One may therefore generate each such law independently from the fixed
+window. The infinite profile only mixes these laws.
+
+At any entry $E_{2m}^+$ guarantees a strictly larger suffix within
+the segment because reaching displacement $2m$ already forces exit.
+An earlier cutoff only shortens that suffix. The left event has the
+corresponding implication. These probabilities are valid conditional
+on entry since \eqref{app:memory-eq2} uses only the current window. Adding over segment
+starts on one side and deterministic times on the other gives
+\begin{equation}\label{app:memory-eq4}
+ D_s(2m-1)\,\mathbb E L_0\ge H_0\,4^{-q} S_{2m-1}(q)^2 .
+\end{equation}
+For a completed right exit consider the $k=\lfloor m/2\rfloor$ cuts
+after $P_u+j$, $0\le j<k$. For each take its last crossing from at
+or below to strictly above, say at step $t$ ending by $v$. All positions
+from $t+1$ through $v$ exceed $P_t$, and $P_v-P_t\ge k$. This step
+can serve at most $J_t=|P_{t+1}-P_t|$ cuts. Reflect on a left exit.
+Steps used by different segments are disjoint, so
+\[
+ k(L_0-1)\le\sum_{t=0}^{H_0-1} J_t
+       (\mathbf1_{E_k^+(t)}+\mathbf1_{E_k^-(t)}).
+\]
+Splitting at $a=\lceil\log_2 m\rceil$ bounds each expected summand by
+$2a/\sqrt{k}+2(a+2)2^{-a}$ without assuming independence. Consequently
+$\mathbb E L_0\le1+C H_0(1+\log m)m^{-3/2}$. Let $H_0$ grow through
+finite integers in \eqref{app:memory-eq4} to obtain \eqref{app:memory-eq1}.
+
+\subsection{Conditional Gaussian memory}\label{app:memory-sec3}
+
+\subsubsection{Brownian coordinates and rates}\label{app:memory-sec3-1}
+
+Take independent stationary Ornstein--Uhlenbeck processes $X,Y$ of
+unit variance. Concretely $X_t=e^{-t/2}(X_0+B_{e^t-1})$ for an
+independent standard normal $X_0$ and standard Brownian motion $B$.
+Use independent copies for $Y$. Set
+$R=X-Y,\ W=X+Y,\ x=(R+W)/2=X$. The full stationary law has independent
+$R,W$ of variance two. For $0<\varepsilon<K$ write $\mathcal A_T$ for
+\[
+ \varepsilon<R_t<K,\qquad |W_t|<K\qquad (0\le t\le T).
+\]
+In particular $|X_t|,|Y_t|<K$ on this event.
+
+Fix a positive finite dimension $\ell$, real polynomial profiles
+$C=(C_i)_{i=1}^\ell$, a real polynomial $h$, and
+$D=\operatorname{diag}(\delta_i)$ with $0<\delta_i<1$. Put $t=C'$ and
+$S=I-2D$. The argument $x$ of fields will often be suppressed. In
+formulas with a time index, $t(x)$ always denotes the derivative field.
+Choose real matrix polynomials $L$ of size $\ell\times\ell$ and $G$
+of size $\ell\times(\ell+1)$ with equal row Gram matrices. Define
+\begin{equation}\label{app:memory-eq5}
+\begin{aligned}
+ A&=2LL^\top=2GG^\top,\qquad Y_0=[SL,\ t],\\
+ B&=tt^\top-DA-AD+2DAD=Y_0Y_0^\top-LL^\top,\\
+ \gamma&=\operatorname{tr}(G Y_0^\top)-\operatorname{tr}(LL^\top).
+\end{aligned}
+\end{equation}
+Here $Y_0$ in a matrix expression denotes the displayed factor, separate
+from the starting scalar of the comparison path. Both $A$ and
+$A+2B=2Y_0Y_0^\top$ are positive semidefinite. No sign restriction on
+$B$ is needed. The matched factors imply
+$\operatorname{tr}(B)/2-\gamma=\|Y_0-G\|_F^2/2$.
+
+\subsubsection{The process and time reversal}\label{app:memory-sec3-2}
+
+Given a continuous observed path $X$, let $P(b,a)$ solve
+\[
+ \partial_bP(b,a)=-A(X_b)P(b,a),\qquad P(a,a)=I.
+\] Its successive
+integrals converge uniformly on compact intervals, by the majorant
+$(M|b-a|)^j/j!$ when $\|A\|\le M$. The integral equation gives
+uniqueness by the same bound applied to differences. It gives
+measurability in $X$ and the composition law as well. Differentiating
+$\|P(b,a)v\|^2$ shows contraction. Given the path, use a centered
+Gaussian memory $Z$, independent of $Y$, starting from $N(0,I)$ with
+transitions
+\begin{equation}\label{app:memory-eq7}
+ Z_b\mid Z_a=z\ \sim\ N(P(b,a)z,\ I-P(b,a)P(b,a)^\top).
+\end{equation}
+The covariance is positive semidefinite. These transitions compose
+and preserve $N(0,I)$.
+
+For existence, sample consistent Gaussian vectors on a countable dense
+set containing the dyadic times. Singular Gaussian conditionals can
+use orthogonal projection onto the range of the conditioning covariance,
+or its inverse regularized by $\lambda I$ and then limited on that
+range as $\lambda\downarrow0$. This construction is measurable. On
+a compact time interval for fixed $X$, $P(b,a)=I+O(|b-a|)$. Formula
+\eqref{app:memory-eq7} therefore gives fourth moments of increments bounded by
+$C|b-a|^2$. This holds also from bounded deterministic initial $z$
+using the uniform fourth moments of \eqref{app:memory-eq7}. On level $j$ of a dyadic
+subdivision of a time interval of length $u$, the probability of some
+neighboring increment exceeding $\lambda 2^{-j/8}$ is at most
+$C_\lambda u^2 2^{-j/2}$. Summability gives uniform convergence of
+piecewise linear interpolants almost surely. The continuous extension
+has \eqref{app:memory-eq7} by continuity of the Gaussian parameters. Summing these failure
+bounds also gives probability $O(u^2)$ to move a fixed distance from
+the initial point on a short interval, uniformly for bounded starting
+points and bounded rates, by choosing $\lambda$ so that
+$\lambda\sum_j2^{-j/8}$ is smaller than that distance.
+
+The joint processes $(X,Z)$ and $(R,W,Z)$ are Markov. Up to each time
+the conditional law of the past memory uses only the past base path.
+Thus future base increments still have their original conditional law,
+and the future memory then evolves by \eqref{app:memory-eq7}. At stationarity the joint
+law is reversible. The base covariance depends only on the absolute
+time difference. On the time-reversed base path the propagator from
+$T-b$ to $T-a$ is $P(b,a)^\top$. Indeed reversing time reverses the
+order of the symmetric factors in each Peano--Baker integral, exactly
+the operation of transposition. Given $X$, the forward cross-covariance
+$\mathbb E[Z_bZ_a^\top\mid X]=P(b,a)$ then has the correct reversed
+law. This argument permits noncommuting rates at different times.
+
+\subsubsection{Local expansions and mean control}\label{app:memory-sec3-3}
+
+The memory generator at height $x$ is
+$\mathcal L_z^x=A:\nabla_z^2-(Az)^\top\nabla_z$, with the colon denoting
+entrywise contraction. The two base generators needed below are
+\[
+ \mathcal L_x=\tfrac12(\partial_{xx}-x\partial_x),\qquad
+ \mathcal L_{R,W}=\partial_{RR}+\partial_{WW}
+                 -\tfrac12(R\partial_R+W\partial_W).
+\]
+In each set of coordinates the joint generator is the sum.
+
+Here and below short-time expansions for smooth compactly supported
+functions are uniform for starts in a specified compact set. In time
+$u$ the base displacements have mean $-u/2$ times the initial point
+and covariance $u$ times the marginal covariance, up to $O(u^2)$.
+The chance of a fixed excursion before $u$ is exponentially small in
+$1/u$ by the Brownian representation and
+$\Pr(\sup_{s\le v}|B_s|\ge a)\le4\Pr(B_v\ge a)$. Reflection at a first
+hit gives this inequality, justified by the stopping-time approximation
+in Section~\ref{app:memory-sec5}. On a larger compact base neighborhood,
+$P(u,0)=I-\int_0^u A(X_s)\,ds+O(u^2)$ and the averaged integral equals
+$uA(x)+o(u)$ in mean by uniform continuity and the excursion bound.
+Thus the memory displacement has first moment $-uA(x)z+o(u)$ and second
+moment $2uA(x)+o(u)$. Its mixed second moments with the base are $o(u)$
+because its conditional drift is $O(u)$. Third absolute moments on this
+neighborhood are $O(u^{3/2})$. On exceptional base paths contraction
+and \eqref{app:memory-eq7} bound all fixed conditional moments uniformly, so their effect
+on the expansion is $o(u)$. Taylor's formula proves the claim. The
+preceding dyadic estimate also gives $o(u)$ probability of joint exit
+from a box a fixed distance away. For memory alone along a deterministic
+continuous base path, the same expansion holds uniformly in time on
+a fixed compact interval, by uniform continuity of the rates there.
+
+Now put
+\begin{equation}\label{app:memory-eq8}
+\begin{aligned}
+ U&=(xh-h'-h^2)/2-C^\top AC-\operatorname{tr}(AD),\\
+ F&=(x/2-h)t-t'/2+SAC,\\
+ V_1&=U+F^\top z-z^\top Bz/2,\\
+ \Phi(x,z)&=\exp\left\{\int_0^x h(a)\,da+C^\top z+z^\top Dz/2\right\}.
+\end{aligned}
+\end{equation}
+Then $(\mathcal L_x+\mathcal L_z^x+V_1)\Phi=0$. To see every sign,
+divide the differential terms by $\Phi$. They give
+\[
+\begin{aligned}
+ &\tfrac12[h'+(t')^\top z-x(h+t^\top z)+(h+t^\top z)^2]\\
+ &\quad{}+\operatorname{tr}(AD)+(C+Dz)^\top A(C+Dz)-(Az)^\top(C+Dz).
+\end{aligned}
+\]
+The constant, linear and quadratic parts are $-U,-F^\top z,z^\top Bz/2$.
+
+Consequently the nonnegative functional
+\begin{equation}\label{app:memory-eq9}
+\begin{gathered}
+ \Lambda(X)=\mathbf1_{\{\sup_{[0,T]}|X|<K\}}
+       \mathbb E_{Z\mid X}\exp\!\int_0^T V_1(X_a,Z_a)\,da\\
+ \text{satisfies}\quad \mathbb E_X\Lambda(X)\le b_K<\infty
+\end{gathered}
+\end{equation}
+with $b_K$ independent of $T$. Set it to zero outside the indicated
+event. For the proof fix the closed box $|x|\le K,\|z\|_\infty\le M$.
+A smooth nonnegative compact cutoff agreeing with $\Phi$ on a neighborhood
+majorizes $\mathbf1_\mathrm{box}\Phi$. The local expansion and \eqref{app:memory-eq8} imply
+\[
+ e^{u V_1(x,z)}\mathbb E_{x,z}[\mathbf1_\mathrm{box}(X_u,Z_u)
+ \Phi(X_u,Z_u)]\le(1+o(u))\Phi(x,z)
+\]
+inside the box, using its positive minimum there. Iterate with $u=T/n$
+from the stationary law restricted to the box. The final $\Phi$ is
+bounded below uniformly in $M$ by a positive number depending on $K$,
+by minimizing at $-D^{-1}C(x)$. The integral of the initial $\Phi$
+on $|x|\le K$ is uniformly finite since every $\delta_i<1$.
+With $K,M,T$ fixed, $(1+o(T/n))^n\to1$. Every path staying in the
+box survives all mesh tests and its left sums converge. Fatou's lemma
+bounds the expectation on those paths. Increasing $M$ and using path
+continuity and monotone convergence proves \eqref{app:memory-eq9}. No global exponential
+moment is assumed.
+
+\subsubsection{A conditional estimate for the quadratic term}\label{app:memory-sec3-4}
+
+\begin{lemma}[Conditional quadratic estimate]\label{app:memory-quadratic}
+Fix any observed continuous path on $[0,T]$. Let
+$Q=\int_0^T Z_a^\top B(X_a)Z_a\,da/2$. We claim
+\begin{equation}\label{app:memory-eq10}
+ \mathbb E_{Z\mid X}\exp\{\textstyle\int_0^T\gamma(X_a)\,da-Q\}
+ \le 1.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For \eqref{app:memory-eq5}, read coefficients at $X_{T-b}$
+and solve the following ordinary differential equations in $b$,
+\[
+ \dot M=A+2B-MAM,\quad M(0)=I,\qquad
+ \dot c=\tfrac12\operatorname{tr}(A(I-M))+\gamma,\quad c(0)=0.
+\]
+Their right sides are continuous in time and locally Lipschitz in
+the unknowns. Symmetry is preserved. While $M$ is positive definite,
+$\dot M\preceq A+2B$ and
+$\frac{d}{db} M^{-1}=A-M^{-1}(A+2B)M^{-1}\preceq A$.
+Both right sides are bounded above on the compact interval. Integrating
+controls the largest eigenvalues of $M$ and $M^{-1}$, so neither
+blowup nor loss of positive definiteness occurs. This extends the
+solution through $T$ including singular $A$.
+
+Put $u_b(z)=\exp(c(b)+z^\top(I-M(b))z/4)$. Differentiation gives
+$\partial_b u_b=\mathcal L_z^{X_{T-b}}u_b+
+(\gamma-z^\top Bz/2)u_b$ and $u_0=1$. Indeed the quadratic coefficient
+of $\mathcal L_z u_b/u_b$ is $(MAM-A)/4$. Against the standard normal
+law $\nu$ the squared norm is $\exp(2c)/\sqrt{\det M}$. Its logarithmic
+derivative is
+\[
+\begin{aligned}
+ &\operatorname{tr}A+2\gamma
+ -\tfrac12\operatorname{tr}\{AM+M^{-1}(A+2B)\}\\
+ &\hspace{1cm}=-\|M^{1/2}G-M^{-1/2}Y_0\|_F^2\le0 .
+\end{aligned}
+\]
+This uses both Gram identities and needs no common eigenbasis.
+Consequently $\int u_T\,d\nu\le\|u_T\|_2\le1$.
+
+To connect this estimate to paths, at forward time $a$ use the terminal
+function $u_{T-a-\Delta}$ at time $a+\Delta$. Restrict the memory to
+a fixed box on the mesh. Multiply the terminal function by a nonnegative
+smooth cutoff equal to one in a neighborhood of the box. The uniform
+time-dependent version of the expansion in Section~\ref{app:memory-sec3-3} gives
+\[
+ e^{\Delta(\gamma-z^\top Bz/2)}
+ \mathbb E_{a,z}[\mathbf1_\mathrm{box}(Z_{a+\Delta})
+                    u_{T-a-\Delta}(Z_{a+\Delta})]
+ \le (1+o(\Delta))u_{T-a}(z)
+\]
+with fields at $X_a$. The time derivative is continuous on the compact
+set and the functions there have a common positive lower bound. Iterate
+to the terminal function 1, integrate the initial law, use Fatou on
+continuous paths in the box, then increase the box. This proves \eqref{app:memory-eq10}
+even if the quadratic potential is indefinite.
+\end{proof}
+
+\subsubsection{Interpolating a Gaussian change of law}\label{app:memory-sec3-5}
+
+Write $J=\int_0^T F(X_a)^\top Z_a\,da$ and
+$M_\tau=\mathbb E_{Z\mid X}e^{-Q+\tau J}$. Equation \eqref{app:memory-eq10} gives
+$0<M_0\le e^{-\int\gamma}$. Under the probability law with density
+$e^{-Q}/M_0$, $J$ is still a centered, possibly degenerate Gaussian.
+Here is a direct proof which also covers singular processes. Take two
+independent copies. Orthogonal mixing of the two original Gaussian
+paths preserves their joint law by their covariances. It preserves
+the sum of their two quadratic forms pathwise and hence the reweighted
+product law. The characteristic function $\chi$ of $J$ is real and
+even and satisfies $\chi(a)\chi(b)=\chi(\sqrt{a^2+b^2})$. Iterating
+$\chi(a)=\chi(a/\sqrt2)^2$ from continuity at zero gives strict
+positivity. Thus $\log\chi(\sqrt v)$ is continuous additive on $v\ge0$
+and nonpositive. It equals $-c v$ for some $c\ge0$, proving the claim.
+
+For $q>1$ let $\theta=1-1/q$ and $0<\sigma\le\sqrt{\theta}$.
+The Gaussian formula gives $M_\sigma\le M_0^{1-\theta} M_1^\theta$,
+with equality at $\sigma^2=\theta$. Define the numerator potential
+\begin{equation}\label{app:memory-eq11}
+ V=\theta U+\sigma F^\top z-z^\top Bz/2+(1-\theta)\gamma .
+\end{equation}
+Conditionally on $X,Y$ on $\mathcal A_T$ we have
+$\mathbb E_{Z\mid X}\exp(\int V)\le\Lambda(X)^\theta$.
+The term involving $\gamma$ cancels the bound on $M_0^{1-\theta}$.
+It matters that this law of $Z$ uses only $X$. H\"older's inequality
+with conjugates $q,1/\theta$ and \eqref{app:memory-eq9} now yields
+\begin{equation}\label{app:memory-eq12}
+ \mathbb E[\mathbf1_{\mathcal A_T} e^{\int_0^T V}]
+ \le \mathbb E[\Pr(\mathcal A_T\mid X)\Lambda(X)^\theta]
+ \le b_K^\theta\{\mathbb E_X\Pr(\mathcal A_T\mid X)^q\}^{1/q}.
+\end{equation}
+
+\subsection{Reversible killing and a translated trial}\label{app:memory-sec4}
+
+Let $\mu$ be the product of $R\sim|N(0,2)|$, $W\sim N(0,2)$ and
+$z\sim N(0,I_\ell)$. Use the quotient
+\begin{equation}\label{app:memory-eq13}
+ \mathcal R(f)=
+ \frac{\int [ f_R^2+f_W^2+(\nabla_z f)^\top A\nabla_z f-Vf^2]\,d\mu}
+      {\int f^2\,d\mu}.
+\end{equation}
+We prove that for the trial below and \emph{every} $\beta>q\mathcal R(f)$,
+some fixed $\varepsilon,K,b>0$ give
+\begin{equation}\label{app:memory-eq14}
+ \mathbb E_X\Pr(\mathcal A_T\mid X)^q\ge b e^{-\beta T}
+ \qquad (T>0).
+\end{equation}
+
+Take $\Omega=(\varepsilon,K)\times(-K,K)\times(-K,K)^\ell$. From
+$p=(R,W,z)$ define $K_a u(p)$ as the expectation of $u$ at time $a$
+times $e^{\int_0^a V}$, restricted to paths staying in $\Omega$ for
+the entire closed time interval. This is a semigroup by the Markov
+property. Stationary reversal preserves both the path restriction and
+the weight. As $\mu$ on $\Omega$ is twice the unrestricted stationary
+law there, $K_a$ is symmetric for the restricted measure. The potential
+is bounded on the closed box, so bounded functions have finite killed
+expectations. For smooth nonzero $u$ compactly supported inside,
+\[
+ \langle u,K_a u\rangle/\|u\|_2^2=1-a\mathcal R(u)+o(a).
+\]
+On the support exit probability is $o(a)$ by Section~\ref{app:memory-sec3-3}. Before exit
+the weight contributes $Vu$ at first order by boundedness, uniform
+continuity and convergence in probability of the short path to its
+start. Integration by parts against $\mu$ gives the three derivative
+terms in \eqref{app:memory-eq13}, since $A$ is independent of $z$.
+
+For this normalized scalar product $b(a)$, symmetry, composition and
+Cauchy--Schwarz give $b(a)\ge b(a/2)^2$. Iterate and use the expansion
+at zero to get $b(a)\ge e^{-a\mathcal R(u)}$. No positivity of $u$ is
+needed. The left side of \eqref{app:memory-eq12} dominates
+$\langle u,K_Tu\rangle/(2\|u\|_\infty^2)$ by restricting to $\Omega$
+and bounding the product of endpoint values above. This proves \eqref{app:memory-eq14}
+for any compact trial with $q\mathcal R(u)<\beta$.
+
+For a nonzero polynomial $P(R,W,v)$ \emph{divisible by $R$}, use
+\begin{equation}\label{app:memory-eq15}
+ v=z-2\sigma C(x),\qquad
+ f(R,W,z)=e^{\sigma C(x)^\top z-\sigma^2 C(x)^\top C(x)}P(R,W,v).
+\end{equation}
+Squaring the exponential and multiplying by the standard Gaussian
+density changes it exactly to the standard density in $v$. Derivatives
+of $f$ divided by its exponential are polynomials in $(R,W,v)$.
+Consequently the squared norm, the absolute potential integral and
+all derivative terms are finite even for unbounded polynomial profiles.
+Cut off all tails smoothly, with value one through half the box scale,
+support inside the box in the tail directions, and derivatives $O(1/K)$.
+All errors there tend to zero by this integrability, also for
+$\|A\|f^2$. Cut off the wall with a function zero at $R\le2\varepsilon$,
+one by $3\varepsilon$, of derivative $O(1/\varepsilon)$. The squared
+error caused by that derivative is bounded by
+$C\varepsilon^{-2}\int_0^{3\varepsilon}R^2\,dR=O(\varepsilon)$,
+since after translation $P/R$ is polynomial with uniformly bounded
+Gaussian second moment in the remaining coordinates for $0\le R\le1$.
+Other errors vanish by dominated convergence and Cauchy--Schwarz.
+Thus the compact quotients approach \eqref{app:memory-eq13}. Choose a single box and
+trial before varying $T$. This proves \eqref{app:memory-eq14}.
+
+\subsection{From the compact test back to walks}\label{app:memory-sec5}
+
+Fix $0<q\mathcal R(f)<\beta<\alpha$. We show
+$S_N(q)\ge c_\alpha N^{-\alpha}$ for every $N\ge1$ with the trial
+and $q$ fixed. The construction first fixes one finite scale, then
+takes a mesh limit at that scale. This order is needed for the
+conditional moment.
+
+\subsubsection{A Brownian block with reset}\label{app:memory-sec5-1}
+
+Use \eqref{app:memory-eq14} and increase $K$ above one if necessary. For an integer $b_0>2$
+take $T=\log(b_0/2)$. Start independent Brownian paths $X^*,Y^*$ at
+$K,-K$. Let $\mathcal G$ require strict order $X^*>Y^*$ throughout
+$[0,b_0-1]$ and endpoints $X^*(b_0-1)>K\sqrt{b_0}$,
+$Y^*(b_0-1)<-K\sqrt{b_0}$. Then
+\begin{equation}\label{app:memory-eq16}
+ \mathbb E_{X^*}\Pr(\mathcal G\mid X^*)^q\ge c b_0^{-\beta},
+ \qquad c>0\ \text{independent of }b_0.
+\end{equation}
+For the first $b_0/2-1$ units of Brownian time use the same increments
+as in Section~\ref{app:memory-sec3-1}. On $\mathcal A_T$ moving the initial normals to
+$K,-K$ increases the gap. At the end of this part in units of
+$\sqrt{b_0/2}$ the gap exceeds $\varepsilon$, the upper value exceeds
+$-K$, and the lower value is below $K$. For the remaining interval of
+length $b_0/2$, scale time to one and space by $\sqrt{b_0/2}$.
+Require the upper increments to stay above $-\varepsilon/4$ and end
+above $(1+\sqrt2)K$, and impose the reflected requirement on the
+lower increments. These two events have common probability $p>0$,
+independent of $b_0$. Indeed reflection gives
+$\Pr(\min_{[0,1]}B>-a,B_1>b)=\Pr(B_1>b)-\Pr(B_1>b+2a)>0$ for
+$a,b>0$. These restrictions imply $\mathcal G$.
+
+For each upper initial normal and upper path of increments, the
+conditional chance of $\mathcal G$ is at least the indicator of the
+last upper event times $p\Pr(\mathcal A_T\mid X)$. Integrate the unused
+lower initial normal together with the lower Brownian increments to
+see this implication. The chance on the left ignores the upper normal
+as well. Raise to $q$ before averaging over the upper randomness.
+Independence of the final upper increments gives \eqref{app:memory-eq16} with
+$c=p^{q+1} b 2^\beta$, where $b$ is from \eqref{app:memory-eq14}.
+
+\subsubsection{Independent first-displacement couplings and two applications of Fatou}\label{app:memory-sec5-2}
+
+Fix $b_0$ so large that $c b_0^{-\beta}>b_0^{-\alpha}$.
+Replace each path of increments in $\mathcal G$ by the piecewise linear
+simple walk with step size $1/\sqrt m$ on the time mesh $1/m$, using
+the same nominal starts. Call its conditional moment $P_m$.
+
+On each Brownian path independently mark successive first displacements
+of magnitude $1/\sqrt m$. Their signs are independent fair coins and
+the successive durations are independent copies of $\tau/m$, where
+$\tau$ is the first exit time from $(-1,1)$ by a standard Brownian
+motion. For completeness, fresh Brownian increments after an almost
+surely finite stopping time follow by rounding that time up to the
+dyadic mesh. At each rounded time sum over its possible values and
+apply independent increments to any bounded variable measurable up to
+the stopping time. Bounded continuous functions of finitely many future
+increments then pass to the limit by continuity and dominated convergence.
+These determine the continuous path law. Reflection at a hit used above
+follows from symmetry of these increments, and scaling follows from
+Gaussian covariances.
+
+An absolute increment exceeding two in any unit interval forces exit
+if exit has not already occurred, so $\tau$ has a geometric tail at
+integer times. Also $\mathbb E\tau=1$. The process $B_a^2-a$ has zero
+conditional mean increments. Stop at the upward mesh approximation to
+$\tau\wedge l$ for integer $l$ and sum conditional increments. Let
+the mesh vanish using the integrable squared maximum through $l+1$
+from the reflection bound. Then $l\to\infty$ gives the identity since
+$|B_{\tau\wedge l}|\le1$ and $|B_\tau|=1$.
+
+For each $j\le (b_0-1)m$, the centered sum of $j$ durations has
+fourth moment $O_{b_0}(m^{-2})$ by independence. A union bound over
+these $j$ gives convergence of the maximum clock error to zero in
+probability. Uniform continuity of the Brownian paths on $[0,b_0]$
+now gives uniform convergence in probability of both interpolants on
+$[0,b_0-1]$.
+
+From a subsequence realizing the lower limit choose a further subsequence
+with summable error probabilities, so both interpolants converge
+uniformly almost surely. The event $\mathcal G$ is open in this topology
+because a strictly positive continuous gap on a compact interval has
+positive minimum. Its indicator is at most the lower limit of the
+coupled indicators. For almost every upper Brownian path apply Fatou
+over the independent lower construction. Raise the resulting conditional
+probabilities to $q$, then apply Fatou over the upper construction.
+Independence gives the correct conditional walk integrals, so
+\[
+ \liminf_{m\to\infty}P_m\ge
+ \mathbb E_{X^*}\Pr(\mathcal G\mid X^*)^q>b_0^{-\alpha}.
+\]
+This avoids any continuity assumption on conditional hitting probabilities.
+
+\subsubsection{Multiplicative blocks and finite witnesses}\label{app:memory-sec5-3}
+
+Choose $m_0\ge K^2$ large enough that $P_m\ge b_0^{-\alpha}$ for
+every $m\ge m_0$. Require all first $m_0$ upper signs to be positive
+and all first $m_0$ lower signs negative. At $m_i=m_0 b_0^i$, test
+the next $(b_0-1)m_i$ increments with nominal starts
+$K\sqrt{m_i},-K\sqrt{m_i}$ and space scaled by $\sqrt{m_i}$.
+By induction, after earlier successes the actual starts are at least
+as favorable as those nominal starts. Success thus preserves order and
+resets the endpoint inequalities. Given the upper walk the sufficient
+events use disjoint lower increments. Their conditional chances multiply.
+After taking the power, independent upper blocks give
+\[
+ S_{m_j}(q)\ge 2^{-(1+q)m_0}\prod_{i=0}^{j-1} P_{m_i}
+             \ge 2^{-(1+q)m_0}b_0^{-j\alpha}.
+\]
+Monotonicity under extending the comparison, and a smaller constant
+for the finite initial range, give the claimed power at every $N$.
+
+It follows that a single trial satisfying
+\begin{equation}\label{app:memory-eq17}
+              0<q\mathcal R(f)<7/4-q
+\end{equation}
+suffices. Choose $\beta,\alpha$ strictly between these bounds in order.
+Then $3/2-2\alpha>2q-2=s$. By \eqref{app:memory-eq1} the ratio to $(2m-1)^s$ diverges,
+and embedding alphabets proves divergence for all $n$. For a fixed
+sufficiently large $m$, inequality \eqref{app:memory-eq4} already beats the target using
+the segment estimate for some finite $H_0$. If every segment law
+were at most $(2m-1)^s$, \eqref{app:memory-eq4} with that number on the left would
+contradict the estimate. Thus a single finite tree exists even if no
+supremum is attained.
+
+\subsection{Exact rational witness and two calculations}\label{app:memory-sec6}
+
+\subsubsection{The data and the strict inequality}\label{app:memory-sec6-1}
+
+The certificate is a finite list of rational numbers. Its scalars are
+\[
+\begin{aligned}
+ \ell&=5,\qquad \sigma=\frac{2588789}{6460011},\\
+ q&=\frac{41731742120121}{35029913633600},\qquad
+ s=\frac{6701828486521}{17514956816800},\\
+ g(s)&=\frac{24216785303321}{41731742120121},
+\end{aligned}
+\]
+and $\sigma^2=\theta$ exactly. It also lists $\delta$, $H$, $C$, and the scalar drift $h$ with $H=h+2C^\top C'$, the polynomial matrices $L$ and $G$ of the quadratic factors used in \eqref{app:memory-eq5}, and the trial polynomial $P$ in \eqref{app:memory-eq15}, whose translation $2\sigma C$ is fixed by $\sigma$ and $C$.
+
+The polynomial is a list of rows $[k_1,\ldots,k_\ell,i,j,m]$. Such a row contributes, up to a common scale,
+\[
+ m\,R^iW^j \prod_a\operatorname{He}_{k_a}(v_a)
+\]
+to $P$. Here $\exp(tz-t^2/2)=\sum_k\operatorname{He}_k(z)t^k/k!$.
+The common scale cancels from \eqref{app:memory-eq13}. Every one of the 10491 nonzero rows
+has $i\ge1$. The only exponential factor in this trial is the explicitly
+specified Gaussian translation. All data defining it are rational.
+Both calculations yield the strict enclosure
+\begin{equation}\label{app:memory-eq18}
+\begin{aligned}
+ \frac{558682700258091911341857}{10^{24}}
+ &<q\mathcal R(f)\\
+ &<\frac{558682700258091911341858}{10^{24}}\\
+ &<\frac{19570606738679}{35029913633600}=\frac74-q.
+\end{aligned}
+\end{equation}
+How the trial function was found plays no role.
+
+The factors can be rounded while preserving the Gram constraint. With
+a skew matrix $K_0$, column $v_0$, square matrix $T_0$ of polynomials
+and a constant orthogonal $O$, put $W_0=I+K_0+v_0v_0^\top$. Use
+$L=T_0 W_0$ and $G=T_0[2I-W_0,2v_0]O$. Expanding the difference of
+the two Gram matrices gives zero by $W_0+W_0^\top=2I+2v_0v_0^\top$.
+Rational plane rotations with entries $(1-a^2)/(1+a^2),2a/(1+a^2)$
+keep $O$ exactly orthogonal. The final Gram
+identity is checked directly.
+
+\subsubsection{Weak form of the Rayleigh quotient}\label{app:memory-sec6-2}
+
+Write $P_x=P_R+P_W$ at fixed $v$, $P_i=\partial_{v_i}P$ and
+$\mathcal D_i P=v_iP-2P_i$. At fixed original $z$ the $x$ derivative
+of $f$ divided by the exponential in \eqref{app:memory-eq15} is $P_x+\sigma t^\top
+\mathcal D P$. The corresponding $y=Y$ derivative is $-P_R+P_W$
+and the $z$ gradient becomes $\nabla_v P+\sigma C P$.
+Brackets now average the independent standard vector $v$. Define
+\[
+\begin{aligned}
+ N&=\langle P^2\rangle,\quad K_P=\langle P_R^2+P_W^2\rangle,\quad
+ M_P=\langle PP_x\rangle,\quad b=DC,\\
+ Z_i&=\langle P P_i\rangle,\quad T_i=\langle P_x P_i\rangle,\quad
+ I_{ij}=\langle P_iP_j\rangle,\quad J_{ij}=\langle P P_{ij}\rangle .
+\end{aligned}
+\]
+The denominator is the remaining spatial integral of $N$. The numerator
+is the spatial integral of
+\begin{equation}\label{app:memory-eq19}
+\begin{aligned}
+ K_P
+ &+\left\{\theta\left[\tfrac12H^2+\operatorname{tr}(D^2A)+4b^\top Ab\right]
+    +\tfrac{1-\theta}2\|Y_0-G\|_F^2\right\}N-\theta H M_P\\
+ &+2\sigma[(Ht-2SAb)^\top Z-t^\top T]\\
+ &+(A+\theta tt^\top+B):I+(B-\theta tt^\top):J .
+\end{aligned}
+\end{equation}
+Here $I$ in a contraction denotes the displayed derivative matrix.
+
+For the derivation, $\partial_R^2$ and $\partial_W^2$ in the energy
+correspond to half the sum of the squared $x,y$ derivatives. Their
+new cross term after translation is
+$\sigma\sum_i t_i\langle P_x\mathcal D_iP\rangle$. Gaussian integration
+by parts gives
+\[
+\begin{aligned}
+ \langle P_x\mathcal D_iP\rangle &= \partial_x Z_i-2T_i,\\
+ \langle v_i v_j P^2\rangle &= \mathbf1_{i=j}N+2(I_{ij}+J_{ij}),\\
+ \langle\mathcal D_iP\,\mathcal D_jP\rangle
+ &=\mathbf1_{i=j}N+2(I_{ij}-J_{ij}).
+\end{aligned}
+\]
+In the $z$ derivative cross term use $2Z_i=\langle v_i P^2\rangle$.
+Combining this with the translated potential, the linear coefficient
+of $v P^2$ is
+\[
+ \sigma(AC-F+2BC)=\sigma[(H-x/2)t+t'/2-2SAb].
+\]
+The scalar part apart from $-(1-\theta)\gamma$ is
+\[
+\begin{aligned}
+ &\theta(C^\top AC-U-2F^\top C+2C^\top BC)\\
+ &\qquad=\theta[(H^2+H'-xH)/2-\|t\|^2+\operatorname{tr}(AD)+4b^\top Ab].
+\end{aligned}
+\]
+These equalities follow by substituting $B,F,U$ and $H=h+2 C^\top t$.
+The remaining quadratic term is $v^\top Bv\,P^2/2$.
+For spatial integration at fixed $y$ the density is proportional to
+$e^{-x^2/2}$ on $x>y$. The boundary terms vanish because $N,Z_i$
+are zero at $x=y$ and all functions here are polynomial. Therefore
+$t_i\partial_x Z_i$ integrates as $(xt_i-t_i')Z_i$ and
+$(H'-xH)N/2$ as $-H M_P$. Finally
+$\operatorname{tr}B=\|t\|^2-2\operatorname{tr}(AD)+2\operatorname{tr}(D^2A)$.
+Substitution gives \eqref{app:memory-eq19} including the factor $1/2$ in the mismatch cost.
+
+To evaluate the brackets write $P=\sum_k P_k(R,W)\operatorname{He}_k(v)$.
+Differentiating the generating series lowers order $k_i$ with multiplier
+$k_i$. Multiplying two generating functions and averaging gives
+$e^{tu}$ in one dimension, hence the squared norm in several dimensions
+is $k!=\prod_i k_i!$ and distinct indices are orthogonal. The calculation
+combines equal resulting indices, including all needed indices one
+step below the support, and uses the convention that every absent
+coefficient is zero. Second derivatives in $J$ meet only indices of $P$.
+
+Integrating monomials in $R,W$ times powers of $(R+W)/2$ produces expressions of the form $a+b/\sqrt\pi$ with $a,b\in\mathbb Q$, enclosed in exact rational arithmetic via $\pi/4=\arctan(1/2)+\arctan(1/3)$ (and cross-checked independently by a direct generator evaluation using Machin's formula; companion technical report, Section~11). Together with Section~\ref{app:memory-sec5}, the strict inequality~\eqref{app:memory-eq18} produces a finite word on $[n]$ with $M_{1+s/2}(n)>n^s$ at $s=6701828486521/17514956816800$, hence $s_*>s$ and $g_*>\gfLBGFrac>\gfLBGOutSeven$ by~\eqref{eq:gstar}; Theorem~\ref{thm:common} (proved in Appendix~\ref{app:polylog}) transfers this lower exponent to all four binary games $F_T\le B_T=O_T\le V_T$. This proves Theorem~\ref{thm:lower5coord}. \qed

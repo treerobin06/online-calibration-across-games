@@ -1,0 +1,123 @@
+{
+  "certified_input_brackets": {
+    "r1": [
+      ".648210",
+      ".710296"
+    ],
+    "r3_2": [
+      "970891/1901817",
+      ".570099"
+    ]
+  },
+  "game": "simultaneous categorical prediction, exact physical price, expected rooted outer norm of inner vector l1",
+  "method": "powered openings plus adaptive clone capacity and two-range reserve",
+  "new": {
+    "r1_2_3_resolved": false,
+    "r1_crossed_0_655": false,
+    "r3_2_pure_upper": "71/125",
+    "r3_2_upper_below_0_55": false,
+    "r3_2_upper_limsup": "46/81"
+  },
+  "siblings": {
+    "finite_checkers": "both exit 0; analytic results not independently certified",
+    "r1_lower_reported_liminf": "1298230181/2000000000",
+    "r1_upper_reported_limsup": "240779/340779",
+    "r1_upper_reported_pure": "12039/17039"
+  },
+  "source_hashes": {
+    "../f3a_63p_k3_lb/PROOFS.md": "89cf06dc656fffad3a83009918777cb3813d53c5ff73f55d142678015a235a6f",
+    "../f3a_63p_k3_lb/RESULT.json": "ed4974183df28a80be8bb753999851eed876a10fb04afd70580276b0930d27dd",
+    "../f3a_63p_k3_lb/verify_f3a_63p.py": "56a5d811c9e624cdfa5818e1f03484e41ee78a8d1f15bf354079b3b95efaa934",
+    "../f3b_63p_k3_ub/PROOFS.md": "3dbfb072bf16fda78a753e1c60f4ed91ced305048aabda7d5402bffc35c75d0a",
+    "../f3b_63p_k3_ub/RESULT.json": "6d4f83bbde4602bcafb602784b52bc47d58788e3f38908d8ca1b68260ed4b568",
+    "../f3b_63p_k3_ub/verify_f3b_63p.py": "7d8c825af14bd7628aedda67bf5f03fb424bb579a212409f6985ec2bc0930cf3",
+    "../ref_proofs/GRAND_UNIFIED_KR_PHASE_DIAGRAM_PROOFS.md": "67306f94bc916b47e9b4cf9e70666b599d27e72709564b93f0ae262fdb56d397",
+    "../ref_proofs/MULTICLASS_K3_LOWER_064821_AND_CEILING_PROOFS.md": "f7dab003f0137fed91b8e10da7c12cb26f1511c3d0028f93cddc518351aaebda",
+    "../ref_proofs/MULTICLASS_W17_5_7_AND_07103_PROOFS.md": "16b9076016c724801ccdb438cb0fb2c9138fdd655174019213b9bfe670abe961",
+    "../ref_proofs/MULTICLASS_W23_K3_06481_LOWER_PROOFS.md": "ade000c7c928bad60001ccd3015d62b4a87db81c5dd9a9d0602fb41cc6b6a3b6",
+    "../s14_u_transverse_guard_push/PROOFS.md": "b8a3d7fe3042756fdcda5e72997db88ac506bc5d7c5f8683948622ed4f268618"
+  },
+  "status": "IMPROVED_UPPER_SCOPE_BOUND",
+  "summary": "K=3,r=3/2: weighted opening invoices and smaller exact-price clones give upper limsup 46/81, pure 71/125. Below .570099, not .55. K=3,r=1: neither side of 2/3 proved; even perfect vertical noise retention under the pinned horizontal rates stops at 44/67.",
+  "targets": [
+    "common-policy intermediate physical-bucket occupancy yielding 28/51 if proved",
+    "trajectory-dependent paid adverse revisit bound followed by planar growth 3A-2H-2S>W"
+  ],
+  "tests": {
+    "angle_squared_slack": "478/28561",
+    "capacities": 300,
+    "charge_floor": "5/9",
+    "cone_costs": [
+      [
+        "-1/4",
+        "-1/4",
+        "-1/4"
+      ],
+      [
+        "-81/8",
+        "-21/8",
+        "-21/8"
+      ],
+      [
+        "-3/2",
+        "-3/2",
+        "-3/2"
+      ],
+      [
+        "-3/8",
+        "-15/8",
+        "-15/8"
+      ]
+    ],
+    "cone_rays": [
+      [
+        1,
+        0
+      ],
+      [
+        16,
+        3
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "coupon_checks": 76050,
+    "dyadic_shapes": 2600,
+    "exact_interp": {
+      "N": 16,
+      "T": 1024,
+      "b": 8
+    },
+    "guard_threshold": "1133/192372",
+    "hypothetical_power": "132453/202153",
+    "no_loss_range": [
+      "2663/4057",
+      "44/67"
+    ],
+    "pure_polynomial_endpoint_claimed": false,
+    "signed_paths": 81,
+    "signed_witness": {
+      "end_abs": "10/9",
+      "harm": "22/81",
+      "mass": "1",
+      "miss": "32/27",
+      "root_score": "4232/1215",
+      "signed_drift": "-22/81",
+      "tagged": "22/27",
+      "terminal_signed": "68/81"
+    },
+    "star": {
+      "directions": 624,
+      "mean_children": "5/2",
+      "min_root_one_sided": "1/6",
+      "paths": 9
+    },
+    "upper_limsup": "46/81"
+  }
+}

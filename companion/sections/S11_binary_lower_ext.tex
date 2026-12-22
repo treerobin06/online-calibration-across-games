@@ -1,0 +1,227 @@
+\section{Binary Lower Bound: Independent Cross-Check and Direct Four-Game Transfer}\label{sec:comp-binary-lower-ext}
+This section records the independent direct-generator cross-check (using Machin's formula) and the standalone four-game transfer omitted from Appendix~\ref{app:binary-lower} (where Theorem~\ref{thm:common} already supplies the transfer).
+
+\subsubsection{Direct generator calculation and sign comparisons}\label{app:memory-sec6-3}
+
+The direct cross-check starts from \eqref{app:memory-eq8}, evaluating
+$-(\mathcal L_x+\mathcal L_z^x)\Phi/\Phi$ at $z=0,\pm e_i,e_i-e_j$
+to recover the constant, linear and quadratic terms, with an additional
+mixed-direction check. It uses the three translated derivatives given
+above \emph{before} spatial integration by parts and substitutes
+$z=v+2\sigma C$ in \eqref{app:memory-eq11}. In particular the scalar multiplier is
+$\theta(C^\top AC-U-2F^\top C+2C^\top BC)-(1-\theta)\gamma$,
+the two memory linear multipliers are $2\sigma AC$ for $P\nabla_v P$
+and $\sigma(2BC-F)$ for $vP^2$. The $x$ cross multiplier is $\sigma t$
+for $P_x\mathcal D P$. The three quadratic matrices multiply
+$\mathcal D_iP\mathcal D_jP,P_iP_j,v_iv_jP^2$ with respective coefficients
+$\theta tt^\top/2,A,B/2$. This evaluation bypasses \eqref{app:memory-eq19}.
+
+If $d$ bounds the degrees of $C,H$ and $m$ bounds the factor degrees,
+then $h$ has degree at most $2d-1$, $A$ at most $2m$ in \eqref{app:memory-eq5}, and $B$
+at most $\max(2d-2,2m)$. Thus all multipliers have degree at most
+$\max(4d-2,2(d+m))$. Evaluation at all integers
+from zero to that bound determines every coefficient by finite
+differences. It also certifies the Gram and drift identities by polynomial
+uniqueness. A check at $-1$ is redundant. This implementation expands
+$\operatorname{He}_{j+1}=v\operatorname{He}_j-j\operatorname{He}_{j-1}$
+into ordinary powers, evaluates products by raw normal moments
+$0$ in odd degree and $(2k-1)!!$ in even degree $2k$ including one at
+degree zero, and factors over coordinates.
+
+Both implementations ultimately integrate monomials in $R,W$ times
+powers of $(R+W)/2$. The even moments of either variable of order
+$2k$ are $(2k)!/k!$. Odd moments of $W$ vanish. Those of $R$ of
+order $2k+1$ are $2^{2k+1}k!/\sqrt\pi$. These follow by integrating
+the Gaussian density by parts or substituting $u=R^2/4$. One program
+uses a recurrence for powers of $R+W$, the other a binomial expansion.
+Every final integral has form $a+b/\sqrt\pi$ with $a,b$ rational.
+
+For independent bounds on $\pi$ the first program uses
+$\pi/4=\arctan(1/2)+\arctan(1/3)$ and an integer square root enclosure
+for $1/\sqrt\pi$. The second uses Machin's formula
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ and compares squares after checking
+signs. The first identity follows by tangent addition. For the second,
+doubling twice gives $\tan(4\arctan(1/5))=120/119$, and subtraction
+of $\arctan(1/239)$ gives tangent one, with the difference between zero
+and $\pi/2$. In both cases adjacent alternating arctangent sums bracket
+the true values. The programs check positivity of the norm and energy
+and strict comparisons with rational endpoints. Formula \eqref{app:memory-eq18} and
+Section~\ref{app:memory-sec5} prove the strict tree claim.
+
+\subsection{Exact transfer to all four binary games}\label{app:memory-sec7}
+
+\subsubsection{Information and cost}\label{app:memory-sec7-1}
+
+At horizon $T$, outcomes are bits $y_t$ and a point announcement is
+$p_t\in[0,1]$. Its cumulative cost is
+$\sum_p|\sum_{t:p_t=p}(y_t-p)|$ over distinct prices. The fractional
+cost uses $z_t(p)$ instead of that indicator, with $z_t$ a finite
+probability distribution. The forecaster sees past outcomes and its
+own history. Private randomness is independent across players.
+
+\begin{itemize}
+\item $F_T$ minimizes worst-string cost over deterministic fractional
+  policies depending on the outcome prefix.
+\item $B_T$ maximizes over presampled string laws the minimum expected
+  point cost of a forecaster told the law but kept ignorant of the draw.
+\item $O_T$ minimizes over private randomized point policies the maximum
+  expected cost against a fixed string.
+\item $V_T$ permits the opponent to use realized past prices and outcomes,
+  with the current price hidden until both choices have been made.
+\end{itemize}
+
+Taking the marginal law of a randomized price at each fixed prefix
+and applying Jensen to each terminal absolute value gives $F_T\le O_T$
+for finite mixtures. Such mixtures suffice for $O_T$ and $B_T$. Indeed
+freeze a tape to obtain a finite decision tree. Round each distinct
+price once to its two neighboring fractions with denominators at most
+$T$, sharing the same unbiased rounding wherever that price occurs,
+and simulate the internal original tree. A bucket with $j$ visits and
+$k$ ones costs $|k-jp|$, affine across each such gap. Merging collisions
+only decreases cost. Thus for every string the expected cost cannot
+increase and one may use the finite dictionary. The finite matrix
+minimax theorem then gives $B_T=O_T$. Fixed strings are available to
+the adaptive opponent, so $O_T\le V_T$ without rounding against it.
+
+\subsubsection{Separated means force payment}\label{app:memory-sec7-2}
+
+\begin{lemma}[Cost of separated means]\label{app:memory-separated}
+Consider a random generator emitting $K_0\le N$ means in $[1/4,3/4]$.
+At each reached entry, for each sign $d$, suppose the conditional chance
+that every later mean differs from the current one by at least $1/(2m)$
+in direction $d$ is at least $\xi$. For integer $m\ge1$ and $T\ge Nm^2$
+it forces expected fractional cost at least
+\begin{equation}\label{app:memory-eq20}
+               \xi m\,\mathbb E K_0/384 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At each mean $\nu$ generate $m^2$ independent Bernoulli trials of mean
+$\nu$. Complete unused rounds by repeating a single independent fair
+bit. All trial noise and this bit are independent of the latent generator.
+This specifies a presampled law on strings.
+
+Fix a policy, freezing any private tape. At a price $p$ let $B,B'$ be
+its balances immediately before and after a block, $e=B'-B$. For a
+near price $|p-\nu|\le1/(12m)$ choose $d=\operatorname{sign}(e)$ with
+positive ties. For a far price choose $d=\operatorname{sign}(\nu-p)$.
+Use the positive part and define
+\[
+ U=(dB')_+-(dB)_+,\qquad 2U=|B'|-|B|+de.
+\]
+Charge $U$ only on directional success and a fill bit with matching
+sign (one for positive). Near $U$ is nonnegative pointwise. Far $d$
+is fixed at entry and far $U$ has nonnegative conditional expectation
+by predictable drift and convexity. Conditional on entry and past,
+future generator randomness is independent of current noise. For
+near prices condition additionally on block noise to fix $d$. For
+far prices factor the success probability out of the expected $U$
+before using its sign. Expected charges thus dominate $\xi/2$ times
+expected total $U$.
+
+Conversely fix all means and the fill bit. For each price consider
+the maximal final suffix of blocks far on the fill side. A charged far
+block lies in this suffix, and every uncharged increment of the
+fill-side positive part within it has nonnegative conditional expectation,
+since charge status there is fixed by the means and bit. A charged
+near block forces \emph{all} later blocks to be far on this same side by
+separation. Hence there is at most one and it immediately precedes the
+suffix, allowing an empty suffix. Its charge is at most the fill-side
+positive part at suffix entry, also if the price was near on multiple
+earlier visits. If there is no such charge the entry part is nonnegative.
+Telescoping and then using that the fill never decreases this positive
+part bounds expected total charges by the expected terminal cost.
+
+For the size of $U$, condition on block entry and let $a$ be the
+conditional expected fraction of mass at far prices. The far drift
+contributes at least $ma/12$ to the expected sum of $de$. The total
+centered noise in the block has variance $v=m^2\nu(1-\nu)\ge3m^2/16$
+and fourth moment $3v^2+v(1-6\nu(1-\nu))\le3v^2$, by expansion of
+independent centered bits. H\"older interpolation between first and fourth
+absolute moments gives mean absolute size at least $\sqrt{v/3}\ge m/4$.
+The centered noise assigned to far prices has expected absolute size
+at most $m\sqrt a/2$ by predictable orthogonality, since the square of
+the total far fraction on a round is at most that fraction. Near drift
+can lose at most $m(1-a)/12$. The sum of absolute near increments
+dominates the absolute sum of near noise less that drift loss. For
+$a\ge1/8$ the far contribution alone gives $m/96$. For $a<1/8$ the
+combined bound is $m(1/6-\sqrt a/2+a/6)\ge m/96$, by monotonicity
+on this interval and evaluating its right endpoint. Summing the
+identities for $2U$ over prices and blocks telescopes the absolute
+changes to a nonnegative quantity. The two charge comparisons now
+give \eqref{app:memory-eq20}.
+\end{proof}
+
+\subsubsection{Tensoring with entry information}\label{app:memory-sec7-3}
+
+Fix the finite tree supplied by Section~\ref{app:memory-sec5} and write $Z=Z_s>n^s$.
+For each positive-weight entry let
+\[
+\begin{gathered}
+ f_i=(p_i^+p_i^-)^q/Z,\qquad \pi_i=\rho_i f_i,\\
+ b=\mathbb E_\pi[-\log(p_i^+p_i^-)],\qquad H=\log Z+q b .
+\end{gathered}
+\]
+The $\pi_i$ sum to one. Zero-weight entries are advanced in the latent
+tree but emit nothing. In lexicographic order replace each retained
+letter by an independent new copy recursively to depth $k$. Reflect
+the alphabet independently by a fair coin at each fresh invocation,
+revealing its orientation on entry. Continuation draws of a parent
+are kept hidden while the inner invocation runs. A reached address has
+weight $F=\prod f_i$ and has lower directional guarantees given by the
+products of the oriented local probabilities. Indeed strict success
+within every unfinished ancestor makes all later addresses lie on the
+required side at their first differing letter. The conditional chances
+multiply by independent copies and hidden continuation randomness.
+
+Expected weighted counts of addresses, their local entries and
+orientations agree with $k$ independent draws from $\pi$ and the fair
+orientations. This follows iteratively from $\sum_i\rho_i f_i=1$.
+These are counting probabilities. Several addresses can occur on one
+physical path. For total weight $W$ we have $\mathbb E W=1$ and
+\[
+             \mathbb E W^2\le 1+\frac{2m_0}{Z-1},
+\]
+where $m_0$ is the maximal original word length. The diagonal is at
+most $\mathbb EW$ since each factor is at most $1/Z$. For distinct
+addresses order them by visit time. Given the earlier entry, group
+later ones by the number $j$ of common invocation levels. At the
+first difference there are at most $m_0$ possible later sibling visits
+on a realization. At each such later \emph{entry} the earlier weight and
+this sibling's prefix weight are known. The conditional expected total
+descendant weight equals that prefix weight by fresh substitution,
+at most $Z^{-j-1}$. One can index siblings by later visit number, using
+zero for a missing visit. Summing over these stopping entries, then
+over reached earlier addresses and $0\le j<k$, gives the bound with
+both chronological orders. No conditioning on a future suffix report
+is involved.
+
+For small $\epsilon>0$ retain the first
+$N=\lfloor e^{(H-\epsilon)k}\rfloor$ addresses with
+$F\le e^{-(H-\epsilon)k}$ and both guarantees at least
+$\xi=e^{-(b/2+\epsilon)k}$. Eligibility and the cap are determined
+at entry. Thinning can only help each directional event. Under the
+counting law the mean negative log weight per level is $H$ and the
+mean negative log of each oriented probability is $b/2$. By the
+weak law the eligible weight before capping has expectation at least
+$1/2$ for large $k$. Its second moment is bounded by the bound for
+$W$. Cauchy--Schwarz therefore gives probability bounded away from
+zero of eligible weight at least $1/4$. On this event at least $N/4$
+eligible addresses survive the cap. Thus expected retained count is
+$\Omega(N)$.
+
+Set $m=n^k$ and place lexicographic ranks $i$ at $1/4+i/(2m)$.
+All retained means are separated on directional success as required
+in \eqref{app:memory-eq20}. For every large $T$ choose
+$k=\lfloor\log T/(2\log n+H-\epsilon)\rfloor$. Then $Nm^2\le T$,
+and \eqref{app:memory-eq20} gives the power
+\[
+ \frac{\log n+H-b/2-2\epsilon}{2\log n+H-\epsilon}.
+\]
+At zero slack the numerator minus $g(s)$ times the denominator is
+$(\log Z-s\log n)/(2+s)>0$. Taking $\epsilon$ sufficiently small keeps
+a positive gap and $H-\epsilon>0$. Floors only change multiplicative
+constants depending on the fixed tree and slack. Worst-string cost
+dominates the forced expectation. This proves the all-large-horizons
+lower bound for $F_T$ and hence all four games.

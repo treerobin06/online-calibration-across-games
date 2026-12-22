@@ -1,0 +1,823 @@
+\section{Lower Bounds for Three and More Outcomes}\label{app:multiclass_lower}
+This appendix proves parts (a) and (c) of Theorem~\ref{thm:multiclass_lower}.
+Section~\ref{app:lean_separation} is a short proof that three outcomes are harder than two.
+The rest gives the exponent $2/3$ for $K\ge4$ and exponents tending to one as $K$ grows.
+The bound for three outcomes, part (b), is in Appendix~\ref{app:ternary-lower}.
+
+\subsection{An elementary separation from two outcomes}\label{app:lean_separation}
+This proof is also checked in Lean without extra hypotheses.
+
+Let $f_t(p)$ denote the predictable mass assigned to exact price $p$ on the simplex $\Delta_2$ of three outcomes.
+Point forecasts have unit mass at one price.
+The score is $C_T=\sum_p\|B_p(T)\|_1$ for $B_p(t)=\sum_{s\le t} f_s(p)(e_{Y_s}-p)$.
+Fractional strategies use finite supports at outcome prefixes; after fixing a private tape the finite observation tree uses finitely many prices in total.
+
+\begin{proposition}[Tier~I]\label{prop:square_sweep}
+For every $T\ge 1$, there exists one oblivious law on ternary strings such that every fractional or point strategy has $\E C_T\ge 2^{-19}T^{5/8}$, even knowing the law.
+In particular, $F_T^{(3)} \ge 2^{-19}T^{5/8}$ for every $T \ge 1$, and $V_T = o(F_T^{(3)})$ by Theorem~\ref{thm:gaussian}, since $59051/100000<5/8$.
+\end{proposition}
+
+\begin{proof}
+Write $b=\lfloor T^{1/8}\rfloor$, $n=b^2$, $L=b^6$, $h=1/(16n)$.
+Divide the increasing list $0,\dots,n-1$ into $b$ successive rows of $b$ cells.
+At cell $j$ generate $L$ independent trials with law
+\[
+ x_j=1/8+(2j+1)/(8n),\qquad q_j=(x_j,1/2-x_j,1/2).
+\]
+Visit rows in increasing order, but cells inside each row in decreasing order.
+An independent $1/b$ coin after each cell can end that row; another independent $1/b$ coin after each row can end the board.
+A boundary forces local termination regardless of the corresponding coin (sample dummy coins there too).
+Active play uses at most $nL\le T$ trials, and the expected number of visited cells is $\bigl(b[1-(1-1/b)^b]\bigr)^2\ge n/4$.
+Choose the padding mode independently with equal probabilities: in \emph{drift mode}, choose a fair sign $D$ and fill to $T$ with class~$1$ for $D=+$ and class~$2$ for $D=-$; in \emph{noise mode}, fill with independent trials of law $(1/4,1/4,1/2)$.
+The whole string can be sampled in advance, and the active history has the same law in both modes.
+
+\paragraph{First-coordinate protection.}
+At entry to cell $j$, its inner-stop coin designates an event $G_j^+$ of probability $1/b$ on which every later cell has larger index, and its row's outer-stop coin designates $G_j^-$ of probability $1/b$ on which every later cell has smaller index.
+Neither event depends on outcomes or actions inside the current block.
+Put $D_*=\E\sum_{\text{active }t,p}f_t(p)|x_{j(t)}-p_1|$.
+Fix $p$, let $B,B'$ be its first-coordinate balances just before and after a visited block, and let $d=+$ if $x_j\ge p_1$, else $d=-$.
+For $U=(dB')_+-(dB)_+$, the identity $U-\frac12(|B'|-|B|)=\frac12 d(B'-B)$ implies $\E\sum_{j,p}U\ge D_*/2$.
+In drift mode collect $U$ only on $G_j^d\cap\{D=d\}$ (conditional selection probability $1/(2b)$ even given the observed block).
+Conditioning on the complete latent schedule, its coins, and $D$, from each price's first collected block onward all remaining active means satisfy $D(x_\ell-p_1)\ge0$, so $(DB)_+$ has nonnegative conditional expected increment through padding.
+Telescoping yields $\E[C_T\mid\mathrm{drift}]\ge D_* /(4b)$.
+
+\paragraph{Transverse noise.}
+The price sets $P_j=\{p:|p_1-x_j|<h\}$ are pairwise disjoint.
+In noise mode set $A_{j,t}=\sum_{p\in P_j}f_t(p)$ and $M_j(t)=\sum_{s\le t}A_{j,s}(\one_{Y_s=3}-1/2)$, which are martingales conditional on the schedule through time $T$.
+Let $X_j$ be the change of $M_j$ on cell $j$'s block $J_j$ (zero if unvisited) and $m_j=\E\sum_{t\in J_j}A_{j,t}$.
+Conditional Jensen and summing the third-coordinate ledger over $P_j$ yield $\sum_j\E|X_j|\le 2\sum_j\E|M_j(T)|\le 4\E[C_T\mid\mathrm{noise}]$.
+Orthogonality and Cauchy--Schwarz give $\E X_j^2=\frac14\E\sum_{J_j}A_{j,t}^2\ge m_j^2/(4L)$, while the fourth-moment recursion gives $\E X_j^4\le (3L^2-2L)/16$.
+Hence $\E|X_j|\ge (\E X_j^2)^{3/2}/(\E X_j^4)^{1/2}\ge m_j^3/(2\sqrt3\,L^{5/2})$.
+
+\paragraph{Balancing the two cases.}
+Expected active mass is at least $nL/4$.
+If off-cell mass is at least $nL/8$ in expectation, drift mode gives $\E C_T\ge \frac{hnL}{64\,b}=b^5/1024$.
+Otherwise $\sum_jm_j\ge nL/8$, and Jensen with the noise bound gives $\E C_T\ge n\sqrt L/(8192\sqrt3)>b^5/16384$.
+Since $b\ge T^{1/8}/2$ for $T\ge 2^8$ (and small $T$ is immediate from $F_T^{(3)}\ge 1/2$), $F_T^{(3)}\ge 2^{-19}T^{5/8}$ follows for every $T\ge 1$.
+\end{proof}
+
+\subsection{The game and the theorem}\label{app:classes-lower-sec1}
+
+Fix integers $K\ge4$ and $T\ge 1$. At round $t$ the
+forecaster chooses one $q_t\in\Delta_{K-1}$, where
+$\Delta_{K-1}=\{q\in[0,1]^K:\sum_i q_i=1\}$, and the opponent chooses
+$Y_t\in\{e_1,\ldots,e_K\}$ simultaneously. Both may use the public past
+and independent private randomness. The score and value are
+
+\[
+C_T=\sum_q\left\|\sum_{t:q_t=q}(Y_t-q)\right\|_1,\qquad
+ V_T^{(K)}=\inf_{\mathcal F}\sup_{\mathcal A}\mathbb E C_T.
+\]
+
+\begin{theorem}\label{app:classes-lower-theorem}
+\begin{enumerate}[label=(\alph*)]
+\item For every $K\ge4$ and every $g<2/3$ there is $c>0$ such that $V_T^{(K)}\ge cT^{g}$ for all $T\ge1$.
+\item For every $K\ge87$ and $T\ge1$, with $b=3(K-1)/8$,
+\[
+ V_T^{(K)}\ge2^{-20}\,T^{\omega},\qquad \omega=\frac{\log_2b+5}{\log_2b+10}>\frac23 .
+\]
+\end{enumerate}
+In both parts one oblivious law for each $T$ forces the bound against all predictable forecasters. The law can be announced
+in advance, and the bound survives if the current mean and its generating prefix
+are disclosed before the forecast.
+\end{theorem}
+
+As $K\to\infty$ the exponent $\omega$ tends to one.
+The proof also allows a predictable finite-support unit mass $f_t(q)$
+in place of the indicator of $q_t=q$ in the score, so the bounds hold for the fractional game.
+
+The law first samples a finite schedule independently of the forecaster's
+tape, then conditionally independent categorical outcomes with means
+$p_t$. The complete schedule includes the generator trace, its auxiliary
+entry signals, visited nodes, word randomness, offsets and padding sign.
+It excludes the outcome draws. A disclosed prefix contains only the
+signals explicitly available at that entry. In particular unused
+continuation choices, auxiliary thinning marks for proof tests and the
+padding sign stay hidden while active blocks run. Neither the schedule nor the outcome string needs feedback.
+Thus $\mathbb E[Y_t\mid\mathcal F_{t-1}]=p_t$ for the information
+just before the outcome that includes the current mean, past outcomes,
+the generating prefix and the independent forecaster tape. The proof
+also conditions on the complete schedule when computing noise.
+
+\textbf{Idea.} A horizontal word may return to a rank.
+For example, pair the horizontal word $(1,1,2)$ with vertical ranks
+$(2,3,2)$. The second visit to the first horizontal rank gives a
+new point. A price with vertical component between ranks two and
+three sees opposite vertical drifts at the last two visits. Matching
+their common vertical price still leaves a horizontal discrepancy, and Section~\ref{app:classes-lower-sec2} pays for such
+a move at the first level where the horizontal ranks differ.
+Sections~\ref{app:classes-lower-sec2} and~\ref{app:classes-lower-sec3} also treat $K=3$, because Appendix~\ref{app:ternary-lower} uses the same accounting.
+
+All random choices over a fixed finite horizon can be made on finite
+trees after fixing a tape. A price appearing at some history remains
+a separate label at all times, with weight zero when unused. There are
+finitely many such labels on the tree. We sum over these labels before
+averaging the tape. We use elementary algebra, finite conditional
+expectation, Cauchy--Schwarz, logarithms and their elementary calculus.
+All probabilistic estimates needed for growing trees are proved below.
+
+\subsection{A recursive schedule and its terminal balances}\label{app:classes-lower-sec2}
+
+\subsubsection{Letters, returns and geometry}\label{app:classes-lower-sec2-1}
+
+A finite word law on $n$ ranks emits one rank at each reached entry,
+with a specified history at entry. A \textbf{guard} of size $\rho$ means
+that, given every positive-probability entry history, for each of the
+two signs the chance that \emph{every} later rank is strictly on that side
+of the current rank is at least $\rho$. Both events include an empty
+suffix. Extra entry signals are allowed. An unqueried future coin remains
+hidden. Deleting entries by decisions known at arrival preserves a
+guard for surviving entries since each suffix can only shorten.
+
+Use the following two words.
+
+\begin{itemize}
+\item The horizontal word has length at most $H$, mean length $\mu>1$,
+at most $m$ occurrences of each of $n$ ranks on every realization,
+and guard $\rho>0$.
+\item The vertical word has at least $m$ distinct entries with no repetition
+on $P$ ranks and guard $\tau>0$. We only need its first $m$ entries.
+
+\end{itemize}
+
+At a node draw a fresh horizontal word. For each horizontal rank take
+its own independent vertical word. The $j$-th arrival of that rank uses
+the $j$-th vertical letter of its word. Thus children have distinct
+ordered pairs of ranks. Visit children in order, finishing each child's
+entire independent subtree before continuing the parent. Use $D\ge1$
+levels, giving an expected $M=\mu^D$ leaves and at most $H^D$ leaves,
+by induction conditioning on each node's length. Empty subtrees cause
+no difficulty. No future continuation of an unfinished ancestor is
+exposed while its child runs.
+
+Put
+
+\[
+\delta=\min\{\rho/(2n),\tau/(2P)\},\qquad
+ X=\delta/\rho,\quad Y=\delta/\tau,\quad
+ h_j=X^j/8,\qquad l_j=\delta Y^j/8.
+\]
+
+Use root intervals starting at $1/8$ horizontally and $1/4$ vertically,
+of lengths $h_0,l_0$. Within an interval starting at $a$, child rank
+$i$ starts at $a+2(i-1)h_j$ and has length $h_j$ at horizontal level $j$.
+Use $l_j$ in the vertical version. These closed intervals fit by the
+choice of $\delta$, with gaps at least one child length. Each leaf
+uses the two midpoints as its first and second means, denoted $x,y$.
+For $K=3$ the third mean fills the simplex. For $K\ge4$ fix class
+three at $1/4$, put the remainder on class four and use zero elsewhere.
+The largest possible sum of the two coordinates is at most $1/4+3/8$,
+leaving enough slack. Each leaf has $L\ge1$ rounds.
+
+Use one independent fair sign $d_0$ for padding to the horizon,
+taking both upper root endpoints for plus, both lower endpoints for
+minus. Complete this vector in the same way. Sample the sign even
+when there is no padding. At a physical visit, horizontal tests
+on all ancestors give conditional success at least $\rho^j$ through
+level $j$. Indeed each test concerns only the unexposed continuation
+of that ancestor's horizontal word, whose conditional law uses its
+own reached prefix. Earlier sibling subtrees and the vertical words
+use independent randomness. At first divergence the later horizontal
+interval then lies strictly on the specified side.
+
+For a vertical test on a visited child use the whole remaining word
+of its own horizontal rank, including unused letters. Independently
+thin its strict-side event to conditional probability exactly $\tau$
+for each sign. Given a prefix with event probability $p\ge\tau$,
+intersect it with a fresh Bernoulli mark of probability $\tau/p$.
+Use one mark per child and sign, shared by all descendant leaves.
+Keep the marks hidden. The success of all tests down a visited path
+has conditional probability $\tau^D$ for either fixed sign. The joint
+test on the first $j-1$ ancestors has probability $\tau^{j-1}$ even
+given the generating prefix through any leaf below them. To verify
+this, fix such a prefix. On each unfinished ancestor the only
+information about the tested vertical word is its prefix through
+the \emph{same} current child. Completed siblings use fresh randomness,
+and nothing inside the current child queries the rest of that word.
+The unused vertical continuations and marks are therefore conditionally
+independent. This shared-prefix property will prevent repeated charges.
+
+\subsubsection{Horizontal charges at every scale}\label{app:classes-lower-sec2-2}
+
+Write $C=\mathbb E C_T$ after fixing the tape. For each schedule,
+the mean balance at price $q$ has increments
+$w_t(q)(p_t-q)$ with $w_t(q)=\mathbb E[f_t(q)\mid\text{schedule}]$.
+This follows by conditioning first on the past and predictability.
+The sum of norms of the terminal mean balances has expectation at
+most $C$ by the triangle inequality for expectations. Weights through
+a block use only the generating history through that block, since
+earlier categorical observations have the same law under every
+completion. This uses the full trace in Section~\ref{app:classes-lower-sec1}. Conditioning only on the
+means could leave uncertainty about earlier disclosed signals.
+
+In one coordinate write $B,B'$ for balances before and after an active
+block, and $e=B'-B$. For $d=\operatorname{sign}(e)$, using plus at zero,
+the increase of the corresponding positive part is
+
+\[
+U=(dB')_+-(dB)_+\ge0,\qquad
+ 2U=|B'|-|B|+|e|.
+\]
+
+At level $j$ make each full child subtree a block. Apply this identity
+horizontally. When $e\ne0$, some used mean lies on the chosen side of
+$q_x$ inside the child's interval. Select the increase when all $j$
+horizontal tests hold for $d$ and $d_0=d$. Its conditional selection
+probability after this subtree is at least $\rho^j/2$. The sign and
+amount are fixed by then, and the ancestor tests are still unqueried.
+After the first selected positive increase at this price all later
+active horizontal means lie on the chosen side of the price. Padding
+does too. All selected signs agree. Inserting the missing increases
+of this same positive part after the first selection can only increase
+the sum, which telescopes to at most the terminal magnitude. Zero
+increases can be ignored. Summing the identity over blocks and prices
+telescopes the absolute changes to a nonnegative remainder, so
+
+\begin{equation}\label{app:classes-lower-eq-1}
+C\ge\frac{\rho^j}{4}\,\mathbb E\sum_{q,\,\text{level }j\text{ blocks}}|e|.
+\end{equation}
+
+Let $m_j$ be the expected active mass with horizontal price at distance
+at least $h_j/3$ from the level-$j$ interval of the active leaf. Such a
+price is on one side of the entire block, so its increments there have
+one sign and $|e|$ covers at least $h_j/3$ times its mass. It follows that
+
+\begin{equation}\label{app:classes-lower-eq-2}
+m_j\le 96 C\delta^{-j}.
+\end{equation}
+
+This bound uses the absolute value \emph{after} summing a subtree. Closer
+prices were included in the telescoping identity with their actual
+aggregate sign.
+
+\subsubsection{Vertical cancellation across horizontal ranks}\label{app:classes-lower-sec2-3}
+
+Let $D_y=\mathbb E\sum_{t\ \mathrm{active},q} w_t(q)|p_{t,y}-q_y|$.
+Form vertical increases $U$ at leaves, with sign of $y-q_y$, choosing
+plus at equality. The identity still holds if the assigned mass is
+zero. Exclude a leaf-price pair only in the following case. There is
+a first level $i$ of horizontal mismatch as in \eqref{app:classes-lower-eq-2}, and $q_y$ belongs
+to the vertical parent interval at level $i-1$. The excluded increase
+is at most its absolute drift, which is at most $l_{i-1}$ times mass.
+Thus total expected excluded increases are at most
+$B_0=\sum_{j=1}^D l_{j-1}m_j$. Select each remaining increase when
+its whole vertical test succeeds and the padding sign agrees.
+Since the increase, sign and exclusion decision use only the prefix,
+the expected selected sum is at least
+
+\begin{equation}\label{app:classes-lower-eq-3}
+\frac{\tau^D}{2}(D_y/2-B_0).
+\end{equation}
+
+Fix a schedule, the marks and one price. Start from its first selected
+positive increase at a leaf $a$. If none exists the selected amount
+is zero. A later decrease of the padding-side positive part can occur
+only at an opposing leaf $b$ with $q_y$ between the two means. Let $j$
+be the first level where the two paths diverge. There are two cases.
+
+\begin{itemize}
+\item With the same horizontal rank at divergence, $b$ uses a later
+occurrence in that rank's vertical word. Success at $a$ puts its
+entire vertical interval on the chosen side, excluding opposition.
+\item With different horizontal ranks, $q_x$ must have matched $a$
+through level $j$. Otherwise the first mismatch $i\le j$ would
+have excluded $a$, since $q_y$ lies between two points of the
+common vertical interval at level $i-1$. The horizontal gap at
+divergence now forces $q_x$ to mismatch $b$ at level $j$. The
+decrease is at most $l_{j-1}$ times the mass at $b$.
+
+\end{itemize}
+
+At $b$, the success of the first $j-1$ vertical tests along its
+own path is necessary in the second case. These are the very same
+tests as at $a$. For an upper bound drop the requirement that any
+specific $a$ was selected. For each $b,q,j$ charge at most once
+using the indicator of these shared tests for the padding sign.
+Conditional on the prefix at $b$ and the independent sign this
+indicator has mean $\tau^{j-1}$. The mass and mismatch at $b$ are
+already determined. This argument avoids conditioning on the future
+event that a particular $a$ was the first selected leaf.
+
+Padding after selection cannot decrease the positive part, since
+the common sign points from the price towards the mean at $a$.
+Telescoping from the first selection therefore bounds the expected
+selected sum by $C+B_1$, where
+
+\begin{equation}\label{app:classes-lower-eq-4}
+B_1=\sum_{j=1}^D \tau^{j-1}l_{j-1}m_j\le12D C,
+ \qquad \tau^D B_0\le B_1.
+\end{equation}
+
+Here $\tau^{j-1}l_{j-1}=\delta^j/8$ cancels the scale in \eqref{app:classes-lower-eq-2}.
+Combining \eqref{app:classes-lower-eq-3} and \eqref{app:classes-lower-eq-4} yields
+
+\begin{equation}\label{app:classes-lower-eq-5}
+D_y\le(4+72D)C/\tau^D.
+\end{equation}
+
+This pays for a vertical correction even when the later horizontal
+rank has a completely different vertical word.
+
+\subsection{Exact-price noise and the finite-word exponent}\label{app:classes-lower-sec3}
+
+\subsubsection{Disjoint sets and missing mass}\label{app:classes-lower-sec3-1}
+
+The set for a leaf consists of prices within distance strictly less
+than $h_D/3$ from its horizontal interval and strictly less than
+$l_D/3$ from its vertical interval. These sets are disjoint on each
+schedule. At first divergence either the horizontal intervals are
+separated by at least $h_D$, or the vertical ones by at least $l_D$.
+The total expected active mass missing its set is therefore bounded by
+
+\begin{equation}\label{app:classes-lower-eq-6}
+m_D+3D_y/l_D\le (192+1728D) C\delta^{-D-1}.
+\end{equation}
+
+We use \eqref{app:classes-lower-eq-2}, \eqref{app:classes-lower-eq-5}, $\tau^D l_D=\delta^{D+1}/8$ and $\delta\le1$.
+If the missing mass exceeds $ML/16$, \eqref{app:classes-lower-eq-6} gives the required estimate for missed
+mass. We now treat the complementary case.
+
+\subsubsection{A noise estimate that allows fractional forecasts}\label{app:classes-lower-sec3-2}
+
+Test class two when $K=3$, and the fixed class three otherwise.
+Call the class $c$, and put $\nu=\tau$ in the first case and $\nu=1$
+in the second. For a fixed schedule the total centered sum $Z$ in a
+leaf block has $L$ independent centered Bernoulli terms of parameter
+$p\in[1/4,3/8]$. Put $v=Lp(1-p)\ge3L/16$. The fourth moment of one
+term is $p(1-p)(1-3p(1-p))$ by expanding the two values. Only fourth
+powers and pair products of squares survive averaging the fourth
+power of the sum. Thus
+
+\[
+\mathbb E Z^4=3v^2+v(1-6p(1-p))\le3v^2.
+\]
+
+Two applications of Cauchy--Schwarz give
+$(\mathbb E Z^2)^2\le\mathbb E|Z|\,\mathbb E|Z|^3$ and
+$(\mathbb E|Z|^3)^2\le\mathbb E Z^2\,\mathbb E Z^4$.
+Consequently $\mathbb E|Z|\ge\sqrt{v/3}\ge\sqrt L/4$.
+
+For a visited leaf $i$, let $a_{it}$ be the actual forecast mass on
+its set at time $t$ throughout the horizon, and put
+
+\[
+S_i(u)=\sum_{t\le u}a_{it}(Y_{t,c}-p_{t,c}).
+\]
+
+Once the schedule is fixed, these sets are fixed and the weights are
+predictable. The conditional mean of each next term is zero. On its
+designated block the difference between the full centered sum and
+the increment $Z_i$ of $S_i$ uses weights $1-a_{it}$. Its conditional
+second moment is at most a quarter of the expected missing mass on that
+block, because a later term has zero mean given earlier terms and
+$(1-a_{it})^2\le1-a_{it}$. Cauchy--Schwarz over all visited blocks
+with the schedule probabilities as weights gives
+
+\[
+\mathbb E\sum_i |Z_i|\ge M\sqrt L/4
+   -\tfrac12\sqrt{M\cdot ML/16}= M\sqrt L/8.
+\]
+
+For each fixed schedule the two endpoints of the designated block
+are deterministic. At either endpoint $S_i$ is the conditional
+expectation of $S_i(T)$ by summing the zero conditional mean
+increments. Taking absolute values at both endpoints and adding
+bounds the left side by $2\mathbb E\sum_i |S_i(T)|$.
+
+On the disjoint sets, the sum of terminal magnitudes is at most the
+actual score plus the full absolute drift in class $c$, by adding and
+subtracting each exact forecast and using the triangle inequality.
+For the fixed class, the expected full drift is at most $C$ since at
+each price all mean increments have the same sign. For class two
+in the ternary case the padding mean is constant. Its total absolute
+drift at each price equals the magnitude of the padding mean balance,
+bounded by the terminal mean magnitude plus the active absolute drift.
+Thus the expected full absolute drift is at most $C+2D_y$. In both
+cases we have
+
+\begin{equation}\label{app:classes-lower-eq-7}
+M\sqrt L/8\le (20+288D)C/\nu^D .
+\end{equation}
+
+Grouping prices was used only to upper bound absolute noise by the
+actual exact-price cost. No forecast is moved or identified with
+a neighboring vector.
+
+\subsubsection{Horizon choice}\label{app:classes-lower-sec3-3}
+
+Take $L=\lceil(\nu/\delta)^{2D}\rceil$. Either \eqref{app:classes-lower-eq-6} in the high-missing
+case or \eqref{app:classes-lower-eq-7} in the other case proves
+
+\begin{equation}\label{app:classes-lower-eq-8}
+C\ge \frac{\delta}{30720(D+1)} (\mu\nu^2/\delta)^D
+ \quad\text{whenever}\quad T\ge 2(H\nu^2/\delta^2)^D .
+\end{equation}
+
+Indeed $\nu/\delta\ge2$, so the right-hand budget covers $H^D L$,
+and $16(192+1728D)\le30720(D+1)$ and
+$8(20+288D)\le30720(D+1)$. With the finite words fixed, the largest
+affordable $D$ lies within one of
+$\log(T/2)/\log(H\nu^2/\delta^2)$. For positive numerator this gives
+the lower power
+
+\begin{equation}\label{app:classes-lower-eq-9}
+G=\frac{\log(\mu\nu^2/\delta)}{\log(H\nu^2/\delta^2)} .
+\end{equation}
+
+The factor $D+1$ costs no exponent since
+$\log(D+1)/D\to0$. For every fixed $g<G$ the resulting bound is
+$c_g T^g$ at all sufficiently large horizons. At finitely many smaller
+horizons take independent fair draws on the first two classes. At the
+last round, conditional on the past and forecast, the norm of the difference between the two possible
+terminal ledger arrays is
+$\sum_q f_T(q)\|e_1-e_2\|_1=2$. Their average norm is at least one.
+Decreasing $c_g$ covers these horizons. All tape-uniform lower bounds
+survive averaging any independent private tape.
+
+\subsection{From visitation rates to finite words}\label{app:classes-lower-sec4}
+
+\subsubsection{The data needed from one scalar walk}\label{app:classes-lower-sec4-1}
+
+Use natural logarithms unless a base is shown. We say $(a,r)$ is
+attainable horizontally, for $a>1$ and $r\ge0$, if along a sequence
+$n\to\infty$ there are finite words satisfying
+
+\begin{equation}\label{app:classes-lower-eq-10}
+\begin{aligned}
+ \log H/\log n,\ \log\mu/\log n&\longrightarrow a,\\
+ \limsup \log m/\log n&\le a-1,\qquad
+ \limsup\frac{-\log\rho}{\log n}\le r .
+ \end{aligned}
+\end{equation}
+
+One may lower a guard and enlarge a cap, paying a vanishing error
+in the displayed exponents. In fact $m\ge\mu/n$. We next prove a
+way to obtain \eqref{app:classes-lower-eq-10} that does not require the base walk to have
+nonrepeating letters.
+
+Consider a finite base word on $N$ ranks of mean length $F>0$.
+Attach to each positive-probability entry an entry-measurable type $u$
+and lower bounds
+$g_+(u),g_-(u)>0$ on the two strict suffix probabilities given
+the entry history. Suppose the expected type counts are $F P(u)$
+for a probability distribution $P$ on finitely many types. Use any
+other probability $Q$ supported on the support of $P$. Put
+
+\[
+d_Q=\sum_{Q(u)>0}Q(u)\log\frac{Q(u)}{P(u)},\qquad
+ R_\pm=\sum_{Q(u)>0} Q(u)\log\frac1{g_\pm(u)} .
+\]
+
+For any $\eta>0$ and sufficiently large $k$, independent
+lexicographic substitution to depth $k$ produces a word on $N^k$
+ranks with mean at least
+$\tfrac12\exp(k(\log F-d_Q-\eta))$ and both guards at least
+$\exp(-k(\max R_\pm+\eta))$.
+
+To see this, replace each occurrence by a fresh subword, keeping
+later sibling decisions hidden while that subword runs. Expected
+counts of paths with specified types are $F^k\prod P(u_i)$, by
+conditioning successively on parent occurrences. Keep only paths
+of positive $Q$-mass whose averages of $\log(Q/P)$ and each negative
+log guard are at most their respective $Q$-means plus $\eta$.
+Under independent $Q$ draws an average with variance parameter $v$
+has squared deviation of expectation $v/k$ by expansion. The chance
+of exceeding the tolerance is at most $v/(k\eta^2)$ by bounding
+the square from below on that event. The union of the three failure
+events has probability below half for large $k$. On the kept set the
+$P$-product dominates $e^{-k(d_Q+\eta)}$ times the $Q$-product.
+This proves the count. At entry the types are known, and requiring
+the same direction at all ancestors gives the product lower bound
+by independence of their remaining continuations. Strict comparison
+at first divergence is preserved by lexicographic order, including
+when some other siblings carry repeated ranks. Deletions need no
+future information.
+
+\subsubsection{A length cap with constant loss for a fixed seed}\label{app:classes-lower-sec4-2}
+
+Suppose that along base sizes $N\to\infty$,
+
+\begin{equation}\label{app:classes-lower-eq-11}
+\liminf\frac{\log F-d_Q}{\log N}\ge a>1,
+ \qquad \limsup\frac{\max R_\pm}{\log N}\le r .
+\end{equation}
+
+Choose the tolerances in Section~\ref{app:classes-lower-sec4-1} to have ratio to $\log N$
+tending to zero and take $k$ sufficiently large at each size. If
+needed, at each reached kept entry independently keep it with a
+fixed probability to reduce the mean to a chosen value below the
+available mean. The constants can be chosen so that the resulting
+seed on $N_0=N^k$ ranks has mean $\mu_0>1$ with
+$\log\mu_0/\log N_0\to a$ and guard cost at most $r+o(1)$ in these
+log units. Fresh thinning decisions at entry preserve guards.
+
+For a fixed such seed let its length variance be $v_0$. Substitute
+independent copies to depth $b$ and let $Z_b$ count leaves, starting
+at $Z_0=1$. Conditional on the previous generation the next count is
+a sum of $Z_{b-1}$ independent seed lengths. Expanding its first two
+moments gives
+
+\[
+\mathbb E Z_b=\mu_0^b,\qquad
+ \mathbb E Z_b^2/\mu_0^{2b}=1+v_0\sum_{i=1}^b\mu_0^{-i-1}
+ \le 1+\frac{v_0}{\mu_0(\mu_0-1)}=:A_0.
+\]
+
+At least half the expectation comes from
+$Z_b\ge\mu_0^b/2$, so Cauchy--Schwarz gives probability at least
+$1/(4A_0)$ for that event. Cap at $B=\lceil\mu_0^b\rceil$ leaves,
+retaining the first ones. The mean is at least $\mu_0^b/(8A_0)$.
+The guard is still at least the $b$-th power of the seed guard.
+Taking $b$ large for this fixed seed makes the logarithms of these
+constant losses negligible relative to $\log N_1$ for $N_1=N_0^b$.
+This yields a capped word with $\log B,\log\mathbb E\min(Z_b,B)$
+both equal to $(a+o(1))\log N_1$.
+
+\subsubsection{Spreading repeated ranks without erasing all returns}\label{app:classes-lower-sec4-3}
+
+Fix this capped word and independently substitute it $t$ more times.
+A subtree of height $i$ has physical width $W_i=(2N_1)^i$,
+starting at $W_0=1$. Give each rank its own consecutive interval
+of $2W_{i-1}$ sites in a parent. Each occurrence of that rank places
+its subtree of width $W_{i-1}$ at a fresh uniform offset from
+$0$ through $W_{i-1}-1$ inside the interval. The order of distinct
+coarse ranks is preserved. Exposing offsets at the corresponding
+entries gives no information on the unused word continuations.
+
+Fix the word choices and the offsets on the path of any one leaf.
+At the first divergence from that path in a parent of height $i$,
+there are at most $B$ earlier sibling subtrees of at most $B^{i-1}$
+leaves each. For each such leaf the sibling offset is independent
+and uniform even after fixing internal offsets in that sibling.
+Thus its chance to coincide with the specified leaf is at most
+$1/W_{i-1}$. The conditional expected number of earlier coincidences
+is at most
+
+\[
+B\sum_{j=0}^{t-1}(B/(2N_1))^j.
+\]
+
+For large $N_1$, $B/(2N_1)\ge2$ because $a>1$. The sum including
+the prefactor is at most $2B(B/(2N_1))^{t-1}$. Keep the first
+$m=\lceil4B(B/(2N_1))^{t-1}\rceil$ occurrences of each physical
+site. The preceding expectation divided by $m$ bounds the chance
+of rejection by $1/2$. This conditioning on whole word choices
+is used for counting alone. The test for retention actually uses
+only the past and the current site. It preserves the strict guards
+with the same product guarantee.
+
+We have $n=(2N_1)^t$, cap $H=B^t$, mean at least half the $t$-th
+power of the previous mean and $\log m\le t\log(B/(2N_1))+\log(9N_1)$.
+Taking $t$ large after $b$ and then taking a diagonal sequence over
+base sizes gives \eqref{app:classes-lower-eq-10}. In particular the constant spatial factor two
+costs $\log 2/\log N_1\to0$ per level. This finishes the proof that
+\eqref{app:classes-lower-eq-11} suffices.
+
+\subsection{Vertical words with distinct ranks}\label{app:classes-lower-sec7}
+
+For $1\le k_0<d$ put $w=\lfloor\log_2\binom{d}{k_0}\rfloor$.
+Take the first $2^w$ binary strings with $k_0$ zeros in increasing
+lexicographic order. At each strict binary prefix draw a fresh
+independent fair sign when first needed for an outgoing one. Map
+zeros to zero and ones to their prefix signs. Order the signed
+strings by $-1<0<1$. Different source strings have different zero
+positions. Each has $2^{d-k_0}$ possible signed labels, giving
+$P=2^{w+d-k_0}$ ranks. At any current string all signs for its
+zero positions are still hidden. Using one earlier would require
+an earlier source with a one at that prefix, contradicting the
+order. Giving all these signs the specified direction sends every
+later string strictly to that side at its first difference. Thus
+$\tau=2^{-k_0}$ works and the number of visits is $2^w$.
+
+Independent lexicographic substitution multiplies counts, widths
+and guards, as in Section~\ref{app:classes-lower-sec4-1}. Distinctness is preserved because
+siblings have different labels on every realization.
+
+\subsection{Four or more outcomes: the exponent 2/3}\label{app:classes-lower-sec8}
+
+For $K\ge4$ the noise factor in \eqref{app:classes-lower-eq-9} is one. An ordinary symmetric
+walk suffices for the horizontal word. For integer $b\ge2$ start
+at zero and make independent unit steps until first hitting $-b$
+or $b$. Write $\sigma$ for the hitting time and keep positions
+before $\min(\sigma,b^2)$, starting with zero. Use the $2b-1$
+interior ranks. Conditional on entry at $i$, a first move right
+followed by hitting $b$ before returning to $i$ guarantees a strictly
+larger suffix, also if the cutoff intervenes. From $i+1$ that chance
+of hitting $b$ first is $1/(b-i)$. Indeed on an integer interval
+the hitting probability averages its two neighbors, so successive
+differences are equal and the boundary values are zero and one.
+Absorption occurs with probability one since any consecutive
+$2b$ right steps force absorption and disjoint groups of these
+steps are independent. For the opposite direction use $1/(b+i)$
+after the left step. Thus $1/(4b)$ is a common guard.
+
+The expected length is at least a constant times $b^2$. For
+$h=\lfloor b^2/2\rfloor$ the stopped walk has mean square
+$\mathbb E\min(\sigma,h)\le h$ at time $h$, since at each
+unstopped step the conditional square increase is one and afterwards
+it is zero. Hence $\Pr(\sigma\le h)\le h/b^2\le1/2$, so the
+expected length is at least $h/2$. Apply Section~\ref{app:classes-lower-sec4-3} to spread
+returns, with $B=b^2$ and $N_1=2b-1$, taking $b$ sufficiently
+large and then $t$ large. This proves \eqref{app:classes-lower-eq-10} with $(a,r)=(2,1)$.
+
+In Section~\ref{app:classes-lower-sec7} use even $d$ with $k_0=d/2$. The central binomial
+coefficient is the largest, by the ratio of adjacent coefficients,
+so $2^d/(d+1)\le\binom d{d/2}\le2^d$ by summing the row. Thus
+$w/d\to1$. With $d$ the smallest even integer providing $2^w\ge m$,
+we have $d/\log_2 m\to1$. Indeed $d\ge\log_2 m$ and the failed
+previous even integer gives
+$d-2-\log_2(d-1)-1<\log_2 m$ for large $m$.
+Consequently $\log(P/\tau)=(2+o(1))\log n$ since
+$\log m/\log n\to1$. The horizontal cost also has exponent two.
+With $\nu=1$ equation \eqref{app:classes-lower-eq-9} tends to $(2+2)/(2+4)=2/3$.
+This proves part (a) of Theorem~\ref{app:classes-lower-theorem}.
+
+\subsection{Many outcomes}\label{app:classes-lower-sec9}
+
+\subsubsection{A tree with a deterministic cap}\label{app:classes-lower-sec9-1}
+
+Let $A=K-1\ge3$, $p=3/8$, $t_0=1-p=5/8$,
+$\eta=3/40$, $\alpha=3/5$, $c_0=\alpha-\eta=21/40$ and $B=32$.
+Here $p$ is a child inclusion probability. Define $b=pA$.
+At every node keep each of the $A$ ordered children independently
+with probability $p$. Visit them in index order. In child $i$
+a normalized spatial vector has form $(1-\eta)e_i+\eta r$ for a
+vector $r$ in the $A$-coordinate simplex. Compose the maps along
+each path to depth $s$, starting inside the leaf with a uniform
+vector. Use only the first $N$ reached leaves,
+where $1\le N\le b^s$ is an integer specified before play.
+Traverse the full potential tree in fixed depth-first order with
+zero mass whenever an ancestor is absent or the cap has been reached.
+Even at such nodes the independent inclusion coins are drawn.
+A skip always means a failed original Bernoulli coin. The incoming
+history is taken before the node's coins, without conditioning on
+a nonempty subtree. No future subtree sizes are disclosed.
+
+The uncut count has the branching process of Section~\ref{app:classes-lower-sec4-2} with mean
+offspring $b>1$ and variance $Ap(1-p)$ by independent Bernoulli
+addition. Thus the uncut count is at
+least $b^s/2$ with probability at least $1/(4A_0)$ for
+$A_0=1+Ap(1-p)/(b(b-1))$. On this event at least $N/2$ leaves
+remain after capping. Hence the expected capped count $M$ is at least
+$N/(8A_0)$. This permits using the
+mean branching rate in both the count and the deterministic budget.
+
+\subsubsection{One normalized price at a node}\label{app:classes-lower-sec9-2}
+
+Condition on the incoming history. Keep the original label of a
+price even when its normalized representative $q$ in this simplex
+coincides with that of another price. Forecaster mass is represented
+by the mean weights of Section~\ref{app:classes-lower-sec2-2}. Let $H_i$ be mass at this label
+in child $i$, $H'=\sum H_i$, and let $T'$ be the vector sum of mass
+times (normalized mean minus $q$) throughout the node. Write
+$C'=\mathbb E\|T'\|_1$. The sum of coordinates of each balance is
+zero, so its total negative and positive parts both equal half its
+norm.
+
+First suppose every $q_i<\alpha$. Discard this label at the node.
+To bound the discarded mass put
+
+\[
+F'=\sum_i H_i\sum_{j>i}q_j,\qquad
+ G'=\sum_i H_i\sum_{j<i}q_j.
+\]
+
+For a skipped coordinate $j$ the pure children supply no mass in
+that coordinate. Summed over skipped coordinates the perturbations
+supply at most $\eta H'$. Their deficits therefore bound the sum of
+$H_iq_j$ over $i<j$ and skipped $j$ up to $\eta H'$.
+Each such skip is independent of $H_i$. Consequently
+$t_0\mathbb E F'\le C'/2+\eta\mathbb E H'$.
+The vector with components $z_i=\sum_{j<i}q_j-\sum_{j>i}q_j$
+satisfies $|z_i|\le1$ and $\sum_i q_i z_i=0$ by pair cancellation.
+Testing the pure child ledger with $z$ gives $G'-F'$, and changing
+from pure to perturbed means costs at most $2\eta H'$ in norm.
+Thus $\mathbb E(G'-F')\le C'+2\eta\mathbb E H'$. Since
+$F'+G'\ge(1-\alpha)H'$,
+
+\begin{equation}\label{app:classes-lower-eq-24}
+[1-\alpha-2\eta(1+1/t_0)]\mathbb E H'
+ \le (1+1/t_0)C',\qquad
+                     \mathbb E H'\le260 C'.
+\end{equation}
+
+The bracket is $1/100$ and the right coefficient is $13/5$.
+
+Otherwise there is a unique tag $i$ with $q_i\ge\alpha$. Keep
+only the mass in that child. Put $U,W$ for the masses before and
+after $i$, $R$ for the child balance in the current coordinates
+(zero when skipped), and $D'=\mathbb E\|R\|_1$. Let $I$ be its
+keep event, $C_a=\mathbb E[\mathbf1_I\|T'\|_1]$ and
+$C_b=C'-C_a$. Each outside unit creates at least $c_0$ deficit
+in coordinate $i$. On a skip this holds for the entire node, and
+$U$ is independent of the skip. Accordingly
+
+\[
+\mathbb E U\le C_b/(2t_0 c_0),\qquad
+ \mathbb E[\mathbf1_I U]\le p C_b/(2 t_0 c_0).
+\]
+
+Pathwise $c_0 W\le(\|T'\|_1+\|R\|_1)/2$ since before-child
+mass has nonpositive drift in $i$. In particular
+$c_0\mathbb E[\mathbf1_I W]\le(C_a+D')/2$.
+
+Through the end of child $i$ its vector $R$ is fixed. Each coordinate
+is absent from all later pure children with conditional probability
+at least $t_0$. For $j\le i$ this is automatic, and otherwise the
+later skip suffices. On $I$, sum the negative parts of $R$ over
+these absent coordinates. They can be reduced by at most $U$ from
+before the child and $\eta W$ from later perturbations, since
+forecasts only subtract nonnegative components. The remaining
+negative mass is at most $\|T'\|_1/2$. Taking expectations gives
+
+\[
+t_0D'/2\le C_a/2+\mathbb E[\mathbf1_I U]+\eta\mathbb E[\mathbf1_I W].
+\]
+
+Substituting and multiplying by $2c_0$ yields
+
+\begin{equation}\label{app:classes-lower-eq-25}
+(t_0 c_0-\eta)D'\le\alpha C_a+(p/t_0)C_b=\alpha C',
+ \qquad D'\le(64/27)C'.
+\end{equation}
+
+Here $t_0 c_0-\eta=81/320$ and $p/t_0=\alpha$.
+Adding the bounds for $U$ and $W$ shows the discarded mass is at most
+$[1/(2t_0 c_0)+(1+64/27)/(2c_0)]C'<5C'$ in expectation.
+
+Inside the tagged child set $z=(q-(1-\eta)e_i)/\eta$ and
+$q'=z_+/\|z_+\|_1$. This is defined since $\sum z_j=1$.
+For any simplex vector $r$, replacing negative coordinates of $z$
+by zero reduces its distance to $r$ by their total magnitude.
+Normalizing the positive part costs exactly that same amount in
+$\ell_1$. Hence $\|q'-r\|_1\le\|z-r\|_1$. Apply this to the
+mass-weighted average of child means, or use zero cost when there
+is no mass. The normalized child norm is at most $\|R\|_1/\eta$.
+The expected forwarded norm is at most
+$(2560/81)C'<B C'$ by \eqref{app:classes-lower-eq-25}. This comparison uses the child
+balance in the parent coordinates before normalization.
+
+\subsubsection{From spatial costs to the game}\label{app:classes-lower-sec9-3}
+
+Use actual means $(r/2,1/2)$ for the composed spatial vector $r$.
+Each retained leaf receives $L=B^{2s}$ rounds. Pad with one independent
+uniform spatial vertex in this embedding. At an actual price $q$,
+represent its spatial part by $\bar q=q_{1:A}/(1-q_K)$ when
+$q_K<1$, using any simplex point otherwise. Half the full normalized
+spatial ledger equals the actual first $A$ mean balances plus $\bar q$
+times the last mean balance. This follows by expanding one increment,
+including at $q_K=1$. The expected sum of full normalized norms is
+therefore at most $2C$. Every negative active component persists
+under padding unless its coordinate was chosen, which happens
+independently with probability $1/A$. Doubling the surviving
+negative mass shows that the sum of expected active root norms
+is at most $2C/(1-1/A)\le4C$.
+
+Tags depend only on the price and preceding indices. Their sets at
+distinct leaves are disjoint, and an omitted child carries zero mass.
+The conditional node inequalities can therefore be summed and
+iterated. Total missing expected mass is at most
+
+\[
+4\cdot260 C\sum_{j=0}^{s-1}B^j\le34 C B^s.
+\]
+
+If it exceeds $ML/16$ this gives $C\ge M B^s/544$.
+Otherwise use the centered-noise calculation of Section~\ref{app:classes-lower-sec3-2} on
+the disjoint leaf sets and the last coordinate. Parameter $1/2$
+also satisfies both variance inequalities there. Its absolute
+drift is at most $C$ in expectation, giving $C\ge M\sqrt L/32$.
+
+For any fixed $A\ge3$ one can already use
+$s=\lfloor\log T/\log(bB^2)\rfloor$ and $N=\lfloor b^s\rfloor$
+for all sufficiently large $T$. The budget fits since
+$N B^{2s}\le T$. Here $N\ge b^s/2$, so we get
+$C\ge(bB)^s/(8704A_0)$, which is at least a fixed positive
+multiple of $T^{\log(bB)/\log(bB^2)}$ because the floor loses
+at most a factor $bB$.
+
+For $A\ge86$ we can make the constant uniform.
+For $T\ge B^4$ take $s=\lceil\log T/\log(b B^2)\rceil$ and
+$N=\lfloor T/B^{2s}\rfloor\le b^s$. For $s\le2$ we have
+$B^{2s}\le T$. For $s\ge3$ we have
+$T>(b B^2)^{s-1}\ge B^{3s-3}\ge B^{2s}$ because $b\ge B$.
+Thus $N\ge T/(2 B^{2s})$, and the budget fits by definition.
+In particular
+
+\begin{equation}\label{app:classes-lower-eq-26}
+C\ge\frac{T}{8704 A_0 B^s}
+   \ge \frac{T^{\omega(A)}}{8704 A_0 B},\qquad
+ \omega(A)=\frac{\log_2 b+5}{\log_2 b+10}.
+\end{equation}
+
+Here $A_0=1+(1-p)/(b-1)\le51/50$ since $b\ge129/4$.
+Consequently $2^{-20}$ works as a uniform constant because
+$8704(51/50)B<2^{20}$. For $T<B^4=2^{20}$ the last-round
+argument in Section~\ref{app:classes-lower-sec3-3} gives the same lower bound.
+
+For a rational rate set $j=\lfloor\log_2(3A)\rfloor$ and
+$d'=j+3A/2^j-4$. On $[1,2]$ the function $\log_2 x$ is above
+the chord $x-1$ by its negative second derivative. Applying this
+to $3A/2^j$ gives $\log_2 b\ge d'$. Thus
+$(d'+5)/(d'+10)$ is a rational lower power. The exponent $\omega(A)$ is above $2/3$
+exactly when $\log_2b>5$, first at $A=86$ since $3\cdot85<256<3\cdot86$. This proves part (b).

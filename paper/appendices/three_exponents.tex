@@ -1,0 +1,284 @@
+\section{Slices and the Three Exponents}\label{app:three-exponents}
+
+This appendix proves the lower bounds for the slice exponent $g_{\mathrm{slice}}$ of Theorem~\ref{thm:pr-ternary-slice} and combines them with the other bounds into the three-exponent theorem.
+It also shows where the method stops, and that an opponent gains nothing by moving the visible conditional mean among a few fixed segments.
+
+\subsection{From the peak walk to words of distinct letters}\label{sec:slice-lift}
+
+Appendix~\ref{app:ternary-lower} tilts the upper of two walks by a parameter $\theta$.
+We keep its notation: the lower walk $V$ is fair, and given a prefix $U_{0:j}$ the next upper step is $e=\pm1$ with probability $Q_\theta(e\mid U_{0:j})=(1+e\theta b_j)/2$, where $b_j=P/M_1\in(0,\frac12]$ is computed from the prefix.
+Put
+\[
+  K_N(\theta)=\sum_{j<N}\mathbb E_{Q_\theta}b_j^2,\qquad k_N(\theta)=\frac{K_N(\theta)}{\log N}.
+\]
+Let $N$ run through a sequence of odd seed sizes, and let $\theta_N\in[\frac12,2)$ be numbers with $\theta_N\to\theta<2$ and $k_N(\theta_N)\to K$.
+The tilt may depend on $N$, but it is a fixed number for each $N$.
+Then the construction of Appendix~\ref{app:ternary-lower} yields horizontal words on $[n]$ with at most $m$ visits to each rank, mean length $\mu$, and two strict conditional guards of probability $\rho_0$, such that
+\begin{equation}\label{eq:slice-rates}
+  \frac{\log \mu}{\log n} \to a_\theta(K) = \frac{3}{2} - \theta^2 K,
+  \qquad
+  \frac{\log m}{\log n} \to a_\theta(K) - 1,
+  \qquad
+  -\frac{\log \rho_0}{\log n} \to r_\theta(K) = \frac{1}{2} - \left(\theta - \frac{1}{2}\right)K,
+\end{equation}
+provided that $a_\theta(K) > 1$ and $r_\theta(K) > 0$.
+Indeed, the spreading step behind~\eqref{eq:tree-6} asks only for the two limits~\eqref{eq:tree-20} along a sequence of finite seeds, and Lemma~\ref{lem:slice-uniform} below provides them for varying tilts.
+A slice needs words in which no letter repeats. The visit number supplies them.
+
+\begin{lemma}[Lift by visit numbers]\label{lem:slice-lift}
+If~\eqref{eq:slice-rates} holds with $a_\theta(K) > 1$ and $r_\theta(K) > 0$, then
+\begin{equation}\label{eq:slice-ratio}
+  \varrho \ge \frac{a_\theta(K)}{a_\theta(K) + r_\theta(K)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Replace the $j$-th visit to rank $i \in [n]$ by the letter
+\[
+  \varphi(i, j) = (i - 1)m + j \in [nm],
+\]
+and keep the original entry history as a signal.
+The number $j$ counts only past and current visits, so the map is online.
+No letter repeats on any path.
+If every later rank $i'$ satisfies $i' > i$, then every later letter is at least $im + 1 > (i-1)m + j$; if every later rank satisfies $i' < i$, then every later letter is at most $(i-1)m < (i-1)m + j$.
+Hence the guards survive the lift, and $M(nm/\rho_0) \ge \mu$ for the function $M$ of Section~\ref{sec:pr-ternary-slice}.
+Since $\log(nm/\rho_0)/\log n \to a_\theta(K) + r_\theta(K)$ and the limit $\varrho$ exists, \eqref{eq:slice-ratio} follows.
+\end{proof}
+
+\begin{theorem}[Lower bounds for a slice]\label{thm:app-slice-tight}
+The exponents of Theorem~\ref{thm:pr-ternary-slice} satisfy
+\begin{align*}
+  \text{(a)}&\quad \varrho \ge 7/9, & g_{\mathrm{slice}} &\ge \gfSliceTiltFreeLoFrac;\\
+  \text{(b)}&\quad \varrho \ge \gfSliceRhoLoFrac, & g_{\mathrm{slice}} &\ge \gfSliceLoFrac .
+\end{align*}
+Together with Theorem~\ref{thm:pr-quantitative-slice}, $g_{\mathrm{slice}} \in [\gfSliceLoFrac,\, \gfSliceHiFrac]$,\\ an interval of width $\gfSliceWidthFrac<10^{-3}$.
+\end{theorem}
+
+Part (a) uses tilts below one and no potential; it leaves an interval of width $1/350$.
+Part (b) lets the tilt depend on the seed size and is proved in Section~\ref{subsec:theta-gt-1-slice}.
+Both parts bound a lower limit of exponents, and no constant valid for all horizons is claimed at the stated values.
+By Theorem~\ref{thm:pr-polytope-univ} the bounds hold for every fixed segment on which three or more classes are active.
+
+\begin{proof}[Proof of part (a)]
+Let $\theta \in [3/4, 1)$. Appendix~\ref{app:ternary-lower} fixes $\theta = 3/4$ only for its potential, which is not used here; its horizontal words need only $\theta \ge 1/2$, $0 < b \le 1/2$, and $u \in [1/2, 1]$, so $\theta$ is a free parameter. The quadratic $F(u) = (2 + 2\theta)u - 2u^2 - \theta + 1/2$ of~\eqref{eq:tree-16} lies in $[1,\, 1 + \theta^2/2]$ for $u \in [1/2, 1]$, so every subsequential limit $K$ of $k_N(\theta)$ satisfies $1/(2 + \theta^2) \le K \le 1/2$. In particular $a_\theta(K) > 1$ and $r_\theta(K) \ge 1/4$. Moreover
+\begin{equation}\label{eq:slice-wronskian}
+  a_\theta'(K)\, r_\theta(K) - a_\theta(K)\, r_\theta'(K)
+  = -\frac{\theta^2}{2} + \frac{3\theta}{2} - \frac{3}{4},
+\end{equation}
+which does not depend on $K$ and is positive for $\theta \in [3/4, 1]$.
+Hence the right side of~\eqref{eq:slice-ratio} increases with $K$, and its value at $K = 1/(2 + \theta^2)$ gives
+\[
+  \varrho \ge \frac{6 + \theta^2}{9 - 2\theta + 2\theta^2} \qquad \text{for every } \theta \in \left[\tfrac{3}{4}, 1\right).
+\]
+The number $\varrho$ does not depend on $\theta$. Letting $\theta \uparrow 1$ gives $\varrho \ge 7/9$, and $g_{\mathrm{slice}} = (1+\varrho)/(2+\varrho) \ge 16/25$.
+\end{proof}
+
+\subsection{Tilts above one}\label{subsec:theta-gt-1-slice}
+
+The determinant~\eqref{eq:slice-wronskian} stays positive up to $\theta=(3+\sqrt3)/2$, so for a given tilt we want $K$ as large as $a_\theta(K)>1$ allows, that is, as close as possible to $1/(2\theta^2)$ from below.
+At that edge
+\begin{equation}\label{eq:slice-edge}
+  a=1,\qquad r=r_0(\theta)=\frac12-\frac{\theta-\frac12}{2\theta^2},\qquad
+  C(\theta)=\frac{2+r_0(\theta)}{3+2r_0(\theta)}=\frac{10\theta^2-2\theta+1}{16\theta^2-4\theta+2},
+\end{equation}
+where $C$ is the exponent $(2a+r)/(3a+2r)$ that~\eqref{eq:slice-ratio} gives.
+We do not know $k_N(\theta)$ at any fixed tilt, not even whether it converges.
+But we can show that $a_N(\theta)=\frac32-\theta^2k_N(\theta)$ is above one at some tilt $\theta_-$ and below one at a slightly larger tilt $\theta_+$.
+Since $a_N$ is continuous in $\theta$, some tilt in between hits the edge, for every large $N$.
+
+\paragraph{The drifts for $\theta<2$.}
+Given the prefix $U_{0:j}$, the quantities $M_\ell$, $P$, $b$, $u$, $x$, $v$, and $S=M_2/M_1$ involve only the fair lower walk.
+Hence $u\in[1/2,1]$, and by~\eqref{eq:tree-15} the pair $(x,u)$ lies within $O(b)$ of the compact region
+\begin{equation}\label{eq:theta-omega}
+  \Omega = \left\{(x, u) : u = \frac{1}{1 + s^2},\; s \in [0, 1],\; \frac{1}{1 - \frac{29}{100} s^2} \le x \le \frac{1 + 3s^2 + 2s^3}{(1 + s^2)^2}\right\},
+\end{equation}
+whatever $\theta$ is.
+The gap satisfies $R\ge2$. So a downward step lowers $M_\ell$ by at most $M_\ell/2$, because $\frac12M_\ell$ exceeds this loss by $\frac12\mathbb E_V[\mathbf1_{A_j}(R_j-2)^\ell]$.
+Second-order Taylor expansion of~\eqref{eq:tree-14} therefore gives $\log M_1$, $\log S$, and $\log(M_3/M_1)$ conditional drifts equal to $b^2$ times
+\begin{equation}\label{eq:theta-drifts}
+  \theta - \frac{1}{2},
+  \qquad
+  F_\theta = (2 + 2\theta)u - 2u^2 - \theta + \frac{1}{2},
+  \qquad
+  G_\theta = (6u + 3\theta)v - \frac{9}{2}v^2 - \theta + \frac{1}{2},
+\end{equation}
+up to an $O(b^3)$ that is uniform in $\theta\in[\frac12,2]$.
+The function $F_\theta$ is concave in $u$ with $F_\theta(\frac12)=1$ and $F_\theta(1)=\theta+\frac12$, so $F_\theta\ge1$.
+For $\theta>1$ it increases on $[\frac12,1]$, and every limit $K$ of $k_N(\theta)$ lies in
+\begin{equation}\label{eq:theta-naive-K}
+  \frac{1}{2\theta + 1} \le K \le \frac{1}{2}.
+\end{equation}
+
+\begin{lemma}[Estimates uniform in the tilt]\label{lem:slice-uniform}
+Let $I\subset[\frac12,2)$ be compact. As $N\to\infty$, uniformly in $\theta\in I$,
+\begin{gather*}
+  K_N(\theta)=O(\log N),\qquad
+  \mathbb E_{Q_\theta}\log S(N)=\tfrac12\log N+o(\log N),\\
+  D(Q_\theta\,\|\,\mathrm{fair})=\tfrac12\theta^2K_N(\theta)+O(1),\qquad
+  \mathbb E_{Q_\theta}[-\log P_N]=\tfrac12\log N-\left(\theta-\tfrac12\right)K_N(\theta)+o(\log N).
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+Let $\theta_{\max}<2$ be the maximum of $I$. Then $1\pm\theta b\ge1-\theta_{\max}/2>0$, so all logarithms below have uniformly bounded Taylor remainders.
+Since $\theta b>0$, the walk $U$ dominates a fair walk, and the bound $b_j=O(\sqrt{\log(j+2)/(j+1)})$ off an event of probability at most $(j+2)^{-6}$, proved before~\eqref{eq:tree-16}, holds with the same constants for all $\theta$.
+Hence $\sum_j\mathbb E_{Q_\theta}b_j^3$ is bounded on $I$.
+Telescoping $\log S$ with $F_\theta\ge1$ and $S(N)\le2N+2$ gives $K_N(\theta)=O(\log N)$.
+The proof of~\eqref{eq:tree-17} now applies as it stands: the martingale part of $\log M_1$ has second moment $O(\log N)$, its drift is nonnegative up to a bounded error, and $\mathbb E|U_N|\le\sqrt N+2\sum_{j<N}\mathbb Eb_j\le\sqrt N+2\sqrt{NK_N(\theta)}$.
+For the entropy, $\mathbb E_{Q_\theta}[\log(1+e\theta b)\mid U_{0:j}]=\frac12\theta^2b^2+O(b^3)$.
+For the last claim, $-\log P_N=\log u_N+\log S(N)-\log M_1(N)$ with $u_N\in[\frac12,1]$, and $\mathbb E\log M_1(N)=(\theta-\frac12)K_N(\theta)+O(1)$.
+\end{proof}
+
+\paragraph{How a potential bounds $k_N$.}
+With $D_x = x\partial_x$, $D_u = u\partial_u$, $A = 3v + 1 - 4u$, and $B = 2(1 - u)$, let
+\[
+  \mathcal{L}_\theta w
+  = (G_\theta - 2F_\theta) D_x w
+  + \left(\theta - \tfrac{1}{2} - F_\theta\right) D_u w
+  + \tfrac{1}{2}\left(A^2 D_x^2 w + 2AB D_x D_u w + B^2 D_u^2 w\right).
+\]
+This is the drift of $w(x,u)$ in units of $b^2$ as long as no mass is killed.
+
+\begin{lemma}[Potentials]\label{lem:slice-potential}
+Let $I\subset[\frac12,2)$ be compact, let $w$ be a polynomial in $(x,u)$, and let $c_\theta>0$ depend continuously on $\theta\in I$.
+\begin{enumerate}[label=(\roman*)]
+\item If $D_uw>0$ and $F_\theta+\mathcal L_\theta w\ge c_\theta$ on $\Omega$ for all $\theta\in I$, then $k_N(\theta)\le1/(2c_\theta)+o(1)$ uniformly on $I$.
+\item If $D_uw<0$ and $F_\theta+\mathcal L_\theta w\le c_\theta$ on $\Omega$ for all $\theta\in I$, then $k_N(\theta)\ge1/(2c_\theta)-o(1)$ uniformly on $I$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Split the step from $j$ to $j+1$ in two. First update the moments with the old $P$, which leads to $x'=M_3'M_1'/(M_2')^2$ and $\tilde u=(M_1')^2/(PM_2')$.
+Then replace $P$ by $P'\le P$. This killing step leaves $S$ and $x'$ alone and raises $\tilde u$ to $u'=\tilde uP/P'$; since $1-P'/P\le b$, it moves $u$ by $O(b)$, and the segment it traverses stays within $O(b)$ of $\Omega$.
+
+In case (i), $D_uw>0$ on a neighborhood of $\Omega$. So there is $b_*>0$ such that the killing step does not lower $w$ if $b\le b_*$, and if $b>b_*$ it changes $w$ by a bounded amount, which is $O(b^3)$.
+By~\eqref{eq:theta-drifts} the first update changes $\log S+w$ by at least $c_\theta b^2-O(b^3)$ in conditional mean, because $F_\theta+\mathcal L_\theta w$ at $(x,u)$ differs by $O(b)$ from its value at a point of $\Omega$.
+Sum over $j<N$. Since $w$ is bounded, Lemma~\ref{lem:slice-uniform} gives $\frac12\log N+o(\log N)\ge c_\theta K_N(\theta)-O(1)$.
+Case (ii) is the same with all inequalities reversed.
+\end{proof}
+
+\paragraph{Two potentials.}
+Put
+\begin{align*}
+  \theta_-&=\frac{15739}{12500}=1.25912, & f&=\frac{158539114811}{10^{11}}>\theta_-^2,\\
+  \theta_+&=\frac{127683}{100000}=1.27683, & h&=\frac{163029107931}{10^{11}}<\theta_+^2 .
+\end{align*}
+Let $\phi$ and $\psi$ be the polynomials of degree eight in $Y=4x-5$ and $Z=4u-3$ with exact $11$-digit rational coefficients $c_{ij}/10^{11}$ ($1\le i+j\le 8$, $44$ coefficients each), given in Table~\ref{tab:slice-potentials} and checked in \path{verification_occam/slice_sub001/verify_v58_slice_sub_001.py}.
+
+\begin{table}[!ht]
+\centering
+\scriptsize
+\caption{Exact coefficients $c_{ij}$ in $10^{11}w=\sum_{1\le i+j\le8}c_{ij}Y^iZ^j$ for $w=\phi$ and $w=\psi$. Row $j$ lists increasing $i$ (row $0$ starts at $i=1$).}
+\label{tab:slice-potentials}
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{0.9\linewidth}@{}}
+\toprule
+$j$ & $\phi$ \\
+\midrule
+0 & $-6238293866$, $387087938$, $-193728047$, $-633230616$, $20878122$, $-1432488522$, $-2358486904$, $-2053179578$ \\
+1 & $1170869765$, $2024295566$, $-430916996$, $-1523730826$, $-2231395548$, $-5149624566$, $-9093991834$, $-4399952267$ \\
+2 & $175600019$, $-676713289$, $-1143745296$, $-4939247497$, $-11101012974$, $-18491270382$, $-10360196406$ \\
+3 & $-600633073$, $-356625393$, $-5037950491$, $-14675839712$, $-25000000000$, $-18198901445$ \\
+4 & $54036083$, $-2472241138$, $-13113529519$, $-25000000000$, $-19132968876$ \\
+5 & $-500494770$, $-6147333687$, $-17177565327$, $-14816474918$ \\
+6 & $-1110251719$, $-7584949197$, $-8463925987$ \\
+7 & $-1569084996$, $-3670119729$ \\
+8 & $-805790846$ \\
+\midrule
+$j$ & $\psi$ \\
+\midrule
+0 & $-5165217055$, $-768975470$, $393476528$, $13568061$, $-1274444639$, $601828789$, $-1346972370$, $-2143806128$ \\
+1 & $-365106761$, $713502938$, $2520523092$, $-2442525132$, $-6964239045$, $5410521984$, $-7519232437$, $-11540943768$ \\
+2 & $903879408$, $2376359194$, $-8856518286$, $-11886766179$, $16687973808$, $-19046351641$, $-25000000000$ \\
+3 & $576316892$, $-9517948151$, $-8123573979$, $25000000000$, $-25000000000$, $-23426550792$ \\
+4 & $-3429616665$, $-2655987453$, $22599639016$, $-16945006057$, $1279385288$ \\
+5 & $-614460497$, $13621890350$, $-6268039739$, $25000000000$ \\
+6 & $4027571253$, $-2200795654$, $24101693933$ \\
+7 & $-647174027$, $9135007343$ \\
+8 & $891548782$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}[Six inequalities on $\Omega$]\label{lem:theta-bernstein}
+Throughout $\Omega$,
+\begin{equation}\label{eq:theta-bernstein-phi}
+  D_u\phi>0,\qquad F_{\theta_-}+\mathcal L_{\theta_-}\phi>f,\qquad F_{5/4}+\mathcal L_{5/4}\phi>\tfrac{25}{16},
+\end{equation}
+\begin{equation}\label{eq:theta-bernstein-psi}
+  D_u\psi<0,\qquad F_{\theta_+}+\mathcal L_{\theta_+}\psi<h,\qquad F_{2}+\mathcal L_{2}\psi<h+2\theta_+(2-\theta_+).
+\end{equation}
+\end{lemma}
+
+The last inequality only evaluates a polynomial at $\theta=2$; no walk with that tilt is used.
+
+\begin{proof}
+Parameterize $\Omega$ by $(s,t)\in[0,1]^2$ as after~\eqref{eq:tree-18}: with $a_0=1+s^2$, $b_0=1-\frac{29}{100}s^2$, $D=a_0^2b_0$, $U=a_0b_0$, and $X=(1-t)a_0^2+tb_0(1+3s^2+2s^3)$, take $u=U/D$, $x=X/D$, $v=U/X$.
+Multiply the two derivatives by $D^8$ and the other four differences by $D^{10}$.
+The powers of $X$ in the denominators cancel, and polynomials in $(s,t)$ with rational coefficients remain, of bidegree $(46,7)$ and $(60,8)$.
+Write each in the Bernstein basis on $[0,1]^2$, and split squares into four until all coefficients on every cell are positive.
+In the order of~\eqref{eq:theta-bernstein-phi} and~\eqref{eq:theta-bernstein-psi} this takes $31$, $52$, $4$, $25$, $49$, and $1$ cells, at depths at most $4$, $5$, $1$, $4$, $6$, and $0$.
+A polynomial with positive Bernstein coefficients on a cell is positive there.
+The programs are listed in Table~\ref{tab:app_replay_map}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:app-slice-tight}(b)]
+Lemma~\ref{lem:slice-potential} with the single tilts $\theta_-$ and $\theta_+$ gives
+\begin{equation}\label{eq:slice-ends}
+\begin{aligned}
+  \liminf_{N\to\infty}a_N(\theta_-)&\ge\frac32-\frac{\theta_-^2}{2f}=\frac{317079026993}{317078229622}>1+2\cdot10^{-6},\\
+  \limsup_{N\to\infty}a_N(\theta_+)&\le\frac32-\frac{\theta_+^2}{2h}=\frac{108685946301}{108686071954}<1 .
+\end{aligned}
+\end{equation}
+For each $N$ the function $a_N$ is a polynomial in $\theta$: the numbers $b(U_{0:j})$ do not depend on $\theta$, and $Q_\theta(U_{0:j})$ is a product of $j$ factors $(1+e\theta b)/2$.
+Fix $\delta\in(0,10^{-6})$. By the intermediate value theorem, for every large odd $N$ there is $\theta_N\in(\theta_-,\theta_+)$ with
+\[
+  a_N(\theta_N)=1+\delta,\qquad\text{that is,}\qquad k_N(\theta_N)=\frac{\frac12-\delta}{\theta_N^2}.
+\]
+Along a subsequence $\theta_N\to t\in[\theta_-,\theta_+]$ and $k_N(\theta_N)\to K=(\frac12-\delta)/t^2$.
+So $a_t(K)=1+\delta>1$, and
+\[
+  r_t(K)=\frac12-\left(\frac12-\delta\right)\frac{t-\frac12}{t^2}\ \le\ r_\delta:=\frac12-\left(\frac12-\delta\right)\frac{\theta_+-\frac12}{\theta_+^2},
+\]
+because $(t-\frac12)/t^2$ decreases for $t>1$; it is at most $\frac12$ there, so $r_t(K)>0$.
+Lemma~\ref{lem:slice-lift} gives $\varrho\ge(1+\delta)/(1+\delta+r_\delta)$.
+The number $\varrho$ does not depend on $\delta$. Letting $\delta\downarrow0$,
+\[
+  r_\delta\to r_0(\theta_+)=\frac{8534648489}{32605896978},\qquad
+  \varrho\ge\frac1{1+r_0(\theta_+)}=\gfSliceRhoLoFrac,
+\]
+and $g_{\mathrm{slice}}=(1+\varrho)/(2+\varrho)\ge\gfSliceLoFrac$.
+Finally $\gfSliceHiFrac-\gfSliceLoFrac=\gfSliceWidthFrac$.
+\end{proof}
+
+The seed words themselves always use fair coins.
+The tilt enters only the counting of types, and it is chosen before any path is drawn.
+It has to depend on $N$: at the fixed tilt $\theta_-$, potentials of degree eight give the exponent $184756360883/287860078439=0.641826\ldots$, and an interval still wider than $10^{-3}$.
+
+\subsection{The three exponents}
+
+\begin{corollary}\label{cor:app-three-exponents}
+Let $g_*$ be the common exponent of the four binary games, let $g_{\mathrm{slice}}$ be the common exponent of the four games on a slice, and let $\underline{g}_F(3) \le \underline{g}_O(3) \le \overline{g}_V(3)$ be the lower exponents of fractional and oblivious play and the upper exponent of adaptive play for three unrestricted classes. Then
+\begin{gather*}
+  g_* \le \gfPVGFrac
+  < \gfSliceLoFrac
+  \le g_{\mathrm{slice}}
+  \le \gfSliceHiFrac,\\
+  \gfSliceHiFrac
+  < \gfMultKThreeLowerAllHFrac
+  \le \underline{g}_F(3)
+  \le \underline{g}_O(3)
+  \le \overline{g}_V(3)
+  \le \gfMultKThreePureFrac .
+\end{gather*}
+The two gaps are at least
+\begin{align*}
+  \gfSliceLoFrac - \gfPVGFrac &= \gfGapBinToSliceExact > \gfGapBinToSlice,\\
+  \gfMultKThreeLowerAllHFrac - \gfSliceHiFrac &= \gfGapSliceToFullExact > \gfGapSliceToFull .
+\end{align*}
+\end{corollary}
+
+\begin{proof}
+Combine Theorem~\ref{thm:poisson_valley}, Theorem~\ref{thm:app-slice-tight}, Theorem~\ref{thm:pr-quantitative-slice}, Theorem~\ref{app:tree-main}, the order~\eqref{eq:pr-hierarchy} of the games, and Theorem~\ref{thm:multiclass_upper}(b).
+\end{proof}
+
+The single-tilt ceiling $\gfSliceSingleTiltCeilingFrac$ and the finite-fan bound for $m$ fixed segments are proved in the companion technical report (Section~13).

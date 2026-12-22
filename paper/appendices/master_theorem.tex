@@ -1,0 +1,451 @@
+\section{The Spectral-Valley Master Theorem and Its Transfers}\label{app:master-theorem}
+This appendix defines valley data, proves Theorem~\ref{thm:master} for an arbitrary datum, and then proves the two transfers of Lemma~\ref{lem:transfers}.
+Every use of one of the six conditions is marked, and nothing else about the datum is used.
+
+\subsection{Valley data}\label{app:valley-data}
+Distance from the marker is measured on the logarithmic axis.
+There the two arms have a common spectral density $k(\omega)$, the Fourier transform of $\cosh(Hx)-\frac12|2\sinh(x/2)|^{2H}$, and they are coupled by the factor $R(\omega)=\rho/\cosh(\pi\omega)$ with $\rho=\cos(\pi H)$.
+Conditioning a standard normal variable $N$ on $N\ge t$ moves its mean to some $x\ge0$ and costs the entropy $-\log\Pr(N\ge t)=\frac{x^2}2+k_*(x)$; this defines the excess $k_*\ge0$.
+
+\begin{definition}[Valley datum]\label{def:valley_datum}
+A \emph{valley datum} consists of numbers $0<H<\frac12$, $q>1$, $\frac12<\bar p<p<1$, $0<\varepsilon<\varepsilon'$, and $\delta,\eta,\kappa,\gamma,C,c,D,\Lambda,u_0>0$, of a cutoff $M_0\ge50$, and of two even, nonnegative, continuous functions $Z$ and $W$ that vanish outside intervals of lengths $d$ and $d'$, where $3\le d'\le\Lambda-3.01$, with Fourier transforms $z$ and $w$, such that the following six conditions hold.
+\begin{description}[font=\normalfont\bfseries,leftmargin=2.9em,labelwidth=2.4em,labelsep=.5em,itemsep=3pt,topsep=4pt,parsep=0pt]
+\item[(V1)] \emph{Packing.} Sums of translates of $Z$ with disjoint supports satisfy $\|\sum_jt_jZ(\cdot-x_j)\|^2\le\sum_jt_j^2$ in the norm $\|f\|^2=\int\frac{|\hat f(\omega)|^2}{k(1-R/\kappa)}\frac{d\omega}{2\pi}$, and so do translates of $W$ with weight $1/k$.
+\item[(V2)] \emph{Angle.} $\rho<\kappa$ and $p(1+\kappa^2)\le1$.
+\item[(V3)] \emph{Entropy.} $\displaystyle(1-p)\,k_*(x)+p\,\frac d{d'}\Bigl(\frac{v^2}2-D\Bigr)_{\!+}\ge\frac12\bigl(\gamma x^2-C(x-cv)^2\bigr)$ for all $x\ge0$ and real $v$.
+\item[(V4)] \emph{Spectrum.} $d\,k\,b(1-pb)+\gamma z^2-C(z-cwb)^2\ge0$ at every frequency, for $b=1+R$ and for $b=1-R$.
+\item[(V5)] \emph{Payment.} $\displaystyle\frac{2(1-p)}{d'}\Bigl(\E\Bigl(1+\frac{e^{-pD}}{\lambda_0}N\Bigr)^{\!m}-1\Bigr)<\varepsilon$, where $m=\bigl\lceil\frac1{1-p}\bigr\rceil$ and $N$ is a Poisson variable of mean $\lambda_0=\eta e^{-d'-.02}(1-e^{-3})$.
+\item[(V6)] \emph{Insertion.} $\bar p\le\frac q{2q-1}$, $\ (2\bar p-1)\delta-2\bar p\eta-\varepsilon'>u_0\bigl(q-(2q-1)\bar p\bigr)$, $\ 1-u_0(q-1)\le H+\delta$, and $\delta+qu_0<M_0$.
+\end{description}
+If no cutoff is mentioned, $M_0=50$.
+\end{definition}
+
+The cutoff $M_0$ is the power of $n$ at which the proof cuts tails.
+It may be as large as one likes, because the last step of the proof removes everything that depends on it.
+The value $50$ serves for every calibrated datum in Appendix~\ref{app:poisson_valleys} and the companion technical report (Section~10); Appendix~\ref{app:infinite-valleys-and-polybit} needs larger ones.
+
+\paragraph{Plan of the proof.}
+Write \(\ell_n=\log n\), and take \(n\) large until the last substitution step.
+Constants depend only on the datum, which includes $M_0$, and not on the word, the markers, or the rank.
+The proof takes the actual first-crossing events of Section~\ref{sec:cut} and compares two effects on the logarithmic distance axis: an interval that covers one arm removes the entropy cost of a large displacement there, and small displacements cost extra entropy because the constraints are hard lower bounds on individual drops.
+
+\subsection{The path and its one-sided comparisons}\label{app:valley-sec2}
+Give the letters consecutive integer positions. Start with a centered Gaussian process \(S\) modulo additive constants with \(\mathbb E(S_x-S_y)^2=|x-y|^{2H}\) for real positions. To construct its finite-dimensional distributions use the vectors \(e^{ix\xi}-1\) with inner product given by integration against a positive constant times \(|\xi|^{-1-2H}d\xi\) in the real space with conjugate symmetry. The unit-distance squared norm is finite and positive. Normalizing it to one and changing scale gives the formula. Distinct integer increments on a finite segment have nonsingular covariance by independence of the corresponding trigonometric polynomials.
+
+Independently use a Poisson process of intervals \([x,x+l]\) with intensity \[
+       \eta\,dx\,dl/l^2,\qquad 1\le l\le e^{\Lambda}n.
+\] We need only its restriction to a bounded set of centers containing all intervals used below. Equivalently, on every finite region draw a Poisson count with the indicated mean, then draw the points independently from normalized intensity. The multinomial expansion gives independence on disjoint regions. The new path is \begin{equation}\label{eq:valley-path}
+       S'_j=S_j- \ell_n^2 \sum_{[x,x+l]\ni j} l^H.
+\end{equation} It has centered stationary increments. The jump contribution to an increment is compound Poisson with a nonzero jump measure. It has positive fourth cumulant, as is seen by expanding the log moment generating function \(\int (e^{tz}-1)\,\nu(dz)\), where \(\nu\) is the jump measure. In particular the increment law is non-Gaussian. The mean positive part \(c_n\) of a unit increment is at least the Gaussian one by independence and convexity. The expected range on the alphabet is \(O(n^H(1+\ell_n)^3)\). Indeed each coverage count has mean \(\eta(\ell_n+\Lambda)\) and exponential moment at one equal to \(\exp((\exp(1)-1)\eta(\ell_n+\Lambda))\). Summing these moments bounds the expected maximum count by \(O(1+\ell_n)\) using Jensen's inequality. The Gaussian range is \(O(n^H\sqrt{1+\ell_n})\) by the same argument applied to both signs with the Gaussian moment formula.
+
+Fix a free interior column \(i\), a starting height \(y>0\), and arbitrary old thresholds \(t_j\in[0,\infty]\) off the column, with infinite thresholds at the endpoints. Write the heights as \(y+S'_j-S'_i\). An arm succeeds if, walking outward, it reaches a nonpositive height before exiting the alphabet or encountering a positive height at or above its threshold. Let \(f,h\) be the respective probabilities, \(j\) the joint one. Their integrals over \(y\ge t\) are \(A,B,J\).
+
+Delete from the construction all Poisson intervals containing \(i\). Denote probabilities and integrals for this comparison by a subscript \(0\). An interval containing \(i\) can only reduce each outward drop \(S'_i-S'_k\). Success is increasing in the vector of these drops. Indeed, up to null boundary events, it is the union over possible exit indices \(k\) of \begin{equation}\label{eq:valley-exit}
+   S'_i-S'_k\ge y,\qquad S'_i-S'_b\ge y-t_b
+                  \quad(b\text{ strictly between }i\text{ and }k).
+\end{equation} An earlier nonpositive height already succeeds. Null ties follow by conditioning on the Poisson process. The chance of no deleted interval is \(e^{-\eta(\ell_n+\Lambda)}\). Thus \begin{equation}\label{eq:valley-delete}
+     j\le j_0,\qquad f\ge e^{-\eta(\ell_n+\Lambda)}f_0,\qquad
+     h\ge e^{-\eta(\ell_n+\Lambda)}h_0.
+\end{equation} In the comparison law the remaining Poisson points on the two sides are independent. We will prove, uniformly in the old thresholds and the cut, with the probabilities averaging over the private Poisson points and for all large \(n\), \begin{equation}\label{eq:valley-point}
+          j_0(y)\le e^{\varepsilon \ell_n}(f_0(y)h_0(y))^p + e^{-\ell_n^2/2}.
+\end{equation}
+
+\subsection{A centered entropy estimate for two Gaussian arms}\label{app:valley-sec3}
+We give details of the Gaussian inequalities needed for \eqref{eq:valley-point}. For a density relative to a reference probability, entropy means \(\int f\log f\). It is nonnegative by Jensen. Conditioning on a set of probability \(j_*\) costs \(-\log j_*\). Any law supported on that set has entropy at least this much by changing the reference to the conditional law. Entropies add by the conditional chain rule, obtained by factoring densities. Relative to a standard Gaussian the entropy of a law with mean \(m\) is \(\|m\|^2/2\) plus the entropy of its centered translate, by the Gaussian density formula. In particular translating by \(v\) changes the entropy by \(m\cdot v+\|v\|^2/2\).
+
+Take two finite Gaussian observation spaces in a common standard Gaussian, with orthogonal projections \(P_1,P_2\) and angle bound \(\|P_1P_2\|\le\rho<1\). In orthonormal coordinates write the observations as \(X,Y\) with marginal covariances identity and cross covariance \(R\). Condition on a product of two convex polyhedra of positive probability, one in each observation. Write \(d_0,d_1,d_2\) for the joint and marginal entropies, \(m\) for the joint mean in independent Gaussian coordinates, and put \[
+    M=\tfrac12\|m\|^2,\quad E=\tfrac12(\|P_1m\|^2+\|P_2m\|^2),
+    \qquad r_*=d_0-M .
+\] Then \begin{equation}\label{eq:valley-entropy}
+                      d_1+d_2\le E+(1+\rho^2) r_* .
+\end{equation} Unused independent Gaussian coordinates make no difference.
+
+\paragraph{Variance bound.} For a standard Gaussian restricted to a convex polyhedron the variance of a smooth function is at most the mean squared gradient. For covariance \(V>0\) the gradient uses the quadratic form \(V\), by a linear change. Here is a proof. Smoothly approximate the indicator by positive log-concave weights bounded by one, for instance a product of \((1+\exp(-kL))^{-1}\) over the defining affine inequalities \(L\ge0\). Each fixed weight \(b\) has bounded derivatives of its logarithm of all positive orders. Let \(P_t\) denote convolution with \(N(0,tI)\). The function \(b_s=P_{1-s}b\) is log-concave. To recall the integration argument, if positive integrable functions satisfy \(h((1-\theta)x+\theta y)\ge f(x)^{1-\theta}g(y)^\theta\), then \(\int h\ge(\int f)^{1-\theta}(\int g)^\theta\). In one dimension match quantiles by the increasing map \(y=U(x)\) of the normalized densities and integrate with derivative \(1-\theta+\theta U'\ge(U')^\theta\). The density identity for \(U'\) gives the claim. Apply this successively in coordinates. The positive continuous functions with Gaussian decay used for the convolution meet these hypotheses. Apply the claim to the joint log-concave integrand of the convolution.
+
+For smooth bounded \(F\) with bounded derivatives set \(u_s=P_{1-s}(bF)/b_s\). Write \(\mathcal A_s\) for \(\partial_s+\Delta/2+\nabla\log b_s\cdot\nabla\). Then \(\mathcal A_s u_s=0\). Differentiation of \(P_s(b_s G_s)(0)\) gives \(P_s(b_s\mathcal A_sG_s)(0)\). The images of \(u_s^2\) and \(|\nabla u_s|^2\) under \(\mathcal A_s\) are \(|\nabla u_s|^2\) and \[
+   \|\nabla^2 u_s\|_{\rm HS}^2
+   -2\nabla u_s^T(\nabla^2\log b_s)\nabla u_s\ge0.
+\] Integrating the first identity and bounding its integrand by the endpoint using the second proves the variance bound after normalizing. All differentiations follow from Gaussian convolution and the bounded derivative ratios at fixed \(k\). Dominated convergence gives the indicator case. Truncation extends it to linear functions.
+
+\paragraph{Maximal correlation after conditioning.} For bounded \(F(X)\) let \(U(y)=\mathbb E[F(X)\mid Y=y]\) under the conditioned law. Given \(y\), the conditional Gaussian has pre-restriction mean \(Ry\) and covariance \(V=I-RR^T\). The left restriction is fixed. Differentiating the normalized integral gives \[
+ \nabla U=R^TV^{-1}\operatorname{Cov}(X,F\mid y),\qquad
+ |\nabla U|^2\le\frac{\rho^2}{1-\rho^2}\operatorname{Var}(F\mid y).
+\] The last step follows from the variance bound for linear functions of the conditional Gaussian and Cauchy--Schwarz. Apply the joint variance bound to \(U(Y)\), which only uses the identity marginal covariance in the gradient. Smooth truncations on large balls justify the application since \(U\) and its first derivative are bounded. Thus \(\operatorname{Var}(U)\le\rho^2\operatorname{Var}(F)\) by total variance. By truncation and Cauchy--Schwarz the absolute correlation of any two square-integrable one-arm tests is at most \(\rho\). This also holds with no conditioning. It is unchanged by translations and holds for independent products of pairs with this bound. To see the latter, split the centered test spaces into constant in the first pair, constant in the second, and centered in both variables. Conditional expectation on the opposite observations acts on these orthogonal pieces with norms at most \(\rho,\rho,\rho^2\), respectively, by iterating the one-pair bound.
+
+\paragraph{Entropy integration.} Center the conditioned law and smooth it by the map \(Z\mapsto e^{-t}Z+\sqrt{1-e^{-2t}}G\) with an independent standard Gaussian \(G\). The two projections still have maximal correlation at most \(\rho\) by the product property. Let \(f_t\) be the density relative to the standard Gaussian and let \(W=\nabla\log f_t\). It has mean zero by integration by parts and centering. The corresponding two marginal scores are \(W_i=\mathbb E[P_iW\mid P_i Z_t]\), by differentiating the marginal integral. In particular, \[
+ |\mathbb E\langle W_1,W_2\rangle|
+ \le \rho^2(\mathbb E\|W_1\|^2\mathbb E\|W_2\|^2)^{1/2}.
+\] Indeed use bases diagonalizing the cross matrix, a factor \(\rho\) from its singular values and a second from scalar test correlations. For \(I_i=\mathbb E\|W_i\|^2\), conditioning and Cauchy--Schwarz give \[
+ I_1+I_2=\mathbb E\langle W,W_1+W_2\rangle
+      \le (\mathbb E\|W\|^2)^{1/2}\sqrt{(1+\rho^2)(I_1+I_2)} .
+\] For this smoothing, the derivative of the entropy is \(-\mathbb E\|W\|^2\) since \(\partial_t f_t=\Delta f_t-x\cdot\nabla f_t\), by direct Gaussian convolution and integration by parts. This applies also to each projection. For detail on limits, the initial centered density is bounded by \(A e^{B|x|}\) in each fixed dimension. This bound with enlarged constants holds for all the smoothed densities and their marginals. On compact positive time intervals the convolution also gives a lower bound \(a e^{-b|x|^2}\) by integrating on a bounded set of positive mass. The first two derivatives are bounded by an exponential in \(|x|\) times a polynomial by differentiating the Gaussian kernel. These estimates allow differentiation and integration by parts on growing balls with vanishing boundary terms. The Fisher integral is finite also by writing the score as the conditional expectation of the Gaussian noise score plus the smoothed input. Dominated convergence gives the initial entropies as \(t\downarrow0\) and zero as \(t\to\infty\), using the convolution formula for the densities relative to the invariant Gaussian. Integrating the last inequality and restoring the means proves \eqref{eq:valley-entropy}.
+
+We need the following consequence of the proof. For a centered input law with the same exponential bound on the relative density, the centered entropy inequality used above only needs the angle bound for the reference projections and the maximal correlation bound for the two projected inputs. In particular one may first enlarge the Gaussian arms by independent private coordinates, condition on a product of convex polyhedra, center, then retain only a subspace of each arm. Test correlations cannot increase on passing to subspaces. The density bound holds on projecting by integrating the exponential bound over the orthogonal complement. Thus the sum of the two retained centered entropies is at most \(1+\rho^2\) times the joint centered entropy of the retained coordinates. This uses the entropy integration on the joint span of those coordinates.
+
+\subsection{Normal directions on the logarithmic axis: conditions (V1) and (V2)}\label{app:valley-sec4}
+Divide a Gaussian outward drop at distance \(r\) from the cut by \(r^H\) and index it by \(t=\log r\). For two observations whose log distances differ by \(x\), the same-arm and opposite-arm covariances are \[
+ K(x)=\cosh(Hx)-\tfrac12|2\sinh(x/2)|^{2H},\qquad
+ L(x)=\cosh(Hx)-\tfrac12(2\cosh(x/2))^{2H}.
+\] Write \(\widehat F(\omega)=\int F(x)e^{-i\omega x}dx\). Put \(k=\widehat K\), \(\rho=\cos(\pi H)\) and \(R(\omega)=\rho/\cosh(\pi\omega)\). We have \begin{equation}\label{eq:valley-spectrum}
+ \widehat L=kR.
+\end{equation} Indeed \[
+ K(x)=\tfrac12e^{-H|x|}+\tfrac12\sum_{j\ge1}c_j e^{-(j-H)|x|},
+ \quad c_j=(-1)^{j+1}\binom{2H}{j}>0,\quad \sum c_j=1.
+\] This follows by the binomial series and monotone convergence at the endpoint. For the identity \eqref{eq:valley-spectrum}, extend \(L\) analytically to \(|\Im x|<\pi\) using the right half-plane for \(2\cosh(x/2)\). The boundary values at \(x\pm i\pi\) average to \(\rho K(x)\). The leading exponentials cancel at both infinities, giving uniform exponential decay in the closed strip by the binomial expansion. Integrating on shifted lines and taking the two boundary limits gives the identity. The expansion of \(K\) also gives \(k(\omega)\ge H/(H^2+\omega^2)\), and since it consists of integrable functions with nonnegative transforms it proves Fourier inversion.
+
+The Gaussian arm space may be identified with functions of \(\omega\) having conjugate symmetry and measure \(k\,d\omega/(2\pi)\), using the real inner product. The observation at \(t\) has vector \(e_t(\omega)=e^{-i\omega t}\). The cross inner products insert the multiplier \(R\). This follows from \eqref{eq:valley-spectrum}. It constructs both spaces jointly, since \(0\le R\le\rho<1\). All the finite collections considered below therefore obey \eqref{eq:valley-entropy}, including when we enlarge either arm by further vectors in its own space.
+
+Let \(Z\) and \(W\) be the two profiles of the datum, and write \(z=\widehat Z\) and \(w=\widehat W\).
+They are even, nonnegative, and continuous, and they vanish at the ends of their supports, which have lengths \(d\) and \(d'\).
+These letters are distinct from the scores in Section~\ref{app:valley-sec3}.
+Condition (V1) has two consequences.
+\begin{itemize}
+\item
+  On one arm, a shift of the observation means by a translate \(W(t-u)\) is represented by the vector \(v_u=e_u w/k\). For any translates whose supports have disjoint interiors, \(\|\sum_j a_jv_{u_j}\|^2\le\sum_j a_j^2\) by (V1) and Plancherel.
+\item
+  In the joint observation array we can split off independent standard normals, one per translate of \(Z\) in a tiling on each side. Each normal adds only the specified translate to its own arm. Moreover the remainder can be realized on two arm spaces with angle bound \(\kappa\).
+
+  To see this, start by taking as private covariance on each arm the kernel with multiplier \(k(1-R/\kappa)\), independently on the two arms. The remaining joint multiplier has diagonal \(kR/\kappa\) and off-diagonal \(kR\), hence has angle at most \(\kappa\). For the private part the vectors \(e_u z/[k(1-R/\kappa)]\) have the same disjoint-support norm bound as above, by the first half of (V1). Thus by duality the sum of their profile outer products on a tiling is dominated by the private covariance. Split these profiles off with independent normal coefficients and realize the leftover positive semidefinite form separately on each side. Adjoining the leftovers to the remaining arms preserves their angle bound.
+
+  All these statements apply also on finite extensions of the observation lists by further vectors in the original arm spaces. Indeed the multipliers describing the private and remaining forms are dominated by a constant times \(k\). The norm bound for the profile functionals holds for all input vectors. It suffices to split off the finite list of short normals whose supports meet the constrained observations. The remaining short profiles have zero evaluations at the constraints.
+\end{itemize}
+
+\subsection{The cost of a Gaussian orthant: conditions (V2) to (V4)}\label{app:valley-sec5}
+Take any finite lists of log distances on both arms. Condition on the event \(\mathcal E\) that specified individual observations are above their respective finite constants. Remove vacuous constraints and merge repeats. Assume the probability is positive. In this section \(d_0=-\log\Pr(\mathcal E)\), and \(M,E,r_*\) are from \eqref{eq:valley-entropy}. The mean in independent coordinates is a combination of the constrained observation vectors. Denote its real coefficients by finite signed atomic measures \(\alpha_1,\alpha_2\) on the two log axes. The representation follows by independence of the orthogonal complement. It is unchanged when unused directions are added.
+
+For \(j=1,2\), define two real functions \begin{equation}\label{eq:valley-means}
+   U_j(u)=\int Z(t-u)\,d\alpha_j(t),\qquad
+   \widehat V_j=w(\widehat\alpha_j+R\widehat\alpha_{3-j}).
+\end{equation} The second is precisely \(\langle m,v_u\rangle\) on arm \(j\), including the contribution of the other arm, by Fourier inversion. In particular for a tiling by the long blocks, \(\sum V_j(u)^2\le \|P_j m\|^2\) by the norm bound in Section~\ref{app:valley-sec4}. All functions in \eqref{eq:valley-means} are square integrable.
+
+Let \(N\) be a standard normal, \(Q(t)=\Pr(N\ge t)\), \(\varphi(t)=e^{-t^2/2}/\sqrt{2\pi}\), \(x(t)=\varphi(t)/Q(t)\). This is the conditional mean above \(t\). Define \[
+ h(x(t))=-\log Q(t),\quad h(0)=0,\qquad
+                  k_*(x)=h(x)-x^2/2\quad(x\ge0).
+\] The function \(x(t)\) increases from zero to infinity. Indeed \(x'=x(x-t)>0\) and the conditional variance is \(1-x'>0\). Hence \(h'(x)=1/(x-t)\) increases and \(h\) is convex. Also \(k_*\ge0\) by the entropy decomposition.
+
+Fix finite arm spaces containing the observations and the projections of \(m\) onto the two full original arms. They can also contain any finite list of further directions, as needed below. Let \(d_j\) denote the entropy on each such original arm under the conditioning. We claim \begin{equation}\label{eq:valley-split}
+       d_0-p(d_1+d_2)\ \ge\ M-pE+
+          \frac{1-p}{d}\sum_{j=1}^2\int k_*(U_j(u))\,du .
+\end{equation} In particular the mean energies here refer to the original arms.
+
+Use the independent splitting of Section~\ref{app:valley-sec4} for any short tiling. The original observations and extensions are linear images of the enlarged arm observations, preserving the inner products of their representing vectors. The joint entropy and the joint mean energy are unchanged upon passing to the enlarged realization. Indeed the extra coordinates orthogonal to the span of the constrained vectors keep their reference distribution independently.
+
+Center the enlarged conditional law. Write its entropy \(r_*=r_{\rm rem}+r_{\rm pr}\) by conditioning first on the remainder of the splitting. Thus \(r_{\rm rem}\) is the centered entropy of the joint remainder and \(r_{\rm pr}\) the average conditional entropy of the short normals, centered using their \textbf{unconditional means under the event}. By Section~\ref{app:valley-sec3} applied with angle \(\kappa\), the sum of centered entropies of the two marginal remainders is at most \((1+\kappa^2)r_{\rm rem}\). The enlargement has angle at most \(\kappa\) and the original constraints are still a product of convex polyhedra in the two enlarged arms, so the consequence at the end of that section applies. The conditional entropy terms for the short normals on the two enlarged marginal arms sum to at most \(r_{\rm pr}\), by convexity under mixing conditional laws and the chain rule with a product reference. Projecting back onto the original arms can only reduce the centered entropies. Consequently \[
+ d_1+d_2-E\le (1+\kappa^2) r_{\rm rem}+r_{\rm pr}.
+\] Since \(p(1+\kappa^2)\le1\) by (V2), this leaves \((1-p)r_{\rm pr}\) in the lower bound on \(d_0-p(d_1+d_2)-(M-pE)\).
+
+To bound \(r_{\rm pr}\), return to uncentered normal coordinates and condition on the remainder. Each short normal under \(\mathcal E\) is a standard normal truncated below at some value, possibly \(-\infty\). The constraints factor because the supports are disjoint in their interiors and the profiles are nonnegative. The unconditional mean under \(\mathcal E\) of the corresponding short normal is \(U_j(u)\) by the linear representation of \(m\). In particular \(U_j(u)\ge0\). By Jensen the average uncentered conditional entropy for that normal is at least \(h(U_j(u))\). Centering by its unconditional mean reduces this average by \(U_j(u)^2/2\). We have therefore bounded \(r_{\rm pr}\) below by the sum of \(k_*(U_j(u))\) on the tiling. Average the resulting inequality over the tiling origin in \([0,d]\). The original entropy difference and mean energies stay fixed, proving \eqref{eq:valley-split}.
+
+Now conditions (V3) and (V4) enter. The quadratic forms \(M,E\) are integrals with respect to \(d\omega/(2\pi)\), with symbols \(k\mathcal B/2, k\mathcal B^2/2\) on the vector of transforms of \(\alpha_1,\alpha_2\). Here \(\mathcal B\) has diagonal one and off diagonal \(R\). This follows from the joint inner products and projection onto either full arm. In the finite-dimensional application we may include the projections of \(m\) as extra vectors of the arms, so these forms are exact. Diagonalizing into the sum and difference, then using Plancherel in \eqref{eq:valley-means}, condition (V4) gives \[
+ M-pE+\frac{1}{2d}\sum_j\int
+       [\gamma U_j^2-C(U_j-cV_j)^2]\,du\ge0.
+\] Combining \eqref{eq:valley-split} and (V3) now gives \begin{equation}\label{eq:valley-payment}
+ d_0 \ge p\left(d_1+d_2
+              -\frac1{d'}\sum_{j=1}^2\int(V_j^2/2-D)_+\,du\right).
+\end{equation} This inequality isolates the part of the cost that the Poisson intervals have to supply.
+
+\subsection{One interval removes a large displacement}\label{app:valley-sec6}
+Return to the comparison law in \eqref{eq:valley-delete}. Fix both private Poisson configurations, denoted by \(\omega_1,\omega_2\) in this section. Let \(F_j(\omega_j)\) denote the true one-arm success probability over the Gaussian part at height \(y\). We first replace \eqref{eq:valley-exit} by a short union of orthants, allowing arbitrary values of the private valleys.
+
+Put \(N_H=\lceil3/H\rceil\) and partition \([0,\ell_n]\) into bins of length at most \(\ell_n^{-N_H}\) using \(O(1+\ell_n^{N_H+1})\) bins. For each nonempty bin of observations, choose the first log distance as a representative. Except on a Gaussian event of probability at most \(e^{-\ell_n^3}\), on both sides all normalized Gaussian observations differ from their representative by at most \(1/\ell_n\). Indeed their difference variance is bounded by a constant times \(\ell_n^{-2N_HH}\le\ell_n^{-6}\), by the increment variance formula and the change of normalization. A Gaussian tail estimate and a union bound over at most \(2n\) observations suffice.
+
+In a particular bin retain exactly the earlier-bin lower constraints from \eqref{eq:valley-exit}, normalized by the respective distances to power \(H\) and with the private drops subtracted. Within the bin, for each possible exit form the maximum of its normalized required exit value and all its normalized preceding threshold constraints within that bin. Let \(b\) be the minimum of these maxima. Require only the representative to be at least \(b-1/\ell_n\) in this bin. These orthants cover success outside the exceptional event. Conversely the same orthant with \(b+1/\ell_n\) suffices outside that event, by choosing a minimizing exit. This argument does not approximate the thresholds or Poisson drops by continuous functions.
+
+Choose a bin on each side and let \(\mathcal E\) be the intersection of the two covering orthants. Discard contributions with \(\Pr(\mathcal E)<e^{-\ell_n^2}\). For the others use Section~\ref{app:valley-sec5}, so \(\|m\|\le\sqrt2 \ell_n\). Fix any tiling by the long intervals with centers \(u\). Write \([a,a+d']\) for one of these log blocks. If it meets \([0,\ell_n]\), associate to it, on the corresponding arm, the following region in the space of Poisson intervals. In outward coordinates the nearer endpoint is at distance \(z_0\in(0,e^{a-.01})\) and the interval length lies in \([e^{a+d'+.01},e^{a+d'+3.01}]\). These lengths are admissible since \(-d'\le a\le \ell_n\) and \(\Lambda\ge d'+3.01\). All such intervals are private and cover the physical distances of the enlarged block \([a-.01,a+d'+.01]\) in log coordinates. In particular they cover every point of any bin whose representative belongs to the block, once \(\ell_n^{-10}<.01\). Their count has mean \begin{equation}\label{eq:valley-rate}
+             \lambda_0=\eta e^{-(d'+.02)}(1-e^{-3}).
+\end{equation} These regions are disjoint for the two arms and, since \(d'\ge3\), for distinct blocks of a tiling.
+
+Select the blocks where \(V_j(u)^2/2>D\). There are only finitely many since the squared values sum to at most \(2\ell_n^2\) on each arm. For each selected block meeting \([0,\ell_n]\), add \textbf{one further point} in its region, even if a point was there already. For selected blocks outside \([0,\ell_n]\) there is nothing to add. The following bound holds for every choice of the new points. Let \(d_j\) be the marginal entropy in \eqref{eq:valley-split} using arm spaces enlarged by the selected \(v_u\) and the projections of \(m\). Translate the conditioned marginal on arm \(j\) by \[
+                           -\sum_{u\ \mathrm{selected}} V_j(u)v_u .
+\] Its entropy is now at most \(d_j-\frac12\sum_{\rm selected} V_j(u)^2\) by the translation identity and the norm bound. At any observation in a selected block the normalized Gaussian displacement has absolute value at most \(\sqrt2 \ell_n\|W\|_\infty\), whereas the added downward valley increases the normalized drop by at least \(\ell_n^2\), since its length is at least the distance. Outside the selected supports the translation has zero effect. All extra Poisson drops are favorable. For the bin constraint at a representative in a selected block, every individual required value in its minimum of maxima goes down by at least \(\ell_n^2\), because the enlarged block covers the entire bin and the length dominates every distance there. Thus the same compensation holds for this constraint. This use of the enlargement does not require a continuity assumption on the Poisson part.
+
+Finally translate by \(2/\ell_n\) times the unit Gaussian vector of the bin representative on that arm. This increases its value by \(2/\ell_n\) and cannot lower any other observation, by \(K\ge0\). The additional entropy is bounded by an absolute constant, since the current mean norm is \(O(\ell_n)\). Consequently the translated law is supported on the sufficient orthant for the augmented configuration. Its Gaussian reference probability is at least the exponential of minus the resulting entropy. Removing the exceptional event of probability \(e^{-\ell_n^3}\) costs at most a fixed factor for large \(\ell_n\), since \(d_j\le d_0\le \ell_n^2\) by the chain rule. Thus \begin{equation}\label{eq:valley-gain}
+ F_j(\omega_j+\text{new points})
+   \ge \exp\left(-d_j+\tfrac12\sum_{\rm selected} V_j(u)^2-O(1)\right).
+\end{equation} All the enlarged spaces above are finite dimensional for each application. The exterior log blocks cause no difficulty since their shifts vanish at the original observations.
+
+\subsection{Averaging the private intervals: condition (V5)}\label{app:valley-sec7}
+For fixed tiling phase \(\theta\in[0,d')\), on one arm write \(\mathcal I\) for the finite list of long blocks meeting \([0,\ell_n]\). For \(B\subset\mathcal I\) let \(\xi_B\) contain one fresh point drawn independently from normalized intensity in each of its regions. Define the positive quantity \begin{equation}\label{eq:valley-average}
+   U_{j,\theta}(\omega_j)=
+       \sum_{B\subset\mathcal I} e^{-pD|B|}
+               \mathbb E_{\xi_B}F_j(\omega_j+\xi_B)^p .
+\end{equation} For fixed private configurations, \eqref{eq:valley-gain} applied to the selected subset gives \[
+ \log U_{j,\theta}\ge -p d_j+
+             p\sum_{u\ \mathrm{in\ tiling}}(V_j(u)^2/2-D)_+-O(1).
+\] For exterior blocks the saving has only been reduced by including the charge \(D\). Sum over the two arms, use \eqref{eq:valley-payment} for the extension chosen at this phase, and then average in \(\theta\). Only the sums of the savings still depend on the phase on the right, since the integrals in \eqref{eq:valley-payment} are independent of the extension. The mean of the sum over centers is exactly \(1/d'\) times the integral. Hence we obtain \begin{equation}\label{eq:valley-jensen}
+   \Pr(\mathcal E)=e^{-d_0}
+       \le e^{O(1)}\,\mathbb E_{\theta}
+                        [U_{1,\theta}(\omega_1)U_{2,\theta}(\omega_2)]
+\end{equation} by Jensen's inequality. This order of averaging allows the profitable blocks to depend on the event.
+
+If \(N_B\) denotes the original count in the region for a \emph{single} block \(B\), adding one independent point gives the count-size-biased law, of density \(N_B/\lambda_0\) relative to the original law. This follows by dividing successive Poisson count probabilities, since given the count all the points are independent with the same distribution. Thus the expectation of \eqref{eq:valley-average} over the private configuration equals \[
+   \mathbb E\left[F_j(\omega_j)^p
+       \prod_{B\in\mathcal I}(1+e^{-pD}N_B/\lambda_0)\right].
+\] By H\"older this is at most \begin{equation}\label{eq:valley-holder}
+    (\mathbb E F_j)^p
+    \left(\mathbb E(1+N e^{-pD}/\lambda_0)^m\right)^{(1-p)|\mathcal I|},
+                  \qquad N\sim\mathrm{Poisson}(\lambda_0),
+\end{equation} since \(1/(1-p)\le m\), the factors are at least one and counts in the tiling are independent. Write \(1+\epsilon_0\) for this \(m\)th moment. Condition (V5) says that \(2(1-p)\epsilon_0/d'<\varepsilon\). There are at most \(\ell_n/d'+2\) relevant blocks. The two arms are independent for the Poisson average. Combining \eqref{eq:valley-jensen} and \eqref{eq:valley-holder} for every pair of bins costs a polynomial in \(1+\ell_n\) times \(e^{2(1-p)\epsilon_0\ell_n/d'+O(1)}\). The discarded probabilities and the oscillation exception sum to at most \(e^{-\ell_n^2/2}\) for large \(\ell_n\). The strict inequality in (V5) absorbs the polynomial and proves \eqref{eq:valley-point}.
+
+\subsection{From point probabilities to integrated bills}\label{app:valley-sec8}
+Under the comparison law, adding a constant \(b\in[0,1]\) to every unnormalized Gaussian drop on one arm has bounded squared shift norm independent of \(n,i\). For example, on the log axis use the mean profile \(b e^{-H|t|}\). It equals \(b r^{-H}\) at the observed distances \(r\ge1\), and its squared shift norm is bounded by the integral of squared derivative plus \(H^2\) times the squared function, divided by \(H\), since \(k\ge H/(H^2+\omega^2)\). For a Gaussian translation with norm \(z\), the likelihood ratio has \(L^a\) norm \(\exp((a-1)z^2/2)\), by completing the square. Thus for any \(0<\tau<1\), H\"older with \(a=1/\tau\) gives \[
+            f_0(y)\le C_\tau f_0(y+b)^{1-\tau}\qquad(0\le b\le1).
+\] Indeed the translation compensates the increase of the starting height and leaves the private Poisson law unchanged. Raising to \(1/(1-\tau)\) and averaging over \(b\) gives \(f_0(y)\le C_\tau A_0(t)^{1-\tau}\) for \(y\ge t\), and similarly on the other arm. Choose \(\tau\in(0,1)\) with \[
+           \bar p=\tfrac12+(1-\tau)(p-\tfrac12),
+\] which is possible because \(1/2<\bar p<p\) in Definition~\ref{def:valley_datum}.
+
+Now integrate $j(y)$ over $y\ge t$, in three parts (applying \eqref{eq:valley-point} on $y\le n^2$ and bounding the tail $y>n^2$ directly).
+
+\emph{The main term, for $y\le n^2$.} Split \((f_0 h_0)^p=(f_0 h_0)^{p-1/2}\sqrt{f_0 h_0}\). The first factor uses the last bounds, the second uses Cauchy--Schwarz, and \eqref{eq:valley-delete} returns from $A_0,B_0$ to $A,B$. Since \(\varepsilon<\varepsilon'\) leaves room for fixed constants, this part is at most $n^{2\bar p\eta+\varepsilon'}(A(t)B(t))^{\bar p}$ for large $n$.
+
+\emph{The error term, for $y\le n^2$.} If $n\ge\lceil e^{2(M_0+3)}\rceil$, then $\ell_n^2/2\ge(M_0+3)\ell_n$, and this part is at most $n^2e^{-\ell_n^2/2}\le n^{-M_0-1}\le\frac12n^{-M_0}$.
+
+\emph{The tail, for $y>n^2$.} Success on an arm from height $y$ needs a drop $S'_i-S'_j\ge y$ for some $j$ on that arm. By~\eqref{eq:valley-path} such a drop is at most $|S_i-S_j|+\ell_n^2(e^\Lambda n)^HN_j$, where $N_j$ is the number of intervals that contain $j$, a Poisson variable of mean $\eta(\ell_n+\Lambda)$. Put $k=\lceil M_0\rceil+1$. The moments of order $k+1$ of the two terms are at most $Cn^{(k+1)H}$ and $C\bigl(\ell_n^2(e^\Lambda n)^H\bigr)^{k+1}(1+\ell_n)^{k+1}$. Summing over $j$ and using Markov's inequality,
+\[
+ \int_{n^2}^\infty\Pr\bigl(\max_j(S'_i-S'_j)\ge y\bigr)\,dy\le\frac{\E\max_j(S'_i-S'_j)_+^{k+1}}{k\,n^{2k}}\le C\,n^{1+(k+1)H-2k}(1+\ell_n)^{3(k+1)} .
+\]
+Since $H<\frac12$ and $k\ge M_0+1$, the power of $n$ is less than $1+\frac{k+1}2-2k=-\frac32(k-1)\le-\frac32M_0$. So this part is at most $\frac12n^{-M_0}$ for large $n$.
+
+Together, for all $n$ beyond a threshold that depends only on the datum,
+\begin{equation}\label{eq:valley-bill}
+           J(t)\le n^{2\bar p\eta+\varepsilon'}(A(t)B(t))^{\bar p}
+                         +n^{-M_0}.
+\end{equation} The estimate is uniform even when the effective contact conditions on one arm are very unbalanced.
+
+\subsection{Word accounting: condition (V6)}\label{app:valley-sec9}
+Let \(c_n\) be the mean positive part of a unit increment of \(S'\).
+The increments are stationary and centered, so parts (i) and (ii) of Lemma~\ref{lem:excursion_cut} apply: before any marker is placed the budget in use is at most the expected range, which is \(O(n^H(1+\ell_n)^3)\), a new marker at height \(t\) in a free rank raises it by \(J(t)\), and the bill of the marker is \(A(t)\) or \(B(t)\).
+
+Play a word as in the proof of part (iii), with two changes.
+Let \(d_v,u,v'\) be the conditional probabilities that the word stops at the present letter, that it continues and all later letters are larger, and that it continues and all later letters are smaller, and put \(x=uv'\).
+As before \((d_v+u)(d_v+v')\le d_v+x\), so the letter contributes at most \(q\,d_v+x^q\), and the \(d_v\) sum to at most one in expectation.
+First, no marker is placed when \(x<n^{-u_0}\).
+On a realized path at most \(n\) letters are smaller than everything that follows them, so \(\E\sum u\le n\), and since \(x\le u\) the skipped letters contribute at most
+\[
+ \E\sum_{x<n^{-u_0}}x^q\le n^{-u_0(q-1)}\,\E\sum u\le n^{1-u_0(q-1)} .
+\]
+Second, when \(x\ge n^{-u_0}\) the marker is placed at the height \(t\) with
+\[
+ A(t)B(t)=n^{-2\delta}x^{2q-1}.
+\]
+Such a height exists for large \(n\), because \(A\) and \(B\) decrease continuously to zero and are at least \(c_n\) at zero, and \(c_n\) is bounded below.
+By \eqref{eq:valley-bill} the marker costs at most
+\[
+ n^{-\delta}x^q\Bigl(n^{-(2\bar p-1)\delta+2\bar p\eta+\varepsilon'}x^{-[q-(2q-1)\bar p]}+n^{\delta-M_0}x^{-q}\Bigr).
+\]
+Here \(q-(2q-1)\bar p\ge0\) by (V6), so \(x\ge n^{-u_0}\) bounds the first term in the bracket by a negative power of \(n\), by the second inequality of (V6), and the second term by \(n^{\delta+qu_0-M_0}\), which tends to zero by the last one.
+Hence the cost is at most \(n^{-\delta}x^q\) for all large \(n\).
+The bill that the marker still sends at the end has conditional expectation at least
+\[
+ uA(t)+v'B(t)\ge2\sqrt{xA(t)B(t)}=2n^{-\delta}x^q .
+\]
+Comparing the bills with the budget in use as in the proof of part (iii) gives \(n^{-\delta}\,\E\sum x^q=O(n^H(1+\ell_n)^3)\), and therefore
+\begin{equation}\label{eq:valley-word}
+ M_q(n)\le q+n^{1-u_0(q-1)}+O\bigl(n^{H+\delta}(1+\ell_n)^3\bigr)
+\end{equation}
+for all $n\ge N_0^*(M_0)$, a threshold that depends on the datum and grows with $M_0$.
+By (V6) the second term is at most \(n^{H+\delta}\).
+
+\emph{The threshold disappears.} Fix any $n\ge2$. As in Step~6 of Section~\ref{sec:warmup}, \(M_q(n)^k\le M_q(n^k)\) for every $k\ge1$, and $n^k\ge N_0^*(M_0)$ once $k$ is large.
+Taking \(k\)th roots in~\eqref{eq:valley-word} for the alphabet of size \(n^k\) and letting \(k\to\infty\), with $M_0$ and the datum fixed, removes the threshold, all constants, and the logarithms, and leaves \(M_q(n)\le n^{H+\delta}\).
+At \(n=1\) only the event of stopping scores.
+If \(q\le1+s/2\) with \(s=H+\delta\), then \(M_{1+s/2}(n)\le M_q(n)\le n^s\), so \(s_*\le s\) by~\eqref{eq:gstar}, which is the second claim.
+This proves Theorem~\ref{thm:master}. \qed
+
+\subsection{Transfer to outer norms with two outcomes}\label{app:transfer-outer}
+\begin{lemma}[Transfers]\label{lem:transfers}
+Let $0<s<1$ and $q>1$, and suppose that $M_q(n)\le n^s$ for every $n\ge1$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Two outcomes, outer norms.} If $r\ge1$ and $q=1+\frac s{2r}$, then $V_{T,r}=\tO\bigl(T^{(r+s)/(r(r+1+s))}\bigr)$.
+\item \emph{$K\ge3$ outcomes.} If $K-3+2s\le2q<K-2+2s+\min\bigl\{s,\frac{1+s}{2q-s}\bigr\}$, then
+\[
+ V_T^{(K)}\le C_K\,T^{1-1/(K+s)}(\log2T)^{2/(K+s)} .
+\]
+\end{enumerate}
+\end{lemma}
+
+For $r=1$ part (a) is contained in Theorem~\ref{thm:common}, and Section~\ref{sec:dimension} explains the exponent in (b).
+Three outcomes have a sharper transfer of their own, the ternary ledger of Appendix~\ref{app:ternary-upper}.
+
+\paragraph{Proof of (a).}
+Let \(r\ge1\), \(0<s<1\), \(q=1+s/(2r)\), and \(M_q(n)\le n^s\) for all \(n\).
+Sections~\ref{app:outer-two-sec2} and~\ref{app:outer-two-sec3} derive the power budget~\eqref{app:outer-two-eq-1} from one bound \(M_q(n)\le n^{H(q)}\) and use nothing else about \(H(q)\).
+With \(s\) in place of \(H(q)\) it reads as follows, where \(V^P_{T,r}\) is the minimax value of the expected \(r\)th power of the score:
+\[
+ V^P_{T,r}\le\widetilde O_r\bigl(H_0^{-(r+1)}+\tau+T/\tau+T^g\tau^{(r-1)g}\max(H_0^z,\tau^{-z})\bigr),\qquad g=1-\frac1{2q},\quad z=r(2g-1)-\frac{s}{2q},
+\]
+where \(1/\tau\) and \(H_0\) are the smallest and the largest width of a list.
+At \(q=1+s/(2r)\) we have \(2g-1=(q-1)/q=s/(2rq)\), hence \(z=0\).
+Put
+\[
+ G=\frac{r+s}{r+1+s},\qquad \tau\asymp T^{\alpha},\quad \alpha=\frac1{r+1+s}=1-G,\qquad H_0\asymp T^{-\kappa_0},\quad \kappa_0=\frac{G}{r+1}.
+\]
+Since \(g=(r+s)/(2r+s)\) and \(1+(r-1)\alpha=(2r+s)/(r+1+s)\), all four terms are \(\widetilde O(T^G)\).
+The widths are admissible for every \(r\ge1\) and \(0<s\le1\): \(\alpha/\kappa_0=(r+1)/(r+s)\in[1,2]\), \(\alpha<1/2\), and \((r-1)\alpha\le2r\kappa_0\), because \(r^2-1\le2r(r+s)\).
+So the expected \(r\)th power of the score is \(\widetilde O(T^G)\), and Jensen's inequality gives \(V_{T,r}=\widetilde O(T^{G/r})\) with \(G/r=(r+s)/(r(r+1+s))\). \qed
+
+\subsection{Transfer to \texorpdfstring{$K$}{K} outcomes}\label{app:transfer-classes}
+This section proves Lemma~\ref{lem:transfers}(b).
+Let $M_q(n)\le n^s$ for all $n$.  In this section only,
+write $H=s$ for the pressure power and $d=K-1$.  Define
+\[
+ t=2q-1-H,\qquad A=d-1+3H-2q.
+\]
+The transfer requires
+\begin{equation}\label{eq:kclass-condition}
+ 0<H<1,\quad q>1,\quad
+ A>\max\left(0,\frac{Ht-1}{t+1}\right),\quad A\le1+H.
+\end{equation}
+Since $t+1=2q-H$, the strict inequality is equivalent to
+\[
+ 2q<d-1+2H+\min\left(H,\frac{1+H}{2q-H}\right),
+\]
+and $A\le1+H$ is equivalent to $2q\ge K-3+2H$.  This is the hypothesis of the lemma.  At equality in the first relation one needs a pressure bound for a range of powers, as in Appendix~\ref{app:multiclass_upper}; with strict slack one power is enough.
+
+A candidate $x$ in the simplex is charted by the least index attaining its largest
+coordinate.  The other $d$ coordinates are partitioned at level $n$ by
+$i_j=\min(n-1,\floor{nx_j})$.  For sign $\sigma_j\in\{+1,-1\}$ define the physical
+price
+\begin{equation}\label{eq:kclass-price}
+ p_j=\begin{cases}\max(0,(i_j-1)/n),&\sigma_j=+1,\\
+ (i_j+2)/n,&\sigma_j=-1,\end{cases}
+ \qquad p_k=1-\sum_{j\ne k}p_j.
+\end{equation}
+At a rectangular shape replace $n$ by $n_j$.  Every nonpivot price differs by at most
+$2/n_j$, and the pivot has slack at least $1/(2K)$.  Store signed observed balances
+\begin{equation}\label{eq:kclass-balance}
+ Z_{a,j}=\sigma_j\sum_{t:a_t=a}(Y_{t,j}-p_j).
+\end{equation}
+If $x_j$ lies in its cell,
+\[
+ 0\le\sigma_j(x_j-p_j)\le2/n,
+ \qquad \sigma_j(x_j-p_j)\ge1/n
+\]
+unless $\sigma_j=+1$ and $i_j=0$; at $i_j=1$ the lower drift also holds.
+
+\paragraph{Rectangular shapes.}\label{app:transfer-shapes}
+
+Let $L=\ceil{\log_2(2T)}$, let $n_*$ be the least power of two at least $4dK$, and
+let $M>4n_*$ be a power of two at most $T$.  For a rectangular shape
+$\mathbf n=(n_1,\ldots,n_d)$ with $n_j\in[n_*,M]$, put
+\[
+ m=\max_jn_j,\quad u=M/m,\quad w_j=m/n_j,\quad v=\max_jw_j,\quad W=\prod_jw_j,
+\]
+\[
+ D_0=\max\{uv,u^2/v^t\},\qquad D=16n_*D_0.
+\]
+With
+\begin{equation}\label{eq:kclass-weight}
+ B(\mathbf n)= \frac{v}{W}
+ \begin{cases}
+ u^{-A}v^{Ht-1},&v\le u^{1/(t+1)},\\
+ u^{-A+(Ht-1)/(t+1)}(v/u^{1/(t+1)})^{-H},&v\ge u^{1/(t+1)},
+ \end{cases}
+\end{equation}
+we have $0<B\le1$.  Define
+\[
+ \tau_{\mathbf n}=\frac{\sqrt{B(\mathbf n)}}{2^{d+1}\mathcal B},
+ \qquad \mathcal B=\sum_{\mathbf n}\sqrt{B(\mathbf n)}.
+\]
+Writing $X=\log_2u$, $Y=\log_2v$, and $V_j=\log_2w_j$, the factor $v/W$ is
+$\prod_{j\notin\{i,l\}}2^{-V_j}$ for indices with $V_i=0,V_l=Y$.  If
+$\zeta=A-\max(0,(Ht-1)/(t+1))>0$, the first branch is bounded by
+$2^{-\zeta X}$, and the second by
+$2^{-\zeta X}2^{-H(Y-X/(t+1))}$.  Geometric summation gives
+\[
+ \mathcal B=O_K(1),
+\]
+which in particular implies the weaker $O_K(\sqrt L)$ bound.
+
+\paragraph{Weak records.}\label{app:transfer-records}
+
+For a random word on $N$ ranks without equal adjacent ranks, let $p_+$ and $p_-$ be the conditional probabilities
+that all later ranks are respectively at least or at most the current rank.  For
+$0<\delta\le1$, entries with both probabilities at least $\delta$ satisfy
+\begin{equation}\label{eq:kclass-records}
+ \E\sum_*1\le C N^H\delta^{-2q},\qquad
+ \E\sum_*(p_++p_-)\le C N^H\delta^{1-2q}.
+\end{equation}
+To prove this, let $F$ be the direction of the next step, an independent fair sign at termination, and write
+$r_s=\Prob(F=s)$, $b=\min_s r_s$.  In bins $B/2<b\le B$ and
+$2^a\delta\le\max_sp_s<2^{a+1}\delta$, mark an entry with probability $b/r_F$.  Conditional on marking, $F$ is fair, and weak success on side $s$ has probability at least $p_s/(4r_s)$.  Maintain at each rank the signed run length of marked departure signs.  Emit the paired rank before updating when its absolute pre-value is at most three; skipped emissions map injectively to the fourth preceding mark.  A specified four-sign skip has probability at most $1/8$, so at least $7/8$ of marks emit.  Applying the pressure bound on the paired alphabet of size $7N$ and summing geometric bins gives \eqref{eq:kclass-records}.
+
+\paragraph{A placement policy.}\label{app:transfer-policy}
+
+A letter is a chart and its finest cell indices at mesh $1/M$.  An action consists of a
+shape $\mathbf n$ and signs $\sigma$.  There are at most
+$K2^d(\sum_n n)^d\le K4^dM^d$ ledgers.  For a dyadic $b\le n_j$, let $E_{j,b}^s$ be the event that all later letters in the same chart and transverse cells obey
+\begin{equation}\label{eq:kclass-drop}
+ s(i'_j-i_j)\ge-4D n_j/b.
+\end{equation}
+Charge a placement price $n_j^{-1}\1_{E_{j,n_j}^{\sigma_j}}$, a base fee $M/D$ for each used ledger, and fee $b$ for each triple $(a,j,b)$ whose event holds; each fee is charged once.  Write $P$ for the total placement price and $F$ for the total of all fees.  A deterministic prefix policy can be chosen with
+\begin{equation}\label{eq:kclass-policy}
+ P+LF\le C_K\bigl(T/M+M^{d+H}L^2\bigr).
+\end{equation}
+
+The proof uses finite minimax on a decorated word game: each fee has one hidden coupon, attached to at most one hit at which the fee could be charged, and it pays $L/\tau_{\mathbf n}$ times the fee when that action is taken.  Set
+$\tau_{\mathbf n}=\sqrt{B(\mathbf n)}/(2^{d+1}\mathcal B)$, so
+$\sum_{\mathbf n}2^d\tau_{\mathbf n}=1/2$.  At every visible prefix choose a minimizing action.
+If $r$ is the resulting conditional charge, truncate it at $r'=\min(r,d/n_*)$.  The excess
+$\E\sum(r-r')$ is bounded by using the all-$n_*$ shape; hits with $r'\le4d/M$ cost at most
+$4dT/M$.  Color the dyadic size cube by zero and coordinate colors: an all-low vertex and
+one neighboring high vertex for each coordinate exist, with all component ratios in
+$[1/2,2]$.  At the all-low vertex the placement charge is below $r'/2$, so the selected
+coupon charge is at least $r'/2$.
+
+For a fixed coordinate, subdivide by transverse cells and by the residue of $i_j$ modulo
+$S=\ceil{32C_0Dn_j/b}$, where $C_0=\max(8,4\cdot4^t)$, so that $D$ at a neighboring shape is at most $C_0D$.  Compress equal consecutive ranks into runs.  A high-vertex survival event implies weak survival on one side, and at every run entry
+\begin{equation}\label{eq:kclass-floor}
+ p_+,p_-\ge\delta_j=\frac{n_j}{M}.
+\end{equation}
+The record estimate \eqref{eq:kclass-records} bounds the selected fees in the two ways
+\begin{equation}\label{eq:kclass-fees}
+ C_K M^{2q-1}\Bigl(\prod_{l\ne j}n_l\Bigr)n_j^{2-2q+H}D^{1-H},
+\end{equation}
+\begin{equation}\label{eq:kclass-fees-two}
+ C_K M^{2q}\Bigl(\prod_{l\ne f}n_l\Bigr)m^{H-2q}D^{1-H}
+ \begin{cases}n_j,&\text{coordinate fee},\\ M/D,&\text{base fee}.\end{cases}
+\end{equation}
+Here $f$ is a coordinate with $n_f=m$.  Taking the smaller estimate coordinatewise and substituting $D=16n_*D_0$ yields the shape weight $B(\mathbf n)$ in \eqref{eq:kclass-weight}.  Summing over shapes and restoring the coupon multiplier $L/\tau_{\mathbf n}$ gives \eqref{eq:kclass-policy}.
+
+\paragraph{Observed balances and terminal cost.}\label{app:transfer-balances}
+
+For a candidate conditional mean $x$, search used ledgers for a coordinate satisfying
+\begin{equation}\label{eq:kclass-search}
+ \begin{aligned}
+ |Z_{a,j}|&>1,\qquad x_l\text{ remains in the ledger cell for all transverse }l,\\
+ \operatorname{sgn}(Z_{a,j})\sigma_j(x_j-p_j)&\le-\frac{D}{\min(|Z_{a,j}|,n_j)}.
+ \end{aligned}
+\end{equation}
+If found, correct using that ledger; otherwise place according to \eqref{eq:kclass-policy}.  Let
+$\Phi_n(z)=z^2$ for $|z|\le n$ and $2n|z|-n^2$ otherwise.  A placement or transverse update increases
+$\Phi_n$ by at most five in conditional expectation, while a targeted update decreases it
+by at least $2D-1$.  Let $P_a$ and $R_a$ count the placements and corrections on ledger $a$, and let $D(a)$ be the value of $D$ for its shape.  Telescoping gives
+\begin{equation}\label{eq:kclass-corrections}
+ 2D\,\E R_a\le5d\,\E(P_a+R_a),\qquad
+ \sum_aD(a)\E R_a\le5dT.
+\end{equation}
+
+A multiplicative supermartingale and a union bound imply, with probability at least
+$1-T^{-2}$, for every ledger, coordinate, and terminal suffix,
+\begin{equation}\label{eq:kclass-noise}
+ \left|\sum_{s\text{ in suffix}:a_s=a}(Y_{s,j}-x_{s,j})\right|
+ \le C_K\sqrt{v_0L},
+\end{equation}
+where $v_0$ is the number of visits in that suffix.  If a terminal balance has size $z>2$, choose
+$b=n$ when $z\ge2n$, otherwise the largest dyadic $b\le z/2$.  The last stretch above $b$ is controlled by its placement price, coordinate opening fee, base fee, and \eqref{eq:kclass-corrections}.  This gives
+\[
+ C_T\le C_K\left(N_0+P+LF+M^{-1}\sum_aD(a)R_a\right).
+\]
+Here $N_0=O_K(M^d)$ is the number of possible ledgers.  Using \eqref{eq:kclass-policy}, \eqref{eq:kclass-corrections}, and the exceptional probability yields
+\begin{equation}\label{eq:kclass-total}
+ \E C_T\le C_K\bigl(T/M+M^{d+H}L^2+2/T\bigr).
+\end{equation}
+
+Finally choose the largest dyadic
+$M\le(T/L^2)^{1/(K+H)}$.  Then
+$M^{d+H}L^2\le T/M$ up to a fixed factor, and
+\[
+ V_T^{(K)}\le C_KT^{1-1/(K+H)}(\log(2T))^{2/(K+H)}.
+\]
+Any larger power of $T$ absorbs the logarithms. \qed

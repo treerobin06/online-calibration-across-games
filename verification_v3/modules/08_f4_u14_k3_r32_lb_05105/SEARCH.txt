@@ -1,0 +1,8 @@
+line r=1 grid=9999 top=0.543895762534 p=0.1523
+triangle r=1 grid=9999 top=0.554527384457 p=0.2996
+rotating r=1 grid=9999 top=0.560837413473 p=0.2333
+line r=1.5 grid=9999 top=0.505227262385 p=0.0469
+triangle r=1.5 grid=9999 top=0.509551009581 p=0.1411
+rotating r=1.5 grid=9999 top=0.510516745246 p=0.1023
+heterogeneous finite types r=1 count=1728 top=0.557984653007 parts=((256, 60, 0.5), (256, 60, 0.5), (256, 60, 0.5))
+heterogeneous finite types r=1.5 count=1728 top=0.509627120839 parts=((256, 26, 0.5), (256, 26, 0.5), (256, 26, 0.5))

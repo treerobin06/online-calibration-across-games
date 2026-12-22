@@ -1,0 +1,131 @@
+\RequirePackage{fix-cm}
+\pdfoutput=1
+\documentclass[11pt,letterpaper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfobjcompresslevel=0
+
+\usepackage[letterpaper,hmargin=0.875in,vmargin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,array,tabularx,longtable}
+\usepackage{multicol}
+\usepackage[round,authoryear]{natbib}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\usepackage{enumitem}
+\usepackage{xr-hyper}
+\usepackage[colorlinks=true,linkcolor=tkHeroDeep,citecolor=tkHeroDeep,urlcolor=tkHeroDeep,hyperfootnotes=false]{hyperref}
+
+\externaldocument{main_xr}
+
+\input{../paper/math-unicode}
+\input{../paper/paper_macros}
+\input{../paper/paper_tikz_style}
+\input{../paper/paper_table_style}
+
+\hypersetup{
+  pdftitle={Companion Technical Report: Online Calibration Below the Square-Root Barrier},
+  pdfauthor={Bowen Jiang, Xue Wang, Tao Yao},
+  pdfsubject={Side-tracks, finite horizons, predictable requests, and fourteen method-level obstructions},
+  bookmarksdepth=2,bookmarksnumbered=true,bookmarksopen=false
+}
+
+\widowpenalty=1000
+\clubpenalty=1000
+\setlist[itemize]{topsep=4pt,itemsep=2pt,parsep=0pt,leftmargin=1.5em}
+\setlist[enumerate]{topsep=4pt,itemsep=2pt,parsep=0pt,leftmargin=1.8em}
+
+\providecommand{\E}{\mathbb{E}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\Prob}{\mathbb{P}}
+\providecommand{\1}{\mathbf{1}}
+\providecommand{\one}{\mathbf{1}}
+\providecommand{\dd}{\,\mathrm{d}}
+\providecommand{\norm}[1]{\lVert#1\rVert}
+\providecommand{\abs}[1]{\lvert#1\rvert}
+\providecommand{\inner}[2]{\langle #1,#2\rangle}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\providecommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\providecommand{\calE}{\mathcal{E}}
+\providecommand{\wt}{\widetilde}
+\providecommand{\lead}[1]{\par\noindent\textbf{#1}\enspace}
+\providecommand{\poly}{\mathrm{poly}}
+\providecommand{\polylog}{\mathrm{polylog}}
+\providecommand{\tO}{\widetilde{O}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\stacked}[1]{\expandafter\stackedaux#1\relax}
+\def\stackedaux#1/#2\relax{\tfrac{#1}{#2}}
+\newcommand{\gPV}{g_{\mathrm{PV}}}
+\newcommand{\lowg}{\underline{\raisebox{0pt}[0pt][1.3pt]{$g$}}}
+
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheoremstyle{cleanremark}{6pt}{6pt}{\normalfont}{0pt}{\itshape}{.}{0.5em}{}
+\theoremstyle{cleanremark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\begin{document}
+\emergencystretch=3em
+\raggedbottom
+
+\begin{center}
+  \rule{\textwidth}{1.2pt}\\[10pt]
+  {\LARGE\bfseries Companion Technical Report:\\[3pt]
+  Short Horizons, Predictable Requests, Duals, Quantization,\\[2pt]
+  and the Fourteen Method-Level Obstructions\par}
+  \vspace{8pt}
+  \rule{\textwidth}{0.5pt}\\[12pt]
+  {\normalsize Companion to \emph{Online Calibration Below the Square-Root Barrier Across Games and Dimensions}}\\[8pt]
+  {\large Bowen Jiang$^{1}$ \qquad Xue Wang$^{2}$ \qquad Tao Yao$^{1,*}$}\\[4pt]
+  {\normalsize $^{1}$Shanghai Jiao Tong University \qquad $^{2}$Independent Researcher}\\[4pt]
+  {\small\texttt{\{bowenjiang, taoyao\}@sjtu.edu.cn} \qquad \texttt{wxie91@gmail.com}}
+\end{center}
+\vspace{4pt}
+
+\begin{abstract}
+\noindent
+This companion technical report collects the side-track analyses and complete method-level obstruction proofs accompanying \emph{Online Calibration Below the Square-Root Barrier Across Games and Dimensions}.
+Part~I (Sections~1--5) develops the qualitative upper/lower transfers and computability of $s_*$, short-horizon binary ($T\le 8$) and ternary ($T\le 4$) games (exact values and certified brackets), exact nonlinear price duals, finite-precision quantization and online runtime budgets, and the broader predictable-request theory with exact two-round multiclass separations ($K\ge3$) and the structural break at three classes.
+Part~II (Sections~6--9) and Part~III (Sections~10--14) together catalog and prove all fourteen method-level obstructions, and Part~III further archives the full result index, secondary single-point valley data, superseded precursors, exact 49-state and 88-coefficient tables, finite fans, the binary hidden spine, and the intermediate outer-$\ell_r$ strip ($1<r<2$ for $K\ge3$).
+Unprefixed cross-references to main-body Theorems, Equations, Tables, Figures, and Appendices~A--N resolve to the main paper, while Section~1--14 references resolve locally within this report.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\section{Qualitative Transfers and Computability of the Critical Threshold}\label{sec:comp-qualitative}
+\input{sections/S1a_games_and_threshold}
+\input{sections/S1b_upper_transfer}
+\input{sections/S1c_lower_transfer}
+
+\input{sections/S2_short_games}
+\input{sections/S3_nonlinear_duals}
+\input{sections/S4_bits_and_time}
+\input{sections/S5_predictable_requests_ext}
+\input{sections/S6_gaussian_arrays}
+\input{sections/S7_obstructions_line}
+\input{sections/S8_obstructions_plane}
+\input{sections/S9_lower_bound_ceilings}
+\input{sections/S10_extended_data}
+\input{sections/S11_binary_lower_ext}
+\input{sections/S12_multiclass_ext}
+\input{sections/S13_slice_and_spine_ext}
+\input{sections/S14_outer_norm_strip}
+
+\bibliographystyle{plainnat}
+\bibliography{companion_refs}
+
+\end{document}

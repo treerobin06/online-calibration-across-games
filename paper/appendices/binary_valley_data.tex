@@ -1,0 +1,224 @@
+\section{Valley Data for the Binary and Ternary Records}\label{app:poisson_valleys}\label{app:sharpened-upper-bounds}
+This appendix verifies conditions (V1)--(V6) of Definition~\ref{def:valley_datum} for the two calibrated valley data that give the binary upper bound (Theorem~\ref{thm:poisson_valley}) and the ternary upper bound (Theorem~\ref{thm:multiclass_upper}(b)).
+All terminating decimals denote exact rationals; enclosures use rational interval arithmetic on a grid of width $10^{-32}$ with outward rounding.
+The single-profile binary datum, the six further single-point data for $K\in\{4,5,10\}$ and $r\in\{3/2,2,3\}$, the profile-shape comparison, and the proof of the $0.5890$ single-profile wall appear in the companion technical report (Section~10).
+
+\begin{theorem}[Mixed-profile binary datum]\label{thm:binary-data}
+With the mixed profiles of Table~\ref{app:valley-parameters}, $M_q(n)\le n^{\gfPVSFrac}$ for $q=\gfPVQFrac$ and every $n\ge1$. Hence $g_*\le\gPV=\gfPVGFrac<\gfPVShortDec$, proving Theorem~\ref{thm:poisson_valley}.
+\end{theorem}
+
+Here the insertion power rises from the Gaussian value $1/(1+\cos\pi H)=0.8334\ldots$ to $p=0.848198$, and this is the whole gain.
+
+\subsection{The data}\label{app:valley-sec1}
+\begin{table}[ht]
+\centering
+\caption{Exact parameters of the mixed-profile binary valley datum ($g_*\le\gfPVGFrac$), with $\varepsilon=10^{-7}$, $\varepsilon'=10^{-6}$, $u_0=10$, $m=7$, and $\bar p=q/(2q-1)$.}\label{app:valley-parameters}
+\footnotesize
+\begin{tabular}{@{}ll@{\hskip 2.0em}ll@{}}
+\toprule
+$H$, $\delta$ & $.43597$, $.000039$ & $(d,a,b)$ & $(3.4176,.73156,1.09815)$ \\
+$q$, $p$ & $1.217985$, $.848198$ & $(d',a',b')$ & $(38.705,.48075,.89866)$ \\
+$\eta$, $\Lambda$, $D$ & $.000015$, $43$, $52.73$ & Cosine weights & $.02149$, $.25581$ \\
+$\kappa$, $\gamma$, $C$, $c$ & $.423009$, $.28959$, $.325$, $.031356$ & Cells for (V1), (V3), (V4) & $125$, $320$, $754$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both profiles are built from the triples \[
+   (d,a,b)=(3.4176,.73156,1.09815),\qquad (d',a',b')=(38.705,.48075,.89866).
+\] For a generic triple put \[
+ B_d=d-2\tanh(ad/2)/a,\qquad
+ \phi_{d,a,b}(x)=\sqrt{\frac{b}{a^2B_d}}
+       \left(1-\frac{\cosh(ax)}{\cosh(ad/2)}\right)_+.
+\] Write \(f=\phi_{d,a,b}\). For each triple let \(j=\pi/d\), \(h=\sqrt{2b/[d(j^2+a^2)]}\cos(jx)\) on the support, zero elsewhere. Each of \(f,h\) has unit norm under the inner product \(\langle v_1,v_2\rangle_E=b^{-1}\int(v_1'v_2'+a^2v_1v_2)\). For the cosine this follows by integrating the squares on its support. For the cosh cap, write \(s_0=\sqrt{b/(a^2B_d)}\); integration by parts gives the stated unit norm since \(-f''+a^2 f=s_0a^2\) in the interior and \(f(\pm d/2)=0\). The cross inner product is thus \(r=s_0a^2\int h/b\), with \(\int h=2h(0)/j\). The profile is \[
+ P_u=\frac{(1-u)f+u h}{\sqrt{(1-u)^2+2u(1-u)r+u^2}} .
+\] Use \(u=.02149\) in the short triple for \(Z\), and \(u=.25581\) in the long triple for \(W\). These functions are even, nonnegative, nonincreasing on the positive half of the support, and vanish continuously at either endpoint. Each has unit E-norm by the cross term above. Integration by parts on the support yields \[
+ \int \frac{(\phi')^2+a^2\phi^2}{b}\,dx=1 .
+\] By the same normalization for \(P_u\), any sum of its translates on consecutive disjoint intervals of length \(d\) has squared norm in this integral equal to the sum of the squared coefficients. This is the sufficient form of (V1) once
+\begin{equation}\label{eq:mixed-packing}
+ k(\omega)\ge\frac{.89866}{.48075^2+\omega^2},\qquad k(0)\le3.900,\qquad
+ k(1-R/\kappa)\ge\frac{1.09815}{.73156^2+\omega^2}
+\end{equation}
+hold for all real \(\omega\), which is checked below.
+
+\subsection{Rational verification of (V1)--(V6)}\label{app:valley-sec10}
+The finite checks of this section form the \emph{rational certificate}.
+
+\textbf{Elementary enclosures.} Use \(\pi=16\arctan(1/5)-4\arctan(1/239)\), from the tangent addition formula and quadrant, with 20 alternating terms and the first omitted term. On \([0,1]\) sum the exponential through degree 25 and use twice the first omitted term as an upper error by the decreasing ratio of terms. Halving and squaring, and reciprocation for negative arguments, suffice elsewhere. For sine and cosine use Taylor through degree 25 with error \(|x|^{26}/26!\) on \([-1,1]\) and double the angle as needed. For logs reduce by powers of two to \([1,2]\) and sum \(2\sum_{j=0}^{23}z^{2j+1}/(2j+1)\) for \(z=(x-1)/(x+1)\), bounding the positive remainder by \(2z^{49}/(49(1-z^2))\). Square roots use integer square roots at scale \(10^{32}\). Rounding any interval means taking the floor of the lower endpoint and the ceiling of the upper endpoint on that grid, always outward.
+
+\textbf{Condition (V2).} For the single profiles \(\rho=\cos(\pi H)<.1988\) and \(p(1+\kappa^2)<.99988\); for the mixed profiles \(\rho<.1999\) and \(p(1+\kappa^2)<.99998\). Hence \(\rho<\kappa\).
+
+\textbf{Condition (V3) in one variable.} Write \(e_0=1-p\) and set \(h_1=pd/d'\), \(b_0=c\sqrt{2D},\quad b_1=c\operatorname{up}^{+}_{10^{-32}}(\sqrt{2D})\). Here the superscript + means the strict grid upper bound given by integer square root plus one grid unit. After multiplying (V3) by two we need \[
+ 2e_0 k_*(x)+C(x-cv)^2+h_1(v^2-2D)_+\ge\gamma x^2.
+\] For \(0\le x\le6\) the last two terms are at least \(C(x-b_1)_+^2\). Indeed take \(v\ge0\) since a negative sign only increases the square. Above \(\sqrt{2D}\) the sum is increasing because \(h_1\sqrt{2D}\ge6 Cc\). Below that point the bound is immediate. For \(x\ge6\), use \[
+ C(x-cv)^2+h_1(v^2-2D)_+
+ \ge \frac{Ch_1}{h_1+C c^2}(x-b_0)_+^2
+ \ge \gamma x^2 .
+\] The first inequality follows by minimizing two squares using \((v^2-2D)_+\ge(v-\sqrt{2D})_+^2\) for \(v\ge0\). The second uses \(x-b_0\ge(1-b_1/6)x\), followed by the checked rational curvature inequality. The entropy remainder is nonnegative.
+
+In the bounded range it suffices to prove \[
+   h(x)\ge G(x):=\frac{(e_0+\gamma)x^2-C(x-b_1)_+^2}{2e_0}.
+\] This function \(G\) is increasing and convex on \([0,\infty)\) since \(e_0+\gamma>C\). For \(t\le-2\), put \(r=-t\). The usual one-step integration by parts on the normal tail gives \(Q(r)\ge r\varphi(r)/(1+r^2)\) by bounding the remaining integral by \(Q(r)/r^2\). We have \(Q(t)\ge.9\) and \(r\varphi(r)\le2\varphi(2)<.12\). Therefore \[
+ h(x(t))\ge Q(r)\ge\varphi(r)/(2r)\ge3 x(t)^2\ge G(x(t)).
+\] For the rest take successive \(t=j/40\), \(-80\le j\le240\), so the last \(x(t)\) exceeds \(6\). At every left knot use the tangent line of \(h\) with slope \(1/(x(t)-t)\). Its difference from \(G\) is concave, so lower bounds at the two endpoints suffice. For \(Q(t)\) integrate the Taylor polynomial of \(e^{-u^2/2}\) through the term with index 95 from zero to \(t\). The absolute error before normalizing is at most \(|t|^{193}/(2^{96}96!\,193)\) by Taylor's theorem on the negative real axis. With \([a,b]\) the enclosure of \(x(t)\), \([a',b']\) that of the next knot and \(H_-\) the lower bound on \(h(x(t))\), test \[
+ H_- -G(b)>0,\qquad
+ H_-+(a'-b)/(b-t)-G(b')>0 .
+\] There are 320 intervals; their certified signed margins have positive rational floors, with minimum .000853129.
+
+\textbf{Condition (V1) over all frequencies.} With rates/weights \((h_v,v)=(H,H),(c_j(j-H),j-H)\), \(j=1,\ldots,16\), write \(k_{16}(w)=\sum h_v/(v^2+w^2)\). These are positive lower terms of the true spectrum; its unaccounted part is at most \((1-\sum c_j)/(17-H)\) at every frequency. The last bound also gives \(k(0)\le3.900\). For each triple lower-bound \(\sum h_v(a^2+w^2)/(v^2+w^2)\) termwise by the smaller endpoint of the ratio (including the limit 1 at infinity). For private packing multiply by the lower bound on \(1-R/\kappa\) at the left endpoint; for long packing leave it unchanged. Subtract the respective weight \(b\). Adaptive bisection covers {[}0,4{]}, and {[}4,infinity) is handled separately, for both inequalities. This is pointwise spectral domination of the inverse Sobolev norm used for the entire one-profile translate Gram form, not just a check of a single vector's diagonal Fourier power. Explicitly, by the last inequality in~\eqref{eq:mixed-packing}, for every finite collection of disjoint translates of the short profile, \[
+ \int\frac{|\widehat Z(w)\sum_j t_j e^{iu_jw}|^2}{k(w)(1-R(w)/\kappa)}
+       \frac{dw}{2\pi}
+ \le\frac{1}{b}\int(a^2+w^2)|\widehat Z(w)\sum_j t_j e^{iu_jw}|^2
+       \frac{dw}{2\pi}=\sum_j t_j^2 .
+\] The same holds with \(W,k\) for the long arm. The complete cross term is retained; testing raw Fourier squares one at a time is insufficient.
+
+\textbf{Condition (V4).} The transform of the cosh cap with scale \(s_0\) is \[
+ \frac{2s_0}{a^2+w^2}
+    \big(a^2\sin(dw/2)/w-a\tanh(ad/2)\cos(dw/2)\big).
+\] The cosine cap contributes \(2j h(0)\cos(dw/2)/(j^2-w^2)\), with value \(dh(0)/2\) at resonance. At zero use each cap's integral. The mixed transform uses the same constant weights/normalizer as in real space. The derivative of either mixed transform at \(w\ge0\) is at most \(\|P_u\|_1(d/2)\min(1,wd/2)\) in magnitude. Evaluate at a rational midpoint and add the derivative bound times the radius, including resonance by continuity. For a frequency box \([u,v]\subset[0,1]\) the kernel lies between \(k_{16}(v)\) and the lesser of \(k_{16}(u)+(1-\sum c_j)/(17-H)\) and \[
+ 3.900-u^2\big[1/(H(H^2+u^2))+2H/((1-H)((1-H)^2+u^2))\big]
+\] by monotonicity and the decrease of the first two terms from zero. Use \(R=\cos(\pi H)/\cosh(\pi w)\) with outward enclosures. Both signs in (V4) must be positive on every retained box. For \(w\ge1\), multiply (V4) by \(w^2\). The first term is at least \(d k_{16}(1)(1-r_1)(1-p(1+r_1))\), where \(r_1=R(1)\), because \(w^2/(v^2+w^2)\) is increasing. Integration by parts in the monotone caps gives \(|wz|\le 2Z(0)=A_z\), \(|cwb_\pm\widehat W(w)|\le
+2c(1+r_1)W(0)=A_w\). The negative of the remaining terms is at most \((C-\gamma)A_z^2+C(2A_zA_w+A_w^2)\). The difference is strictly positive; the rational certificate records the rational floor of that difference. Evenness covers negative frequencies. Thus (V4) holds at every real frequency.
+
+\textbf{Conditions (V5) and (V6).} The rate \(\lambda_0\), written \(\lambda\) here, is below \(10^{-19}\). For a Poisson count, \(\mathbb E N^k=\lambda\mathbb E(N+1)^{k-1}\). Induction gives \(\mathbb E N^k\le\lambda B_k\), and then the same recursion bounds it by \(\lambda(1+\lambda(B_k-1))\le2\lambda\) for \(1\le k\le7\), using the Bell recursion in the rational certificate. Consequently \(2\sum_{k=1}^7 \binom{7}{k}e^{-pkD}\lambda^{1-k}<3\cdot10^{-6}\) bounds the excess of the seventh moment in (V5) over one, and \(1/(1-p)\le7\). The left side of (V5) is at most \(2(1-p)\cdot3\cdot10^{-6}/38.705<3\cdot10^{-8}<\varepsilon=10^{-7}\). With \(\bar p=q/(2q-1)=243597/287194<p\) and \(\varepsilon'=10^{-6}\), the difference of the two sides of the second inequality in (V6) is \(6403/8974812500>0\), and \(1-10(q-1)<0\) and \(\delta+10q<50\) are clear.
+
+\begin{table}[ht]
+\centering
+\caption{Exact checks for the binary datum with mixed profiles.}
+\label{app:valley-certificate-table}
+\begin{tabular}{p{0.42\linewidth}p{0.44\linewidth}}
+\toprule
+Check & Certified coverage and minimum \\
+\midrule
+Both parts of (V1) & 125 compact cells, depth 10, together with the $[4,\infty)$ tail; minimum $0.000026729$. \\
+Condition (V3) & 320 tangent intervals plus analytic tails; minimum $0.000853129$. \\
+Both signs in (V4) on \(0\le\omega\le1\) & 754 cells, depth 13; minimum $0.000000092$. \\
+Both signs for $\omega\ge1$ & Analytic lower bound on $\omega^2$ times (V4); minimum $0.280340478$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Three outcomes: a valley and one Gaussian pair}\label{subsec:k3-poisson-valley-ub}
+\begin{theorem}[Ternary upper bound]\label{thm:k3-pv-pure-power}
+There is a constant $C$ such that for every $T\ge1$
+\begin{equation}\label{eq:k3-pv-inner}
+ V_T^{(3)}\le C\,T^{\gfMultKThreeLogFrac}(1+\log 2T)^8,
+\end{equation}
+and therefore, with another constant,
+\begin{equation}\label{eq:k3-pv-pure}
+ V_T^{(3)}\le C\,T^{\gfMultKThreePureFrac},\qquad \gfMultKThreePureFrac<\gfMultKThreePureOut<0.7060 .
+\end{equation}
+\end{theorem}
+This is our sharpest certified exact-price $\ell_1$ bound for $K=3$; besides the classical exponent $3/4$, no prior published exponent for $K=3$ is known to us.
+With Gaussian pairs only, the same ledger gives $\gfMultKThreeOldPureFrac$ (companion technical report, Section~12), which is larger by $51000/115841461>0.00044$.
+
+The proof applies Theorem~\ref{thm:ternary_ledger} at $h=401/1000$ and at the smaller number $h_0=8019/20000$, in its simplest form: the activation exponent is $r=1$, and there are only two pairs, $(q,q)$ with $q=139/100$ and $(a,2)$ with $a=12311/10000$.
+The asymmetric pair is Gaussian.
+The symmetric pair is not: a Gaussian path would need $q>1/(1-\cos\pi h_0)\approx1.4413$.
+Its pressure bound comes from Theorem~\ref{thm:master} and the following datum.
+
+\begin{proposition}\label{prop:k3-pv-datum}
+The numbers
+\[
+\begin{gathered}
+ H=.4009,\quad \delta=.00005,\quad \eta=.000015,\quad q=1.39,\quad p=.7813,\quad \bar p=139/178,\quad m=5,\\
+ \kappa=.5283,\quad \gamma=.2039,\quad C=.285,\quad c=.0717,\quad D=52.1,\\
+ (d,a,b)=(4.108,.8336,1.14025),\quad (d',a',b')=(36.53,.5186,.881),\\
+ \Lambda=40,\quad u_0=10,\quad \varepsilon=10^{-7},\quad \varepsilon'=10^{-6}
+\end{gathered}
+\]
+with the normalized caps $1-\cosh(ax)/\cosh(ad/2)$ and $1-\cosh(a'x)/\cosh(a'd'/2)$ as profiles $Z$ and $W$ form a valley datum.
+Hence $M_{139/100}(N)\le N^{8019/20000}$ for every $N\ge1$.
+\end{proposition}
+
+\begin{proof}
+Write $e_0=1-p=.2187$, $h_1=pd/d'\approx0.087861$, and $\rho=\cos(\pi H)$.
+
+\emph{Condition (V1).}
+Let $\mu_0=H+2H(1-H)\approx0.881258$ and $\mu_2=H^3+2H(1-H)^3\approx0.236844$ be the mass and the second moment of the first two terms of $k$.
+Since $b'=.881\le\mu_0$ and $\mu_2\le a'^2\mu_0\approx0.237011$, we get $k(\omega)\ge b'/(a'^2+\omega^2)$ for all $\omega$.
+Sixteen terms of $k$ and a bound for the tail give $k(0)\le3.9078$.
+For $k(\omega)(1-R(\omega)/\kappa)\ge b/(a^2+\omega^2)$, interval subdivision of $[0,4]$ stops after $179$ intervals of depth at most $12$, and the tail $[4,\infty)$ is positive; the smallest slack exceeds $1.2\times10^{-6}$.
+
+\emph{Condition (V2).}
+We have $\rho\in[0.306326,0.306327]$, so $0<\rho<\kappa$, and $p(1+\kappa^2)=0.999361525357\le1$.
+
+\emph{Condition (V3).}
+After multiplication by two the condition reads
+\begin{equation}\label{eq:k3-pv-entropy}
+ 2e_0k_*(x)+C(x-cv)^2+h_1(v^2-2D)_+\ge\gamma x^2\qquad(x\ge0,\ v\in\R).
+\end{equation}
+Let $z_0=.732$; then $c^2\cdot2D\approx0.535681\le z_0^2=.535824$, so $c\sqrt{2D}\le z_0$.
+For $x\ge6$ use $k_*\ge0$ and $(v^2-2D)_+\ge(v-\sqrt{2D})_+^2$ for $v\ge0$, and minimize the sum of the two squares:
+\[
+ C(x-cv)^2+h_1(v^2-2D)_+\ge\frac{Ch_1}{h_1+Cc^2}(x-z_0)_+^2\ge\frac{Ch_1}{h_1+Cc^2}\Bigl(1-\frac{z_0}{6}\Bigr)^2x^2>\gamma x^2 ,
+\]
+where the last step is $Ch_1(1-z_0/6)^2\approx0.019303>0.018214\approx\gamma(h_1+Cc^2)$.
+For $0\le x\le6$ we have $h_1\sqrt{2D}\approx0.896876\ge6Cc\approx0.122607$, so the left side of~\eqref{eq:k3-pv-entropy} increases in $v$ for $v\ge\sqrt{2D}$, and its last two terms are at least $C(x-z_0)_+^2$.
+It remains to prove, with $h(x)=k_*(x)+x^2/2$ the entropy of Section~\ref{app:valley-sec5},
+\[
+ h(x)\ge G(x):=\frac{(e_0+\gamma)x^2-C(x-z_0)_+^2}{2e_0}\qquad(0\le x\le6).
+\]
+Since $e_0+\gamma=.4226>C$, the function $G$ is increasing and convex.
+Recall that $h(x(t))=-\log Q(t)$ for $x(t)=\varphi(t)/Q(t)$.
+For $t\le-2$ the bounds $Q(-2)>9/10$, $2\varphi(2)<3/25$, and $(e_0+\gamma)/(2e_0)\approx0.966\le3$ give $h(x(t))\ge3x(t)^2\ge G(x(t))$.
+For $-2\le t\le6$ take the knots $t_j=j/16$, $-32\le j\le96$; here $x(6)>6$, and on each of the $128$ intervals the tangent line of $h$ lies above $G$, with smallest slack above $2.3\times10^{-3}$.
+
+\emph{Condition (V4).}
+For $|\omega|\ge1$ put $r_1=\rho/\cosh\pi$, $D_z=2\norm{Z}_\infty$, and $D_w=2c(1+r_1)\norm{W}_\infty$, where $\norm{W}_\infty\le0.316586$.
+Integration by parts in the monotone caps gives, after multiplication by $\omega^2$, the lower bound
+\[
+ \frac{db'}{1+a'^2}\bigl(1-p(1+r_1)\bigr)(1-r_1)-\bigl[(C-\gamma)D_z^2+C(2D_zD_w+D_w^2)\bigr]>0.395 .
+\]
+For $|\omega|\le1$ interval subdivision certifies both signs of (V4) on $132$ intervals of depth at most $10$, with smallest value above $1.4\times10^{-4}$.
+
+\emph{Conditions (V5) and (V6).}
+Here $1/(1-p)\approx4.5725\le m=5$ and $\Lambda=40\ge d'+3.01=39.54$.
+The $k$-th Bell number is at most $52$ for $k\le5$, so every raw moment of the Poisson variable of mean $\lambda_0=\eta e^{-(d'+.02)}(1-e^{-3})\approx1.9\times10^{-21}$ up to order five is at most $2\lambda_0$, and
+\[
+ \frac{2(1-p)}{d'}\sum_{k=1}^5\binom5k\,2\,e^{-pkD}\lambda_0^{1-k}<7.4\times10^{-8}<\varepsilon .
+\]
+Finally $\bar p=q/(2q-1)$ satisfies $1/2<\bar p<p$, and
+\[
+ (2\bar p-1)\delta-2\bar p\eta-\varepsilon'=\tfrac{163}{44500000}>0,\qquad 1-u_0(q-1)=-2.9\le H+\delta,\qquad \delta+qu_0=13.90005<50 .\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:k3-pv-ledger}
+With $r=1$, $(a',b')=(a,2)$, the pairs above, and the rows of Table~\ref{tab:k3-pv-knots}, the schedule is admissible at $h=401/1000$ and at $h_0=8019/20000$.
+\end{lemma}
+
+\begin{table}[ht]
+\centering
+\caption{The ternary schedule with a valley in the slot $(q,q)$ and one Gaussian pair.}\label{tab:k3-pv-knots}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$y$ & $d$ & $e$ & $g$ \\
+\midrule
+$0$ & $10313/10000$ & $10313/10000$ & $2$ \\
+$11/50$ & $10393/10000$ & $8523/10000$ & $18087/10000$ \\
+$29/50$ & $12587/10000$ & $3123/5000$ & $79/50$ \\
+$18/25$ & $293/200$ & $1$ & $43/25$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+(L1) for $(q,q)$ is Proposition~\ref{prop:k3-pv-datum}, since $h_0=H+\delta<h$.
+For $(a,2)$ it is Theorem~\ref{thm:gaussian}: using $314159/100000<\pi$ and an alternating cosine bound, $\frac12(1-1/a)-\cos^2(\pi h_0)$ exceeds $1.14\times10^{-4}$, and $2.05\times10^{-4}$ at $h$.
+
+For (L4) take the placement payments $(P_f^{\rm own},P_l^{\rm own})$ on the first interval, $(P_f^{\rm wide},P_l^{\rm own})$ on the second, and $(P_f^{\rm wide},P_l^{\rm full})$ on the third.
+(L2) is then read off from the table: $d_0=1.0313$ exceeds $1+y_0=1$, which (L2) permits because the first interval uses own-axis payments, and $d_i<1+y_i$ at the other three knots.
+In (L3) we have $r=1$ and $c=1-h<1$, so the second alternative applies.
+All $110$ comparisons of (L4) are strict, with smallest slack $2/625$ at $h$ and $61/20000$ at $h_0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:k3-pv-pure-power}]
+Theorem~\ref{thm:ternary_ledger} at $h_0$ gives~\eqref{eq:k3-pv-inner}, because $1-1/(3+h_0)=\gfMultKThreeLogFrac$.
+Since $h_0<h$ and $1-1/(3+h)=\gfMultKThreePureFrac$, the logarithms are absorbed in~\eqref{eq:k3-pv-pure}.
+\end{proof}
+
+Both changes to the ledger pay off here.
+Without the third pair there is one constraint less.
+And since $q=1.39<1+h$, the first-row budget inequality $2-t_0-cd_0>0$ has slack, which a first row with $d_0>1$ spends on cheaper corrections.
+Other symmetric data do not go much further: numerically the exponent stalls near $0.70593$.

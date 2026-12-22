@@ -1,14 +1,45 @@
 {
-  "job_id": "gf1-v2.1",
-  "status": "proved_outcome_B",
-  "scope": "expected rooted exact-price binary calibration; fixed real q>1; known sufficiently large T",
+  "binary": {
+    "H": 17,
+    "exponent_lower": "336777/1000000",
+    "q": 2,
+    "scale": 1000000000,
+    "scaled_gamma_strict_interval": [
+      336777366,
+      336777367
+    ]
+  },
   "claim": "For each q,H a single presampled prior independent of all forecaster randomness forces c(q,H) T^gamma/(log(2T))^(4(1-1/q)) against every point policy, including the prior's best responses.",
-  "parameters": {"H": "odd >=3", "K": "2^H-1", "J": "(H+1)/2", "A": "K J^(1+1/q)", "D": "H (KJ)^(q+1)", "gamma": "log A/log D"},
+  "model_effort_evidence": "Explicit independent review / ultra spawn accepted; no independent child runtime echo.",
+  "not_claimed": [
+    "sharp exponent",
+    "O=V",
+    "constant-probability oblivious lower",
+    "fair-iid lower at this power",
+    "independent peer review"
+  ],
+  "parameters": {
+    "A": "K J^(1+1/q)",
+    "D": "H (KJ)^(q+1)",
+    "H": "odd >=3",
+    "J": "(H+1)/2",
+    "K": "2^H-1",
+    "gamma": "log A/log D"
+  },
+  "scope": "expected rooted exact-price binary calibration; fixed real q>1; known sufficiently large T",
+  "status": "proved_outcome_B",
   "strict_general": "Use H=2^(ceil(q)+1)+1 and b_q=(gamma+1/(q+1))/2.",
-  "binary": {"q": 2, "H": 17, "exponent_lower": "336777/1000000", "scaled_gamma_strict_interval": [336777366, 336777367], "scale": 1000000000},
-  "not_claimed": ["sharp exponent", "O=V", "constant-probability oblivious lower", "fair-iid lower at this power", "independent peer review"],
-  "verification": {"normal_and_optimized_byte_identical": true, "negative_controls": 24, "exhaustive_boards": 256, "causal_prefix_classes": 511, "known_prior_policy_strings": 64, "stdout_sha256": "fac1187f5c2bceac6637776cdfd34d44b7b8ffe70f6240ebe7f8f5985ae314bd", "independent_integer_power_bit_lengths": [21754853, 21754877, 21754918]},
-  "host": "yao-gpu01",
-  "device": "yao-gpu01-kindred-sows-6j-icloud",
-  "model_effort_evidence": "Explicit gpt-6.2-astra / ultra spawn accepted; no independent child runtime echo."
+  "verification": {
+    "causal_prefix_classes": 511,
+    "exhaustive_boards": 256,
+    "independent_integer_power_bit_lengths": [
+      21754853,
+      21754877,
+      21754918
+    ],
+    "known_prior_policy_strings": 64,
+    "negative_controls": 24,
+    "normal_and_optimized_byte_identical": true,
+    "stdout_sha256": "fac1187f5c2bceac6637776cdfd34d44b7b8ffe70f6240ebe7f8f5985ae314bd"
+  }
 }

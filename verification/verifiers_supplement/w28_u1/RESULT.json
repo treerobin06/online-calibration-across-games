@@ -1,20 +1,10 @@
 {
-  "job": "gf1-v2.1",
-  "status": "NO_GO",
-  "global_bound_improved": false,
   "exact_unrestricted_D_s_grid": false,
-  "reason_D_s": "Neither approved reference defines D_s. The W26 pressure M_q(n) is defined; the restricted scores are not substituted for it.",
-  "proved": {
-    "lookahead_finite_max_alphabet": {
-      "L_eq_1": 4,
-      "L_ge_2_fixed": 6
-    },
-    "stationary_fourier_kernel_DPP_integrated_power_sup": "1/2",
-    "sine_DPP_expected_range": "O(log(2n))",
-    "birth_death_uniform_score_ceiling": "1 + 4^(1-q)/2",
-    "factored_grammar_exact_power": "1-1/r, where 2^(1-r)+4^(-q*r)=1 at all five tested q"
-  },
+  "global_bound_improved": false,
   "grids": {
+    "asymmetric_block_DPP_laws": 9,
+    "pressure_rows": 155,
+    "renewal_rows": 35,
     "s_numerators_over_100": [
       40,
       44,
@@ -22,31 +12,38 @@
       46,
       48
     ],
-    "word_sizes": [
-      2,
-      32
-    ],
-    "pressure_rows": 155,
+    "stationary_rational_DPP_laws": 6,
     "transport_sizes": [
       4,
       64
     ],
-    "renewal_rows": 35,
-    "asymmetric_block_DPP_laws": 9,
-    "stationary_rational_DPP_laws": 6
+    "word_sizes": [
+      2,
+      32
+    ]
   },
-  "verification": {
-    "normal_optimized_stdout_identical": true,
-    "in_memory_tampers_rejected": 27,
-    "external_optimized_tampers_rejected": 20,
-    "CXX_proposals": 384005,
-    "certificate_sha256": "f4cd5008228fb25ffb9f0fa860c04c391498179f1c162f8243848c1c91fbe459"
+  "proved": {
+    "birth_death_uniform_score_ceiling": "1 + 4^(1-q)/2",
+    "factored_grammar_exact_power": "1-1/r, where 2^(1-r)+4^(-q*r)=1 at all five tested q",
+    "lookahead_finite_max_alphabet": {
+      "L_eq_1": 4,
+      "L_ge_2_fixed": 6
+    },
+    "sine_DPP_expected_range": "O(log(2n))",
+    "stationary_fourier_kernel_DPP_integrated_power_sup": "1/2"
   },
+  "reason_D_s": "Neither approved reference defines D_s. The W26 pressure M_q(n) is defined; the restricted scores are not substituted for it.",
   "runtime": {
-    "model": "gpt-6.2-astra",
+    "compute": "device CPU C++17 and Python; no GPU or other cluster used",
     "effort": "ultra",
-    "device": "yao-gpu01-apostle-annal-9e-icloud",
-    "hostname": "yao-gpu01",
-    "compute": "device CPU C++17 and Python; no GPU or other cluster used"
+    "model": "independent review"
+  },
+  "status": "NO_GO",
+  "verification": {
+    "CXX_proposals": 384005,
+    "certificate_sha256": "f4cd5008228fb25ffb9f0fa860c04c391498179f1c162f8243848c1c91fbe459",
+    "external_optimized_tampers_rejected": 20,
+    "in_memory_tampers_rejected": 27,
+    "normal_optimized_stdout_identical": true
   }
 }

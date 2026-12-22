@@ -1,0 +1,1661 @@
+{
+  "analytic": {
+    "all_n_exact_affine_optimum_q_ge_1": "1+(n-2)*4^(-q) for n>=2; M_q(1)=1",
+    "bench_semantics": "witness_lower <= true M <= ours_upper; affine optimum is restricted dual; U34 is cited only",
+    "elementary_discrete_bound": "M_1(n)<=sqrt(n), hence g<=3/5, not strictly less",
+    "exact_dual": "concave supersolutions on distributions of empty/min/max, see PROOFS.md",
+    "exact_unrestricted": "M_q(1)=M_q(2)=1; M_q(3)=1+4^(-q)",
+    "unrestricted_exact_not_solved": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ]
+  },
+  "benchmarks": {
+    "P2_target": [
+      {
+        "U34_upper": "1.614466959",
+        "best_restricted_witness_interval": [
+          "1.184751758",
+          "1.184751759"
+        ],
+        "n": 3,
+        "optimal_affine_interval": [
+          "1.184751758",
+          "1.184751759"
+        ],
+        "ours_upper": "1.184751759",
+        "witness_lower": "1.184751758"
+      },
+      {
+        "U34_upper": "1.830221172",
+        "best_restricted_witness_interval": [
+          "1.194499154",
+          "1.194499155"
+        ],
+        "n": 4,
+        "optimal_affine_interval": [
+          "1.369503516",
+          "1.369503517"
+        ],
+        "ours_upper": "1.369503517",
+        "witness_lower": "1.194499154"
+      },
+      {
+        "U34_upper": "2.017238335",
+        "best_restricted_witness_interval": [
+          "1.277127637",
+          "1.277127638"
+        ],
+        "n": 5,
+        "optimal_affine_interval": [
+          "1.554255274",
+          "1.554255275"
+        ],
+        "ours_upper": "1.554255275",
+        "witness_lower": "1.277127637"
+      },
+      {
+        "U34_upper": "2.184142394",
+        "best_restricted_witness_interval": [
+          "1.282001335",
+          "1.282001336"
+        ],
+        "n": 6,
+        "optimal_affine_interval": [
+          "1.739007033",
+          "1.739007034"
+        ],
+        "ours_upper": "1.739007034",
+        "witness_lower": "1.282001335"
+      },
+      {
+        "U34_upper": "2.335986623",
+        "best_restricted_witness_interval": [
+          "1.369503516",
+          "1.369503517"
+        ],
+        "n": 7,
+        "optimal_affine_interval": [
+          "1.923758791",
+          "1.923758792"
+        ],
+        "ours_upper": "1.923758792",
+        "witness_lower": "1.369503516"
+      },
+      {
+        "U34_upper": "2.476026921",
+        "best_restricted_witness_interval": [
+          "1.374377214",
+          "1.374377215"
+        ],
+        "n": 8,
+        "optimal_affine_interval": [
+          "2.108510549",
+          "2.108510550"
+        ],
+        "ours_upper": "2.108510550",
+        "witness_lower": "1.374377214"
+      },
+      {
+        "U34_upper": "2.606503560",
+        "best_restricted_witness_interval": [
+          "1.415691456",
+          "1.415691457"
+        ],
+        "n": 9,
+        "optimal_affine_interval": [
+          "2.293262308",
+          "2.293262309"
+        ],
+        "ours_upper": "2.293262309",
+        "witness_lower": "1.415691456"
+      },
+      {
+        "U34_upper": "2.729034337",
+        "best_restricted_witness_interval": [
+          "1.420565154",
+          "1.420565155"
+        ],
+        "n": 10,
+        "optimal_affine_interval": [
+          "2.478014066",
+          "2.478014067"
+        ],
+        "ours_upper": "2.478014067",
+        "witness_lower": "1.420565154"
+      },
+      {
+        "U34_upper": "2.844831731",
+        "best_restricted_witness_interval": [
+          "1.461879395",
+          "1.461879396"
+        ],
+        "n": 11,
+        "optimal_affine_interval": [
+          "2.662765824",
+          "2.662765825"
+        ],
+        "ours_upper": "2.662765825",
+        "witness_lower": "1.461879395"
+      },
+      {
+        "U34_upper": "2.954831608",
+        "best_restricted_witness_interval": [
+          "1.466753093",
+          "1.466753094"
+        ],
+        "n": 12,
+        "optimal_affine_interval": [
+          "2.847517583",
+          "2.847517584"
+        ],
+        "ours_upper": "2.847517584",
+        "witness_lower": "1.466753093"
+      },
+      {
+        "U34_upper": "3.059773839",
+        "best_restricted_witness_interval": [
+          "1.508067335",
+          "1.508067336"
+        ],
+        "n": 13,
+        "optimal_affine_interval": [
+          "3.032269341",
+          "3.032269342"
+        ],
+        "ours_upper": "3.032269342",
+        "witness_lower": "1.508067335"
+      },
+      {
+        "U34_upper": "3.160255085",
+        "best_restricted_witness_interval": [
+          "1.510504184",
+          "1.510504185"
+        ],
+        "n": 14,
+        "optimal_affine_interval": [
+          "3.217021099",
+          "3.217021100"
+        ],
+        "ours_upper": "3.217021100",
+        "witness_lower": "1.510504184"
+      },
+      {
+        "U34_upper": "3.256764638",
+        "best_restricted_witness_interval": [
+          "1.554255274",
+          "1.554255275"
+        ],
+        "n": 15,
+        "optimal_affine_interval": [
+          "3.401772858",
+          "3.401772859"
+        ],
+        "ours_upper": "3.401772859",
+        "witness_lower": "1.554255274"
+      },
+      {
+        "U34_upper": "3.349709536",
+        "best_restricted_witness_interval": [
+          "1.556692124",
+          "1.556692125"
+        ],
+        "n": 16,
+        "optimal_affine_interval": [
+          "3.586524616",
+          "3.586524617"
+        ],
+        "ours_upper": "3.586524617",
+        "witness_lower": "1.556692124"
+      },
+      {
+        "U34_upper": "3.439432604",
+        "best_restricted_witness_interval": [
+          "1.577349244",
+          "1.577349245"
+        ],
+        "n": 17,
+        "optimal_affine_interval": [
+          "3.771276374",
+          "3.771276375"
+        ],
+        "ours_upper": "3.771276375",
+        "witness_lower": "1.577349244"
+      },
+      {
+        "U34_upper": "3.526225727",
+        "best_restricted_witness_interval": [
+          "1.579786093",
+          "1.579786094"
+        ],
+        "n": 18,
+        "optimal_affine_interval": [
+          "3.956028133",
+          "3.956028134"
+        ],
+        "ours_upper": "3.956028134",
+        "witness_lower": "1.579786093"
+      },
+      {
+        "U34_upper": "3.610339799",
+        "best_restricted_witness_interval": [
+          "1.600443214",
+          "1.600443215"
+        ],
+        "n": 19,
+        "optimal_affine_interval": [
+          "4.140779891",
+          "4.140779892"
+        ],
+        "ours_upper": "4.140779892",
+        "witness_lower": "1.600443214"
+      },
+      {
+        "U34_upper": "3.691992307",
+        "best_restricted_witness_interval": [
+          "1.602880063",
+          "1.602880064"
+        ],
+        "n": 20,
+        "optimal_affine_interval": [
+          "4.325531649",
+          "4.325531650"
+        ],
+        "ours_upper": "4.325531650",
+        "witness_lower": "1.602880063"
+      },
+      {
+        "U34_upper": "3.771373217",
+        "best_restricted_witness_interval": [
+          "1.623537184",
+          "1.623537185"
+        ],
+        "n": 21,
+        "optimal_affine_interval": [
+          "4.510283408",
+          "4.510283409"
+        ],
+        "ours_upper": "4.510283409",
+        "witness_lower": "1.623537184"
+      },
+      {
+        "U34_upper": "3.848649583",
+        "best_restricted_witness_interval": [
+          "1.625974033",
+          "1.625974034"
+        ],
+        "n": 22,
+        "optimal_affine_interval": [
+          "4.695035166",
+          "4.695035167"
+        ],
+        "ours_upper": "4.690415760",
+        "witness_lower": "1.625974033"
+      },
+      {
+        "U34_upper": "3.923969220",
+        "best_restricted_witness_interval": [
+          "1.646631154",
+          "1.646631155"
+        ],
+        "n": 23,
+        "optimal_affine_interval": [
+          "4.879786924",
+          "4.879786925"
+        ],
+        "ours_upper": "4.795831524",
+        "witness_lower": "1.646631154"
+      },
+      {
+        "U34_upper": "3.997463651",
+        "best_restricted_witness_interval": [
+          "1.649068003",
+          "1.649068004"
+        ],
+        "n": 24,
+        "optimal_affine_interval": [
+          "5.064538683",
+          "5.064538684"
+        ],
+        "ours_upper": "4.898979486",
+        "witness_lower": "1.649068003"
+      },
+      {
+        "U34_upper": "4.069250498",
+        "best_restricted_witness_interval": [
+          "1.669725123",
+          "1.669725124"
+        ],
+        "n": 25,
+        "optimal_affine_interval": [
+          "5.249290441",
+          "5.249290442"
+        ],
+        "ours_upper": "5.000000000",
+        "witness_lower": "1.669725123"
+      },
+      {
+        "U34_upper": "4.139435449",
+        "best_restricted_witness_interval": [
+          "1.672161972",
+          "1.672161973"
+        ],
+        "n": 26,
+        "optimal_affine_interval": [
+          "5.434042199",
+          "5.434042200"
+        ],
+        "ours_upper": "5.099019514",
+        "witness_lower": "1.672161972"
+      },
+      {
+        "U34_upper": "4.208113873",
+        "best_restricted_witness_interval": [
+          "1.692819093",
+          "1.692819094"
+        ],
+        "n": 27,
+        "optimal_affine_interval": [
+          "5.618793958",
+          "5.618793959"
+        ],
+        "ours_upper": "5.196152423",
+        "witness_lower": "1.692819093"
+      },
+      {
+        "U34_upper": "4.275372172",
+        "best_restricted_witness_interval": [
+          "1.695255942",
+          "1.695255943"
+        ],
+        "n": 28,
+        "optimal_affine_interval": [
+          "5.803545716",
+          "5.803545717"
+        ],
+        "ours_upper": "5.291502623",
+        "witness_lower": "1.695255942"
+      },
+      {
+        "U34_upper": "4.341288909",
+        "best_restricted_witness_interval": [
+          "1.715913063",
+          "1.715913064"
+        ],
+        "n": 29,
+        "optimal_affine_interval": [
+          "5.988297474",
+          "5.988297475"
+        ],
+        "ours_upper": "5.385164808",
+        "witness_lower": "1.715913063"
+      },
+      {
+        "U34_upper": "4.405935765",
+        "best_restricted_witness_interval": [
+          "1.717131488",
+          "1.717131489"
+        ],
+        "n": 30,
+        "optimal_affine_interval": [
+          "6.173049233",
+          "6.173049234"
+        ],
+        "ours_upper": "5.477225576",
+        "witness_lower": "1.717131488"
+      }
+    ],
+    "U34_target": [
+      {
+        "U34_upper": "1.614466959",
+        "best_restricted_witness_interval": [
+          "1.184794151",
+          "1.184794152"
+        ],
+        "n": 3,
+        "optimal_affine_interval": [
+          "1.184794151",
+          "1.184794152"
+        ],
+        "ours_upper": "1.184794152",
+        "witness_lower": "1.184794151"
+      },
+      {
+        "U34_upper": "1.830221172",
+        "best_restricted_witness_interval": [
+          "1.194552866",
+          "1.194552867"
+        ],
+        "n": 4,
+        "optimal_affine_interval": [
+          "1.369588302",
+          "1.369588303"
+        ],
+        "ours_upper": "1.369588303",
+        "witness_lower": "1.194552866"
+      },
+      {
+        "U34_upper": "2.017238335",
+        "best_restricted_witness_interval": [
+          "1.277191226",
+          "1.277191227"
+        ],
+        "n": 5,
+        "optimal_affine_interval": [
+          "1.554382453",
+          "1.554382454"
+        ],
+        "ours_upper": "1.554382454",
+        "witness_lower": "1.277191226"
+      },
+      {
+        "U34_upper": "2.184142394",
+        "best_restricted_witness_interval": [
+          "1.282070584",
+          "1.282070585"
+        ],
+        "n": 6,
+        "optimal_affine_interval": [
+          "1.739176604",
+          "1.739176605"
+        ],
+        "ours_upper": "1.739176605",
+        "witness_lower": "1.282070584"
+      },
+      {
+        "U34_upper": "2.335986623",
+        "best_restricted_witness_interval": [
+          "1.369588302",
+          "1.369588303"
+        ],
+        "n": 7,
+        "optimal_affine_interval": [
+          "1.923970755",
+          "1.923970756"
+        ],
+        "ours_upper": "1.923970756",
+        "witness_lower": "1.369588302"
+      },
+      {
+        "U34_upper": "2.476026921",
+        "best_restricted_witness_interval": [
+          "1.374467659",
+          "1.374467660"
+        ],
+        "n": 8,
+        "optimal_affine_interval": [
+          "2.108764906",
+          "2.108764907"
+        ],
+        "ours_upper": "2.108764907",
+        "witness_lower": "1.374467659"
+      },
+      {
+        "U34_upper": "2.606503560",
+        "best_restricted_witness_interval": [
+          "1.415786839",
+          "1.415786840"
+        ],
+        "n": 9,
+        "optimal_affine_interval": [
+          "2.293559057",
+          "2.293559058"
+        ],
+        "ours_upper": "2.293559058",
+        "witness_lower": "1.415786839"
+      },
+      {
+        "U34_upper": "2.729034337",
+        "best_restricted_witness_interval": [
+          "1.420666197",
+          "1.420666198"
+        ],
+        "n": 10,
+        "optimal_affine_interval": [
+          "2.478353208",
+          "2.478353209"
+        ],
+        "ours_upper": "2.478353209",
+        "witness_lower": "1.420666197"
+      },
+      {
+        "U34_upper": "2.844831731",
+        "best_restricted_witness_interval": [
+          "1.461985377",
+          "1.461985378"
+        ],
+        "n": 11,
+        "optimal_affine_interval": [
+          "2.663147359",
+          "2.663147360"
+        ],
+        "ours_upper": "2.663147360",
+        "witness_lower": "1.461985377"
+      },
+      {
+        "U34_upper": "2.954831608",
+        "best_restricted_witness_interval": [
+          "1.466864735",
+          "1.466864736"
+        ],
+        "n": 12,
+        "optimal_affine_interval": [
+          "2.847941510",
+          "2.847941511"
+        ],
+        "ours_upper": "2.847941511",
+        "witness_lower": "1.466864735"
+      },
+      {
+        "U34_upper": "3.059773839",
+        "best_restricted_witness_interval": [
+          "1.508183915",
+          "1.508183916"
+        ],
+        "n": 13,
+        "optimal_affine_interval": [
+          "3.032735662",
+          "3.032735663"
+        ],
+        "ours_upper": "3.032735663",
+        "witness_lower": "1.508183915"
+      },
+      {
+        "U34_upper": "3.160255085",
+        "best_restricted_witness_interval": [
+          "1.510623594",
+          "1.510623595"
+        ],
+        "n": 14,
+        "optimal_affine_interval": [
+          "3.217529813",
+          "3.217529814"
+        ],
+        "ours_upper": "3.217529814",
+        "witness_lower": "1.510623594"
+      },
+      {
+        "U34_upper": "3.256764638",
+        "best_restricted_witness_interval": [
+          "1.554382453",
+          "1.554382454"
+        ],
+        "n": 15,
+        "optimal_affine_interval": [
+          "3.402323964",
+          "3.402323965"
+        ],
+        "ours_upper": "3.402323965",
+        "witness_lower": "1.554382453"
+      },
+      {
+        "U34_upper": "3.349709536",
+        "best_restricted_witness_interval": [
+          "1.556822132",
+          "1.556822133"
+        ],
+        "n": 16,
+        "optimal_affine_interval": [
+          "3.587118115",
+          "3.587118116"
+        ],
+        "ours_upper": "3.587118116",
+        "witness_lower": "1.556822132"
+      },
+      {
+        "U34_upper": "3.439432604",
+        "best_restricted_witness_interval": [
+          "1.577481722",
+          "1.577481723"
+        ],
+        "n": 17,
+        "optimal_affine_interval": [
+          "3.771912266",
+          "3.771912267"
+        ],
+        "ours_upper": "3.771912267",
+        "witness_lower": "1.577481722"
+      },
+      {
+        "U34_upper": "3.526225727",
+        "best_restricted_witness_interval": [
+          "1.579921401",
+          "1.579921402"
+        ],
+        "n": 18,
+        "optimal_affine_interval": [
+          "3.956706417",
+          "3.956706418"
+        ],
+        "ours_upper": "3.956706418",
+        "witness_lower": "1.579921401"
+      },
+      {
+        "U34_upper": "3.610339799",
+        "best_restricted_witness_interval": [
+          "1.600580991",
+          "1.600580992"
+        ],
+        "n": 19,
+        "optimal_affine_interval": [
+          "4.141500568",
+          "4.141500569"
+        ],
+        "ours_upper": "4.141500569",
+        "witness_lower": "1.600580991"
+      },
+      {
+        "U34_upper": "3.691992307",
+        "best_restricted_witness_interval": [
+          "1.603020669",
+          "1.603020670"
+        ],
+        "n": 20,
+        "optimal_affine_interval": [
+          "4.326294719",
+          "4.326294720"
+        ],
+        "ours_upper": "4.326294720",
+        "witness_lower": "1.603020669"
+      },
+      {
+        "U34_upper": "3.771373217",
+        "best_restricted_witness_interval": [
+          "1.623680259",
+          "1.623680260"
+        ],
+        "n": 21,
+        "optimal_affine_interval": [
+          "4.511088870",
+          "4.511088871"
+        ],
+        "ours_upper": "4.511088871",
+        "witness_lower": "1.623680259"
+      },
+      {
+        "U34_upper": "3.848649583",
+        "best_restricted_witness_interval": [
+          "1.626119938",
+          "1.626119939"
+        ],
+        "n": 22,
+        "optimal_affine_interval": [
+          "4.695883021",
+          "4.695883022"
+        ],
+        "ours_upper": "4.690415760",
+        "witness_lower": "1.626119938"
+      },
+      {
+        "U34_upper": "3.923969220",
+        "best_restricted_witness_interval": [
+          "1.646779528",
+          "1.646779529"
+        ],
+        "n": 23,
+        "optimal_affine_interval": [
+          "4.880677173",
+          "4.880677174"
+        ],
+        "ours_upper": "4.795831524",
+        "witness_lower": "1.646779528"
+      },
+      {
+        "U34_upper": "3.997463651",
+        "best_restricted_witness_interval": [
+          "1.649219207",
+          "1.649219208"
+        ],
+        "n": 24,
+        "optimal_affine_interval": [
+          "5.065471324",
+          "5.065471325"
+        ],
+        "ours_upper": "4.898979486",
+        "witness_lower": "1.649219207"
+      },
+      {
+        "U34_upper": "4.069250498",
+        "best_restricted_witness_interval": [
+          "1.669878797",
+          "1.669878798"
+        ],
+        "n": 25,
+        "optimal_affine_interval": [
+          "5.250265475",
+          "5.250265476"
+        ],
+        "ours_upper": "5.000000000",
+        "witness_lower": "1.669878797"
+      },
+      {
+        "U34_upper": "4.139435449",
+        "best_restricted_witness_interval": [
+          "1.672318476",
+          "1.672318477"
+        ],
+        "n": 26,
+        "optimal_affine_interval": [
+          "5.435059626",
+          "5.435059627"
+        ],
+        "ours_upper": "5.099019514",
+        "witness_lower": "1.672318476"
+      },
+      {
+        "U34_upper": "4.208113873",
+        "best_restricted_witness_interval": [
+          "1.692978066",
+          "1.692978067"
+        ],
+        "n": 27,
+        "optimal_affine_interval": [
+          "5.619853777",
+          "5.619853778"
+        ],
+        "ours_upper": "5.196152423",
+        "witness_lower": "1.692978066"
+      },
+      {
+        "U34_upper": "4.275372172",
+        "best_restricted_witness_interval": [
+          "1.695417745",
+          "1.695417746"
+        ],
+        "n": 28,
+        "optimal_affine_interval": [
+          "5.804647928",
+          "5.804647929"
+        ],
+        "ours_upper": "5.291502623",
+        "witness_lower": "1.695417745"
+      },
+      {
+        "U34_upper": "4.341288909",
+        "best_restricted_witness_interval": [
+          "1.716077335",
+          "1.716077336"
+        ],
+        "n": 29,
+        "optimal_affine_interval": [
+          "5.989442079",
+          "5.989442080"
+        ],
+        "ours_upper": "5.385164808",
+        "witness_lower": "1.716077335"
+      },
+      {
+        "U34_upper": "4.405935765",
+        "best_restricted_witness_interval": [
+          "1.717297174",
+          "1.717297175"
+        ],
+        "n": 30,
+        "optimal_affine_interval": [
+          "6.174236230",
+          "6.174236231"
+        ],
+        "ours_upper": "5.477225576",
+        "witness_lower": "1.717297174"
+      }
+    ],
+    "three_fifths": [
+      {
+        "U34_upper": "1.614466959",
+        "best_restricted_witness_interval": [
+          "1.176776695",
+          "1.176776696"
+        ],
+        "n": 3,
+        "optimal_affine_interval": [
+          "1.176776695",
+          "1.176776696"
+        ],
+        "ours_upper": "1.176776696",
+        "witness_lower": "1.176776695"
+      },
+      {
+        "U34_upper": "1.830221172",
+        "best_restricted_witness_interval": [
+          "1.184458236",
+          "1.184458237"
+        ],
+        "n": 4,
+        "optimal_affine_interval": [
+          "1.353553390",
+          "1.353553391"
+        ],
+        "ours_upper": "1.353553391",
+        "witness_lower": "1.184458236"
+      },
+      {
+        "U34_upper": "2.017238335",
+        "best_restricted_witness_interval": [
+          "1.265165042",
+          "1.265165043"
+        ],
+        "n": 5,
+        "optimal_affine_interval": [
+          "1.530330085",
+          "1.530330086"
+        ],
+        "ours_upper": "1.530330086",
+        "witness_lower": "1.265165042"
+      },
+      {
+        "U34_upper": "2.184142394",
+        "best_restricted_witness_interval": [
+          "1.269005813",
+          "1.269005814"
+        ],
+        "n": 6,
+        "optimal_affine_interval": [
+          "1.707106781",
+          "1.707106782"
+        ],
+        "ours_upper": "1.707106782",
+        "witness_lower": "1.269005813"
+      },
+      {
+        "U34_upper": "2.335986623",
+        "best_restricted_witness_interval": [
+          "1.353553390",
+          "1.353553391"
+        ],
+        "n": 7,
+        "optimal_affine_interval": [
+          "1.883883476",
+          "1.883883477"
+        ],
+        "ours_upper": "1.883883477",
+        "witness_lower": "1.353553390"
+      },
+      {
+        "U34_upper": "2.476026921",
+        "best_restricted_witness_interval": [
+          "1.357394161",
+          "1.357394162"
+        ],
+        "n": 8,
+        "optimal_affine_interval": [
+          "2.060660171",
+          "2.060660172"
+        ],
+        "ours_upper": "2.060660172",
+        "witness_lower": "1.357394161"
+      },
+      {
+        "U34_upper": "2.606503560",
+        "best_restricted_witness_interval": [
+          "1.397747564",
+          "1.397747565"
+        ],
+        "n": 9,
+        "optimal_affine_interval": [
+          "2.237436867",
+          "2.237436868"
+        ],
+        "ours_upper": "2.237436868",
+        "witness_lower": "1.397747564"
+      },
+      {
+        "U34_upper": "2.729034337",
+        "best_restricted_witness_interval": [
+          "1.401588334",
+          "1.401588335"
+        ],
+        "n": 10,
+        "optimal_affine_interval": [
+          "2.414213562",
+          "2.414213563"
+        ],
+        "ours_upper": "2.414213563",
+        "witness_lower": "1.401588334"
+      },
+      {
+        "U34_upper": "2.844831731",
+        "best_restricted_witness_interval": [
+          "1.441941738",
+          "1.441941739"
+        ],
+        "n": 11,
+        "optimal_affine_interval": [
+          "2.590990257",
+          "2.590990258"
+        ],
+        "ours_upper": "2.590990258",
+        "witness_lower": "1.441941738"
+      },
+      {
+        "U34_upper": "2.954831608",
+        "best_restricted_witness_interval": [
+          "1.445782508",
+          "1.445782509"
+        ],
+        "n": 12,
+        "optimal_affine_interval": [
+          "2.767766952",
+          "2.767766953"
+        ],
+        "ours_upper": "2.767766953",
+        "witness_lower": "1.445782508"
+      },
+      {
+        "U34_upper": "3.059773839",
+        "best_restricted_witness_interval": [
+          "1.486135912",
+          "1.486135913"
+        ],
+        "n": 13,
+        "optimal_affine_interval": [
+          "2.944543648",
+          "2.944543649"
+        ],
+        "ours_upper": "2.944543649",
+        "witness_lower": "1.486135912"
+      },
+      {
+        "U34_upper": "3.160255085",
+        "best_restricted_witness_interval": [
+          "1.488056297",
+          "1.488056298"
+        ],
+        "n": 14,
+        "optimal_affine_interval": [
+          "3.121320343",
+          "3.121320344"
+        ],
+        "ours_upper": "3.121320344",
+        "witness_lower": "1.488056297"
+      },
+      {
+        "U34_upper": "3.256764638",
+        "best_restricted_witness_interval": [
+          "1.530330085",
+          "1.530330086"
+        ],
+        "n": 15,
+        "optimal_affine_interval": [
+          "3.298097038",
+          "3.298097039"
+        ],
+        "ours_upper": "3.298097039",
+        "witness_lower": "1.530330085"
+      },
+      {
+        "U34_upper": "3.349709536",
+        "best_restricted_witness_interval": [
+          "1.532250471",
+          "1.532250472"
+        ],
+        "n": 16,
+        "optimal_affine_interval": [
+          "3.474873734",
+          "3.474873735"
+        ],
+        "ours_upper": "3.474873735",
+        "witness_lower": "1.532250471"
+      },
+      {
+        "U34_upper": "3.439432604",
+        "best_restricted_witness_interval": [
+          "1.552427172",
+          "1.552427173"
+        ],
+        "n": 17,
+        "optimal_affine_interval": [
+          "3.651650429",
+          "3.651650430"
+        ],
+        "ours_upper": "3.651650430",
+        "witness_lower": "1.552427172"
+      },
+      {
+        "U34_upper": "3.526225727",
+        "best_restricted_witness_interval": [
+          "1.554347558",
+          "1.554347559"
+        ],
+        "n": 18,
+        "optimal_affine_interval": [
+          "3.828427124",
+          "3.828427125"
+        ],
+        "ours_upper": "3.828427125",
+        "witness_lower": "1.554347558"
+      },
+      {
+        "U34_upper": "3.610339799",
+        "best_restricted_witness_interval": [
+          "1.574524259",
+          "1.574524260"
+        ],
+        "n": 19,
+        "optimal_affine_interval": [
+          "4.005203820",
+          "4.005203821"
+        ],
+        "ours_upper": "4.005203821",
+        "witness_lower": "1.574524259"
+      },
+      {
+        "U34_upper": "3.691992307",
+        "best_restricted_witness_interval": [
+          "1.576444645",
+          "1.576444646"
+        ],
+        "n": 20,
+        "optimal_affine_interval": [
+          "4.181980515",
+          "4.181980516"
+        ],
+        "ours_upper": "4.181980516",
+        "witness_lower": "1.576444645"
+      },
+      {
+        "U34_upper": "3.771373217",
+        "best_restricted_witness_interval": [
+          "1.596621346",
+          "1.596621347"
+        ],
+        "n": 21,
+        "optimal_affine_interval": [
+          "4.358757210",
+          "4.358757211"
+        ],
+        "ours_upper": "4.358757211",
+        "witness_lower": "1.596621346"
+      },
+      {
+        "U34_upper": "3.848649583",
+        "best_restricted_witness_interval": [
+          "1.598541731",
+          "1.598541732"
+        ],
+        "n": 22,
+        "optimal_affine_interval": [
+          "4.535533905",
+          "4.535533906"
+        ],
+        "ours_upper": "4.535533906",
+        "witness_lower": "1.598541731"
+      },
+      {
+        "U34_upper": "3.923969220",
+        "best_restricted_witness_interval": [
+          "1.618718433",
+          "1.618718434"
+        ],
+        "n": 23,
+        "optimal_affine_interval": [
+          "4.712310601",
+          "4.712310602"
+        ],
+        "ours_upper": "4.712310602",
+        "witness_lower": "1.618718433"
+      },
+      {
+        "U34_upper": "3.997463651",
+        "best_restricted_witness_interval": [
+          "1.620638818",
+          "1.620638819"
+        ],
+        "n": 24,
+        "optimal_affine_interval": [
+          "4.889087296",
+          "4.889087297"
+        ],
+        "ours_upper": "4.889087297",
+        "witness_lower": "1.620638818"
+      },
+      {
+        "U34_upper": "4.069250498",
+        "best_restricted_witness_interval": [
+          "1.640815520",
+          "1.640815521"
+        ],
+        "n": 25,
+        "optimal_affine_interval": [
+          "5.065863991",
+          "5.065863992"
+        ],
+        "ours_upper": "5.000000000",
+        "witness_lower": "1.640815520"
+      },
+      {
+        "U34_upper": "4.139435449",
+        "best_restricted_witness_interval": [
+          "1.642735905",
+          "1.642735906"
+        ],
+        "n": 26,
+        "optimal_affine_interval": [
+          "5.242640687",
+          "5.242640688"
+        ],
+        "ours_upper": "5.099019514",
+        "witness_lower": "1.642735905"
+      },
+      {
+        "U34_upper": "4.208113873",
+        "best_restricted_witness_interval": [
+          "1.662912607",
+          "1.662912608"
+        ],
+        "n": 27,
+        "optimal_affine_interval": [
+          "5.419417382",
+          "5.419417383"
+        ],
+        "ours_upper": "5.196152423",
+        "witness_lower": "1.662912607"
+      },
+      {
+        "U34_upper": "4.275372172",
+        "best_restricted_witness_interval": [
+          "1.664832992",
+          "1.664832993"
+        ],
+        "n": 28,
+        "optimal_affine_interval": [
+          "5.596194077",
+          "5.596194078"
+        ],
+        "ours_upper": "5.291502623",
+        "witness_lower": "1.664832992"
+      },
+      {
+        "U34_upper": "4.341288909",
+        "best_restricted_witness_interval": [
+          "1.685009694",
+          "1.685009695"
+        ],
+        "n": 29,
+        "optimal_affine_interval": [
+          "5.772970773",
+          "5.772970774"
+        ],
+        "ours_upper": "5.385164808",
+        "witness_lower": "1.685009694"
+      },
+      {
+        "U34_upper": "4.405935765",
+        "best_restricted_witness_interval": [
+          "1.685969886",
+          "1.685969887"
+        ],
+        "n": 30,
+        "optimal_affine_interval": [
+          "5.949747468",
+          "5.949747469"
+        ],
+        "ours_upper": "5.477225576",
+        "witness_lower": "1.685969886"
+      }
+    ],
+    "v21_rounded_g_target_only": [
+      {
+        "U34_upper": "1.614466959",
+        "best_restricted_witness_interval": [
+          "1.184028046",
+          "1.184028047"
+        ],
+        "n": 3,
+        "optimal_affine_interval": [
+          "1.184028046",
+          "1.184028047"
+        ],
+        "ours_upper": "1.184028047",
+        "witness_lower": "1.184028046"
+      },
+      {
+        "U34_upper": "1.830221172",
+        "best_restricted_witness_interval": [
+          "1.193582753",
+          "1.193582754"
+        ],
+        "n": 4,
+        "optimal_affine_interval": [
+          "1.368056092",
+          "1.368056093"
+        ],
+        "ours_upper": "1.368056093",
+        "witness_lower": "1.193582753"
+      },
+      {
+        "U34_upper": "2.017238335",
+        "best_restricted_witness_interval": [
+          "1.276042069",
+          "1.276042070"
+        ],
+        "n": 5,
+        "optimal_affine_interval": [
+          "1.552084138",
+          "1.552084139"
+        ],
+        "ours_upper": "1.552084139",
+        "witness_lower": "1.276042069"
+      },
+      {
+        "U34_upper": "2.184142394",
+        "best_restricted_witness_interval": [
+          "1.280819423",
+          "1.280819424"
+        ],
+        "n": 6,
+        "optimal_affine_interval": [
+          "1.736112185",
+          "1.736112186"
+        ],
+        "ours_upper": "1.736112186",
+        "witness_lower": "1.280819423"
+      },
+      {
+        "U34_upper": "2.335986623",
+        "best_restricted_witness_interval": [
+          "1.368056092",
+          "1.368056093"
+        ],
+        "n": 7,
+        "optimal_affine_interval": [
+          "1.920140231",
+          "1.920140232"
+        ],
+        "ours_upper": "1.920140232",
+        "witness_lower": "1.368056092"
+      },
+      {
+        "U34_upper": "2.476026921",
+        "best_restricted_witness_interval": [
+          "1.372833446",
+          "1.372833447"
+        ],
+        "n": 8,
+        "optimal_affine_interval": [
+          "2.104168277",
+          "2.104168278"
+        ],
+        "ours_upper": "2.104168278",
+        "witness_lower": "1.372833446"
+      },
+      {
+        "U34_upper": "2.606503560",
+        "best_restricted_witness_interval": [
+          "1.414063104",
+          "1.414063105"
+        ],
+        "n": 9,
+        "optimal_affine_interval": [
+          "2.288196323",
+          "2.288196324"
+        ],
+        "ours_upper": "2.288196324",
+        "witness_lower": "1.414063104"
+      },
+      {
+        "U34_upper": "2.729034337",
+        "best_restricted_witness_interval": [
+          "1.418840457",
+          "1.418840458"
+        ],
+        "n": 10,
+        "optimal_affine_interval": [
+          "2.472224370",
+          "2.472224371"
+        ],
+        "ours_upper": "2.472224371",
+        "witness_lower": "1.418840457"
+      },
+      {
+        "U34_upper": "2.844831731",
+        "best_restricted_witness_interval": [
+          "1.460070115",
+          "1.460070116"
+        ],
+        "n": 11,
+        "optimal_affine_interval": [
+          "2.656252416",
+          "2.656252417"
+        ],
+        "ours_upper": "2.656252417",
+        "witness_lower": "1.460070115"
+      },
+      {
+        "U34_upper": "2.954831608",
+        "best_restricted_witness_interval": [
+          "1.464847469",
+          "1.464847470"
+        ],
+        "n": 12,
+        "optimal_affine_interval": [
+          "2.840280462",
+          "2.840280463"
+        ],
+        "ours_upper": "2.840280463",
+        "witness_lower": "1.464847469"
+      },
+      {
+        "U34_upper": "3.059773839",
+        "best_restricted_witness_interval": [
+          "1.506077127",
+          "1.506077128"
+        ],
+        "n": 13,
+        "optimal_affine_interval": [
+          "3.024308508",
+          "3.024308509"
+        ],
+        "ours_upper": "3.024308509",
+        "witness_lower": "1.506077127"
+      },
+      {
+        "U34_upper": "3.160255085",
+        "best_restricted_witness_interval": [
+          "1.508465804",
+          "1.508465805"
+        ],
+        "n": 14,
+        "optimal_affine_interval": [
+          "3.208336555",
+          "3.208336556"
+        ],
+        "ours_upper": "3.208336556",
+        "witness_lower": "1.508465804"
+      },
+      {
+        "U34_upper": "3.256764638",
+        "best_restricted_witness_interval": [
+          "1.552084138",
+          "1.552084139"
+        ],
+        "n": 15,
+        "optimal_affine_interval": [
+          "3.392364601",
+          "3.392364602"
+        ],
+        "ours_upper": "3.392364602",
+        "witness_lower": "1.552084138"
+      },
+      {
+        "U34_upper": "3.349709536",
+        "best_restricted_witness_interval": [
+          "1.554472815",
+          "1.554472816"
+        ],
+        "n": 16,
+        "optimal_affine_interval": [
+          "3.576392647",
+          "3.576392648"
+        ],
+        "ours_upper": "3.576392648",
+        "witness_lower": "1.554472815"
+      },
+      {
+        "U34_upper": "3.439432604",
+        "best_restricted_witness_interval": [
+          "1.575087644",
+          "1.575087645"
+        ],
+        "n": 17,
+        "optimal_affine_interval": [
+          "3.760420694",
+          "3.760420695"
+        ],
+        "ours_upper": "3.760420695",
+        "witness_lower": "1.575087644"
+      },
+      {
+        "U34_upper": "3.526225727",
+        "best_restricted_witness_interval": [
+          "1.577476321",
+          "1.577476322"
+        ],
+        "n": 18,
+        "optimal_affine_interval": [
+          "3.944448740",
+          "3.944448741"
+        ],
+        "ours_upper": "3.944448741",
+        "witness_lower": "1.577476321"
+      },
+      {
+        "U34_upper": "3.610339799",
+        "best_restricted_witness_interval": [
+          "1.598091150",
+          "1.598091151"
+        ],
+        "n": 19,
+        "optimal_affine_interval": [
+          "4.128476786",
+          "4.128476787"
+        ],
+        "ours_upper": "4.128476787",
+        "witness_lower": "1.598091150"
+      },
+      {
+        "U34_upper": "3.691992307",
+        "best_restricted_witness_interval": [
+          "1.600479827",
+          "1.600479828"
+        ],
+        "n": 20,
+        "optimal_affine_interval": [
+          "4.312504832",
+          "4.312504833"
+        ],
+        "ours_upper": "4.312504833",
+        "witness_lower": "1.600479827"
+      },
+      {
+        "U34_upper": "3.771373217",
+        "best_restricted_witness_interval": [
+          "1.621094656",
+          "1.621094657"
+        ],
+        "n": 21,
+        "optimal_affine_interval": [
+          "4.496532879",
+          "4.496532880"
+        ],
+        "ours_upper": "4.496532880",
+        "witness_lower": "1.621094656"
+      },
+      {
+        "U34_upper": "3.848649583",
+        "best_restricted_witness_interval": [
+          "1.623483333",
+          "1.623483334"
+        ],
+        "n": 22,
+        "optimal_affine_interval": [
+          "4.680560925",
+          "4.680560926"
+        ],
+        "ours_upper": "4.680560926",
+        "witness_lower": "1.623483333"
+      },
+      {
+        "U34_upper": "3.923969220",
+        "best_restricted_witness_interval": [
+          "1.644098161",
+          "1.644098162"
+        ],
+        "n": 23,
+        "optimal_affine_interval": [
+          "4.864588971",
+          "4.864588972"
+        ],
+        "ours_upper": "4.795831524",
+        "witness_lower": "1.644098161"
+      },
+      {
+        "U34_upper": "3.997463651",
+        "best_restricted_witness_interval": [
+          "1.646486838",
+          "1.646486839"
+        ],
+        "n": 24,
+        "optimal_affine_interval": [
+          "5.048617017",
+          "5.048617018"
+        ],
+        "ours_upper": "4.898979486",
+        "witness_lower": "1.646486838"
+      },
+      {
+        "U34_upper": "4.069250498",
+        "best_restricted_witness_interval": [
+          "1.667101667",
+          "1.667101668"
+        ],
+        "n": 25,
+        "optimal_affine_interval": [
+          "5.232645064",
+          "5.232645065"
+        ],
+        "ours_upper": "5.000000000",
+        "witness_lower": "1.667101667"
+      },
+      {
+        "U34_upper": "4.139435449",
+        "best_restricted_witness_interval": [
+          "1.669490344",
+          "1.669490345"
+        ],
+        "n": 26,
+        "optimal_affine_interval": [
+          "5.416673110",
+          "5.416673111"
+        ],
+        "ours_upper": "5.099019514",
+        "witness_lower": "1.669490344"
+      },
+      {
+        "U34_upper": "4.208113873",
+        "best_restricted_witness_interval": [
+          "1.690105173",
+          "1.690105174"
+        ],
+        "n": 27,
+        "optimal_affine_interval": [
+          "5.600701156",
+          "5.600701157"
+        ],
+        "ours_upper": "5.196152423",
+        "witness_lower": "1.690105173"
+      },
+      {
+        "U34_upper": "4.275372172",
+        "best_restricted_witness_interval": [
+          "1.692493850",
+          "1.692493851"
+        ],
+        "n": 28,
+        "optimal_affine_interval": [
+          "5.784729203",
+          "5.784729204"
+        ],
+        "ours_upper": "5.291502623",
+        "witness_lower": "1.692493850"
+      },
+      {
+        "U34_upper": "4.341288909",
+        "best_restricted_witness_interval": [
+          "1.713108679",
+          "1.713108680"
+        ],
+        "n": 29,
+        "optimal_affine_interval": [
+          "5.968757249",
+          "5.968757250"
+        ],
+        "ours_upper": "5.385164808",
+        "witness_lower": "1.713108679"
+      },
+      {
+        "U34_upper": "4.405935765",
+        "best_restricted_witness_interval": [
+          "1.714303017",
+          "1.714303018"
+        ],
+        "n": 30,
+        "optimal_affine_interval": [
+          "6.152785295",
+          "6.152785296"
+        ],
+        "ours_upper": "5.477225576",
+        "witness_lower": "1.714303017"
+      }
+    ]
+  },
+  "checks": {
+    "certified_target_rows": 112,
+    "exact_integrated_two_arm_cases": 845,
+    "exhaustive_initial_ledger_paths": 2046,
+    "q1_quarter_lattice_constraints": 24014,
+    "shared_scale_dyadic_tail_cases": 19
+  },
+  "q": {
+    "P2_target": "121817/100000",
+    "U34_target": "2436009/2000000",
+    "three_fifths": "5/4",
+    "v21_rounded_g_target_only": "1000/819"
+  },
+  "rademacher_initial_ledger": {
+    "10": "187/128",
+    "11": "811/512",
+    "12": "437/256",
+    "13": "3727/2048",
+    "14": "1979/1024",
+    "15": "8345/4096",
+    "16": "4387/2048",
+    "17": "146819/65536",
+    "18": "76627/32768",
+    "19": "318663/131072",
+    "20": "165409/65536",
+    "21": "1369461/524288",
+    "22": "707825/262144",
+    "23": "2919479/1048576",
+    "24": "1503829/524288",
+    "25": "24737303/8388608",
+    "26": "12706671/4194304",
+    "27": "52126759/16777216",
+    "28": "26713417/8388608",
+    "29": "218721911/67108864",
+    "3": "1/4",
+    "30": "111868243/33554432",
+    "4": "1/2",
+    "5": "11/16",
+    "6": "7/8",
+    "7": "33/32",
+    "8": "19/16",
+    "9": "339/256"
+  },
+  "scope": "n is alphabet size; no length cap; original task check script absent at intake",
+  "status": "PARTIAL_NO_BREAKTHROUGH_ACCEPTANCE_BLOCKED"
+}

@@ -1,0 +1,419 @@
+{
+  "P3": {
+    "latest_all_horizon": {
+      "decimal": "0.649115",
+      "denominator": 200000,
+      "numerator": 129823
+    },
+    "latest_liminf": {
+      "decimal": "0.6491150905",
+      "denominator": 2000000000,
+      "numerator": 1298230181
+    },
+    "new_drift_only": [
+      {
+        "k": "16/41",
+        "margin_floor": "648687/5000000000",
+        "power_floor": "3246223687/5000000000",
+        "z": "1/5"
+      },
+      {
+        "k": "50000/124747",
+        "margin_floor": "45919/5000000000",
+        "power_floor": "3245620919/5000000000",
+        "z": "68497/349241"
+      }
+    ],
+    "old_drift_headroom_at_most": "131/250000",
+    "old_rates": [
+      {
+        "k": "16/41",
+        "margin_floor": "648687/5000000000",
+        "power_floor": "3246223687/5000000000",
+        "z": "1/5"
+      },
+      {
+        "k": "100/249",
+        "margin_floor": "181/2000000000",
+        "power_floor": "1298230181/2000000000",
+        "z": "273/1394"
+      }
+    ],
+    "unchanged_cubic_drift_upper_witness": "311381/250000"
+  },
+  "ablation_certified_liminf_floors": {
+    "fixed_jump2": {
+      "decimal": "0.6491209241",
+      "denominator": 10000000000,
+      "numerator": 6491209241
+    },
+    "fixed_jump3": {
+      "decimal": "0.6490948145",
+      "denominator": 2000000000,
+      "numerator": 1298189629
+    },
+    "no_sign_gain": {
+      "decimal": "0.6489120157",
+      "denominator": 10000000000,
+      "numerator": 6489120157
+    },
+    "prior19_refit": {
+      "decimal": "0.6491245352",
+      "denominator": 1250000000,
+      "numerator": 811405669
+    },
+    "same_jumps_width_18pct": {
+      "decimal": "0.6491250835",
+      "denominator": 2000000000,
+      "numerator": 1298250167
+    },
+    "same_jumps_width_quarter": {
+      "decimal": "0.6491247455",
+      "denominator": 2000000000,
+      "numerator": 1298249491
+    }
+  },
+  "all_horizon": {
+    "decimal": "0.649127",
+    "denominator": 1000000,
+    "numerator": 649127
+  },
+  "all_horizon_gain_over_6488": {
+    "decimal": "0.000327",
+    "denominator": 1000000,
+    "numerator": 327
+  },
+  "all_horizon_gain_over_64907": {
+    "decimal": "0.000057",
+    "denominator": 1000000,
+    "numerator": 57
+  },
+  "all_horizon_gain_over_latest_P3": {
+    "decimal": "0.000012",
+    "denominator": 250000,
+    "numerator": 3
+  },
+  "coarse_wall": {
+    "b": "3/50",
+    "beta_strict_upper": "64991/100000",
+    "discriminants": [
+      "-37857073/9065311250",
+      "-6952865727/18130622500"
+    ],
+    "q": "5/2",
+    "quintic": {
+      "degree": [
+        5,
+        0
+      ],
+      "depth": 3,
+      "leaves": 22
+    },
+    "r": "1/24"
+  },
+  "finite": {
+    "bernstein": [
+      {
+        "degree": [
+          28,
+          4
+        ],
+        "depth": 2,
+        "leaves": 7
+      },
+      {
+        "degree": [
+          52,
+          7
+        ],
+        "depth": 3,
+        "leaves": 16
+      }
+    ],
+    "excursions": 255,
+    "profile": 1023,
+    "state_law": {
+      "depths": [
+        1,
+        2,
+        3
+      ],
+      "ghosts": 666,
+      "histories": 13377,
+      "trees": 14190
+    }
+  },
+  "gpu": {
+    "batch_cells": 5940,
+    "device": "NVIDIA GeForce RTX 5090",
+    "physical_card": 1,
+    "quantifier": "discovery only, never a theorem",
+    "states": 49
+  },
+  "liminf_gain_over_latest_P3": {
+    "decimal": "0.0000121323",
+    "denominator": 10000000000,
+    "numerator": 121323
+  },
+  "liminf_lower": {
+    "decimal": "0.6491272228",
+    "denominator": 2500000000,
+    "numerator": 1622818057
+  },
+  "method_wall": {
+    "b": "81/2000",
+    "beta_strict_upper": "6497/10000",
+    "discounted_row_quotient": {
+      "degree": [
+        10,
+        0
+      ],
+      "depth": 5,
+      "leaves": 94
+    },
+    "discriminants": [
+      "-41884974147/24542018000000",
+      "-25545138717853/49084036000000"
+    ],
+    "q": "11/4",
+    "r": "711/25000",
+    "scope": "return-bias and product directional witness; center free, space covers active flank frequency; P3 peak-walk/ledger transfer only"
+  },
+  "negative_controls": [
+    "skew",
+    "flip potential",
+    "inflate drift",
+    "inflated conditional guard",
+    "skip missing",
+    "zero asymmetry",
+    "jump exceeds cap",
+    "reverse chord",
+    "raise tier",
+    "false family floor",
+    "overspend multiplier",
+    "invalid quintic",
+    "stronger wall overclaimed",
+    "undercharged wide row",
+    "overspend wide root",
+    "noninteger JSON"
+  ],
+  "new_tiers": {
+    "13/20": false,
+    "131/200": false,
+    "2/3": false
+  },
+  "rates": {
+    "endpoints": [
+      {
+        "k": "16/41",
+        "margin_floor": "151139/1250000000",
+        "power_floor": "811559889/1250000000",
+        "z": "1/5"
+      },
+      {
+        "k": "50000/124747",
+        "margin_floor": "557/2500000000",
+        "power_floor": "1622818057/2500000000",
+        "z": "68497/349241"
+      }
+    ],
+    "vertical": [
+      [
+        "218162683573/1000000000000",
+        "539489609673/500000000000",
+        "16818403737/500000000000"
+      ],
+      [
+        "222998487403/1000000000000",
+        "13501645553/12500000000",
+        "34582260713/1000000000000"
+      ]
+    ]
+  },
+  "status": "PROVED_MODEST_IMPROVEMENT_AND_METHOD_WALL",
+  "witness": {
+    "drift_100000": 124747,
+    "potential": [
+      [
+        0,
+        -18643,
+        -7261,
+        1642,
+        841,
+        1181
+      ],
+      [
+        2549,
+        3528,
+        -505,
+        -101,
+        2484
+      ],
+      [
+        -2593,
+        -6349,
+        231,
+        1501
+      ],
+      [
+        -2351,
+        1820,
+        -1670
+      ],
+      [
+        3118,
+        373
+      ],
+      [
+        391
+      ]
+    ],
+    "ref": [
+      80,
+      3,
+      22,
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    ],
+    "rows": [
+      [
+        [
+          35364,
+          35353,
+          35321,
+          35266,
+          35189,
+          35088,
+          34960,
+          34805,
+          34620,
+          38991,
+          38755,
+          38487,
+          38184,
+          37838,
+          37454,
+          37030,
+          36553,
+          36030,
+          35460,
+          34824,
+          34132,
+          33385,
+          32555,
+          31659,
+          30698
+        ],
+        [
+          482318,
+          480128,
+          477949,
+          475783,
+          473631,
+          471497,
+          469383,
+          467294,
+          465236,
+          451164,
+          447998,
+          444775,
+          441476,
+          438144,
+          434731,
+          431211,
+          427644,
+          423960,
+          420123,
+          416219,
+          412140,
+          407829,
+          403418,
+          398731,
+          393672
+        ]
+      ],
+      [
+        [
+          36358,
+          36346,
+          36315,
+          36259,
+          36182,
+          36079,
+          35952,
+          35794,
+          35608,
+          40060,
+          39824,
+          39557,
+          39252,
+          38906,
+          38524,
+          38099,
+          37623,
+          37101,
+          36530,
+          35894,
+          35202,
+          34452,
+          33619,
+          32719,
+          31752
+        ],
+        [
+          481821,
+          479646,
+          477481,
+          475333,
+          473195,
+          471081,
+          468982,
+          466918,
+          464878,
+          450829,
+          447655,
+          444430,
+          441120,
+          437782,
+          434366,
+          430837,
+          427264,
+          423577,
+          419730,
+          415820,
+          411739,
+          407420,
+          403004,
+          398320,
+          393256
+        ]
+      ]
+    ],
+    "theta_hundredths": 75
+  }
+}

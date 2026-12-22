@@ -1,0 +1,347 @@
+\section{Outer Norms with Two Outcomes}\label{app:outer_lr}
+
+This appendix proves the minimax identity $B_{T,r}^{(K)}=O_{T,r}^{(K)}$ and Theorem~\ref{thm:outer_lr}(c) for a fixed real $r\ge1$: the Gaussian upper bound $u_G(r)$ for adaptive play and the elementary lower bound $1/(r+1)$ for oblivious opponents.
+Appendix~\ref{app:infinite-valleys-and-polybit} inserts uniform valley paths to make the upper bound strict for every real $r\ge1$.
+Constants may depend on $r$ and on other fixed parameters, but not on $T$, which both players know.
+
+\subsection{The scores}\label{app:outer-two-sec1}
+
+Let $B_p=\sum_{t:p_t=p}(y_t-p)$ for each exact price $p$, and
+\[
+C_{T,r}=\Bigl(\sum_p|B_p|^r\Bigr)^{1/r},\qquad P_{T,r}=C_{T,r}^{\,r}=\sum_p|B_p|^r .
+\]
+There is no normalization by counts and no average over prices; the score with vector balances used in the main text is $2C_{T,r}$.
+Write $V_{T,r}$, $O_{T,r}$, and $B_{T,r}$ for the values of $\E C_{T,r}$ in the three point games.
+A different loss, $\sum_{p:n_p>0}\bar B_p^{\,2}/n_p$ with $n_p=\sum_t z_t(p)$ and $\bar B_p=\sum_t z_t(p)(y_t-p)$, is bounded by $\widetilde O(T^{1/3})$ in \citet[Theorem~4]{fullswap} for fractional forecasts.
+
+\paragraph{The identity $B=O$ for every norm and every number of outcomes.}\label{app:outer-minimax}
+Fix $K$, $r$, and $T$. Each deterministic point policy has a vector of losses with one coordinate for each of the $K^T$ outcome strings.
+The closed convex hull of these vectors is compact. Finite mixtures of policies are dense in it, and by separation it contains the loss vector of every randomized policy.
+Passing to the hull changes neither the infimum of the largest coordinate nor the infimum of the linear functional given by a prior.
+The minimax theorem for the hull and the simplex of strings gives $B=O$.
+Fixed strings are adaptive opponents, so $O\le V$.
+No price is rounded; merging two prices can increase an $\ell_r$ norm with $r>1$.
+
+\subsection{A sign board with a free moment}\label{app:outer-two-sec2}
+Let $M_q(n)\le n^{H(q)}$ with $H(q)=\arccos(1-1/q)/\pi$ be the bound of Theorem~\ref{thm:gaussian}. Symbol probabilities below include the empty suffix in both directions.
+
+\begin{enumerate}
+\item A strict board sees a word in an ordered alphabet of $n$ cells. On each letter place a sign.
+A sign costs $A$ (plus) or $B$ (minus) if its entire later suffix is strictly on its side. For a
+word prior, condition on an observable entry $v$. Writing $u_v,w_v$ for its strict side
+probabilities, the smaller conditional charge is at most $\sqrt{AB}(u_v w_v)^{1/2}$. Choices do
+not affect a presampled word. If its length is at most $m$, reach weights sum to at most $m$.
+H\"older with power $2q$ bounds the expected sum by
+
+\[
+\sqrt{AB}\ m^{1-1/(2q)} M_q(n)^{1/(2q)}\le \sqrt{AB}\ m^g n^\rho,\quad g=1-1/(2q),\quad\rho=H(q)/(2q).
+\]
+
+\item The word and prefix spaces at budget $m$ are finite. Minimax over word columns gives a mixed
+prefix table working for every word. Take its unconditional sign marginals at each prefix (a fixed
+input word is independent of the table). The fractional costs are linear. Deterministically take a
+more probable sign at every prefix: each actual charge is at most twice the fractional charge on
+the same word. This also covers adaptively generated input paths because the resulting guarantee
+is pathwise. Unknown write count $v$ is handled by consecutive board epochs of capacities
+$1,2,4,\ldots$: full survival implies survival in the containing epoch, and the capacities begun
+by write $v$ are at most $v$. Summing their $g$-powers costs a constant factor.
+\item The signed-or-descend board on a request word charges $\ell$ per weakly surviving sign and
+$Q$ once per cell/direction if a descent there weakly survives in that direction. Suppose
+$0<\ell\le Q$. Its pathwise total is $\widetilde O(n^\rho\ell^g Q^{1-g}v^g)$. To prove it,
+compress equal consecutive cells into heads. Tag each head by the floored binary logs of its two
+ages since the most recent strictly smaller/larger head, using time 0 if absent. Except the first
+head, one age is one; thus there are $O(\log(2v))$ tags. Process every request in its head's tag
+subsequence. If equal heads at $i$ and $j$ of that tag have no intervening smaller head, their
+lower ages differ by $j-i$ and share a bin $[2^k,2^{k+1})$, hence $j-i<2^k$. An intervening larger
+head has lower age at most $j-i$, so is absent from this tag. Thus between them the filtered
+subsequence stays equal. Reflect to get the other side. As a consequence, a global weak survivor
+cannot have any equal later filtered head in a \emph{different filtered run}.
+\item Number hits within each filtered run starting at one. At ranks below $M=\lceil Q/\ell\rceil$
+use a strict sign board indexed by serial time modulo $M$ within the tag; each run uses each such
+board at most once. A charged sign strictly survives on that board by step 3. The sign fees are
+both $\ell$. The sum over at most $M$ boards is at most a constant times $n^\rho\ell
+M^{1-g}(v')^g$ for tag length $v'$ by concavity. At ranks in each band $[k,2k)$, $k=M2^j$, write
+once per run on two boards with fees $(k\ell,Q)$ and $(Q,k\ell)$. Keep the band action: plus if
+the first says plus, else minus if the second says minus, else descend. A charged sign's at most
+$k$ hits are paid once on its board. A charged minus-direction descent uses the first board's
+minus; a plus-direction descent uses the second's plus. Pick one witnessing band per cell and
+direction. Each board sees at most $v'/k$ writes; total at this band is $O(n^\rho\sqrt{k\ell
+Q}(v'/k)^g)$. Sum over bands: geometric for $g>1/2$, at most a logarithm for equality. Since
+$Q/\ell\le M\le2Q/\ell$, both parts have the stated order. Sum over tags, paying only logarithms.
+Quantities are zero for an empty word. For fixed-factor rounding of fees the same estimate holds.
+
+\end{enumerate}
+
+\subsection{From words to the outer norm}\label{app:outer-two-sec3}
+
+Use dyadic widths $1/\tau\le h\le H\le1/8$, with $\tau H^2=O(1)$ and $\tau=O(\sqrt T)$. Assign a
+distinct physical price to each candidate of every signed list, including its reserve; windows of
+positive length contain finitely many required distinct prices, even at endpoints as specified
+below. Preassign $T$ mains per list. There are polynomially many candidates, chosen before any
+opponent prior. Against a prior on pure adaptive opponent policies on this finite dictionary, the
+next bit has a known conditional mean $e$ given public history. A deterministic response to each
+such prior suffices by finite minimax on complete policies.
+
+\begin{enumerate}
+\item Use the following list rule. Positive interior list for cell $[l,l+h]$: mains within $h/8$
+of $l-h$ with balances $b=\sum(y-p)$; reserve within $h/8$ of $l+2h$ with $c=\sum(p-y)$. Reflect
+for the opposite sign. For low $e\le l-2h$ reuse a main maximum above one or the reserve if
+$c<-1$. For high $e\ge l+3h$ reuse the reserve with $c>1$ in preference to a main minimum below
+minus one. Any eligible reuse globally takes priority over placements, ties fixed consistently
+with local priority. Initialize a counter at $h^{-2}$ and reset it at each negative main reuse. A
+placement uses the reserve, decrementing, while the counter is positive; otherwise use a main
+minimum, opening a new main if no main exists or the minimum exceeds $D_h=\tau h$. The high and
+low reuse signs move the respective balance toward zero in \emph{expectation}; an actual single
+step cannot cross zero from outside $[-1,1]$. Placement drift in the signed account is between
+$h/2$ and $3h$.
+\item When no reuse is eligible request the cell of $e$ at every width, in time order, sorting
+indices by residue mod eight. Advance all corresponding descent boards (even if a coarser sign
+ends the actual descent). At each scale set $\ell_h=\tau^{r-1}h^r$, $Q_h=h^{-r}$. Assume
+$\ell_h\le O(Q_h)$; this suffices by increasing $Q$ by a fixed factor. Traverse from $H$, placing
+at the first selected sign; at the finest level force a sign if needed. Coarsest $H$ and finest
+$1/\tau$ are rounded within constant factors in the legal order. Log factors can absorb a finite
+number of small horizons.
+\item The following estimates hold simultaneously outside probability $T^{-A}$ for any fixed $A$.
+Prescribe all deterministic intervals and the per-price and per-list masks for placements,
+positive reuses and negative reuses, and their needed unions. Conditional on past, mask and
+orientation are known. On a mask, signed centered noise is a bounded range-one martingale
+difference. For either sign, the conditional exponential moment at rate $\eta=h/16$ is at most
+$\exp(\eta^2/8)$ by Hoeffding's inequality. Multiplication, Markov and union over polynomially
+many masks/intervals give noise at most $(h/128)v+C_A\log(2T)/h$ on $v$ selected dates. A
+placement has drift between $h/2$ and $3h$, a reuse has drift of magnitude at least $h/2$ toward
+zero. Therefore placements plus negative reuses have signed sum at least $-A_h$; positive reuses
+have sum at most $A_h$; placements plus positive reuses have sum at most $4h n'+A_h$ on any
+interval with $n'$ placements. Here $A_h=C'_A\log(2T)/h$. These estimates also apply to the
+main-list aggregate masks.
+\item A last stretch below minus one in any main or reserve starts by a placement (or crosses from
+a balance in $[-1,1]$), with starting overshoot at most one. Positive reuse cannot occur within
+the stretch, so its magnitude is $O(1+A_h)$. During the reserve's terminal stretch above one,
+priority forbids a negative-main reuse, hence no reset, and at most $h^{-2}$ reserve placements
+after the crossing are possible. Step 3 bounds this positive magnitude by $O(1+A_h)$. For a main's
+positive magnitude use the last placement at or below $D_h$ before its current high stretch, then
+the bound on positive reuses; more explicitly on its final stretch above $D_h+1$ no placement is
+possible, and only positive reuses can touch it. It follows that its maximum is
+$O(D_h+1+A_h)=O(1+A_h)$ because $\tau h^2=O(1)$. At most one main is negative: only a minimum can
+receive a placement, a new main opens only with positive old balances, and reuse cannot cross
+zero.
+\item Between main placements each group of negative-main reuses acts on a single negative price
+and raises its balance by at most $O(1+A_h)$ net (the price cannot cross zero, and positive reuses
+never touch that negative price). If two such groups occur they are separated by at least $h^{-2}$
+reserve placements, since the counter is reset. On an arbitrary interval group count is thus
+$O(1+h^2 n')$. With step 3 the aggregate main increase is $\widetilde O(h n'+1/h)$. Just before
+last opening of $u$ mains, the preceding $u-1$ mains exceed $D_h$, hence $u\le1+\widetilde
+O(n/\tau+1/(\tau h^2))$ for $n$ total label placements. If a main opened, at least $h^{-2}$
+reserve placements were made beforehand, absorbing the last term. If none opened, $u=0$.
+\item Let $n_s$ count label placements with no later global low placement request. Let $I$
+indicate some label placement with no later global low or no later global high request. A terminal
+absolute balance above one crossed by a placement and all subsequent opposite-region requests
+would have been preempted by some reuse. Thus any such balance requires $I=1$. During the final
+uninterrupted stretch with some main above one there is no later low request. Just before it all
+mains are at most one. Adding the aggregate increase on this stretch and the one possible negative
+terminal balance gives positive mass $W\le u+\widetilde O(h n_s+1/h)$. If no such stretch exists
+$W\le u$.
+\item The sorted middle mains (exclude one maximum and one minimum) have diameter at most one and
+are at most $D_h+1$. For diameter, an updated extreme moves by at most one: if newly interior it
+is within one of the former adjacent extreme interior value, on the side facing the other middle
+entries or no farther than the prior extreme interior value. More formally a new middle minimum
+below the old middle minimum can only be the old middle minimum itself or the previous maximum
+moved down by at most one; in the latter case it is at least the old middle maximum minus one. The
+reflected argument bounds a new middle maximum. Only one extreme is updated at a step. For the
+upper bound keep the stronger invariant: if at least two mains exist, \emph{every nonmaximum} is
+at most $D_h+1$ (exclude just one maximum). A minimum placement starts at most at $D_h$, a
+negative reuse ends below zero, and an updated maximum can become a nonmaximum only at or below
+some old nonmaximum. On opening all old nonmaxima are therefore within $(D_h,D_h+1]$, and the new
+balance is within one, hence is a new minimum because $D_h\ge1$. If there was just one old main it
+remains the excluded maximum. These facts also establish the base cases with zero, one and two
+mains. This proves both middle claims by induction.
+\item If $u\ge4$ and $hn_s\le u+1/h$, each positive middle is at most $1+W/(u-2)$ (all middles
+nonnegative by step 4). Thus their total $r$-power is $\widetilde O_r(u+h^{-r})$, using
+$u^{1-r}\le1$. Otherwise $u\ge4$ and $hn_s>u+1/h$: $W=\widetilde O(hn_s)$, so middles cost at most
+$(D_h+1)^{r-1}W=\widetilde O_r(\tau^{r-1}h^r n_s)$. When $u\le3$ there are only boundedly many
+extremes/middles. If $I=0$ each balance is at most one in magnitude; otherwise reserve and
+extremes cost $\widetilde O_r(h^{-r})$. Combine with step 5 to get the per-label budget
+
+\[
+\sum_{p\text{ in label}} |B_p|^r\ \le\ \widetilde O_r(1+n/\tau+h^{-r}I+\tau^{r-1}h^r n_s).
+\]
+
+\item Boundary labels follow the same estimates with these explicit changes. If $l\le h$ the low
+region is empty (on the grid $l=0,h$). Use mains near $l+2h$ in the opposite orientation, no
+reserve/reuse, so their placement drift remains positive, $n_s=n$ and $I=1$ if used. If
+$l+2h\ge1$, high is empty; use mains near $l-h$ in the positive orientation and allow only low
+positive-maximum reuse. The same aggregate bound holds directly from step 3 without negative reuse
+groups. In either case the extra opening term $1/(\tau h^2)$ is at most $h^{-r}$ since $\tau
+h\ge1,h\le1,r\ge1$; for a used label it is paid by $I$. The signs for weak survival refer to the
+regions (not the flipped bookkeeping orientation). The reflected list is obtained by
+$p\mapsto1-p,y\mapsto1-y$; at $H\le1/8$ the two boundary cases cannot coincide. Distinct physical
+prices are needed so that list powers add, without creating artificial collisions.
+\item A placement charged in $n_s$ weakly survives in its residue word: a strictly smaller
+same-residue index is at least eight cells away and lies in the low region. Reflection handles the
+other sign. A finer $I$ is charged to a descent at the containing parent's residue on a hit
+witnessing $I$. A strict adverse parent at least eight parent cells away would have been in the
+adverse region of that fine cell. At most two children and two signs per coarse cell/direction are
+paid at cost ratio $2^r$. This counts indicators once, not per return. Coarsest indicators
+therefore cost $O(H^{-r-1})$, summed constants $O(\tau)$, summed $n/\tau$ at most $T/\tau$. Forced
+finest signs cost at most $\ell_{1/\tau}T=T/\tau$. By Section~\ref{app:outer-two-sec2} each other
+width has cost at most
+
+\[
+\widetilde O_r((1/h)^\rho\ell_h^g Q_h^{1-g}T^g)
+ =\widetilde O_r(T^g\tau^{(r-1)g}h^z),\quad z=r(2g-1)-\rho.
+\]
+
+Eight colors cost only a constant. With at most logarithmically many levels, take the larger
+endpoint. On a bad run $P_{T,r}\le T^r$ by the triangle inequality. Taking $A>r+1$ and then
+applying minimax to the expected power proves
+
+\begin{equation}\label{app:outer-two-eq-1}
+V^P_{T,r}\le\widetilde O_r\big(H^{-(r+1)}+\tau+T/\tau+T^g\tau^{(r-1)g}\max(H^z,\tau^{-z})\big).
+\end{equation}
+
+Here $V^P_{T,r}$ is the minimax value of the expected power $P_{T,r}$. Taking the $r$-th root, Jensen's inequality gives a bound on $V_{T,r}$. The bound holds for all horizons after the constant is enlarged for small $T$.
+
+\end{enumerate}
+
+\subsection{The best moment}\label{app:outer-two-sec4}
+
+\begin{enumerate}
+\item Write $\tau\asymp T^\alpha$, $H\asymp T^{-\kappa}$, and let $G$ be a possible unrooted
+exponent certified by all four nonnegative terms of \eqref{app:outer-two-eq-1}. The endpoint and
+floor terms require $\kappa\le G/(r+1),\ \alpha\ge1-G,\ \alpha\le G$. If $z\ge0$ the word exponent
+is $g+(r-1)g\alpha-z\kappa$. Substitution of those necessary constraints gives the necessary
+rooted exponent
+
+\[
+G/r\ \ge f_+(q)=g/[1+(r-1)g+z/(r+1)].
+\]
+
+Indeed the necessary inequality is $G[1+(r-1)g+z/(r+1)]\ge rg$. If $z\le0$ the word exponent is
+$g+[(r-1)g-z]\alpha$; the analogous necessary inequality is
+
+\[
+G/r\ \ge f_-(q)=(rg-z)/[r(1+(r-1)g-z)].
+\]
+
+These are conditions for this majorant and not lower bounds for the game.
+\item Set $x=2q-1\ge1$. Then $H(q)=2\arctan(x^{-1/2})/\pi$, $z=[r(x-1)-H]/(x+1)$. Direct simplification yields
+
+\[
+f_-=(r+H)/[r(r+1+H)],\qquad
+ f_+=(r+1)x/[r(r+2)x+1-H].
+\]
+
+Since $H$ strictly decreases, $f_-$ strictly decreases. The derivative of $f_+$ has sign
+$1-H+xH'$, where $H'=-1/(\pi\sqrt x(1+x))$. Here $H\le1/2$ and $|xH'|\le1/(2\pi)<1/2$ by
+$1+x\ge2\sqrt x$. Hence $f_+$ strictly increases. The switch $r(x-1)=H$ exists uniquely since its
+left side strictly increases from zero to infinity and its right side decreases from $1/2$ to
+zero.
+\item Denote $s_r=H(q_r)$ at the switch. Then $q_r=1+s_r/(2r)$ and $s_r$ is the unique root in
+$(0,1/2)$ of $\cos(\pi s_r)=s_r/(2r+s_r)$; the sides are respectively strictly decreasing and
+strictly increasing with opposite endpoint order. At $z=0$,
+
+\[
+u(r)=\frac{r+s_r}{r(r+1+s_r)},\quad G=r u(r),\quad
+\alpha=1/(r+1+s_r),\quad\kappa=G/(r+1).
+\]
+
+Now $\alpha+G=1$, $(r+1)\kappa=G$, $g+(r-1)g\alpha=G$. For $r\ge1$ and $0<s_r<1/2$ one has
+$1\le\alpha/\kappa=(r+1)/(r+s_r)\le2$, $\alpha<1/2<G$, and $(r-1)\alpha\le2r\kappa$ since
+$r^2-1\le2r(r+s_r)$. These are exactly the scale, mask count and fee legality conditions in
+Section~\ref{app:outer-two-sec3} (dyadic rounding changes only constants). Thus the necessary lower
+envelope is attained. This is the best constant moment for \eqref{app:outer-two-eq-1} with the Gaussian bound on $M_q$.
+\item Consequently $V_{T,r}\le\widetilde O_r(T^{u(r)})$, $V^P_{T,r}\le\widetilde O_r(T^{r u(r)})$.
+Since $\cos(\pi s_r)=s_r/(2r+s_r)$, this is~\eqref{eq:binary_r}.
+\item For $r=1$ and $r=2$ one has the exact enclosures
+\[
+ \frac{4420603}{10^7}<s_1<\frac{4420604}{10^7},\qquad
+ \frac{4666819}{10^7}<s_2<\frac{4666820}{10^7}.
+\]
+For rational endpoint
+signs write $\cos(\pi s)=\sin(\pi(1/2-s))$. On the indicated positive interval sine is bracketed
+by its alternating Taylor partial sums ending in degrees 7 and 9; evaluate the lower at a lower
+angle and upper at an upper angle. Bound $\pi$ by $16\arctan(1/5)-4\arctan(1/239)$ with
+alternating rational sums. The identity follows from
+\[
+\tan(2\arctan(1/5))=5/12,\qquad
+\tan(4\arctan(1/5))=120/119
+\]
+and the tangent difference formula giving one in the first quadrant. Since $u$ increases with $s$, the upper endpoint for $s_2$ gives
+
+\[
+u(2)<\frac{2+4666820/10^7}{2(3+4666820/10^7)}
+ =\frac{1233341}{3466682}<0.355770.
+\]
+
+\end{enumerate}
+
+\subsection{An elementary lower bound}\label{app:outer-two-sec7}
+
+\begin{proposition}\label{app:outer-two-lower}
+There is a single explicit presampled string law (depending only on $T$, not the point strategy)
+for which $x=\mathbb E C_{T,r}\ge c_r T^{1/(r+1)}$ for every point policy and $r\ge1$. More
+explicitly, take
+
+\[
+D_r=1280\cdot2^{1-1/r}\,32^{r-1},\qquad c_r=D_r^{-1/(r+1)}.
+\]
+
+\end{proposition}
+
+\begin{proof}
+\begin{enumerate}
+\item With probability $1/2$ give $T$ independent fair bits. Otherwise draw $J$ uniformly from
+$0,\ldots,T-1$, use $J$ independent fair bits and fill the remaining dates by repetitions of one
+independent fair bit. Do not announce the switch. Simulate the policy (even a policy knowing this
+mixed law) along a full fair input path with its independent tape. Denote its prefix norm by
+$L_t$, $L_0=0$. The fair component gives $\mathbb E L_T\le2x$. On the $J$-prefix the actual and
+simulated laws coincide. The all-one fill can only increase every residual and protects the
+positive part of the $J$-ledger; the all-zero fill protects the negative part. The sum of the two
+part norms is at least $L_J$ by the triangle inequality. Thus $T^{-1}\sum_{t=0}^{T-1}\mathbb E
+L_t\le4x$. On the fair path, conditional on history and the final price, the two final ledger
+vectors differ by a unit coordinate. Their mean norm is at least $1/2$ by the triangle inequality.
+Therefore $x\ge1/4$. No comparison of a stopped-time policy with a policy for a shorter known
+horizon is used.
+\item Write $A_t$ for the number of distinct prices seen through $t$ on the fair path. Fix integer
+$m\ge1$ and only credit the first $m$ prices in order of opening. This test is predictable after
+the current price and before the bit. For each price let $\sigma_p=+1$ if $p\le1/2$ and $-1$
+otherwise, so $\sigma_p(1/2-p)\ge0$. Track the sum of $(\sigma_p B_p)_+$ over those first $m$. On
+an old credited price Jensen and favorable drift make its conditional expected increase
+nonnegative. On a new credited price the favorable bit has probability $1/2$ and yields a
+favorable residual of magnitude at least $1/2$, so expected increase is at least $1/4$. Other
+dates contribute zero. Telescoping and finite-dimensional H\"older give
+
+\[
+\mathbb E\min(A_T,m)\le4 m^{1-1/r}\mathbb E L_T\le 8x m^{1-1/r}.
+\]
+
+In particular $\Pr(A_T>m)\le8x/m^{1/r}$. This bounds the tail of openings without presuming that
+an unfinished bucket must stay nonzero, or that the rooted loss has a controlled $r$-th moment.
+\item Set $K=16x$, $m=\lceil(32x)^r\rceil$. Then $K\ge4$, $\Pr(A_T>m)\le1/4$ and
+$T^{-1}\sum_{t=0}^{T-1}\Pr(L_t>K)\le1/4$ by Markov. Let $a=K+1$ and $\phi(b)=b^2$ on $[-a,a]$,
+$\phi(b)=2a|b|-a^2$ outside. It is convex, with all slopes in $[-2a,2a]$. Use
+$\psi_p(b)=\phi(b)+2a\sigma_p b$. This function is convex, nondecreasing in the favorable
+orientation and satisfies $\psi_p(0)=0$, $\psi_p(b)\le4a|b|$ (it need not be nonnegative). Thus
+its conditional expected increment on a credited price under the fair law is nonnegative by Jensen
+and the sign of its drift.
+\item If $L_{t-1}\le K$, then for a credited current price both possible post-balances and the
+pre-balance $b$ lie in $[-a,a]$. With $X=y-p$, conditional expected increment is
+$2(b+a\sigma_p)(1/2-p)+\mathbb E X^2\ge1/4$. The first term is nonnegative by $|b|\le K<a$ and
+$\mathbb E X^2=1/4+(1/2-p)^2$. Conditional expectations are taken on the \emph{predictable} credit
+test, not conditional on $A_T\le m$. A noncredited date implies $A_T>m$. Consequently expected sum
+of these credited increments is at least $\frac14\sum_t[1-\Pr(L_{t-1}>K)-\Pr(A_T>m)]\ge T/8$.
+\item The same sum telescopes to the terminal sum of $\psi_p$ over first-$m$ labels. By the upper
+bound on $\psi_p$, H\"older and step 1, its expectation is at most $4a m^{1-1/r}\mathbb E L_T\le8a
+m^{1-1/r}x$. Hence $T\le64a m^{1-1/r}x$. Since $x\ge1/4$, $a\le20x$, $m\le2(32x)^r$, this yields
+
+\[
+T\le 1280\cdot2^{1-1/r}32^{r-1}x^{r+1}.
+\]
+
+This is the claimed $D_r$. By Jensen the same law gives expected power at least $c_r^r T^{r/(r+1)}$;
+adaptive value dominates the oblivious value.
+
+\end{enumerate}
+
+\end{proof}
+
+The hidden-spine refinement ($\lowg(2,2)>\gfBinaryLTwoLowerOutSix$ and tighter lower powers for $r\in\{3/2,2,3,4\}$) is proved in the companion technical report (Section~13).

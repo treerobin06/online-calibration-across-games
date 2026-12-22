@@ -1,0 +1,21 @@
+\begin{table}[t]
+\caption{\textbf{The six theorems of this paper.}
+Rows without $K$ and $r$ concern two outcomes and the $\ell_1$ score, and $\lowg(3)$ is the lower growth exponent of $F_T^{(3)}$.
+Lean proves the order of the four values and $g_*<\gfGGShortFrac<3/5$ (Tier~I); the other bounds are Tier~III.
+Appendix~\ref{app:roadmap} maps every bound to its proof and verifier; the full index appears in the companion technical report.}\label{tab:theorems}
+\centering
+\small
+{\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.05}%
+\begin{tabularx}{\textwidth}{rlYl}
+\toprule
+ & Theorem & What it says & Proved as \\
+\midrule
+1 & \textbf{One exponent} & $F_T\le B_T=O_T\le V_T=T^{g_*+o(1)}$, and $V_T/F_T\le(\log T)^{O(1)}$ & Thm.~\ref{thm:common} \\
+2 & \textbf{The cosine law} & $M_q(n)\le n^{H}$ with $\cos(\pi H)=1-\frac1q$, hence $g_*<\gfGGShortFrac<\frac35$ & Thm.~\ref{thm:gaussian} \\
+\rowhl 3 & \textbf{The window} & \best{$\gfLBGOutSeven<g_*\le\gfPVGFrac<\gfPVShortDec$}, narrower than $\frac1{100}$ & Thms.~\ref{thm:master}--\ref{thm:lower5coord} \\
+4 & \textbf{Uniform families} & Below the Gaussian exponent for every $K\ge4$ at $r=1$ and for every real $r\ge1$ at $K=2$; for three outcomes $V_T^{(3)}=O(T^{\gfMultKThreePureFrac})$ & Thms.~\ref{thm:families}, \ref{thm:multiclass_upper} \\
+5 & \textbf{Three exponents} & $g_*\le\gfPVGFrac<\gfSliceLoFrac\le g_{\mathrm{slice}}\le\gfSliceHiFrac<\gfMultKThreeLowerAllHFrac\le\lowg(3)$ & Thm.~\ref{thm:three_exponents} \\
+6 & \textbf{The cliff} & $T^{1/r}/(3\sqrt3)\le O^{(K)}_{T,r}\le V^{(K)}_{T,r}\le2\,T^{1/r}$ for all $K\ge3$ and $r\ge2$ & Thm.~\ref{thm:outer_lr} \\
+\bottomrule
+\end{tabularx}}
+\end{table}

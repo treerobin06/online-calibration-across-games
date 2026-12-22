@@ -1,0 +1,179 @@
+\begin{figure}[t]
+\centering
+\def\heroLabel{\fontfamily{lmss}\fontsize{8pt}{9.6pt}\selectfont
+  \thinmuskip=2mu\medmuskip=2.5mu\thickmuskip=3mu\relax}
+\def\heroHead{\fontfamily{lmss}\fontsize{8.5pt}{10pt}\selectfont\bfseries}
+\def\heroNarrow{\fontencoding{OT1}\fontfamily{PTSansNarrow-TLF}%
+  \fontsize{8pt}{9.6pt}\selectfont
+  \thinmuskip=2mu\medmuskip=1.5mu\thickmuskip=2mu\relax}
+\def\heroDigits{\textfont0=\font\scriptfont0=\font\relax}
+\def\heroFormula{\heroDigits\fam=0\mathcode`/="002F\relax
+  \medmuskip=1mu\thickmuskip=1.25mu\relax}
+\def\heroPV{g_{\mkern.4mu\mathrm{PV}}}
+\def\heroGauss{g_{\mkern.4mu G}}
+\def\heroStar{g_{\mkern.4mu *}}
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,
+  every node/.style={font=\heroLabel,text=tkInk,inner sep=0pt,outer sep=0pt},
+  head/.style={font=\heroHead,anchor=base west},
+  bold/.style={font=\heroLabel\bfseries},
+  narrow/.style={font=\heroNarrow},
+  coin/.style={tknode,inner sep=0pt,minimum size=12.5pt},
+  iid/.style={draw=tkMuted,line width=.80pt,dash pattern=on 2.6pt off 1.6pt},
+  gauss/.style={draw=tkHero,line width=1.08pt},
+  poisson/.style={draw=tkAuxDeep,line width=1.16pt},
+  cut/.style={draw=tkRivalDeep,line width=.82pt,dash pattern=on 2.3pt off 1.6pt}]
+\def\W{17.145}\def\H{8.25}\def\Xa{4.75}\def\Xb{11.15}
+\everymath\expandafter{\the\everymath
+  \scriptfont0=\textfont0 \scriptfont1=\textfont1 \scriptfont2=\textfont2\relax}
+\useasboundingbox (0,0) rectangle (\W cm,\H cm);
+\begin{scope}
+  \clip[rounded corners=2.2pt] (0,0) rectangle (\W cm,\H cm);
+  \path[tkzonebad]     (0,0)   rectangle (\Xa,\H);
+  \path[tkzoneneutral] (\Xa,0) rectangle (\Xb,\H);
+  \path[tkzonehero]    (\Xb,0) rectangle (\W cm,\H cm);
+\end{scope}
+\foreach \x in {\Xa,\Xb} \draw[tkseam] (\x,.16)--(\x,\H-.16);
+
+\node[head,text=tkRivalDeep] at (.32,7.64) {(a)\enspace Time-tree potentials stall};
+\node[bold,anchor=west] at (.33,7.10) {Fair coin, $n=3$};
+\node[anchor=east] at (4.42,7.10) {Bars at $q=1$};
+\node[coin,fill=tkRoseFill,draw=tkRivalDeep] (root) at (1.10,6.47) {$2$};
+\foreach \x/\v in {.565/1,1.635/3}{
+  \node[coin] (leaf\v) at (\x,4.88) {$\v$};
+  \draw[tkarr] (root)--(leaf\v);
+  \node at (\x,5.89) {$1/2$};
+}
+\node[bold,anchor=west,text=tkRivalDeep] at (1.99,6.48) {Hidden};
+\node[anchor=east] at (4.42,6.48) {$1+4^{-q}$};
+\node[bold,anchor=west] at (1.99,5.38) {Revealed};
+\node[anchor=east] at (4.42,5.38) {$a_{\mkern.4mu v} b_{\mkern.4mu v}{=}0$};
+\foreach \y in {6.01,4.88}{
+  \path[tkstripgray,fill=tkBorder] (1.99,\y-.15) rectangle (3.41,\y+.15);
+  \foreach \i in {1,2,3}
+    \draw[white,line width=.70pt] (1.99+.355*\i,\y-.15)--++(0,.30);
+}
+\path[tkstripbad,fill=tkRival] (3.41,5.86) rectangle (3.765,6.16);
+\node[text=tkRivalDeep] at (4.165,6.01) {$\mathbf{5/4}$};
+\node at (4.165,4.88) {$1$};
+\draw[tkdiv] (.33,4.30)--(4.42,4.30);
+\node at (2.375,3.85) {\textbf{Volume potential}\enspace $M^k F(A/M)$};
+\coordinate (volL) at (.33,3.23);
+\coordinate (volR) at (4.42,3.23);
+\coordinate (volU) at ($(volL)!.70273!(volR)$);
+\path[tkstripgray] ([yshift=-.275cm]volL) rectangle ([yshift=.275cm]volR);
+\path[tkstripbad] ([yshift=-.275cm]volL) rectangle ([yshift=.275cm]volU);
+\node[text=tkRivalDeep] at ($(volL)!.5!(volU)$) {$u=70273/10^{\mkern.4mu 5}$};
+\node at ($(volU)!.5!(volR)$) {$1-u$};
+\node[text=tkRivalDeep] at (1.18,2.60) {$3/5$};
+\node[text=tkRivalDeep] at (2.68,2.60) {$0.6054$};
+\draw[tkGrayLine,line width=.65pt] (.34,1.92)--(4.41,1.92);
+\draw[cut] (1.18,1.54)--(1.18,2.30);
+\fill[tkRoseFill] (2.68,1.54) rectangle (2.96,2.30);
+\foreach \y in {1.54,1.69,1.84,1.99,2.14}
+  \draw[tkRival,line width=.60pt] (2.68,\y)--(2.96,\y+.16);
+\draw[tkRivalDeep,line width=1.1pt] (2.68,1.54)--(2.68,2.30);
+\draw[tkflowbad,line width=1.25pt,-{Stealth[length=5pt]}] (2.68,1.92)--(4.41,1.92);
+\draw[tkRivalDeep,fill=white,line width=1pt] (2.68,1.92) circle (.082);
+\node[text=tkRivalDeep] at (2.375,1.13) {\textbf{Wall:}\enspace $g>\gfWallThreshold>3/5$};
+\node[bold] at (2.375,.66) {Closing step in Lean~4};
+
+\node[head] at (5.07,7.64) {(b)\enspace Price-space excursions};
+\node[anchor=base east,text=tkRivalDeep] at (10.83,7.64) {bills\,$\le P$};
+\node[bold,text=tkMuted] at (5.49,7.11) {Time};
+\draw[tkarr,tkMuted] (5.45,6.53)--(5.45,6.90);
+\draw[tkarrhero] (5.45,6.53)--(6.43,6.53);
+\draw[tkflowhero] (5.57,6.90) arc[start angle=90,end angle=0,radius=.29];
+\node[text=tkHeroDeep] at (6.20,6.98) {$90^{\mkern.4mu\circ}$};
+\node[narrow,text=tkHeroDeep] at (5.84,6.19) {\textbf{Price ranks} $[n]$};
+\foreach \y/\style/\col/\name in
+  {7.08/iid/tkMuted/Laplace,6.66/gauss/tkHeroDeep/Gaussian,6.24/poisson/tkAuxDeep/+ Poisson valleys}{
+  \draw[\style] (6.77,\y)--(7.10,\y);
+  \node[narrow,anchor=base west,text=\col] at (7.23,\y-.073) {\textbf{\name}};
+}
+\node[narrow,anchor=base east,text=tkMuted] at (10.83,7.08-.073) {$\heroDigits H=1/2\to 3/5$};
+\node[narrow,anchor=base east,text=tkHeroDeep] at (10.83,6.66-.073) {$\heroDigits H<1/2\to \heroGauss$};
+\node[narrow,anchor=base east,text=tkAuxDeep] at (10.83,6.24-.073) {$\heroDigits\to \heroPV<\gfPVShortDec$};
+
+\def\ranks{(5.23,4.36) (5.55,4.67) (5.87,4.97) (6.19,4.56)
+  (6.51,4.89) (6.83,4.71) (7.15,4.98) (7.47,4.72) (7.79,4.49)
+  (8.11,4.76) (8.43,4.56) (8.75,4.92) (9.07,4.64) (9.39,4.97)
+  (9.71,4.63) (10.03,4.86) (10.35,4.52) (10.67,4.34)}
+\foreach \x/\h/\sign/\col in {5.87/4.97/+/tkHero,6.51/4.89/+/tkHero,
+                               9.39/4.97/-/tkAuxDeep,10.03/4.86/-/tkAuxDeep}{
+  \path[draw=\col!65,fill=\col!14,line width=.48pt]
+    (\x-.065,\h) rectangle (\x+.065,5.47);
+  \node[text=\col] at (\x,5.72) {$\boldsymbol{\sign}$};
+}
+\draw[iid] (5.23,4.83)--(5.55,5.12)--(5.87,5.28)--(6.19,5.03)--
+  (6.51,5.23)--(6.83,5.09)--(7.15,5.30)--(7.47,5.16)--(7.79,5.42)--
+  (8.11,5.20)--(8.43,5.09)--(8.75,5.31)--(9.07,5.05)--(9.39,5.30)--
+  (9.71,5.14)--(10.03,5.23)--(10.35,5.05)--(10.67,4.91);
+\draw[gauss] plot[mark=*,mark size=1pt,mark options={fill=tkHero,line width=.22pt}]
+  coordinates {\ranks};
+\fill[tkAux!12] (6.83,4.39) rectangle (7.47,3.67);
+\fill[tkAux!12] (8.43,4.24) rectangle (9.07,3.74);
+\draw[poisson] (5.23,4.04)--(5.55,4.35)--(5.87,4.65)--(6.19,4.24)--
+  (6.51,4.57)--(6.83,4.39)--(6.83,3.67)--(7.47,3.67)--(7.47,4.40)--
+  (7.79,4.17)--(8.11,4.44)--(8.43,4.24)--(8.43,3.74)--(9.07,3.74)--
+  (9.07,4.32)--(9.39,4.65)--(9.71,4.31)--(10.03,4.54)--(10.35,4.20)--(10.67,4.02);
+\draw[tkarr,line width=.55pt] (5.14,3.47)--(10.81,3.47);
+\foreach \j in {0,...,17} \draw[tkInk,line width=.48pt] (5.23+.32*\j,3.47)--++(0,-.085);
+\draw[cut] (7.95,3.34)--(7.95,5.68);
+\node[anchor=west,text=tkHeroDeep] at (5.13,2.88) {Starts $A(t_{\mkern.4mu i})$};
+\draw[tkarrhero] (6.82,2.88)--(7.24,2.88);
+\node[text=tkRivalDeep] at (7.95,2.88) {$k\mid k{+}1$};
+\draw[tkarraux] (9.08,2.88)--(8.66,2.88);
+\node[anchor=east,text=tkAuxDeep] at (10.77,2.88) {Ends $B(t_{\mkern.4mu j})$};
+
+\path[tkexample,draw=tkHero!40] (5.065,.45) rectangle (10.835,2.05);
+\node[anchor=base] at (7.95,1.49) {%
+  \textbf{Hardy cut:}\enspace$\rho=\cos(\pi H)=1-1/q$};
+\node[anchor=base] at (7.95,.84) {%
+  \textcolor{tkHeroDeep}{\textbf{Tensor:}}\enspace$M_{\mkern.4mu q}(n^k)\ge M_{\mkern.4mu q}(n)^k \Rightarrow M_{\mkern.4mu q}(n)\le n^s$};
+
+\node[head,text=tkHeroDeep] at (11.46,7.64)
+  {(c)\enspace Sub-1\% binary corridor \& \textsl{r}=2 cliff};
+\node[bold,text=tkHeroDeep] at (14.15,7.02) {Binary 4-game exponent $\heroStar$ \enspace $(r=1)$};
+\node at (14.15,6.55) {$F_{\mkern.4mu T}\le B_{\mkern.4mu T}=O_{\mkern.4mu T}\le V_{\mkern.4mu T}$};
+\def\gxLB{11.725}\def\gxPV{14.025}\def\gxGG{14.275}\def\gy{5.24}
+\draw[tkGrayLine,line width=.72pt] (11.65,\gy)--(16.65,\gy);
+\draw[tkHero,line width=3.0pt] (\gxLB,\gy)--(\gxPV,\gy);
+\draw[tkHeroDeep,fill=white,line width=1.0pt] (\gxLB,\gy) circle (.078);
+\fill[tkAuxDeep] (\gxPV,\gy+.114)--++(.114,-.114)--++(-.114,-.114)--++(-.114,.114)--cycle;
+\draw[tkHero!85,fill=white,line width=.82pt] (\gxGG,\gy) circle (.073);
+\draw[cut] (16.65,\gy-.27)--(16.65,\gy+.37);
+\draw[tkbrace,draw=tkHeroDeep] (\gxLB,5.54)--(\gxPV,5.54);
+\node[narrow,text=tkHeroDeep] at (12.875,5.98) {\textbf{Width} $<0.0092$ ($<1\%$)};
+\draw[tkHero!70,line width=.48pt] (\gxGG,5.39)--(14.59,5.70)--(14.89,5.70);
+\node[text=tkHeroDeep,anchor=west] at (14.70,5.99) {$\heroGauss\approx 0.5905$};
+\draw[tkHeroDeep,line width=.46pt] (\gxLB,5.09)--(\gxLB,4.97);
+\draw[tkAuxDeep,line width=.46pt] (\gxPV,5.07)--(\gxPV,4.97);
+\node at (11.94,4.68) {$0.5803$};
+\node[text=tkAuxDeep] at (\gxPV,4.68) {$\heroPV<\gfPVShortDec$};
+\node[text=tkRivalDeep] at (16.585,4.68) {$3/5$};
+
+\draw[tkdiv] (11.48,3.95)--(16.815,3.95);
+\node[bold,text=tkHeroDeep] at (14.15,3.39) {Point-game dimensional cliff $(r=2)$};
+\path[fill=tkRival!12] (13.85,1.05) rectangle (16.65,2.55);
+\draw[tkHero,line width=1.85pt] (11.65,1.05)--(13.85,1.05);
+\fill[tkHeroDeep] (12.75,1.05) circle (.089);
+\draw[tkRivalDeep,line width=1.35pt] (13.85,2.55)--(16.65,2.55);
+\foreach \x in {14.32,15.25,16.18} \fill[tkRivalDeep] (\x,2.55) circle (.082);
+\draw[tkRivalDeep,line width=1.12pt,{Stealth[length=4.9pt]}-{Stealth[length=4.9pt]}]
+  (13.85,1.05)--(13.85,2.55);
+\node[text=tkRivalDeep] at (12.95,1.85) {\textbf{gap} $>0.144$};
+\node[narrow,text=tkHeroDeep] at (12.75,.62) {$\heroDigits K=2$: $\heroDigits (0.339,\,0.356]$};
+\node[narrow,text=tkRivalDeep] at (15.25,1.80) {$K{\ge}3$: \textbf{exact} $\Theta(T^{1/2})$};
+\end{tikzpicture}
+\caption{\textbf{Price-space excursions beat $3/5$ in all four binary games.}
+(a)~Revealing the coin costs $1/4$ at $q=1$. The wall $g>\gfWallThreshold$, read off at $u=A/M=\gfWallProbe$,
+holds for all $k>0$ and all continuous~$F$; Lean checks its closing inequality.
+(b)~Pluses bill distinct starts on the left, minuses distinct ends on the right.
+Paths are offset. Poisson valleys lower the Gaussian bound
+$\heroGauss<\gfGGOutSix$ to \mbox{$\heroPV=\gfPVGFrac<\gfPVGOutSix$}.
+(c)~At~$r=1$, $\gfLBGOutSix<\gfLBGFrac<\heroStar\le\heroPV$,
+a width below~$\gfWidthOut$.
+At $r=2$, point-game exponents jump from $(\gfBinaryLTwoLowerOutSix,\gfBinaryLTwoOutSix]$
+($K{=}2$; sharpened from $[1/3,0.355770)$ in the companion technical report) to~$1/2$ ($K{\ge}3$). Plot labels are rounded outward.}
+\label{fig:hero_mechanism}
+\end{figure}

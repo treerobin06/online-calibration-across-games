@@ -1,0 +1,1023 @@
+\section{Fourteen Walls, and Where Gaussian Paths Stop}\label{app:gaussian-arrays}
+Table~\ref{tab:obstructions} lists all limits of proof methods that are proved in this paper.
+This appendix proves row~2, and Appendices~\ref{app:obstructions} and~\ref{app:planar-obstructions} treat the rows that are not proved with the constructions they limit.
+
+\input{table4_obstructions}
+
+Section~\ref{sec:floor} calls $g_G$ the floor for Gaussian paths.
+We state and prove three forms of that claim.
+Theorem~\ref{thm:gaussian-arrays} treats arbitrary Gaussian arrays, not necessarily stationary, under the uniform insertion rule~\eqref{eq:insertion}.
+Theorem~\ref{thm:adaptive-thresholds} allows the height of a new marker to depend on everything seen so far, for paths of fractional noise.
+Theorems~\ref{thm:common-scale} and~\ref{thm:common-scale-adaptive} extend both to a Gaussian path multiplied by an independent random scale, which includes fractional Student processes.
+These theorems limit a method of proof and not the exponent $g_*$, which is smaller (Theorem~\ref{thm:poisson_valley}).
+
+\subsection{Arrays of any size}\label{app:tent-2}
+
+Take a centered Gaussian path on ordered sites \(0,\ldots,n-1\). Allow
+arbitrary dependence, unequal increment variances and a singular covariance.
+Subtracting the starting height makes no difference. Realize it as
+\(S_i=\langle G,P_i\rangle\) for a standard Gaussian vector in a Euclidean
+space. Write
+
+\[
+ d(i,j)=\|P_i-P_j\|,\qquad D=\max_{i,j}d(i,j),\qquad
+ \sigma=\min_{j<n-1} d(j,j+1).
+\]
+
+Assume \(\sigma>0\). At a free interior site \(i\) and starting height
+\(y>0\), the height at \(j\) is \(y+S_j-S_i\). On each arm walk outward
+until reaching a nonpositive height, leaving the array, or encountering
+a positive height at or above a fixed barrier \(t_j\in[0,\infty]\).
+Only the first outcome is success. In particular, a nonpositive height
+at a barrier succeeds. Endpoints have no barrier. Put
+
+\[
+\begin{gathered}
+ f(y)=\Pr(E_L(y)),\quad h(y)=\Pr(E_R(y)),\quad
+ j(y)=\Pr(E_L(y)\cap E_R(y)),\\
+ (A,B,J)(t)=\int_t^\infty(f,h,j)(y)\,dy.
+\end{gathered}
+\]
+
+All these integrals are finite by a union bound on finitely many
+Gaussian drops. Consider the condition
+
+\begin{equation}
+J(t)\le C_n (A(t) B(t))^p.                    \label{eq:ngw-I}
+\end{equation}
+
+It must hold at every free site, for every deterministic array of
+the old barriers, and for every \(t\ge0\). The finite constant may even
+depend arbitrarily on the path law and the size. We only need both
+marginal integrals tending to zero in the tests. We never test arbitrary
+events of the Gaussian halves.
+
+\begin{theorem}[Gaussian arrays]\label{thm:gaussian-arrays}
+Let \(4231/5000\le p\le1\) and put
+
+\[
+       \rho=1/p-1,\qquad H(p)=\arccos(\rho)/\pi.
+\]
+
+For every \(0<h_0<H(p)\) there is an \(n_0(p,h_0)\) such that every
+array of size \(n\ge n_0\) satisfying \eqref{eq:ngw-I} has
+
+\begin{equation}
+D/\sigma> n^{h_0}.                  \label{eq:ngw-1}
+\end{equation}
+\end{theorem}
+
+By Steps~1--3 of the proof of Theorem~\ref{thm:gaussian}, and by independent steps at \(p=1\), the exponent is sharp. No common infinite
+process, regular variation or stationarity of the finite arrays is
+assumed. The argument gives an asymptotic exponent. It gives no
+effective estimate on \(n_0\).
+
+For the usual linear excursion account, the left or right resource of
+edge \(k\) is \(c_k=d(k,k+1)/\sqrt{2\pi}\), the expected positive
+increment. If the budget is \(\sum c_k-\min c_k\) less the mass of
+unblocked completed positive runs, its initial value is
+
+\[
+             P_0=\mathbb E\max_i S_i-\min c_k.
+\]
+
+Indeed with no barriers, starts after the first site minus completed
+runs count the runs starting after the first site and reaching the
+last site. The length in the vertical shift for this event is
+\(S_{n-1}-\min S_i\). Take expectations and use sign symmetry. For a
+pair at distance \(D\), the expected larger height is \(D/\sqrt{2\pi}\).
+Consequently \(1+P_0/\lambda\ge D/\sigma\) if
+\(0<\lambda\le\min c_k\), and \(1+2P_0/\lambda\ge D/\sigma\) in the range \(0<\lambda\le2\min c_k\)
+of Lemma~\ref{lem:excursion_cut}(iii) at equal powers. For \(q>1\), the limiting power required in~\eqref{eq:insertion} is
+\(p=q/(2q-1)\), giving \(H(p)=\arccos(1-1/q)/\pi\).
+At \(q=1+s_G/2\), where \(\cos(\pi s_G)=s_G/(2+s_G)\), the power is
+strictly above \(4231/5000\). The theorem also applies in a
+neighborhood of this value, and to limiting powers by testing a fixed
+slightly smaller power on tails with \(AB<1\).
+So it bounds from below the budget that Lemma~\ref{lem:excursion_cut} returns for any Gaussian path. It says nothing about the scores of words.
+
+\subsection{A geometric test using two bounded arms}\label{app:tent-3}
+
+Work first in one finite array. For indices \(l<i<r\), write
+
+\[
+ M_L=\max_{l\le j<i}d(i,j),\qquad M_R=\max_{i<j\le r}d(i,j).
+\]
+
+Put a zero barrier at \(l,r\) when interior, with no other old
+barriers. Success on an arm is exactly that one of the drops there
+reaches \(y\). If a vector \(w\) satisfies
+
+\[
+ \langle P_i-P_l,w\rangle\ge1,\qquad
+ \langle P_i-P_r,w\rangle\ge1,
+\]
+
+then
+
+\begin{equation}
+p(M_L^{-2}+M_R^{-2})\le\|w\|^2.            \label{eq:ngw-2}
+\end{equation}
+
+In fact the two upper bounds on the marginal integrals have logarithms
+at most \(-t^2/(2M_L^2)+o(t^2)\) and \(-t^2/(2M_R^2)+o(t^2)\)
+by integrating the union bound using \((t+z)^2\ge t^2+z^2\).
+For any fixed \(\eta>0\), the unit ball centered at
+\(t(1+\eta)w\) gives both exits throughout \([t,t+1]\) for large \(t\).
+Its log probability is at least
+\(-t^2(1+\eta)^2\|w\|^2/2+o(t^2)\) by the Gaussian density in the
+finite ambient space. Apply \eqref{eq:ngw-I}, then send \(t\to\infty\) and
+\(\eta\downarrow0\). No inverse covariance is used.
+
+We will use this elementary calculation. For two unit directions of
+inner product \(c\ge0\) and targets \(1/L,1\), \(0<L\le1\), the minimum
+squared norm achieving the two lower bounds is
+
+\begin{equation}
+B(L,c)=
+ \begin{cases}
+ (L^{-2}+1-2c/L)/(1-c^2),&c<L,\\
+ L^{-2},&c\ge L .
+ \end{cases}                                                   \label{eq:ngw-3}
+\end{equation}
+
+In the first case the solution with both equalities is a nonnegative
+linear combination of the directions, so any feasible increment has
+nonnegative inner product with the solution. In the second case use
+the first direction divided by \(L\). This is nonincreasing in \(c\), since
+in the first case the derivative has the sign of
+\(-(L-c)(1/L-c)\).
+
+Normalize the diameter of any nontrivial consecutive segment to 1
+and write its indices as \([s,t]\). The scaling in \eqref{eq:ngw-2} cancels.
+For a diametral pair \(a<b\), every point before \(a\) in the segment
+is within
+
+\[
+                           r_0=516/1000
+\]
+
+of \(P_a\), strictly. Otherwise take an earlier farthest point \(l\)
+at distance \(L\ge r_0\). In \eqref{eq:ngw-2} at \(a\) use \(l,b\) as the two ends.
+The two unit directions have inner product at least \(L/2\), since
+\(d(l,b)\le1\). Thus
+
+\begin{equation}
+p\le \frac{B(L,L/2)}{L^{-2}+1}
+   =\frac1{(1+L^2)(1-L^2/4)}
+   \le\frac1{(1+r_0^2)(1-r_0^2/4)}<4231/5000.                 \label{eq:ngw-4}
+\end{equation}
+
+The denominator increases on \([0,1]\). Reflection gives the analogous
+strict bound after \(b\).
+
+Two consequences will let us use the geometry at an arbitrary scale.
+
+\textbf{Bounded turning.} Every subsegment has diameter at most 1000
+times the distance between its ends. Otherwise, in the normalization
+above, \(d(s,t)\le1/1000\). By the triangle inequality, after reflection
+if necessary, \(x=d(s,a)\ge999/2000\), and \(d(s,b)\le517/1000\)
+by \eqref{eq:ngw-4} on the right (also valid when \(b=t\)). Thus \(s<a\),
+\(x<r_0\) and
+\(x^2+d(s,b)^2<1\). The vector \((P_a-P_s)/x^2\) meets both targets
+in \eqref{eq:ngw-2} at \(a\) with ends \(s,b\), by the cosine law. This forces
+
+\[
+              p\le (999/2000)^{-2}/(r_0^{-2}+1)<4231/5000,
+\]
+
+which is impossible.
+
+\textbf{Packing.} For every fixed \(K<\infty\), a segment of diameter at
+most \(K\) contains at most \(N_K<\infty\) sites in any ordered
+subsequence with consecutive distances at least one, uniformly in
+the dimension and array. To prove this, first normalize the diameter
+to 1. For any pair \(a<b\) at distance \(b_0\ge999/1000\), every
+point preceding \(a\) is within \(r_1=54/100\) of \(P_a\).
+Otherwise let \(L\ge r_1\) be the largest such distance, attained at
+\(l\). The cosine in \eqref{eq:ngw-2} is at least
+
+\[
+ \frac{L^2+b_0^2-1}{2L b_0}\ge(495/1000)L .
+\]
+
+The right arm radius is at most one. Scale the vector for the two
+unit direction targets \(1/L,1\) by \(1000/999\). From \eqref{eq:ngw-2} and \eqref{eq:ngw-3},
+
+\begin{equation}
+p\le (1000/999)^2
+       \frac{1+L^2-2(495/1000)L^2}
+            {(1+L^2)(1-(495/1000)^2 L^2)}
+ \le \frac{(1000/999)^2 (101/100)}
+            {(1+r_1^2)(1-r_1^2/4)} <4231/5000.                \label{eq:ngw-5}
+\end{equation}
+
+There cannot be three pairs \(a_1<b_1<a_2<b_2<a_3<b_3\) each at
+distance at least \(999/1000\). Indeed both \(P_{a_2},P_{a_3}\)
+are within \(r_1\) of both ends of the first pair, so by the
+parallelogram identity each is within
+\(\sqrt{r_1^2-(999/2000)^2}\) of its midpoint. But then
+
+\[
+ d(a_2,b_2)\le d(a_2,a_3)+d(a_3,b_2)
+ \le 2\sqrt{r_1^2-(999/2000)^2}+r_1<999/1000 .
+\]
+
+Partition greedily into maximal consecutive pieces of diameter
+strictly below \(999/1000\) of the parent diameter. The union of
+each two consecutive pieces contains a pair at least that far apart.
+Hence there are at most five pieces, by using pieces 1--2, 3--4,
+5--6 if six existed. Iterate a fixed number of times until each
+diameter is below one in the original units. Singletons need no
+subdivision. Each remaining piece contains at most one member of
+the ordered subsequence. This proves the assertion.
+
+\subsection{Selecting a scale without a regularity assumption}\label{app:tent-4}
+
+Suppose \eqref{eq:ngw-1} fails along arrays of unbounded sizes. Normalize
+\(\sigma=1\) and choose
+
+\[
+                       h_0<h<h'<H(p)\le1/2 .
+\]
+
+For \(s>0\) start at the first site and repeatedly select the first
+subsequent site at distance at least \(s\) from the latest selected
+site, stopping when there is none. Let \(N(s)\) count the moves.
+Choose \(s\) with \(s^{1/h} N(s)\) at least half its supremum over
+positive scales. The supremum is positive and finite. Write \(m=N(s)\).
+Since \(N(1)=n-1\) and \(s\le D\le n^{h_0}\),
+
+\begin{equation}
+m\ge(n-1)n^{-h_0/h}/2\longrightarrow\infty,\qquad
+ N(us)\le 2m u^{-1/h}\quad(u>0).                              \label{eq:ngw-6}
+\end{equation}
+
+Keep the selected sites \(0,\ldots,m\) in their order and divide all
+distances by \(s\). We call these the sampled sites. All points between
+them remain available for exits in the original tests.
+
+Root the sampled distances at a uniform index in
+\(\{0,\ldots,m-1\}\). Extend by the respective endpoints outside the
+sampled range. For each integer \(k\ge1\) we have
+
+\begin{equation}
+\Pr(d(0,k)\ge y)\le\min(1,2k(2/y)^{1/h}) \quad (y>0).          \label{eq:ngw-7}
+\end{equation}
+
+Here and below \(d\) denotes the rescaled distance in these coordinates.
+In fact any pair meeting the test must contain a new selection at
+scale \(ys/2\) in its original half-open span (exclude its first
+endpoint). If there were none, both ends would be strictly within
+\(ys/2\) of the same preceding selection. Each new selection is counted
+in at most \(k\) such spans. Now use \eqref{eq:ngw-6}. The same count works with
+any fixed shift of the two indices, also with the endpoint extension.
+Integrating the tail of the square gives
+\(\mathbb E d(0,k)^2\le C_h k^{2h}\) since \(1/h>2\).
+
+Pass to a subsequential law of the whole doubly infinite distance
+array. Here are details of the compactness step. Compactify each
+nonnegative distance by \(x\mapsto x/(1+x)\) with value 1 at infinity.
+The countable product of the resulting closed intervals is compact
+metrizable by a summably weighted product metric. Probability measures
+there have a weakly convergent subsequence, for example by diagonalizing
+integrals of a countable uniformly dense set of continuous functions and
+using representation of a positive linear functional on a compact
+metric space. The second moment bound passes by continuous truncation,
+so no coordinate is infinite almost surely. Shifting the root by one
+changes averages of any bounded function by at most twice its bound
+divided by \(m\). The limit law is shift invariant. It has
+
+\begin{equation}
+d(j,j+1)\ge1,\qquad \mathbb E d(0,k)^2\le C_h k^{2h}.
+                                                                  \label{eq:ngw-8}
+\end{equation}
+
+Almost every limit array can be approximated on every finite window
+by the sampled arrays rooted arbitrarily far in index from both ends. For a point of the support (the space is second countable),
+each open neighborhood has positive limiting lower probability,
+and bounded margins have probability tending to zero. Use a diagonal
+sequence of such approximations.
+
+To realize a limit array in Hilbert space with \(P_0=0\), observe that
+the entries \((d(0,i)^2+d(0,j)^2-d(i,j)^2)/2\) give a positive
+semidefinite Gram matrix on every finite set by passage to the limit.
+Take the completion of the span modulo zero length vectors.
+Furthermore
+
+\begin{equation}
+d(0,j)\longrightarrow\infty
+                         \quad (|j|\to\infty) .                  \label{eq:ngw-9}
+\end{equation}
+
+If a finite window has \(d(0,j)\le K\), the approximating original
+segment in sampled units has diameter at most \(1000(K+1)\) by
+bounded turning. It contains \(|j|+1\) sampled sites at consecutive
+distances at least one. Packing bounds \(|j|\) in terms of \(K\)
+alone. This also explains why a limit made of bounded recurrent
+configurations cannot invalidate the argument.
+
+\subsection{Remote exits in a stationary law of distance arrays}\label{app:tent-5}
+
+For almost every limit array, the vectors \(w\) with
+
+\begin{equation}
+\sup_{j>0}\langle-P_j,w\rangle=\infty,\qquad
+       \sup_{j<0}\langle-P_j,w\rangle=\infty                     \label{eq:ngw-10}
+\end{equation}
+
+form a dense set. We give the needed finite-target version directly.
+
+On the positive arm let \(K_N\) be the closed convex hull of
+\(P_j/\|P_j\|\), \(j\ge N\), and \(e_N\) its point nearest zero.
+Existence and uniqueness follow from the parallelogram identity
+on a minimizing sequence. The projection inequality
+\(\langle e_N,v-e_N\rangle\ge0\) for \(v\in K_N\) follows by taking
+a short step towards \(v\). Thus \(\|e_N\|\) increases to a limit
+at most one, and for \(M\ge N\)
+
+\[
+             \|e_M-e_N\|^2\le\|e_M\|^2-\|e_N\|^2 .
+\]
+
+Write \(e=\lim e_N\). This vector, considered in the space of
+differences, is independent of the choice of root. Indeed shifting
+the root translates all the points by a fixed vector and deletes
+or adds finitely many initial indices in a tail. By \eqref{eq:ngw-9} the normalized
+directions change by uniformly vanishing errors in the tail. The
+intersection of the nested closed hulls is therefore the same, and
+\(e\) is its unique minimum norm point. All scalar products here are
+measurable functions of the distance array. For example, approximate
+\(e_N\) by the first rational finite convex combination in a fixed
+enumeration whose squared norm is within \(1/k\) of the countable
+infimum. The projection inequality implies norm convergence as
+\(k\to\infty\). This argument requires no common ambient space for
+different realizations.
+
+If \(\|e\|>0\), then \(T_j=\langle P_j,e\rangle\to+\infty\) on
+the positive arm by \eqref{eq:ngw-9} and the projection inequality applied to a
+sufficiently large \(N\). The scalar sequence has stationary increments.
+Put
+
+\[
+                  b_i=(\inf_{j>i}(T_j-T_i))_+ .
+\]
+
+These are stationary nonnegative variables. If \(T_j\to+\infty\),
+the last index of the minimum over \(j\ge0\) has \(b_i>0\).
+On the other hand the intervals \((T_i,T_i+b_i)\) of positive length
+for \(0\le i<k\) are disjoint and lie in the range of
+\(T_0,\ldots,T_k\). Hence
+
+\[
+ k\mathbb E b_0\le 2\mathbb E\max_{0\le j\le k}d(0,j)
+ \le 2\left(\sum_{j=1}^k\mathbb E d(0,j)^2\right)^{1/2}
+ =O(k^{h+1/2})=o(k).
+\]
+
+So \(b_i=0\) at all indices almost surely, and \(e=0\). Apply the
+same argument with the order reversed on the other arm.
+
+Consequently zero belongs to the closed convex hull of either tail
+of normalized directions. For any target \(Y\), any arm, any lower
+cutoff on distance in index and any ball about \(w\) of radius
+\(\delta>0\), choose an index sufficiently far that
+\(\|P_j\|>4(|Y|+1)/\delta\) and
+\(\langle P_j/\|P_j\|,w\rangle<\delta/4\). Subtracting
+\((\delta/2)P_j/\|P_j\|\) from \(w\) achieves a drop strictly above
+\(Y\). The set achieving this on some site is open and dense. Intersect
+two such sets by taking a smaller ball inside the first. This is all
+that is needed below. Intersecting countably many open dense sets by
+the nested closed balls argument also gives \eqref{eq:ngw-10}.
+
+\subsection{Positive linear tests forced by actual crossings}\label{app:tent-6}
+
+Fix a limit array as above. For nonnegative weights summing to one
+on each side, supported on the first \(m_0\) sites on that side, put
+
+\[
+ U_j=P_0-P_{-j},\quad V_j=P_0-P_j,\quad
+ L=\sum\lambda_j U_j,\quad R=\sum\mu_j V_j,\qquad
+ v_1=\|L\|^2,\ v_2=\|R\|^2,\ b=\langle L,R\rangle .
+\]
+
+We claim
+
+\begin{equation}
+2 b\le \rho(v_1+v_2).                 \label{eq:ngw-11}
+\end{equation}
+
+It suffices to treat \(b>0\), hence both variances are positive. Put
+\(W=L+R\). Give each contact (a sampled site with positive weight)
+the required drop \(d_j^*=\langle U_j,W\rangle\) or its right
+counterpart. The weighted sums are \(v_1+b,v_2+b\).
+
+In approximating finite paths \emph{every} drop up to the last contact
+on either side has norm at most a fixed \(M<\infty\), including
+all original sites skipped by sampling. Indeed apply bounded turning
+between the two extreme sampled indices of this finite window, whose
+distance converges. Take \(Y>0\) larger than all contact drops, with
+
+\[
+                 Y/M>1+\max_{a=1,2}(v_a+b)/\sqrt{v_a}.
+\]
+
+For arbitrarily small \(\delta>0\), Section~\ref{app:tent-5} provides a finite
+linear combination \(W'\) of the points arbitrarily close to \(W\)
+having drops strictly above \(Y\) at one farther sampled site on each
+arm and strictly above \(d_j^*-\delta\) at every contact. This uses
+density of finite combinations and the openness of these finitely
+many strict inequalities. Transport that combination to the finite
+approximants using the same coefficients. The strict tests persist
+because they only involve a fixed finite Gram matrix.
+
+For each sufficiently good approximant, rescaled as in Section~\ref{app:tent-4},
+test \eqref{eq:ngw-I} at \(t=T Y\), with old barriers
+\(T(Y-d_j^*+\delta)\) at the contacts and no others. Rescaling the
+whole path only changes the finite multiplicative constant in \eqref{eq:ngw-I}.
+At \(y=TY+z\), \(z\ge0\), either a successful arm exits by the last
+contact, or it satisfies every contact inequality. The first case
+costs a union of tails with variances at most \(M^2\). In the second
+case its weighted drop is at least
+\(T(v_a+b-\delta)+z\) by positivity of the weights. If \(v_{a,n}\)
+is its actual weighted variance in the approximant, the corresponding
+marginal integral has log at most
+
+\[
+        -\tfrac12 T^2 (v_a+b-\delta)^2/v_{a,n}+o(T^2).
+\]
+
+The strict choice of \(Y/M\) makes the early exits harmless.
+Conversely, the unit ball about \(T W'_n\) ensures both successes
+throughout \([TY,TY+1]\) for large \(T\), as in \eqref{eq:ngw-2}. An earlier
+nonpositive height only helps. First send \(T\to\infty\) with this
+finite array fixed. Then take the approximating limit and finally
+\(\delta\downarrow0\) with \(W'\to W\). We get
+
+\[
+ \|W\|^2\ge p\left(\frac{(v_1+b)^2}{v_1}
+                      +\frac{(v_2+b)^2}{v_2}\right)
+       \ge p\frac{\|W\|^4}{v_1+v_2}.
+\]
+
+This is \eqref{eq:ngw-11}. In particular no nonlinear event probability was
+averaged over the random choice of root, and \eqref{eq:ngw-I} was never assumed
+for subsampled paths.
+
+\subsection{The spectral contradiction}\label{app:tent-7}
+
+Average \eqref{eq:ngw-11} over the limiting distance arrays. The increments
+\(X_i=P_{i+1}-P_i\) have mean Gram coefficients
+\(c_j=\mathbb E\langle X_0,X_j\rangle\), depending only on the lag
+by stationarity. This is a positive semidefinite Toeplitz form, with
+\(1\le c_0<\infty\) by \eqref{eq:ngw-8}. For completeness its spectral measure
+\(\nu\) can be obtained by taking a weakly convergent subsequence of
+the nonnegative measures on the unit circle with densities
+
+\[
+                 N^{-1}\mathbb E\left\|\sum_{j=0}^{N-1}z^j X_j\right\|^2
+\]
+
+against normalized angle measure, using complexification. Their mass
+is \(c_0\), and the \(k\)-th Fourier coefficient tends to \(c_k\)
+by counting pairs. Hence squared norms and scalar products in the
+averaged form are the polynomial integrals against \(\nu\).
+
+By \eqref{eq:ngw-8},
+
+\[
+     \int |1+z+\cdots+z^{k-1}|^2\,d\nu\le C_h k^{2h}.
+\]
+
+For \(z=e^{i\theta}\), \(|\theta|\le1/k\), the real part of that
+polynomial is at least \(k\cos(1)\). Thus
+\(\nu\{|\theta|\le1/k\}=O(k^{-2+2h})\), and summing over dyadic annuli
+gives \(\int |1-z|^{-2+2h'}d\nu<\infty\) since \(h'>h\). In particular
+there is no atom at 1.
+
+For \(0<r<1\) take the first \(M\) coefficients of
+
+\[
+            F_r(z)=(1-rz)^{h'-1}=\sum_{j\ge1} a_j z^{j-1}.
+\]
+
+Here \(a_1=1\), \(a_{j+1}=r(1-h'/j)a_j\), so the coefficients decrease
+positively. Use \(\lambda_j=\mu_j=a_j-a_{j+1}\) for \(j<M\) and
+\(\lambda_M=\mu_M=a_M\). The weighted drops are
+\(\sum a_j X_{-j}\) and \(-\sum a_j X_{j-1}\), respectively, truncated
+at \(M\). Therefore sending \(M\to\infty\) at fixed \(r\), the averaged
+\eqref{eq:ngw-11} gives
+
+\begin{equation}
+-\int\Re(z F_r^2)\,d\nu
+                      \le\rho\int |F_r|^2\,d\nu .              \label{eq:ngw-12}
+\end{equation}
+
+The factor \(z\) is from the adjacent edges. The inequality
+\(|1-rz|^2\ge r|1-z|^2\) and the integrability just proved permit
+dominated convergence as \(r\uparrow1\). On \(0<|\theta|\le\pi\),
+
+\[
+  \frac{-\Re[z(1-z)^{2h'-2}]}{|1-z|^{2h'-2}}
+       =\cos\big(h'(\pi-|\theta|)\big)\ge\cos(\pi h')>\rho .
+\]
+
+This contradicts \eqref{eq:ngw-12}, since \(\nu\) has positive mass. The proof of
+Theorem~\ref{thm:gaussian-arrays} is complete.
+
+\subsection{Thresholds chosen adaptively}\label{app:tent-9}
+
+The next theorem has a different quantifier. At a single
+insertion, choose the threshold freely after seeing the whole old
+array and the two probabilities. Even allow a measurable fraction of
+the insertions at each height. For equal \(u=v\), the largest possible
+linear surplus in this larger class is
+
+\begin{equation}
+\mathcal G(u)=\int_0^\infty
+                           [u(f(y)+h(y))-j(y)]_+\,dy .           \label{eq:ngw-13}
+\end{equation}
+
+Indeed a selector in \([0,1]\) multiplies the integrand before
+integration. This only enlarges the choice for the \textbf{new} barrier.
+Old barriers in the following counterexamples are hard: each has one fixed height \(t_j\), as in Section~\ref{app:tent-2}.
+
+\begin{theorem}[Adaptive thresholds]\label{thm:adaptive-thresholds}
+Fix \(0<H<1/2\), \(\rho=\cos(\pi H)\), and
+\(1\le q<1/(1-\rho)\). For either
+
+\begin{itemize}
+\item increments with spectral density \(|1-e^{i\theta}|^{1-2H}\), or
+
+\item ordinary fractional Gaussian noise, with stationary increments
+  and \(\operatorname{Var}(S_j-S_i)=|j-i|^{2H}\),
+
+\end{itemize}
+
+there is a \textbf{fixed finite size} at which, over old hard barriers
+and \(0<u\le1/2\), the infimum of \(\mathcal G(u)/u^{2q}\) is zero.
+This remains true if \(j\) in \eqref{eq:ngw-13} is multiplied by any fixed positive
+constant.
+\end{theorem}
+In particular, changing only the threshold as a function of
+the probabilities or the old state cannot give a uniform positive
+linear surplus of order \((uv)^q\) on all states. The same result
+applies to reachable states of the continuous rules specified below.
+
+\subsubsection{Covariance and contact estimates}\label{app:tent-9-1}
+We give the details because a fixed-height tail does not suffice for
+\eqref{eq:ngw-13}. Use \(U_j,V_j\) for the two Gaussian drops at distance \(j\)
+from the middle, \(s_j\) for their common standard deviation.
+For both models \(s_j\asymp j^H\), \(s_j^2\) increases, and the
+stationary increment covariances at nonzero lags are negative.
+For \(j^{2H}\) this follows from strict concavity. Its increment
+spectral density is a positive constant times
+
+\[
+        |1-e^{i\theta}|^2
+        \sum_{k\in\mathbb Z}|\theta+2\pi k|^{-1-2H}.
+\]
+
+Indeed the variance of a sum of \(j\) increments is then proportional
+to \(\int_{\mathbb R}(1-\cos(jx))|x|^{-1-2H}\,dx\), finite and
+equal by dilation to \(j^{2H}\) times its value for \(j=1\).
+This determines all covariances by polarization. For the first law,
+if \(e=1/2-H\) and \(r_d\) are the Fourier coefficients of
+\(|1-z|^{2e}\), then
+\(r_d/r_{d-1}=(d-1-e)/(d+e)\), \(d\ge1\).
+To check it, integrate the derivative of
+\(\sin(\theta/2)^{1+2e}\cos((d-1/2)\theta)\) from zero to \(2\pi\)
+and expand products of sines and cosines. Thus \(r_d<0\) for
+\(d\ge1\). The increments of \(s_j^2\) are strictly decreasing,
+so cannot be nonpositive anywhere without making a later variance
+negative. The upper variance bound is Step~1 of the proof of Theorem~\ref{thm:gaussian}. Restrict
+the same integral to \(|\theta|\le1/j\) for the reverse bound.
+
+All finite increment vectors have full support, since the densities
+are positive almost everywhere. For \(j\le k\), same-arm covariances
+lie between \(s_j^2/2\) and \(s_j^2\) by the polarization formula
+\((s_j^2+s_k^2-s_{k-j}^2)/2\) and negative nonzero-lag covariances.
+Opposite-arm covariances lie between zero and \(s_j^2/2\) by the
+formula \((s_j^2+s_k^2-s_{k+j}^2)/2\).
+
+Set \(a_1=1,\ a_{j+1}=(1-H/j)a_j,\ \lambda_j=a_j-a_{j+1}\).
+In particular \(a_j\le C j^{-H}\), \(0<\lambda_j\le Cj^{-1-H}\).
+Use \(m\) contacts per side. For \(1\le k\le m+1\) write
+
+\[
+ L_k=\sum_{j=k}^m\lambda_j U_j,\qquad
+ R_k=\sum_{j=k}^m\lambda_j V_j,\qquad
+ v_k=\mathbb E L_k^2,\quad b_k=\mathbb E L_k R_k,\quad
+ \ell_k=\log((m+1)/k).
+\]
+
+These symbols are local to this section. There exists \(c>0\)
+depending on the law such that, uniformly in \(k,m\),
+
+\begin{equation}
+v_k=c\ell_k+O(1),\qquad b_k=\rho c\ell_k+O(1).
+                                                                  \label{eq:ngw-14}
+\end{equation}
+
+Here is a proof. For the full sum first add \(a_{m+1}U_m\) and its
+reflection to obtain the increment coefficients \(a_1,\ldots,a_m\).
+This changes the covariances by \(O(1)\) since
+\(a_{m+1}^2s_m^2=O(1)\) and
+\(a_{m+1}\sum_{j\le m}\lambda_j s_j^2=O(1)\).
+With \(F_m=\sum_{j=1}^m a_j z^{j-1}\), integrate \(|F_m|^2\) and
+\(-\Re(zF_m^2)\) against the spectral density. Near zero either
+density equals \(c_0|\theta|^{1-2H}(1+O(|\theta|))\), \(c_0>0\).
+The part below \(1/m\) is \(O(1)\) by \(|F_m|\le C m^{1-H}\).
+Elsewhere the binomial series
+\(F_\infty=(1-z)^{H-1}\) has tail at most
+\(C m^{-H}/|\theta|\) by summation by parts (the identity follows
+by radial limits). The integral error from replacing \(F_m\) by
+\(F_\infty\) in either quadratic expression is bounded by
+
+\[
+ C\int_{1/m}^\pi
+       (m^{-H}\theta^{-1-H}+m^{-2H}\theta^{-1-2H})\,d\theta=O(1).
+\]
+
+The first integrand with the weight is \(c_0/|\theta|+O(1)\).
+The ratio of the second to the first is
+\(\cos(H(\pi-|\theta|))=\rho+O(|\theta|)\). This proves \eqref{eq:ngw-14}
+for \(k=1\). Subtract the full-sum formula through \(k-1\).
+Cross terms between \(j<k\) and \(j'\ge k\) are uniformly bounded
+by \(C\sum_{j<k}\lambda_j s_j^2\sum_{j'\ge k}\lambda_{j'}=O(1)\),
+proving \eqref{eq:ngw-14} in full.
+
+\subsubsection{One set of old barriers, simultaneous bounds for all heights}\label{app:tent-9-2}
+Put \(N=m^2\) sites on each arm, so \(n=2N+1\), and take
+
+\[
+ d_j=\mathbb E[U_j(L_1+R_1)],\quad Y=m^{3H/2},\qquad
+             t_{i\pm j}=T(Y-d_j),\quad 1\le j\le m.
+\]
+
+All other barriers are infinite. Take \(m\) sufficiently large first,
+then \(T\to\infty\). The covariance estimates give, uniformly in
+\(j\le m\),
+
+\begin{equation}
+0\le d_j-\mathbb E[U_j(L_k+R_k)]
+        \le C_* (k-1)^H,                                      \label{eq:ngw-15}
+\end{equation}
+
+since the omitted sum is bounded by
+\(C\sum_{a<k}\lambda_a s_a^2\). This holds on the other arm too.
+In particular \(d_j\le C_*m^H<Y/2\).
+
+For \textbf{every} \(y=T(Y-z)\) in \((0,TY]\), choose
+
+\[
+             k=1+\min(m,\lfloor(z/C_*)^{1/H}\rfloor).
+\]
+
+The loss in \eqref{eq:ngw-15} is at most \(z\), and
+\(z\sum_{j=k}^m\lambda_j=O(1)\) (zero for \(k=m+1\)).
+Write
+
+\[
+          a_*=(1+\rho)^2c/2,\qquad b_*=(1-\rho^2)c/2 .
+\]
+
+Constants independent of \(m,k\) suffice in the bounds
+
+\begin{equation}
+\begin{aligned}
+ \log f(y)=\log h(y)&\le -T^2(a_*\ell_k-O(1))+O_m(1),\\
+ \log j(y)&\ge -T^2((a_*+b_*)\ell_k+O(1))-O_m(T+1),\\
+ \log A(TY)=\log B(TY)&\le -T^2(a_*\log(m+1)-O(1))+O_m(1).
+ \end{aligned}
+\label{eq:ngw-16}
+\end{equation}
+
+To see the first, the empty suffix of contacts \(k=m+1\) requires
+only \(f\le1\). Otherwise \(y\ge TY/2\). Early exits through distance
+\(m\) cost at most \(m\exp(-T^2Y^2/(8s_m^2))\), with rate growing
+like \(m^H\). Without an early exit all contacts are passed, so
+
+\[
+ L_k>T\left(\sum_{j=k}^m\lambda_j d_j-z\sum_{j=k}^m\lambda_j\right)
+         \ge T(v_k+b_k-O(1)).
+\]
+
+The normal tail with variance \(v_k\) and \eqref{eq:ngw-14} give the stated
+exponent for large \(\ell_k\), and increasing the absolute constant
+handles bounded \(\ell_k\). At \(TY+x\), \(x\ge0\), use the same
+argument with \(k=1,z=0\), adding \(x\sum_{j=1}^m\lambda_j\) to the
+linear constraint and \(x\) to the early-exit threshold. The Gaussian
+tails integrate with at most a factor depending on \(m\). This proves
+the third inequality.
+
+For the joint bound use the vector represented by the Gaussian form
+
+\[
+              W_k=L_k+R_k+(2Y/s_N^2)(U_N+V_N).
+\]
+
+Its scalar product with every contact drop exceeds \(d_j-z\)
+strictly by \eqref{eq:ngw-15} and the positive same-arm terminal covariance.
+The terminal drops have scalar products at least \(2Y\). The ball
+of radius one about \(T W_k\) in the standard Gaussian space thus
+ensures both successes for sufficiently large \(T\), simultaneously
+over the heights assigned to \(k\). The extra term has norm at most
+\(4Y/s_N=O(m^{-H/2})\), so
+
+\[
+       \tfrac12\mathbb E W_k^2\le v_k+b_k+O(1)
+                 =(1+\rho)c\ell_k+O(1).
+\]
+
+The Gaussian density on the ball proves the second inequality since
+\(a_*+b_*=(1+\rho)c\). Only finitely many \(k\)'s occur at fixed
+\(m\), so the \(O_m\) errors are uniform over the continuum of heights.
+
+\subsubsection{Optimization and reachability}\label{app:tent-9-3}
+The condition on \(q\) is exactly \((2q-1)b_*<a_*\). Fix a small
+\(\eta>0\) such that \((2q-1)(b_*+\eta)<a_*\), and take
+
+\[
+                  u=\exp[-T^2(b_*+\eta)\log(m+1)] .
+\]
+
+For large enough fixed \(m\), \eqref{eq:ngw-16} gives
+\(j(y)>2u f(y)\) throughout \(0<y\le TY\) for sufficiently large
+\(T\). Indeed \(\ell_k\le\log(m+1)\) and the uniform \(O(1)\) rate
+error is absorbed by \(\eta\log(m+1)\). The same reasoning works
+with any fixed positive multiple of \(j\). Above \(TY\) the gain is
+bounded by \(2u A(TY)=o(u^{2q})\) by the strict choice of \(\eta\)
+and sufficiently large fixed \(m\). This proves Theorem~\ref{thm:adaptive-thresholds} including
+the supremum over height selectors.
+
+\textbf{Polynomial probabilities.} For arbitrary old barriers the obstruction
+also holds at any prescribed scale \(u=v=n^{-\beta}\), \(\beta>0\).
+In fact there is a \(\gamma>0\) with
+\(\mathcal G(n^{-\beta})/n^{-2q\beta}\le n^{-\gamma}\) for all
+sufficiently large \(n\) in suitable states. Keep the chosen \(m\)
+and the corresponding \(N=m^2\) fixed, and embed that central window
+inside the longer array with at least \(N\) sites per arm. Place no
+additional old barriers. All upper estimates in \eqref{eq:ngw-16} still apply
+separately to both marginals because late exits must still pass all the fixed
+contacts. The joint lower bound uses only the original finite window,
+because success within it suffices. No growing-dimensional Gaussian
+ball is being estimated. Take
+
+\[
+          T^2=\beta\log n/[(b_*+\eta)\log(m+1)].
+\]
+
+The strict rate gaps in Section~\ref{app:tent-9-3} give the stated polynomial saving,
+even if the selector and the fixed positive coefficient of \(j\) in
+the cost are allowed to depend on \(n\), with the coefficient bounded
+below by \(n^{-o(1)}\). This statement uses arbitrary old states. It
+does not prescribe a polynomial lower bound on the reach probability
+of a history that creates such a state.
+
+\subsubsection{Online reachability at fixed size}\label{app:tent-9-4}
+Here is an online interpretation with precise restrictions. Suppose
+an online hard-threshold rule at an entry uses the observed prefix,
+past thresholds, current letter and the local triple \((d,u,v)\),
+without further dependence on the yet unbuilt continuation.
+For fixed such past, suppose the threshold is a finite continuous
+function of balanced probabilities \((0,w,w)\), \(0<w\le1/4\).
+Assume the rule guarantees
+
+\begin{equation}
+w(A(t)+B(t))-J(t)\ge c_n w^{2q}               \label{eq:ngw-17}
+\end{equation}
+
+at every reachable interior balanced entry, with \(c_n>0\). Then,
+on the size in Theorem~\ref{thm:adaptive-thresholds}, we get a contradiction \textbf{even on reachable
+states}.
+
+For fixed old thresholds, the new threshold must go to infinity as
+\(w\downarrow0\). Otherwise \(J\) is bounded below on a bounded
+subsequence by the strictly positive integrated joint immediate-exit
+tail, by full support, while the bills at zero are bounded. At
+\(w=1/4\) the threshold is bounded above independently of past
+thresholds by \eqref{eq:ngw-17} and the empty-barrier marginal integrals, which
+decrease to zero. There are only finitely many sites. Thus every
+sufficiently large prescribed height can be attained by continuity.
+The rule~\eqref{eq:threshold} has this same property directly,
+since for full support its two tails are positive, continuous, strictly
+decreasing and vanish at infinity, and removing barriers increases
+the tails. The same is true of a continuous bounded-above threshold
+scale in that equation whenever the equation is well defined and the
+right hand side at \(w=1/4\) has a positive past-independent lower
+bound.
+
+Visit in order
+
+\[
+              i-m,\ldots,i-1,\quad i+m,\ldots,i+1,\quad i .
+\]
+
+The first group receives plus signs and the second minus signs, and
+no old sign is erased. All prescribed old heights can be made larger
+than the common bound by increasing \(T\). Choose the balanced
+probability at each of these earlier sites to realize its target,
+then choose the central \(u\) just used. These local probabilities
+really can be realized together. Work backwards. Assign a small
+positive conditional mass \(\theta<w\) to the already constructed
+next subtree. Its two strict probabilities relative to this letter
+are \(a,b\) with \(a+b\le1\). Assign masses \(w-\theta a\) and
+\(w-\theta b\) to higher and lower one-letter terminal successors,
+and the remaining mass to an equal terminal successor. The remainder
+is nonnegative since \(2w+\theta\le3/4\). At the final specified site
+use the same construction with \(\theta=0\). The desired prefix has
+positive reach and the triples are unchanged. If the rule also
+records earlier branch masses, they can be fixed forwards using
+\(\theta=w/2\) on the distinguished branch, with the other masses
+filled backwards, provided its inputs exclude the other unobserved
+branch masses. This proves the claimed contradiction.
+
+This argument does not cover a rule that deliberately allows local
+deficits and pays for them across histories, a discontinuous restriction
+on earlier heights, or a construction with a different kind of old
+barrier. In particular \eqref{eq:ngw-17} is a proposed local accounting rule, not
+a necessary property of an optimal word dual.
+
+\subsection{A common random scale}\label{app:tent-12}
+
+Here we address a class of continuous processes outside the Gaussian
+setting. An independent common scale is applied once to the entire
+path, while the height shift still uses Lebesgue measure. No moment
+above the first is required for the hard-threshold results.
+
+\begin{theorem}[Scale mixtures, uniform rule]\label{thm:common-scale}
+For every array with a positive definite Gaussian
+increment covariance, let \(R\ge0\) be independent of the path,
+\(0<\mathbb E R<\infty\), and multiply the path by \(R\).
+If the new path satisfies \eqref{eq:ngw-I} with any finite constant, the conclusion
+of Theorem~\ref{thm:gaussian-arrays} still holds for the original \(D/\sigma\) at the same
+power. The direct budget-to-edge ratio is unchanged by the scaling.
+The law of \(R\) may vary with the array.
+\end{theorem}
+
+To prove this, only the two large-height tests of Sections~\ref{app:tent-3} and \ref{app:tent-6}
+need to be transferred. In either test, fix the finite underlying
+array and take the entire barrier configuration, including the
+insertion height, proportional to a scale \(T>0\). Use subscripts
+1 and 2 on the two unscaled Gaussian marginal integrals. The tests
+proved estimates
+
+\[
+   \log A_i(T)\le-a_i T^2+o(T^2),\qquad
+   \log J(T)\ge-b T^2+o(T^2)
+\]
+
+with \(a_i>0\), \(b>0\) (use a fixed strict vector in the ball
+lower bound). Necessarily \(b\ge\max(a_1,a_2)\) because
+\(J\le A_i\). On bounded \(T\), \(A_i\) are bounded by the integrated
+empty-barrier tails at zero, and \(J\) is bounded away from zero by
+the joint immediate exits by positive definiteness. Thus for any
+\(b'>b\) and all \(T\ge0\),
+
+\begin{equation}
+J(T)\ge c A_i(T)^{b'/a_i}
+                    \quad(i=1,2).                             \label{eq:ngw-22}
+\end{equation}
+
+The mixed integrals equal \(\mathbb E R\) times the averages of
+the same Gaussian integrals at \(T/R\), under the probability measure
+\(R\,d\Pr/\mathbb E R\). This follows by the substitution in the
+height integral for each \(R>0\), with zero contribution from a zero radius.
+All three tend to zero by dominated convergence. Jensen's inequality
+transfers \eqref{eq:ngw-22} with a changed constant since \(b'/a_i\ge1\).
+For the mixed integrals it follows that
+\(A_1 A_2\le C J^{(a_1+a_2)/b'}\).
+Combining with \eqref{eq:ngw-I} and letting \(T\to\infty\) forces
+\(p(a_1+a_2)\le b'\), then let \(b'\downarrow b\). This is exactly
+the rate comparison used twice in the proof of Theorem~\ref{thm:gaussian-arrays}. The rest of its proof
+uses only the underlying Gram matrices. The expected maximum
+and each positive edge resource scale by the same \(\mathbb E R\),
+which proves the budget assertion.
+
+\begin{theorem}[Scale mixtures, adaptive thresholds]\label{thm:common-scale-adaptive}
+Take either model of Theorem~\ref{thm:adaptive-thresholds}, with
+\(0<\rho=\cos(\pi H)<1\). Suppose \(q\ge1\) and
+
+\begin{equation}
+\max\left(\tfrac12,\frac{1-\rho}{1+\rho}\right)
+                         < \frac1{2q-1}.                       \label{eq:ngw-23}
+\end{equation}
+
+For the same independent common scale, at some fixed finite size
+the infimum over old hard barriers and \(0<u\le1/2\) of
+
+\[
+             \sup_{t\ge0}\frac{2u A(t)-J(t)}{u^{2q}}
+\]
+
+is zero on symmetric configurations, for every finite
+positive mean of the scale.
+\end{theorem}
+ At that size the same reachability
+argument as in Section~\ref{app:tent-9-4} applies under its hypotheses. In particular
+a fractional Student process obtained by dividing a Gaussian path
+by the square root of an independent chi-square divided by its degrees
+of freedom is covered for every number of degrees of freedom above
+one, since integrability at zero for the inverse square root
+requires precisely that the gamma shape exceed \(1/2\).
+
+Here is the proof. Normalize the mixed integrals by \(\mathbb E R\)
+and let \(\mathbb E_*\) denote the size-biased expectation used in the proof of Theorem~\ref{thm:common-scale}.
+In the following estimates use the construction of Sections~\ref{app:tent-9-1}--\ref{app:tent-9-2}.
+Choose
+
+\[
+ \max(3/2,1+b_*/a_*)<r<1+1/(2q-1),
+ \qquad
+ \frac{1+\xi}{2+\xi}<r-1\quad(\xi>0).
+\]
+
+Fix also \(r-1<\lambda<1/(2q-1)\). These choices are possible by \eqref{eq:ngw-23}.
+For the unscaled Gaussian law write \(A_z(s),J_z(s)\) for the
+integrals from \(s(Y-z)\) with all old barriers scaled by \(s\),
+\(0\le z\le Y\). Let \(k\) correspond to \(z\) as in Section~\ref{app:tent-9-2}.
+Uniformly in \(z\) and \(s\ge0\), for constants \(C\) independent of
+\(m\) and \(C_m\) allowed to depend on it, we have
+
+\begin{equation}
+A_z(s)\le C_m \exp[-(a_*\ell_k-C)s^2],\qquad
+ J_z(s)\ge C_m^{-1}\exp[-((a_*+b_*)\ell_k+C)s^2].              \label{eq:ngw-24}
+\end{equation}
+
+For the first inequality, in the proof of \eqref{eq:ngw-16} integrate over the
+additional height \(x\ge0\). Then the required weighted drop increases
+by \(x\sum_{j=k}^m\lambda_j\), and the early-exit threshold increases
+by \(x\). For bounded \(\ell_k\) simply use the empty-barrier maximum
+bound. For the second, the same strict test ball works on a unit
+interval of additional heights when \(s\) is sufficiently large for
+the fixed \(m\), uniformly over \(z\) by the strict terminal increment
+in the tilt. Absorb the linear error \(C_m s\) into \(s^2+C_m^2/4\).
+For the bounded range of \(s\), use immediate exits as in the previous proof.
+
+There is also a global Gaussian bound
+
+\begin{equation}
+J_z(s)\ge c_{m,\xi} A_z(s)^{2+\xi}.      \label{eq:ngw-25}
+\end{equation}
+
+Indeed the two point events are increasing functions of the two
+drop vectors. Interpolating the cross-covariance from zero to its
+value shows \(j(y)\ge f(y)^2\), since for smooth increasing functions the
+derivative of the expectation of their product is the sum of the
+nonnegative cross-covariances times expectations of products of
+nonnegative first derivatives. This follows by differentiating the
+Gaussian density and integrating by parts twice.
+Smooth by adding independent Gaussian noise, then take a limit at
+the null boundaries. Also \(f(y)\le C_m e^{-c_m y^2}\) by the finite
+union bound. Set \(a=1/(2+\xi)\) and apply H\"older to
+\(f=(f^2)^a f^{1-2a}\) on the integration tail. The integral of
+\(f^{(1-2a)/(1-a)}\) is bounded independently of all barriers. This
+proves \eqref{eq:ngw-25}.
+
+Write bars for averages of the quantities in \eqref{eq:ngw-24} at \(s=T/R\)
+under \(\mathbb E_*\). Choose \(L\) large enough that
+
+\[
+       (a_*+b_*)\ell+C\le r(a_*\ell-C)\quad(\ell\ge L).
+\]
+
+For \(\ell_k\ge L\), \eqref{eq:ngw-24} and Jensen give
+\(\overline J_z\ge c_m\overline A_z^r\).
+Take \(m\) sufficiently large that
+\(D_0=a_*\log(m+1)-C>(a_*+b_*)L+C>0\). Put
+
+\[
+                   W=\mathbb E_* e^{-D_0(T/R)^2}.
+\]
+
+Then \(0<W\le1\), \(W\to0\) as \(T\to\infty\), and
+\(\overline A_0\le C_m W\). By monotonicity in the insertion
+threshold and the test at \(k=1\), for all \(z\)
+
+\[
+ \overline J_z\ge\overline J_0\ge C_m^{-1}\mathbb E_*
+                e^{-rD_0(T/R)^2}\ge C_m^{-1} W^r.
+\]
+
+Thus when \(\ell_k\ge L\), split at \(\overline A_z=W\) to get
+\(\overline J_z/\overline A_z\ge c_m W^{r-1}\). For
+\(\ell_k<L\), \eqref{eq:ngw-24} instead gives \(\overline J_z\ge c_m W\).
+Combine with \eqref{eq:ngw-25} transferred by Jensen, splitting now at
+\(\overline A_z=W^{1/(2+\xi)}\), to obtain the same ratio bound by
+the choice of \(\xi\).
+
+Take \(u=W^\lambda\). For large \(T\), all thresholds up to \(TY\)
+have nonpositive gain. Above \(TY\) the gain is bounded above by
+\(2u\,\mathbb E R\, C_m W=o(u^{2q})\), as required. The supremum
+is nonnegative since both tails vanish at infinity. For the online
+interpretation, the joint immediate-exit integrals on bounded
+thresholds remain strictly positive, and the empty-barrier tails still
+tend to zero by the finite first moment. These are the only properties
+in Section~\ref{app:tent-9-4} beyond the failed local estimate.
+
+The quantifier here is every \textbf{hard new threshold}, including
+randomization among such thresholds. Theorem~\ref{thm:common-scale-adaptive} does not extend
+to a selector supported on arbitrary disjoint height bands.
+Neither theorem covers a different random radius at each site or
+each scale.

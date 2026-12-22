@@ -1,0 +1,165 @@
+{
+  "claims": {
+    "O3_above_6500": false,
+    "all_T_F3": "649127/1000000",
+    "liminf_F3": "1622818057/2500000000",
+    "slice_liminf": "81/127",
+    "slice_upper": "9/14",
+    "wedge_game_transfer": false
+  },
+  "endpoints": [
+    [
+      "16/41",
+      "105/82",
+      "33/82",
+      "1/5",
+      "763352436450228716303/24613570602555718556955",
+      "1047882894435741095556082/1613995018294522622366047",
+      "81/127",
+      6492479112
+    ],
+    [
+      "50000/124747",
+      "317991/249494",
+      "99747/249494",
+      "68497/349241",
+      "7427539905627463948370597/245601943165918905844272033",
+      "454372404196872420794521622/699974347362791326638793655",
+      "245243/384489",
+      6491272228
+    ]
+  ],
+  "excursion": {
+    "2": {
+      "catalogue_inf_positive_upper": "53/216",
+      "catalogue_inf_signed_upper": "53/216",
+      "catalogue_size": 10,
+      "chosen_p_equals_request_signed": "13/18",
+      "nodes": 7,
+      "paths": 36
+    },
+    "3": {
+      "catalogue_inf_positive_upper": "613/1620",
+      "catalogue_inf_signed_upper": "613/1620",
+      "catalogue_size": 10,
+      "chosen_p_equals_request_signed": "115/108",
+      "nodes": 43,
+      "paths": 216
+    },
+    "4": {
+      "catalogue_inf_positive_upper": "11369/23328",
+      "catalogue_inf_signed_upper": "11369/23328",
+      "catalogue_size": 10,
+      "chosen_p_equals_request_signed": "223/162",
+      "nodes": 259,
+      "paths": 1296
+    }
+  },
+  "lattice": {
+    "survivors_wedge_halfplane_total": {
+      "16": [
+        1385497112304,
+        839083935924,
+        2821109907456
+      ],
+      "32": [
+        3243184518117537953929216,
+        1707485137284114274632180,
+        7958661109946400884391936
+      ],
+      "4": [
+        884,
+        692,
+        1296
+      ],
+      "8": [
+        981226,
+        680340,
+        1679616
+      ]
+    },
+    "wrapping_path": [
+      [
+        1,
+        -1,
+        0
+      ],
+      [
+        0,
+        -1,
+        1
+      ],
+      [
+        -1,
+        0,
+        1
+      ],
+      [
+        -1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        -1
+      ]
+    ]
+  },
+  "ledger_high": {
+    "C": "1581022489/429981696",
+    "D_y": "23771/110592",
+    "miss_mass": "1357/384",
+    "paths": 729,
+    "sum_abs_full_block": "31/18",
+    "sum_abs_mask_block": "234935/331776",
+    "sum_abs_mask_terminal": "234935/331776",
+    "sum_error_first_moments": "336457/331776",
+    "sum_error_second_moments": "267427/589824",
+    "weight_sum": 2985984
+  },
+  "ledger_low": {
+    "C": "726232673/143327232",
+    "D_y": "623/13824",
+    "miss_mass": "205/1152",
+    "paths": 729,
+    "sum_abs_full_block": "31/18",
+    "sum_abs_mask_block": "1663415/995328",
+    "sum_abs_mask_terminal": "1663415/995328",
+    "sum_error_first_moments": "12869/248832",
+    "sum_error_second_moments": "6595/5308416",
+    "weight_sum": 2985984
+  },
+  "lift": {
+    "entry_sign_pairs": 24,
+    "lifts": [
+      [
+        1,
+        2,
+        4
+      ],
+      [
+        4,
+        1,
+        5
+      ],
+      [
+        1,
+        4,
+        2
+      ],
+      [],
+      [
+        7,
+        8,
+        9
+      ]
+    ],
+    "true_coarse_guards": 11
+  },
+  "schema": "v52-fractional-v1",
+  "source_sha256": [
+    "60a6305c089e8f7be24f830beb6b746119ff82d062f57d37e74b9d195e77b5bf",
+    "0503c6c880440a28c80a5d4d54523ce71935c2da0515259bf640083be42c6c0d"
+  ]
+}

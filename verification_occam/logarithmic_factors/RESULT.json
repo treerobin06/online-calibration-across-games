@@ -1,0 +1,18 @@
+{
+  "best_case_ceiling": "O(L^(3-2g_*))",
+  "best_case_exponent_exact": "76761655753721/41731742120121",
+  "claim": "No unconditional improvement over U4 is proved; no true-game lower-growth claim is made.",
+  "cold_checks": {
+    "python3 -B -O verify_v42_log.py": 0,
+    "python3 -B verify_v42_log.py": 0
+  },
+  "frozen_exponent": "5-4g_*",
+  "frozen_exponent_upper_decimal_bound": "2678814/1000000",
+  "frozen_exponent_upper_exact": "111791569387321/41731742120121",
+  "negative_controls_rejected": 27,
+  "promotion": "NO_PROMOTION",
+  "route1": "BLOCKED_SCALAR_J^-3_SATURATION",
+  "route2": "BLOCKED_DIMENSION_SHIFT_G3",
+  "route3": "BLOCKED_WIDTH_SUM_L",
+  "status": ""
+}

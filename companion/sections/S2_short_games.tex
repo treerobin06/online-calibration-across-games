@@ -1,0 +1,499 @@
+\section{Exact Short Games}\label{app:short-games}
+The common exponent of Theorem~\ref{thm:common} does not make the four games equal, as their exact values at short horizons show.
+
+\begin{proposition}[Short games, Tier~III]\label{prop:finite}
+\begin{enumerate}[label=(\alph*)]
+\item With two outcomes and the scalar score, $F_2=\gfFTwoExactFrac<B_2=O_2=V_2=\gfVTwoExactFrac$ and $F_3<B_3=O_3=17/18<V_3$, with $F_3=0.92733\ldots$\,.
+Moreover $B_5=O_5=18807172994/13985825923<V_5$, and $F_T<B_T=O_T<V_T$ at $T=7$ and $T=8$, where $F_7\le\gfFSevenHiFrac$ and $F_8\le\gfFEightHiFrac$.
+\item With $K\ge3$ outcomes and two rounds,
+\begin{equation}\label{eq:two_rounds}
+ B_2^{(K)}=O_2^{(K)}=\frac{4(K-1)}{K+1}<V_2^{(K)}=\frac{4(K^2-1)}{K(K+2)},\qquad
+ V_2^{(K)}-O_2^{(K)}=\frac{4(K-1)}{K(K+1)(K+2)}.
+\end{equation}
+Fractional play saves nothing at $K=3$, where $F_2^{(3)}=O_2^{(3)}=2$, and it saves at least $\frac{2(K-3)}{K^2(K+1)}$ at $K\ge4$.
+\item With three outcomes and prices anywhere in the simplex,
+\begin{align*}
+ &O_3^{(3)}=\gfMultKThreeThreeOb<V_3^{(3)}\in[\gfMultKThreeThreeVLo,\,\gfMultKThreeThreeVHi],\\
+ &O_4^{(3)}=\gfMultKThreeFourOb<V_4^{(3)}\in[\gfMultKThreeFourVLo,\,\gfMultKThreeFourVHi].
+\end{align*}
+\end{enumerate}
+\end{proposition}
+
+With two outcomes and two rounds, seeing the first price does not help the opponent, and with three outcomes it does.
+The advantage $V_T^{(3)}/O_T^{(3)}$ is not monotone in $T$: it is $16/15$ at $T=2$, lies in $[1.0303,1.0304]$ at $T=3$, and in $[1.07607,1.07626]$ at $T=4$.
+The strict inequality $O_T<V_T$ for $T=3,\dots,8$ and two outcomes is due to \citet[Theorem~5]{zou}, whose certificates we use at $T=7,8$.
+
+This section proves the proposition for two outcomes at $T=2,3,5,7,8$ and for three outcomes at $T=3,4$.
+Part~(b) is Theorem~\ref{thm:pr-two-round} in Section~\ref{sec:comp-pr}.
+\emph{Replay scope:} In the Python-only public release, exact independent verification covers $F_2,B_2,O_2,V_2,F_3,V_5,O_3^{(3)},O_4^{(3)}$, the explicit adaptive upper policies $V_3^{(3)}\le 214/75$ and $V_4^{(3)}\le 250/69$, the $T=2$ multiclass formulas ($K\ge3$), and the $2{,}304$-simplex geometric triangulation for $T=4$; the underlying root-score LP tables for the $B_3, B_5$ and $T=3,4$ adaptive lower bounds were computed offline by a C++ solver not bundled in the Python-only release.
+
+\subsection{Point values for two outcomes at three and five rounds}
+For point reports under a fixed
+string law use the dictionary of Appendix~\ref{app:games}. The
+certificate for each of the horizons three and five consists of a lottery on trees in heap order and a prior on strings in
+binary order. For a tree, iterate over strings and aggregate all
+increments at the same price before taking absolute values. For the lower
+check give a terminal ledger \(b\) the cost \(\pi_y\|b\|_1\), where
+\(\pi_y\) is the prior mass of the string at that leaf. At each earlier
+prefix minimize the sum of the two successor costs over prices. Since
+weights are already at the leaves, this gives the best prior response.
+A fresh price with \(j\) trials remaining need only use fractions
+of denominator at most \(j\), by the same tree rounding applied to its
+future uses. Actual reuses are always included. The maximum cost of the
+lottery and the minimum against the prior agree, respectively, at
+\[
+ B_3=17/18,\qquad B_5=18807172994/13985825923 .
+\]
+
+\subsection{Two outcomes and two rounds}\label{app:two-rounds-binary}
+All four values at horizon one are $1/2$: a fair bit forces $1/2$ on average, and forecasting $1/2$ attains it.
+At horizon two
+\[
+ F_2=\frac{13}{18}<B_2=O_2=V_2=\frac34,\qquad \frac{V_2}{F_2}=\frac{27}{26}.
+\]
+
+\paragraph{The fractional value.}
+Put first-round mass $1/3$ at each of $1/3,1/2,2/3$. Following a one, put masses $1/6,1/3,1/2$ at $2/3,1/2,1$; following a zero reflect this action about $1/2$. After a first one the old total is $1/2$. A second one adds $1/18+1/6=2/9$. A second zero cancels $1/9$ at $2/3$ and $1/6$ at $1/2$ (both balances exactly exhausted) and adds $1/2$ at $1$, again giving $13/18$. Reflection settles the other two strings.
+
+For the converse use a fair first bit and repeat it with probability $q=13/18$, independently of the forecaster. Set $t=2q-1=4/9$. At first forecast write $w_p$ for its mass at $p$; after a one let $b_p=(1-p)w_p$ and let $m_p$ be the new mass. In the weighted sum of the two possible final losses, the increment at $p$ above the preexisting $b_p$ is
+\[
+ (q-p)m_p+2(1-q)(pm_p-b_p)_+.
+\]
+Its two slopes in $m$ are $q-p$ and $q+(1-2q)p\geq1-q$; the first segment has length $b_p/p$ for $p>0$. Thus the increment is at least
+\[
+ (1-q)m_p-w_pH(p),\qquad H(p)=\frac{(p-t)_+(1-p)}{p}\quad(p>0),
+\]
+with $H(0)=0$. At $p=0$ the same bound holds directly. Reflect this estimate for a first zero. The average preexisting loss is $1/2$ and the new mass always sums to one. It suffices to show
+\[
+ [H(p)+H(1-p)]/2\leq1/18\qquad(0\leq p\leq1).
+\]
+If both $p$ and $1-p$ are at least $t$, the slack is exactly $t(2p-1)^2/[2p(1-p)]$. Otherwise reflect to $p\geq1-t$; the slack is then $(3p-2)^2/(18p)$. These cases include the endpoints without division by zero. Consequently expected terminal loss is at least $1/2+(1-q)-1/18=13/18$ for every fractional policy; its worst string does at least as badly. The upper certificate has exactly that loss on each of the four strings. 
+
+\paragraph{The point values.}
+Forecast $1/2$ at round one. At round two independently choose between $1/2$ and the first outcome, equiprobably. Given either realized first outcome, the two losses if repeated are $1$ and $1/2$; if reversed, $0$ and $3/2$. Both expectations are $3/4$, even under an adaptive simultaneous opponent. Thus $V\leq3/4$.
+
+For $B$ use a fair first bit and repeat it with probability $3/4$. Condition on the first point $p$ (independent of that bit). Following a one, any fresh price leaves the old balance $1-p$ intact and adds at least $1/4$ in expectation. Reusing $p$ costs
+\[
+ (3/4)2(1-p)+(1/4)|1-2p|.
+\]
+This equals $5/4-p$ when $p\geq1/2$, and exceeds it by $1/2-p$ when $p\leq1/2$. Thus even knowing the string law the continuation costs at least $1-p+1/4$. Following a zero the reflected lower bound is $p+1/4$. Averaging gives $3/4$. Together with $B_2\leq O_2\leq V_2$, all three equal $3/4$.
+\subsection{The fractional game at three rounds}
+We specify a root without printing its 33 large coefficients.
+Take the following polynomials and isolating intervals.
+\begin{align*}
+ H(t)&=2278+5952t-5529t^2-20418t^3-17799t^4-8948t^5-2072t^6+80t^7+288t^8,
+\end{align*}
+\begin{align*}
+ D(t)&=2(1+t)^2(4+8t-t^2),&
+ X(t)&=(5+2t+2t^2)/D(t),\\
+ U(t)&=(1+t)(1+3t+4t^2)/D(t),&
+ \alpha&\in(4961,4962)/10000,\quad H(\alpha)=0 .
+\end{align*}
+Use \(X=X(\alpha)\), \(U=U(\alpha)\),
+\(W=1/2-2U,\ r=2W,\ L(k)=Xk^2+(X-U)k\).
+Choose \(\beta\in(6250,6251)/10000\) solving
+\[
+ (3X\beta^2+2(X-U)\beta-2W)(1+\beta)^2+1/2-U=0.
+\]
+On these intervals both root tests have a strict derivative sign and
+a sign change. Put
+\begin{align*}
+ \gamma&=\frac{9XW+2W(X-U)}{2(X-U)^2+12XW},&
+ \tau&=U/(2X),&Y&=U^2/(4X),\\
+ Z&=\beta\left(r-L(\beta)-\frac{1/2-U}{1+\beta}\right),&
+ \lambda&=3/2-2U-X-Y-Z .
+\end{align*}
+For \(a=(1/2-U+X)/2,\ b=a-X,\ m=(U-Y-Z)/2\), take the leaf masses
+\(\pi=(a,b,Z+m,Y+m,Y+m,Z+m,b,a)\) and node rewards
+\(u=(r,U,U,b,m,m,b)\) in heap order starting at one.
+The masses are positive and sum to one. The rewards sum to \(\lambda\).
+
+\paragraph{Why finitely many tests suffice.}
+At one price \(p\in(0,1)\) start a column by injecting one unit
+at any node with zero incoming balance. At descendants skip or add
+just enough to cancel on the outcome opposite the current sign.
+For incoming magnitude \(v\) this amount is \(v/(1-p)\) at a
+negative balance and \(v/p\) at a positive one. The same-sign
+successor has that magnitude and the other one has zero.
+A zero subtree receives no further injection in this column.
+For a general plan split an injection below the cancellation threshold
+proportionally between skipping and cancelling. Above the threshold
+cancel first and launch a new column for the excess. At either outcome
+all nonzero contributions on that path have the same sign. Refine
+independently on the two descendant trees, taking a product mixture
+of refinements when necessary. Induction therefore preserves the
+actual leaf absolute values in this decomposition. Conversely adding
+columns can only lower the cost after merging. At endpoints signs
+cannot change, so single injections suffice.
+
+For each column write \(A_h\) for the mass used at node \(h\)
+and \(C_y\) for the resulting absolute leaf cost. Check
+\(\pi\cdot C-u\cdot A\ge0\). This ensures that every normalized
+distribution tree costs at least \(\sum u_h\) in prior expectation.
+
+\paragraph{Recovering the policy.}
+The following steps reconstruct the finite calculation and the policy
+without input weights.
+\begin{enumerate}
+\item Generate the skip/cancel descendants recursively as above,
+once per starting node. In odds \(k=p/(1-p)\) the 36 root, eight
+middle and four last-round slacks are Laurent polynomials divided
+by \(1+k\). Multiply by \(1+k\) and clear negative powers.
+Remove factors of \(k\). Test the positive roots among
+\(1,\alpha,\beta,\gamma,\tau\) and the four nontrivial reciprocals.
+The nine zero tests each admit exact division by the corresponding
+squared linear factor. The residuals are positive on the positive
+axis. A finite sign test is to count roots by the signed remainder
+sequence of each residual and its derivative at \(0^+\) and
+\(+\infty\), then evaluate at one. Equivalently subdivide the unit
+interval for the polynomial and its reversal until all Bernstein
+coefficients are positive, stripping endpoint zeros.
+The four tight endpoint launches are \((2,0),(3,1),(4,0),(7,1)\).
+
+\item Use the thirteen tight columns, each stacked as \((A,C)\).
+Row reduction of the resulting \(15\)-by-\(13\) matrix with right
+side \((\mathbf1_7,\lambda\mathbf1_8)\) gives rank thirteen,
+zero augmented residual and thirteen positive coefficients.
+Read each node's distribution by weighting the mass in each column
+by its coefficient. This is a legal tree of unit distributions
+using eleven distinct prices. All eight costs are at most
+\(\lambda\) and hence equal to it by the positive prior.
+\item For all sign tests use the \(8\)-by-\(4\) power basis in
+\(\alpha,\beta\), reducing first by the quartic then by \(H\).
+Test zero by reduction and signs of nonzero entries by interval
+refinement. To check the field degree, take the discriminant in \(k\)
+of the quartic with descending coefficients
+\[
+ \begin{gathered}
+ 4X^2,\quad 8X^2-4XU,\quad 4X^2+12XU-4X,\\
+ (4-4z)X+4XU-4X^2-U^2,\quad
+ (6-4z)X-8XU-4X^2-U^2 .
+ \end{gathered}
+\]
+Indeed at \(z=\lambda\) both the quartic and its derivative
+vanish at \(\beta\) by the defining equations. Take the field norm
+over \(H\) by the determinant of multiplication, and its primitive
+integer part with positive leading coefficient. The degree is at
+most 32 as the discriminant has degree at most four in \(z\), so
+interpolation at integers zero through 32 suffices. For \(H\)
+and the norm polynomial modulo eleven the degrees remain eight
+and 32. In both cases \(x^{11^n}=x\) modulo the polynomial of
+degree \(n\), and \(\gcd(x^{11^{n/2}}-x,P)=1\).
+These tests prove irreducibility as both degrees are powers of two.
+Thus the tower has full dimension. The Sturm variation difference
+is one on
+\[
+ (927334759960289736618699,\ 927334759960289736618700)/10^{24}.
+\]
+Refining the defining intervals places \(\lambda\) there.
+This gives \(F_3=\lambda<17/18\), or \(F_3\approx0.927334760\) to nine decimals.
+\end{enumerate}
+
+\subsection{The adaptive game at five rounds}\label{app:vfive}
+Let \(x=(2861+\sqrt{6312385})/21528\) and
+\(D=\{0,13/54,x,1/4,1/2,3/4,1-x,41/54,1\}\).
+For an old ledger \(b\) and \(j\) rounds to go set
+\(U_0(b)=\|b\|_1\). For each price in \(D\) form the row
+\[
+ (A_p,B_p)=\big(U_{j-1}(b-p e_p),U_{j-1}(b+(1-p)e_p)\big).
+\]
+Take the smallest maximum coordinate among single rows and
+intersections of segments between two rows with the diagonal.
+This suffices since a minimum of the maximum on a convex polygon
+occurs at one of these points. For \(A<B,\ C>D'\), the weight on
+\((A,B)\) against \((C,D')\) is
+\((C-D')/(B-A+C-D')\).
+The second column is averaged under the same lottery as the first.
+On the last round only old prices and endpoints are needed.
+Starting at zero, this recursion on the stated dictionary gives
+\[
+ U_5(0)=v_*=
+ \frac{150355421391646127017-7839042574940151\sqrt{6312385}}
+ {88548137135958320912}.
+\]
+With integer triples for the elements of \(\mathbb Q(\sqrt{6312385})\) every
+comparison is exact; the recursion visits \(1,17,152,952,4690\)
+states at successive depths. This proves \(V_5\le v_*\).
+
+\paragraph{Continuum lower check.}
+At each observed history choose one Bernoulli probability \(q\) before
+the next price. A lower promise \(w\) is valid if
+\((1-q)w_0+qw_1\ge w\) for every reuse and every fresh \(p\).
+To specify the exact finite arithmetic test independently of the
+particular cover, let \(P_0(b,w)\) be \(\|b\|_1\ge w\).
+For \(P_j(b,w)\) quantify \(\exists q\in[0,1]\) followed by the
+conjunction over used labels and \(\forall p\in[0,1]\) for fresh
+prices. In each branch require
+\[
+ \exists w_0,w_1\in[-5,5]\quad
+ (1-q)w_0+qw_1\ge w,\qquad
+ P_{j-1}(b-p e_p,w_0),\quad P_{j-1}(b+(1-p)e_p,w_1).
+\]
+Keep the same tag for both successors. True coincidences with existing prices are checked explicitly as reuses. On each closed fresh-price interval, the formally fresh tag matches the actual game on the interior and extends continuously to any colliding endpoint (where the reuse check governs the actual game). Reflection permits the root test at \(q=1/2\)
+on \(p\in[0,1/2]\). These formulas involve only polynomial inequalities
+after splitting the terminal signs. The lower certificate gives
+\(P_5(0,v_*)\). We detail the arithmetic of the cover because the
+order of its quantifiers matters.
+
+In a contact box write old prices as \(x_i+d_it_i\),
+\(t_i\in[0,1]\). Use affine promises and a probability affine in
+old coordinates only. Check both fresh endpoints with this same
+probability and the tensor Bernstein coefficients of each quadratic
+in the old coordinates. A terminal affine support of an absolute
+value remains a lower bound through a kink. In ordinary boxes
+use old-price intervals \([l,r]/D_0\). For \(n\) uses and \(w\)
+ones the terminal contribution is at least
+\(\max(nl-wD_0,wD_0-nr,0)/D_0\).
+Propagate downward-rounded promises, minimizing over all old tags
+and a covering partition of fresh prices after fixing \(q\).
+Subdivision keeps both halves. With two rounds left, interpolate
+the next probability between its endpoint choices. The middle
+Bernstein coefficient averages the two cross evaluations, with
+one endpoint's cost and the other endpoint's probability.
+
+Four two-step rows discard a nearly balanced account with two
+opposite outcomes at a half-price perturbation \(\delta\), deducting
+\(2|\delta|\) by reverse triangle inequality. For the remaining
+single-visit positive account (balance \(1-x\), two rounds left) at \(x\le7/26\), take \(q=3/5\).
+After reuse choose \((1+x)/2\). After a new \(z\) choose
+\((x+z)/2\) following zero and \(3/4\) following one.
+Checking the old tags and the two endpoint prices on each side
+of \(z=1/2\) gives \(7/4-6x/5\) before the deduction.
+The half interval is covered by 74 ordinary root boxes and a contact
+segment of width \(1/4096\). The root promise equals \(v_*\), which
+exceeds \(B_5\) by direct comparison in the quadratic field.
+
+\paragraph{Certificate.}
+The policy and the continuum dual form a finite certificate with 479 policy rows, 145 dual nodes, and 74 outer root boxes, which is checked in exact arithmetic together with the fractional value above, by the programs \path{verify_f3v5.py} and \path{verify_grid.py}.
+
+\subsection{Two outcomes at seven and eight rounds}\label{app:seven-eight}
+\citet[Theorem~5 and Appendix~E]{zou} gives the exact oblivious values and enclosures of the adaptive ones:
+\[
+\begin{array}{c|c|c}
+T&O_T=B_T\text{, rounded outward}&V_T\text{, rounded outward}\\\hline
+7&[1.6674624,1.6674625]&[1.6803848,1.8325857]\\
+8&[1.8134479,1.8134480]&[1.8270874,2.0027239]
+\end{array}
+\]
+The two point values are the rationals
+{\small
+\begin{align*}
+ O_7&=\frac{62325344088585936279956156303834328099331}{37377359114203002417511304116188175479058},\\[2pt]
+ O_8&=\frac{371665466132667813430371414730077144484440591153393285396661927843599186160644074227}{204949617685330841867026453256252726462949606474710325869770556982783321032839073920}.
+\end{align*}}
+We add fractional policies.
+A causal policy on the price grid $\{j/8:0\le j\le8\}$ is a finite table of integer weights, one row for each outcome prefix, and its worst string is found by enumerating all $2^T$ strings.
+Let $z_i(j)$ be the weight that a given policy puts on $j/8$ after the prefix $i$, and let $c(i)$ be the prefix with every bit reversed.
+Replacing each row by $[z_i(j)+z_{c(i)}(8-j)]/2$ gives another causal policy, and by convexity its maximal loss is not larger, because reflecting outcomes and prices reverses every balance.
+Exact enumeration for the symmetrized tables gives
+\[
+ F_7\le\gfFSevenHiFrac,\qquad F_8\le\gfFEightHiFrac .
+\]
+The grid consists of legal prices, so these are upper bounds on the unrestricted fractional values; they are not claimed to be exact.
+Comparison with the table gives $F_T<B_T=O_T<V_T$ at $T=7$ and $T=8$.
+\subsection{Three outcomes: the games}\label{app:short_ternary_notation}
+Forecasts are points of the simplex
+$\Delta_2=\{q\in[0,1]^3:\sum_rq_r=1\}$, outcomes are coordinate vectors,
+and the score is the sum of coordinatewise $\ell_1$ norms of exact-price
+ledgers.  Moves are simultaneous; the current outcome and forecast draws
+are private until both commit.  For horizon $T$ and three classes, each
+deterministic point-policy tree gives a bounded real vector with one
+coordinate per fixed outcome string.  Mixing private tapes gives the
+closed convex hull of these vectors.  Compactness and finite-dimensional
+bilinear minimax therefore yield
+\[
+ O_T^{(3)}=B_T^{(3)}.
+\]
+This hull contains no contingent outcome plans.  An adaptive opponent that
+induces a prior for one deterministic forecaster can induce a different
+prior for another.  Global permutations of class names are isometries;
+symmetrizing a prior cannot decrease its Bayes optimum, and symmetrizing a
+forecaster makes expected cost constant within each string orbit.
+
+\subsection{Three outcomes: an exact finite reduction for the oblivious game}\label{app:short_ternary_reduction}
+Against a fixed string prior, a pure response suffices.  At a node with
+$h$ rounds remaining, reuse a seen forecast when desired.  Otherwise open
+$p$ and follow the original policy tree internally.  On a continuation
+where this bucket is used $n\le h$ times, with count vector $c$, its
+contribution is
+\[
+ \sum_i|c_i-np_i|.
+\]
+The simplex is cut by the lines $p_i=j/n$ for $n\le h$ and
+$0\le j\le n$, and this contribution, as well as its prior expectation,
+is affine on every closed cell.  Move $p$ to a cell vertex without
+increasing the affine cost.  If it collides with an old or planned label,
+merging only decreases the pathwise $\ell_1$ cost.  Iterating from the root
+shows that a best response lies on the finite barycentric mesh with
+ denominator $\operatorname{lcm}(1,\ldots,T)$.  For $K=3$ each vertex has
+at least two breakpoint coordinates, and for $T\le4$ denominator $12$
+suffices.  This is an exact reduction for the oblivious game, not a
+restriction used for adaptive lower bounds.
+
+\subsection{Three outcomes: values at two, three, and four rounds}\label{app:short_ternary_values}
+The certified values and continuous adaptive enclosures are
+\[
+\renewcommand{\arraystretch}{1.35}
+\begin{array}{c|c|c|c|c}
+T&O_T^{(3)}=B_T^{(3)}&V_T^{(3)}\text{ on the simplex}&\text{width}&\text{minimum gap}\\\hline
+2&2&\tfrac{32}{15}\text{ (exact)}&0&0.1333333333\\
+3&\tfrac{36}{13}&\bigl[\tfrac{2872259353289113}{1006632960000000},\,\tfrac{214}{75}\bigr]&2.57401536\times10^{-8}&0.0841025383\\
+4&\tfrac{3507471261}{1041878372}&\bigl[\tfrac{22257257963}{6144000000},\,\tfrac{250}{69}\bigr]&0.000587825882&0.2561123647
+\end{array}
+\]
+Thus
+\[
+ V_3^{(3)}\in[2.85333330759317,2.85333333333334],
+\qquad
+ V_4^{(3)}\in[3.62260057991536,3.62318840579711].
+\]
+These are brackets, not equalities.
+The ratios of the adaptive to the oblivious value satisfy
+\begin{equation}\label{eq:short-ratio-four}
+\begin{gathered}
+ \frac{V_2^{(3)}}{O_2^{(3)}}=\frac{16}{15},\qquad 1.0303<\frac{V_3^{(3)}}{O_3^{(3)}}<1.0304,\\
+ \frac{5797338922918619059}{5387475856896000000}\le\frac{V_4^{(3)}}{O_4^{(3)}}\le\frac{260469593000}{242015517009},
+\end{gathered}
+\end{equation}
+and the last interval lies in $[1.07607,1.07626]$.
+
+\paragraph{The two-round value.}
+For an upper bound, first choose the midpoint of a uniformly random edge
+of the simplex.  If the first outcome lies on that edge, repeat the
+midpoint; otherwise forecast the observed vertex.  Equal outcomes give
+score $2$ for every edge.  Unequal outcomes give scores $0,2,4$ on the
+three edges, whose mean is again $2$.  This is not adaptive: after the
+first forecast and outcome the opponent knows the omitted class.
+
+For the reverse inequality, use a uniform first label, repeat it with
+probability $1/2$, and give each other label probability $1/4$.  By the
+finite reduction only a first vertex or edge midpoint needs checking.  At
+an initial vertex the best expected last-round increment is $1$, giving
+$7/3$ on average.  At a midpoint, an on-edge outcome gives repeat cost
+$3/2$ and a new price costs at least $2$; an off-edge outcome gives repeat
+cost $3$ and every new price costs at least $3$.  The Bayes optimum is
+\[
+ \frac{2}{3}{\frac{3}{2}}+\frac{1}{3}3=2.
+\]
+Therefore $O_2^{(3)}=B_2^{(3)}=2$, while the continuous adaptive value is
+$V_2^{(3)}=32/15$, a gap $2/15$.
+
+\paragraph{Certified continuous lower enclosures for three and four rounds.}
+The lower certificates allow every real current price.  They prescribe only
+feasible rational outcome distributions before the new price is seen.
+At every history, an action is either a repeat of an occupied label or a
+new label in a triangle of a cover of the entire closed simplex.  Boundary
+overlap is harmless, and distinct labels in one cell need not merge.  A
+continuation policy is selected by backward induction after the current
+outcome is public; it never observes the current sample in advance.
+
+For a scalar interval with component ranges $[l_i,u_i]$ and counts $c_i$
+a valid bucket lower bound is
+\[
+ 2\max\left\{\sum_i(c_i-nu_i)_+,\sum_i(nl_i-c_i)_+\right\}.
+\]
+At the last step a fresh price has an affine row against three outcomes,
+so checking the three vertex actions is exact.  A repeated price remains
+fixed before the last outcome: cut its triangle by
+$p_i=c_i/(n+1)$ and $p_i=(c_i+1)/(n+1)$.  Against any fixed rational
+outcome law $b$ the repeated-bucket expected score is affine on each cell;
+its infimum is at a cell vertex, together with the old minima for untouched
+buckets.  This is a stronger lower bound and never exceeds the continuous
+game.
+
+For the coupled tensor pass, store a lower number $L[w]$ for every tuple
+$w$ of occupied-region vertices.  The invariant is that one common legal
+continuation plan guarantees at least the multilinear barycentric
+interpolation of $L$ at the actual old prices.  At a terminal path choose a
+coordinate sign $s_i\in\{-1,0,1\}$ from a region anchor; then
+$s_i(c_i-np_i)\le|c_i-np_i|$ throughout the region, including intervals
+crossing a sign change.  If a rational outcome law $b$ is played, weight
+continuation arrays by $b$ over outcomes with the same price tuple.  A new
+label's interpolation is no smaller than the smallest of its three vertex
+values; minimize over current actions separately at each old vertex.  For
+old barycentric weights $\lambda$,
+\[
+ \min_a\sum_w\lambda_wL_a(w)\ge\sum_w\lambda_w\min_aL_a(w),
+\]
+which proves the invariant.  Last-round fresh actions reduce to the three
+vertex rows.  Refining covers or trying additional feasible $b$ can only
+improve the lower certificate.
+
+All outcome laws are rounded to nonnegative integers of one exact common
+sum, and the delivered lower is rounded down.  A tensor offset cancels at
+the root.  Mesh upper certificates independently solve the finite
+simultaneous Bellman game by exact rational simplex and check both players'
+inequalities at every solve.  For $T=4$ the cover has 69 root-orbit regions and contains all 2304
+elementary triangles of denominator 48 up to class permutations.  The lower endpoints are exactly
+\[
+ \frac{2872259353289113}{1006632960000000}\quad(T=3),\qquad
+ \frac{22257257963}{6144000000}\quad(T=4).
+\]
+
+\subsection{Three outcomes and three rounds: explicit strategies}
+\textbf{Upper.} Play \(a=(1/3,1/3,1/3)\). After first outcome \(i\), choose second price \(b=a\) with probability \(3/5\), else \(b=e_i\). Given second outcome \(j\), if \(b=a,j=i\) choose between \(a,e_i\) equally; if \(b=a,j\ne i\) play \(a\); if \(b=e_i\) choose \(a,e_i\) with probabilities \(3/5,2/5\). Maximize over last outcome for each past state, then average over \(b\) before maximizing over \(j\), giving \(214/75\). 
+
+\textbf{Lower adversary.} First outcome \(i\) uniform, independent of \(a\). Sort the observed \(a\) by relabeling. Split the sorted chamber at each coordinate \(1/3,1/2,2/3\) into five polygons. For \(b\ne a\) split the second simplex at each coordinate \(1/2\) into four cells; add the separate regime \(b=a\). At a first-cell vertex \(a_l\), the witness supplies a distribution \(r_{l,i,j}\) and, for each second-price regime \(z\), a last conditional distribution \(s_{l,i,z,j,k}\). The joint mass is \(u_{l,i,z,j,k}=r_{l,i,j}s_{l,i,z,j,k}\). In the first three polygons the arrays are constant. In each of the final two triangles, for \(a=\sum_l\lambda_l a_l\), interpolate the \textbf{joint} masses \(u(a)=\sum_l\lambda_l u_l\), not a product of interpolated conditionals. Then \(r(a)=\sum_l\lambda_l r_l\) is independent of the unseen second price. After \(b,j\) use \(u(a)/r_j(a)\) in the appropriate regime (irrelevant on a zero-mass row). No step observes the current sampled forecast.
+
+For a fixed terminal pure action \(c\), write \(L(a,b,i,j,c,k)\) for the sum of exact ledger norms. It suffices to try reusing each old price and opening a fresh vertex: for a fresh price the old ledger is fixed and the new bucket's expected loss is affine in its price. If a vertex coincides with an existing price, the merged action is already listed and is no more costly than formal separate opening. For \(b\ne a\) use formal distinct keys when evaluating the affine continuation formula on boundaries, even where coordinates agree. Check \textbf{real equality} in its own regime where the old bucket can receive three outcomes. The action-cost formulas are affine on each product cell: coordinate signs change only at the stated integer count divided by a bucket size (at most two for distinct prices, at most three under equality).
+
+For each pair \(l,h\) in an affine triangle compute
+\[
+ \frac13\sum_i\min_{z,\ v\in{\mathrm{vert}}(z)}\sum_j\min_c\sum_k
+   \frac{u_{l,i,z,j,k}L(a_h,v,i,j,c,k)+u_{h,i,z,j,k}L(a_l,v,i,j,c,k)}{2}.
+\]
+Here the special symbol \(v=*\) means equality of the first two prices in each cost evaluation. Before terminal-action minimization, the expected cost is a degree-two Bernstein combination with weights \(\lambda_l^2,2\lambda_l\lambda_h\) and is affine in the distinct second-price cell's barycentric weights. Moving minima inside these convex sums gives a \textbf{lower} bound, valid also for any fresh private mixture. For constant-law polygons only their own vertex coefficients \(l=h\) are needed. The certificate stores all five laws as integer vectors. All 22 coefficient bounds reach at least \(214/75\), with exact equality on each of the last two cells. We claim the value \(214/75\) only for the finite barycentric grid. On the continuous simplex we use the upper bound \(V_3^{(3)}\le214/75\), which the explicit policy above proves, together with the certified lower endpoint above.
+
+For \(B_3^{(3)}\) the separate game's finite reduction is exact: for a fixed law, partition the pure outcome prefixes by equal price. A block objective is a sum of norms of integer counts minus its visit count times the price. The linearity regions cut the simplex at coordinate breakpoints \(k/m,\ m\le3\); at a minimizing vertex all but at most one coordinates are breakpoints, hence sixths suffice. If prices coalesce, merging cannot increase loss, and a pure strategy induces one of the partitions. The prior has orbit masses \((20,10,11,11,0)/52\) on \(iii,iij,iji,ijj,ijk\); its best response over all 28 first/second prices and existing/vertex final actions is \(36/13\). The three-tree symmetrized upper mixture \((5,6,2)/13\) is replayed on all 27 strings, giving the match and the same oblivious value. For \(V_3^{(3)}\) the opponent also observes past prices; the enclosure on the continuous simplex is the one above.
+
+For an explicit description of these three trees, use integer
+numerators in sixths. Each row lists the first price, the three second
+prices indexed by the first outcome, and the three tuples of last
+price indices, one tuple per first outcome. An index selects from
+the lexicographically sorted set of the two earlier prices and all
+vertices, starting at zero. Permute the class labels uniformly.
+\[
+\begin{array}{c|ccc|ccc}
+222&222&222&222&222&222&222\\
+024&600&060&024&320&221&011\\
+222&222&222&222&322&212&220
+\end{array}
+\]
+The first row always repeats the uniform price.
+\subsection{Price grids and the continuous simplex}\label{app:short_mesh}
+Let $V_{T,M}^{(3)}$ be the value of the adaptive game with forecasts restricted to the complete
+triangular grid of denominator $M$.  Then
+\[
+ V_{T,M}^{(3)}-\frac{4T}{3M}\le V_T^{(3)}\le V_{T,M}^{(3)}.
+\]
+Round $z$ by flooring $Mz$ and awarding the remaining
+$r\in\{0,1,2\}$ units to largest fractional parts.  The $\ell_1$ rounding
+loss is
+$2r/M$ minus twice the sum of those $r$ fractional parts divided by $M$,
+and is at most $4/(3M)$ because their sum is at least $r^2/3$.  A grid
+forecaster internally runs the continuum policy and emits the rounded
+point.  A grid opponent induces a legitimate continuum opponent that sees
+only deterministically rounded past and public outcomes, so the virtual
+trajectory has the intended law.  Separately scoring virtual labels can
+only decrease the score before the pathwise rounding error.  Taking
+suprema and infima proves the sandwich without assuming continuity.
+
+\subsection{The cover of first prices at four rounds}\label{app:short_cover}
+A depth-four scalar frontier can be represented by 69 root-orbit regions.
+Class permutations cover all 2304 denominator-48 elementary triangles;
+checking every rational centroid and aligned edge gives coverage by
+closure.  Refining one representative transports to its orbit.  Each
+completed scalar subroot is combined with the larger of its own and its
+ancestor's bound, then minimized over the full cover; unfinished subroots
+never contribute a threshold.  In the tensor pass, after the uniform first
+outcome every triangle has affine lower planes.  The minimum of the maximum
+of finitely many affine functions is an exact finite matrix game: the
+minimizing distribution represents barycentric weights and the maximizing
+action selects a certified plane.  On subdivision old planes restrict by
+exact midpoint averaging, so old verified bounds remain valid.  A known
+value at $x$ gives a lower cone at $p$ by swapping the physical labels
+$x,p$ in all future play; past information and bucket identities are
+preserved and each path changes score by at most $4\|p-x\|_1$.  A lower
+value at $x$ minus that distance is concave in $p$, so vertex interpolation
+is valid.  Missing descendants contribute only an already verified
+ancestor bound.

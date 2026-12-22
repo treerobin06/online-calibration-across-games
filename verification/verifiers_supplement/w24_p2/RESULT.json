@@ -1,29 +1,49 @@
 {
-  "job_id": "verified-run",
-  "status": "VERIFIED_PARTIAL_NOT_SHARP",
-  "device": "yao-gpu01-apostle-annal-9e-icloud",
-  "hostname": "yao-gpu01",
-  "source_scope": "main_frozen.tex defines only the unnormalized binary exact-price outer-l1 norm; the outer-r ledger is explicitly extended here.",
-  "upper_input": {"pressure": "shared_refs/w7_refs/GAUSSIAN_PROOF.md, Eq (1)", "lists": "ref/gf1_algorithm_ro.tex, lines 231–365", "method": "strict moment board with arbitrary q, deterministic weak descent reduction, point-list excursion charges; no scalar calibration interpolation"},
+  "games": "r>1: F=0 (infimum, not attained for T>=1); 0<B=O<=V, both loss conventions. Sharp exponent/equality of exponents of B and V not proved.",
+  "limits": [
+    "No proof of a sharp point exponent.",
+    "No four-game collapse for the literal outer-r extension with unrestricted finite fractional supports.",
+    "No novelty or venue-acceptance claim."
+  ],
+  "lower": {
+    "expected_unrooted": "B^P[T,r] >= c_r^r*T^(r/(r+1))",
+    "extra_from_frozen_l1": "point rooted exponent >= g_*+1/r-1 up to subpolynomial losses",
+    "prior": "equal mixture of iid fair path and uniform random fair-prefix cut followed by a constant fair-bit fill",
+    "rooted": "B[T,r] >= c_r*T^(1/(r+1))"
+  },
   "parameter_convention": "r fixed finite real >= 1; q>=1",
+  "source_scope": "main_frozen.tex defines only the unnormalized binary exact-price outer-l1 norm; the outer-r ledger is explicitly extended here.",
+  "status": "VERIFIED_PARTIAL_NOT_SHARP",
   "upper": {
-    "formula": "s_r in (0,1/2): cos(pi*s_r)=s_r/(2*r+s_r); q_r=1+s_r/(2*r); u(r)=(r+s_r)/(r*(r+1+s_r))",
-    "rooted": "V[T,r] <= polylog(T) T^u(r)",
-    "expected_unrooted": "V^P[T,r] <= polylog(T) T^(r*u(r))",
-    "r2_root_exponent_interval_open": ["24666819/69333638", "1233341/3466682"],
-    "r2_square_exponent_interval_open": ["24666819/34666819", "1233341/1733341"],
-    "breaks_stated_plugin": true,
     "breaks_035": false,
     "breaks_one_third": false,
-    "optimality_scope": "fixed list/fee Gaussian-majorant power budget, including separate q per scale; NOT minimax optimality"
+    "breaks_stated_plugin": true,
+    "expected_unrooted": "V^P[T,r] <= polylog(T) T^(r*u(r))",
+    "formula": "s_r in (0,1/2): cos(pi*s_r)=s_r/(2*r+s_r); q_r=1+s_r/(2*r); u(r)=(r+s_r)/(r*(r+1+s_r))",
+    "optimality_scope": "fixed list/fee Gaussian-majorant power budget, including separate q per scale; NOT minimax optimality",
+    "r2_root_exponent_interval_open": [
+      "24666819/69333638",
+      "1233341/3466682"
+    ],
+    "r2_square_exponent_interval_open": [
+      "24666819/34666819",
+      "1233341/1733341"
+    ],
+    "rooted": "V[T,r] <= polylog(T) T^u(r)"
   },
-  "lower": {
-    "rooted": "B[T,r] >= c_r*T^(1/(r+1))",
-    "expected_unrooted": "B^P[T,r] >= c_r^r*T^(r/(r+1))",
-    "prior": "equal mixture of iid fair path and uniform random fair-prefix cut followed by a constant fair-bit fill",
-    "extra_from_frozen_l1": "point rooted exponent >= g_*+1/r-1 up to subpolynomial losses"
+  "upper_input": {
+    "lists": "ref/gf1_algorithm_ro.tex, lines 231\u2013365",
+    "method": "strict moment board with arbitrary q, deterministic weak descent reduction, point-list excursion charges; no scalar calibration interpolation",
+    "pressure": "shared_refs/w7_refs/GAUSSIAN_PROOF.md, Eq (1)"
   },
-  "games": "r>1: F=0 (infimum, not attained for T>=1); 0<B=O<=V, both loss conventions. Sharp exponent/equality of exponents of B and V not proved.",
-  "verification": {"rational_division_only": true, "assert_statements": 0, "float_operations": 0, "functional_tamper_controls": 45, "finite_tag_words": 765, "finite_policy_trees_at_T3": 2187, "finite_list_state_horizon_pairs": 6245, "finite_checks_are_not_universal_proofs": true},
-  "limits": ["No proof of a sharp point exponent.", "No four-game collapse for the literal outer-r extension with unrestricted finite fractional supports.", "No novelty or venue-acceptance claim."]
+  "verification": {
+    "assert_statements": 0,
+    "finite_checks_are_not_universal_proofs": true,
+    "finite_list_state_horizon_pairs": 6245,
+    "finite_policy_trees_at_T3": 2187,
+    "finite_tag_words": 765,
+    "float_operations": 0,
+    "functional_tamper_controls": 45,
+    "rational_division_only": true
+  }
 }

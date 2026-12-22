@@ -1,0 +1,30 @@
+K=3 s=90358001/200000000 alpha=490358001/690358001 beta=400000000/690358001 pure=710295238543/1000000000000
+K=4 s=381434297/1000000000 alpha=3381434297/4381434297 beta=2000000000/4381434297 pure=771764236957/1000000000000
+K=5 s=333332617/1000000000 alpha=4333332617/5333332617 beta=2000000000/5333332617 pure=812499974817/1000000000000
+K=10 s=44334347/200000000 alpha=1844334347/2044334347 beta=400000000/2044334347 pure=902168644629/1000000000000
+TAMPER_REJECT H H and Delta
+TAMPER_REJECT s H and Delta
+TAMPER_REJECT delta H and Delta
+TAMPER_REJECT p integrated power
+TAMPER_REJECT pstar integrated power
+TAMPER_REJECT kappa actual cosine and residual angle
+TAMPER_REJECT b private Lorentzian
+TAMPER_REJECT bin_power bin oscillation
+TAMPER_REJECT gamma profile parameters
+TAMPER_REJECT C low symmetric frequency
+TAMPER_REJECT c profile parameters
+TAMPER_REJECT short band geometry
+TAMPER_REJECT long band geometry
+TAMPER_REJECT holder Holder order
+TAMPER_REJECT charge Poisson tilt
+TAMPER_REJECT eta Poisson raw moments
+TAMPER_REJECT osc_excess Poisson tilt
+TAMPER_REJECT bill_excess integrated charge
+TAMPER_REJECT q_inner integrated power
+TAMPER_REJECT q_declared integrated power
+TAMPER_REJECT gaussian_lo Gaussian comparator
+TAMPER_REJECT pure_power pure power comparison
+TAMPER_REJECT exponent rate identity
+TAMPER_REJECT log_power rate identity
+NEGATIVE_CONTROLS=24/24
+EXACT_PARAMETERS_AND_INEQUALITIES=PASS NO_FLOAT_LITERAL=1 NO_TRUE_DIVISION=1 NO_ASSERT=1

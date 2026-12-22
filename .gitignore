@@ -11,3 +11,4 @@ __pycache__/
 *.fdb_latexmk
 *.fls
 *.synctex.gz
+!verification/verifiers_supplement/w26_p2/diagnostics/heatgain.log

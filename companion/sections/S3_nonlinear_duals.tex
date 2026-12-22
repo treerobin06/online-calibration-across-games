@@ -1,0 +1,196 @@
+\section{Nonlinear Duals of the Word Functional and Four Obstructions}\label{app:nonlinear-dual}
+Here $n$ is the size of the alphabet, $q\ge1$, and $c=4^{-q}$; neither the length of a word nor its side information is bounded.
+We write the word functional as an exact dual, solve that dual over affine prices, and give a nonlinear price that is strictly better for every $n\ge4$ when $1<q\le\frac32$.
+None of this changes the exponent $g_*$; it bounds $M_q(n)$ at finite $n$ and shows which prices cannot do more.
+
+\subsection{The exact dual}\label{app:dual-exact}
+Let $E$ consist of the empty symbol $0$ and intervals $[i,j]$, $1\leq i\leq j\leq n$. At any moment let $z$ be the conditional law, given the history, of the extrema of the remaining word: the symbol $0$ if that word is empty and $[\min,\max]$ otherwise. For letter $x$, let $T_xz$ be the pushforward of $z$ under $I\mapsto\operatorname{hull}(\{x\}\cup I)$, including $0\mapsto[x,x]$. Write
+\[
+ d=z_0,\qquad u=\sum_{I:\min I>x}z_I,\qquad v=\sum_{I:\max I<x}z_I,
+ \qquad R_x(z)=((d+u)(d+v))^q.
+\]
+Every $z$ in the simplex over $E$ is the extrema law of some word, namely of a mixture of deterministic ones.
+\begin{proposition}[Exact dual]\label{prop:dual-exact}
+For every $n\ge1$ and $q\ge1$,
+\[
+ M_q(n)=\min_F F(\delta_{[1,n]})=\min_F\sup_zF(z),
+\]
+where $F$ ranges over the functions with
+\[
+ F\text{ concave},\qquad F(\delta_0)\geq0,\qquad
+ F(T_xz)\geq R_x(z)+F(z)\quad\text{for all }x,z.
+\]
+\end{proposition}
+\begin{proof}
+Given any feasible $F$, telescope the prepend inequalities and apply Jensen over branches with their actual full first-entry signals (including branches giving the same first letter). The stop-only outcome costs $F(\delta_0)\geq0$. This bounds every finite tree by $F$ of its extrema law. Conversely let $V(z)$ be the supremum of finite-tree scores with that exact extrema law. It is finite, for example by the affine certificate below. Randomizing the root and revealing the choice at or before the first entry proves concavity, by approximation for each finitely many input trees. Prepending a fixed $x$ with no new information about the continuation, and revealing the original tree's entry signals only after $x$, proves the required one-step inequality, again by approximation. $V(\delta_0)=0$. Hence $V$ itself attains both dual minima. In fact
+\[
+ V(\delta_{[i,j]})=M_q(j-i+1):
+\]
+containment gives the upper bound, and prepending $i,j$ to an arbitrary tree supported on $[i,j]$ forces those exact extrema without lowering original entry scores. In particular the pure state on the full span suffices.
+\end{proof}
+
+\subsection{Affine prices}\label{app:dual-affine}
+\begin{proposition}[Affine prices]\label{prop:dual-affine}
+Among the affine functions $F$ that are feasible in Proposition~\ref{prop:dual-exact}, the least value of $F(\delta_{[1,n]})$ is $1+(n-2)4^{-q}$ for every $n\ge2$. In particular $M_q(n)\le1+(n-2)4^{-q}$.
+\end{proposition}
+\begin{proof}
+Normalize $F(\delta_0)=0$ by subtracting its constant. An affine $F$ is the expectation of a price $\phi(I)$ with $\phi(0)=0$. For $n\geq2$ set
+\[
+ \phi(I)=1+c\,\#(I\cap\{2,\ldots,n-1\})\quad (I\ne0).
+\]
+This is a supersolution. At endpoint $x$, one arm of the product equals $d$, so the reward is at most $d$, paid by stopping. At an interior $x$, its expected increment is at least $d+c(u+v)$: on a strictly separated, nonempty interval the hull gains at least this interior point, and on a stop the cost gained is at least $1$. Let $m=d+u+v$. When $m>0$ put $t=d/m$ and $p=u/(u+v)$ if the denominator is positive (otherwise choose either $p$). Then
+\[
+ ((d+u)(d+v))^q
+ =m^{2q}\bigl[t+(1-t)^2p(1-p)\bigr]^q
+ \leq m\bigl[t+(1-t)4^{-q}\bigr],
+\]
+by convexity and $m\leq1$. The case $m=0$ is immediate.
+
+Optimality over all affine $F$: $\phi([i,i])\geq1$ by prepending to empty. At each interior $x$ choose $z$ half on $[1,x-1]$ and half on $[x+1,n]$. The two dual marginal prices satisfy
+\[
+ [\phi([1,x])-\phi([1,x-1])]
+ +[\phi([x,n])-\phi([x+1,n])]\geq2c.
+\]
+They both equal $c$ in the displayed certificate. Sum over $x$: two telescopes give
+\[
+ \phi([1,n-1])+\phi([2,n])\geq2+2(n-2)c.
+\]
+Pure extensions never decrease $\phi$ by the one-step inequality. In particular
+\[
+ \phi([1,n])\geq1+(n-2)c.
+\]
+\end{proof}
+A pointwise infimum of feasible affine prices therefore cannot do better at the full span. Nonlinear prices can, because their supporting planes need not be feasible.
+
+We have $M_q(1)=M_q(2)=1$. Also $M_q(3)=1+c$ exactly, attained by $2$ followed by either terminal $1$ or $3$ with equal probabilities. For horizon at most two the same value holds for every $n\geq3$ (the first entry earns at most $d+c(1-d)$; nonempty second entries earn $1$). For longer words this fails already at $n=4$: emit $2$, then terminal $1$ with probability $1/4$, otherwise $3$ followed by terminal $2$ or $4$ with equal probabilities. The score is exactly
+\[
+ 1+(3/32)^q+3c/4.
+\]
+Its excess above $1+c$ is $c[(3/8)^q-1/4]>0$ when $q\leq5/4$, since $(3/8)^5>(1/4)^4$. So a recursion that keeps the rest of the word on the side chosen first is not exact.
+
+\subsection{Edge prices}\label{app:dual-edges}
+\begin{theorem}[Nonlinear edge prices]\label{thm:nonlinear-dual}
+For $1\le q\le3/2$ and every $n\ge1$,
+\[
+ M_q(n)\le1+\frac{n-1}{2(4^q-1)},
+\]
+and for $6/5\le q\le3/2$ also
+\[
+ M_q(n)\le1+(n-1)\gfSplineCoeffFrac\cdot4^{-q}.
+\]
+For $n\ge3$ the coefficient of the first bound is optimal among all prices that charge one concave nondecreasing function of the probability of covering each edge and one unit for stopping; for odd $n$ it remains optimal when different edges may use different functions.
+\end{theorem}
+
+\paragraph{The price.}
+Use the conditional law $z$ of the empty symbol or the entire suffix interval $[\min,\max]$. Prepending $x$ acts by $T_x$: replace each interval by its hull with $x$, and the empty symbol by $[x,x]$. By Proposition~\ref{prop:dual-exact}, a concave $F$ with $F(\text{empty})\geq0$ and
+\[
+ F(T_xz)-F(z)\geq((d+u)(d+v))^q
+\]
+bounds every finite signaled tree by its root cost: take expectations of the prepend inequalities, using concavity when branches reveal information. Our $F$ never exceeds its value at the point mass on $[1,n]$. For $e=(i,i+1)$ let
+\[
+ p_e(z)=\mathbb{P}(\text{the interval contains both ends of }e).
+\]
+For a convex nondecreasing $G$, $G(0)=0,G(1)=1$, set
+\[
+ F(z)=1-d+a\sum_e[1-G(1-p_e(z))].
+\]
+It is concave; all edge occupancies are nondecreasing under a prepend. At an endpoint one of the strict nonempty probabilities vanishes and the reward is at most $d$; the unit stop term pays $d$. When $n=1$ this gives the exact value $1$.
+
+\paragraph{Reduction to one inequality.}
+Let $x$ be interior, $m=d+u+v$, with $m=0$ trivial. At either incident edge $p_e\leq1-m$. Prepending $x$ newly covers the right edge with probability at least $u$ and the left edge with probability at least $v$. By convexity of $G$ their gain divided by $a$ is at least
+\[
+ [G(m)-G(m-u)]+[G(m)-G(m-v)].
+\]
+Let $t=d/m$, $l=1-t$, and $u=mlp$, $v=ml(1-p)$, allowing arbitrary $p$ if $l=0$. Convexity gives
+\[
+ G(m)-G(m-ly)\geq l[G(m)-G(m-y)].
+\]
+The reward is
+\[
+ m^{2q}[t+l^2p(1-p)]^q\leq m^{2q}[t+l(p(1-p))^q].
+\]
+Indeed $l^2\leq l$ and the $q$-power is convex. Since $m^{2q}t\leq d$, it suffices to prove for every $0\leq m,p\leq1$ that
+\begin{equation}\label{eq:edge-price}
+ a[2G(m)-G(mp)-G(m(1-p))]
+ \geq m^{2q}[p(1-p)]^q.
+\end{equation}
+For $d=0$ this reduction is realized exactly by mass $1-m$ on $[1,n]$, with the remainder split on the singleton neighbors $x-1,x+1$ with weights $mp,m(1-p)$. All other edge occupancies are unchanged.
+
+\paragraph{The power price.}
+Put $k=2q$, $c=4^{-q}=2^{-k}$, $G(s)=s^k$, and $a=c/(2-2c)$. Let $e=|2p-1|$. For $2\leq k\leq3$, Taylor expansion about $1$ at $\pm e$ through cubic order, summed and using the nonpositive fourth derivative, gives
+\[
+ p^k+(1-p)^k\leq2^{1-k}[1+k(k-1)e^2/2].
+\]
+Use continuity at $e=1$, or exact polynomials for $k=2,3$. Since $1+k(k-1)/2\leq4\leq2^k$, the denominator $2-p^k-(1-p)^k$ is at least
+\[
+ (2-2c)(1-e^2).
+\]
+Also $[p(1-p)]^q=c(1-e^2)^q\leq c(1-e^2)$. This proves~\eqref{eq:edge-price}. Equality holds at $p=1/2$ at every jump mass, including $m=1$.
+
+\paragraph{The coefficient is optimal.}
+Let $h(p_e)$ be any one nondecreasing concave edge function, $h(0)=0$, with unit stop payment. Use the actual two-neighbor law above with $p=1/2$. At $m=2^{-j}$, its Bellman constraint reads
+\[
+ 2[h(1-2^{-j-1})-h(1-2^{-j})]\geq c\,2^{-kj}.
+\]
+Summing $j=0,1,\ldots$, the left side is at most $2h(1)$. Thus
+\[
+ h(1)\geq \frac{c}{2(1-c)},
+\]
+and the power price attains it. For heterogeneous $h_i$, summing at pivot $x$ gives
+\[
+ h_{x-1}(1)+h_x(1)\geq \frac{c}{1-c}.
+\]
+Disjoint pivots $2,4,\ldots$ yield a total at least $\lfloor(n-1)/2\rfloor c/(1-c)$, equal to our total when $n$ is odd ($n\geq3$). For $G(s)=s^b$ the exact balanced required coefficient is
+\[
+ \frac{c\,m^{2q-b}}{2-2^{1-b}}.
+\]
+If $b>2q$ it fails with an unbounded requirement at small $m$; if $b<2q$ it loses efficiency there and already needs more price at $m=1$.
+
+\paragraph{A price with two quadratic pieces.}
+Set $B=1/32$,
+\[
+ G(s)=(1-B)s^2+B(2s-1)_+^2,\qquad a=\frac{64}{97}c.
+\]
+The first derivative matches at $1/2$. Let $D=2G(m)-G(mp)-G(m(1-p))$, and $e=|2p-1|$. At most the larger child activates the hinge, and $(m(1+e)-1)_+\leq me$. Consequently
+\[
+ D\geq D_0(m)-(1+B)m^2e^2/2,
+ \qquad D_0(m)=3(1-B)m^2/2+2B(2m-1)_+^2.
+\]
+Because $3(1-B)\geq1+B$ this is at least $D_0(m)(1-e^2)$. For $12/5\leq k\leq3$,
+\[
+ mD_0'-kD_0\leq[-(k-2)3(1-B)/2+8B]m^2<0.
+\]
+Differentiate the hinge square and use $(2m-1)_+\leq m$, dropping its nonpositive term. Hence $D_0(m)/m^k$ decreases to $D_0(1)=97/64$. Substitution in~\eqref{eq:edge-price} gives the stated bound, sharp for this spline at $m=1,p=1/2$.
+
+\subsection{Four obstructions}\label{app:dual-obstructions}
+\paragraph{Additive prices stay linear.}
+Consider any additive portfolio $h_i(\mathbb{P}(\text{interval}\in A_i))$ of nondecreasing prices on upward-closed Boolean interval properties $A_i$, in addition to the unit stop payment; normalize $h_i(0)=0$. Ignore constant features. At an interior $x$ take mass $1/2$ on $[1,x-1]$ and $1/2$ on $[x+1,n]$. Along the increasing prefix chain a given Boolean property can change only at a single prefix step; the suffix chain has the same bound. Hence among $x=2,\ldots,n-1$ this feature can produce a positive increment at at most two pivots, of size at most $h_i(1)$ each. Summing the prepend constraints gives
+\[
+ \sum_i h_i(1)\geq (n-2)4^{-q}/2.
+\]
+So no additive price on monotone Boolean features, however many there are, is sublinear in $n$. For infinite nonnegative portfolios apply the same argument by Tonelli. Prices with interactions or with nonmonotone features are not covered, and the statement limits this class of proofs, not $M_q$.
+
+\paragraph{The two arms do not determine a price.}
+Already at $n=7$ take root $4$, children $2$ and $6$ fair, and let the child emit a fair adjacent terminal ($1$ or $3$; $5$ or $7$). The entire nonempty suffix is above or below the root with probabilities $1/2,1/2$, and both child entries have exactly the same conditional arm pair, with no stop. Thus a function of the two arms alone has zero expected drop at a node with strictly positive reward $c$. This rules out every price that depends on the two arms only, smooth or not, including concave envelopes. Prices that also see the interval or a budget for its size are not covered.
+
+\paragraph{Truncation credits of two coordinates do not add.}
+For any joint law $Q$ on two independent reference normals and finite joint entropy, the sum of the two full conditional truncation entropy charges equals
+\[
+ D(Q\Vert\gamma^2)+I_Q(X;Y),
+\]
+not $D(Q\Vert\gamma^2)$. This follows immediately by factoring the joint density both ways. Mean-shift subtraction in each coordinate does not remove the overcount $I$. Restricting to a single halfspace $X+Y\geq0$ is an explicit counterexample even to the weaker proposal to credit $h(\mathbb{E}_QX)+h(\mathbb{E}_QY)$: $Q$ has cost $\log2$, and both means are $1/\sqrt\pi$. Here $\phi$ is the standard normal density, $Q_0(t)=\mathbb{P}(N\geq t)$ its tail, $x(t)=\phi(t)/Q_0(t)$ the mean after truncation at $t$, and $h$ the truncation entropy of Section~\ref{app:valley-sec5}, $h(x(t))=-\log Q_0(t)$. One has $Q_0(-1/2)<7/10<1/\sqrt2$ since $\pi>25/8$ and $\int_0^{1/2}\phi<\phi(0)/2$. Also $Q_0(-1/2)>2/3$ since $\phi(1/2)>1/3$ (use $\pi<22/7$ and $\exp(-1/8)>7/8$). Since $\exp(-1/8)<8/9$ and $8/(9\sqrt2)<2/3$, $x(-1/2)<1/\sqrt\pi$. Both $x(t)$ and $h(x)$ are increasing, so
+\[
+ 2h(1/\sqrt\pi)>-2\log Q_0(-1/2)>\log2.
+\]
+Rotating to $(X+Y)/\sqrt2$ restores equality, with the orthogonal coordinate unused.
+
+\paragraph{A common heavy-tailed scale.}
+Take a three-site symmetric random walk with two independent fair step signs multiplied by a common $R=2^K$, with
+\[
+ \mathbb{P}(K=j)=3\,4^{-j}/4.
+\]
+Its first absolute moment is finite. Take the two one-step arms at the middle and $t=2^k$. For almost every $y\geq t$, $f(y)=h(y)=\mathbb{P}(R\geq y)/2$, but the joint success probability is $\mathbb{P}(R\geq y)/4$. Integrating gives
+\[
+ A=B=\mathbb{E}(R-t)_+/2=2^{-k-2},\qquad J=2^{-k-3}.
+\]
+Hence $J/(AB)^p$ diverges for each $p>1/2$ as $k\to\infty$. So the insertion inequality fails for every $p>1/2$ already for one fixed law on three ranks. Truncated tails at growing $n$ are not covered by this example.

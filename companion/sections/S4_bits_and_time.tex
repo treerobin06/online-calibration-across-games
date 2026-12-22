@@ -1,0 +1,164 @@
+\section{Logarithmically Many Bits, and Time per Round}\label{app:quantization}
+The upper bound in Theorem~\ref{thm:common} comes from a finite minimax argument, which says nothing about resources.
+This appendix separates two of them.
+The minimax forecaster needs only $O(\log T)$ bits for its prices and for its probabilities (Theorem~\ref{thm:polybit-calibration}), but our proof does not make it fast.
+A simple forecaster in finite precision is fast, but we prove only the exponent $2/3$ for it (Theorem~\ref{thm:bit-vs-time-separation}).
+Throughout $K=2$, $r=1$, and $T\ge2$.
+The forecaster announces $p_t\in[0,1]$, the adaptive adversary chooses $y_t\in\{0,1\}$ from the public past $h_t$ and its own coins, and
+\[
+  \mathrm{Cal}_T(p, y) = \sum_{q \in [0, 1]} \left|\sum_{t : p_t = q} (y_t - q)\right|.
+\]
+Let $G_m = \{j / 2^m : 0 \le j \le 2^m\}$, and let $V_T(G_m)$ be the adaptive value when all prices lie in $G_m$.
+The proof of Theorem~\ref{thm:common} uses only prices in $G_{m_0}$ with $m_0=\lceil(\log_2T)/2\rceil$ (Section~\ref{app:polylog_point_upper}), so
+\begin{equation}\label{eq:native-grid}
+ V_T(G_{m_0})\le C\,T^gL(T)^{2-g},\qquad L(T)=1+\lfloor\log_2T\rfloor,
+\end{equation}
+for every $g=(1+s)/(2+s)$ with $M_{1+s/2}(n)\le n^s$ for all $n$.
+This holds with $g=3/5$ by Theorem~\ref{thm:heat_valley} and with $g=\gfPVGFrac$ by Theorem~\ref{thm:poisson_valley}.
+
+\subsection{Rounding probabilities}
+\begin{lemma}[Largest remainders]\label{lem:largest-remainder-tv}
+Let $x$ be a probability vector with $N$ entries and let $Q \ge 1$ be an integer. Set $k_i = \lfloor Q x_i \rfloor$, $f_i = Q x_i - k_i \in [0, 1)$, and $r = Q - \sum_{i=1}^N k_i \in \{0, \dots, N - 1\}$. Increment $k_i$ by $1$ on the $r$ indices $S_+$ with largest remainders $f_i$ (breaking ties arbitrarily) and set $\tilde{x}_i = k'_i / Q$. Then $\tilde x$ is a probability vector with entries in $Q^{-1}\mathbb Z$, and
+\begin{equation}\label{eq:largest-remainder-tv}
+  \mathrm{TV}(\tilde{x}, x)
+  = \frac{1}{2}\sum_{i=1}^N |\tilde{x}_i - x_i|
+  \le \frac{r(N - r)}{N Q}
+  \le \frac{N}{4Q}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\tau \in [0, 1]$ separate $\{f_i : i \in S_+\}$ from $\{f_i : i \in S_-\}$ where $S_- = \{1, \dots, N\} \setminus S_+$, so $f_i \ge \tau$ on $S_+$ and $f_i \le \tau$ on $S_-$. Because $\sum_{i=1}^N (\tilde{x}_i - x_i) = 0$, the positive and negative parts are equal:
+\[
+  Q \cdot \mathrm{TV}(\tilde{x}, x)
+  = \sum_{i \in S_+} (1 - f_i)
+  = \sum_{i \in S_-} f_i
+  \le \min\bigl(r(1 - \tau),\; (N - r)\tau\bigr).
+\]
+Maximizing $\min(r(1 - \tau), (N - r)\tau)$ over $\tau \in [0, 1]$ occurs at $\tau = r/N$, yielding $r(N - r)/N \le N/4$.
+\end{proof}
+
+\subsection{Prices and probabilities with \texorpdfstring{$O(\log T)$}{O(log T)} bits}
+\begin{theorem}[Bits]\label{thm:polybit-calibration}
+Let $T\ge2$ and $m\ge1$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Deterministic rounding.} Replace every price $p_t$ of a forecaster by the nearest point $\tilde p_t$ of $G_m$, ties downward. Then on every path
+\[
+ \mathrm{Cal}_T(\tilde{p}, y) \le \mathrm{Cal}_T(p, y) + \sum_{t=1}^T |p_t - \tilde{p}_t| \le \mathrm{Cal}_T(p, y) + T \cdot 2^{-(m+1)} .
+\]
+At $m=\lceil\log_2T\rceil$ the loss is at most $1/2$.
+\item \emph{Random rounding, once for each price.} Let $q_-(p)\le p\le q_+(p)$ be the neighbors of $p$ in $G_m$. The first time that a price $p$ is used draw $R_m(p)\in\{q_-(p),q_+(p)\}$ with mean $p$, and reuse it at every later visit. Then $\mathrm{Cal}_T(\tilde{p}, y) \le \mathrm{Cal}_T(p, y) + T \cdot 2^{-m}$ on every path, against every adaptive adversary. If the prices $p_t$ do not depend on the rounding coins, the expected loss is at most $T\cdot2^{-(m+1)}$.
+\item \emph{Fresh random rounding fails.} Suppose that $\tilde p_t\in\{q_-(p_t),q_+(p_t)\}$ is drawn with mean $p_t$ independently in every round. For every even $T$ and every $m\ge1$, on the outcomes $y_t=t\bmod2$ and the constant forecast $p_t=\frac12+2^{-(m+1)}$, we have $\mathrm{Cal}_T(p,y)=T\cdot2^{-(m+1)}$ but
+\begin{equation}\label{eq:bucket-splitting-lb}
+ \mathbb{E}\,\mathrm{Cal}_T(\tilde{p}, y)>\frac{\sqrt{T}}{4\sqrt{3}} .
+\end{equation}
+\item \emph{Bits for the probabilities.} Let $N_0=2^{m_0}+1$ and $b_0=\lceil\log_2(T^2N_0)\rceil-1=\frac52\log_2T+O(1)$. There is a forecaster on $G_{m_0}$ whose probabilities are multiples of $2^{-b_0}$ in every round, so that a price takes $m_0+1$ bits and a draw takes $b_0$ fair bits, and which guarantees against every adaptive adversary
+\[
+ \mathbb{E}\,\mathrm{Cal}_T\le V_T(G_{m_0})+\tfrac12 .
+\]
+By~\eqref{eq:native-grid} this is at most $C\,T^{\gfPVGFrac}L(T)^{2-\gfPVGFrac}+\frac12$; with the elementary bound of Theorem~\ref{thm:heat_valley} alone it is at most $C\,T^{3/5}L(T)^{7/5}+\frac12$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} An adversary of the rounded forecaster is also an adversary of the original one, because it can round the past prices itself. For each $q \in G_m$,
+\[
+  \tilde{B}_q
+  = \sum_{t : \tilde{p}_t = q} (y_t - q)
+  = \sum_{p : \tilde p = q} B_p + \sum_{t : \tilde{p}_t = q} (p_t - q).
+\]
+The triangle inequality and summation over $q\in G_m$ give the claim, since every price is rounded to exactly one $q$.
+
+\emph{Part (b).} Put $q_-(p) = \lfloor 2^m p \rfloor / 2^m$, $q_+(p) = \min(1, q_-(p) + 2^{-m})$, and $\theta(p) = 2^m(p - q_-(p))$. Then $R_m(p) = q_+(p)$ has probability $\theta(p)$. An adversary of the original forecaster can simulate this rounding, which uses independent coins and only the past. Since $R_m(p)$ is fixed for each price, no balance is split between two grid points, and as in part (a)
+\[
+  \mathrm{Cal}_T(\tilde{p}, y)
+  \le \mathrm{Cal}_T(p, y) + \sum_{t=1}^T |p_t - R_m(p_t)|
+  \le \mathrm{Cal}_T(p, y) + T \cdot 2^{-m},
+\]
+on every path. If the prices do not depend on the rounding coins, then $\mathbb{E}[|p_t - R_m(p_t)| \mid p_t] = 2\theta(p_t)(1 - \theta(p_t)) 2^{-m} \le 2^{-(m+1)}$.
+
+The rounded price has mean $p$ when $p$ is used for the first time, and at every later visit whose occurrence does not depend on the coins drawn so far. An adaptive opponent sees the rounded prices and may steer the play back to $p$ only after one of the two outcomes of the rounding; then the conditional mean at the later visit is not $p$. The bound on every path does not use the mean and is not affected.
+
+\emph{Part (c).} Let $T = 2k \ge 2$, $m \ge 1$, $y_t = t \bmod 2$ ($k$ ones and $k$ zeros), and $p_t \equiv 1/2 + 2^{-(m+1)}$. Then $q_- = 1/2$, $q_+ = 1/2 + 2^{-m}$, $\theta = 1/2$, and $\mathrm{Cal}_T(p, y) = |k - 2k(1/2 + 2^{-(m+1)})| = T \cdot 2^{-(m+1)}$. Under fresh rounding let $N_1, N_0$ be the numbers of rounds with $y_t = 1$ and with $y_t = 0$ that are rounded to $q_+$; they are independent and $\mathrm{Binomial}(k, 1/2)$. The balance at the price $1/2$ is $\tilde{B}_{1/2} = (k - N_1)\frac{1}{2} - (k - N_0)\frac{1}{2} = -(N_1 - N_0)/2$. Write $D = N_1 - N_0 = \sum_{j=1}^k Z_j$, where $Z_j \in \{-1, 0, +1\}$ are i.i.d.\ with $\Pr(Z_j = \pm 1) = 1/4$ and $\Pr(Z_j = 0) = 1/2$. Then $\mathbb{E}[Z_j] = 0$, $\mathbb{E}[Z_j^2] = 1/2$, and $\mathbb{E}[Z_j^4] = 1/2$, so
+\[
+  \mathbb{E}[D^2] = \frac{k}{2},
+  \qquad
+  \mathbb{E}[D^4] = \frac{k}{2} + 3k(k - 1)\cdot\frac{1}{4} = \frac{3k^2 - k}{4} < \frac{3k^2}{4}.
+\]
+By H\"older's inequality, $\mathbb{E}[D^2] = \mathbb{E}[|D|^{2/3}|D|^{4/3}] \le (\mathbb{E}|D|)^{2/3}(\mathbb{E}[D^4])^{1/3}$, whence
+\[
+  \mathbb{E}[\mathrm{Cal}_T(\tilde{p}, y)]
+  \ge \mathbb{E}\bigl[|\tilde{B}_{1/2}|\bigr]
+  = \frac{1}{2}\mathbb{E}|D|
+  \ge \frac{1}{2}\frac{(\mathbb{E}[D^2])^{3/2}}{(\mathbb{E}[D^4])^{1/2}}
+  > \frac{1}{2}\frac{(k/2)^{3/2}}{(3k^2/4)^{1/2}}
+  = \frac{\sqrt{k}}{2\sqrt{6}}
+  = \frac{\sqrt{T}}{4\sqrt{3}}.
+\]
+
+\emph{Part (d).} The game on $G_{m_0}$ is a finite zero-sum game with perfect recall, so the minimax theorem and Kuhn's theorem give an optimal behavioral strategy $\mu^*$. Applying Lemma~\ref{lem:largest-remainder-tv} to $\mu^*(\cdot \mid h_t)$ with $N = N_0$ and $Q = 2^{b_0}$ gives $\|\tilde{\mu}(\cdot \mid h_t) - \mu^*(\cdot \mid h_t)\|_{\mathrm{TV}} \le N_0 \cdot 2^{-(b_0 + 2)}$ at every history $h_t$. Coupling the two processes round by round against any adversary $\mathcal{B}$ gives $\mathrm{TV}(\mathbb{P}_{\tilde{\mu}, \mathcal{B}},\, \mathbb{P}_{\mu^*, \mathcal{B}}) \le T N_0 \cdot 2^{-(b_0 + 2)}$. Since $0 \le \mathrm{Cal}_T \le T$,
+\[
+  \mathbb{E}_{\tilde{\mu}, \mathcal{B}}[\mathrm{Cal}_T]
+  \le V_T(G_{m_0}) + T^2 N_0 \cdot 2^{-(b_0 + 2)}
+  \le V_T(G_{m_0}) + \frac{1}{2}
+\]
+by the choice of $b_0$.
+\end{proof}
+
+\subsection{A fast forecaster at the exponent 2/3}
+Part (d) does not give a fast algorithm.
+Its proof uses the minimax theorem twice, on the finite set of decorated words of length at most $T$ and on the game tree over $G_{m_0}$, and both have size exponential in $T$.
+The proof of Theorem~\ref{thm:heat_valley} is constructive, but the height at which it places a marker is computed from the survival probabilities of a known word, and these are not available online.
+The following forecaster needs neither.
+
+\begin{theorem}[A fast forecaster in finite precision]\label{thm:bit-vs-time-separation}
+Let $T \ge 2$, $m = \lceil (\log_2 T)/3 \rceil$, $n = 2^m\in[T^{1/3},2T^{1/3}]$, $b = \lceil \log_2 T \rceil+2$, and $b'=b+4$.
+For rational $x\ge0$ let $\operatorname{rt}(x)$ be a multiple of $2^{-b'}$ with $\sqrt x\le\operatorname{rt}(x)\le\sqrt x+2^{-b'}$, computed with an integer square root, and put $\hat\sigma=\operatorname{rt}\bigl(T/(2(n+1))\bigr)$.
+Keep the $n+1$ rational balances $B_j = \sum_{s < t,\, p_s = j/n} (y_s - j/n)$, and in round $t$ do the following.
+\begin{enumerate}
+\item Find by binary search an index $j\in\{0,\dots,n-1\}$ with $B_j\ge0\ge B_{j+1}$. If one of the two balances is zero, announce its price.
+\item Otherwise compute $\hat g_i=B_i/\operatorname{rt}(B_i^2+\hat\sigma^2)$ for $i\in\{j,j+1\}$, so that $\hat g_j>0>\hat g_{j+1}$, and $\hat q=-\hat g_{j+1}/(\hat g_j-\hat g_{j+1})$.
+\item Round $(\hat q,1-\hat q)$ to multiples of $2^{-b}$ as in Lemma~\ref{lem:largest-remainder-tv}. Announce $j/n$ with the rounded probability of $\hat q$ and $(j+1)/n$ otherwise.
+\end{enumerate}
+This takes $O(\log T)$ operations on integers of $O(\log T)$ bits and $b$ random bits per round, $m+1$ bits for each price, and memory for $O(T^{1/3})$ balances. Against every adaptive adversary
+\begin{equation}\label{eq:alg-b-bound}
+ \mathbb{E}\,\mathrm{Cal}_T\le(n + 1)\hat\sigma + \frac{T}{n} + \frac{T}{2\hat\sigma} + \frac{17}{16}\,T \cdot 2^{-b}\le\frac Tn+\sqrt{2(n+1)T}+\frac5{16}<(1 + \sqrt{6})\, T^{2/3} + 1 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $\Psi(B) = \sum_{j=0}^n \psi(B_j)$ with $\psi(x) = \sqrt{x^2 + \hat\sigma^2}$.
+Then $|x| \le \psi(x)$, $|\psi'|<1$, and $0<\psi'' \le 1/\hat\sigma$, so $\psi(x + h) - \psi(x) \le \psi'(x)h + h^2/(2\hat\sigma)$ for all real $x,h$.
+Since $n+1\le3T^{1/3}$, we have $\hat\sigma^2\ge T/(2(n+1))\ge T^{2/3}/6>\frac14$, so $\hat\sigma>\frac12$.
+
+We have $B_0=\sum_{p_s=0}y_s\ge0$ and $B_n=\sum_{p_s=1}(y_s-1)\le0$.
+So binary search on the signs of the balances, which keeps $B_{\mathrm{lo}}\ge0\ge B_{\mathrm{hi}}$, ends after $m$ steps with an index as in Step~1.
+If one of the two balances is zero, then $\psi'$ vanishes there and the first-order term of the round is zero.
+
+Otherwise let $x=B_j>0$, $z=-B_{j+1}>0$, and let $g_j=x/\psi(x)$, $g_{j+1}=-z/\psi(z)$ be the exact slopes and $q=-g_{j+1}/(g_j-g_{j+1})$ the exact weight. Then $q g_j+(1-q)g_{j+1}=0$, and for either outcome $y$
+\[
+  q g_{j}\Bigl(y - \frac{j}{n}\Bigr) + (1 - q) g_{j+1}\Bigl(y - \frac{j + 1}{n}\Bigr)= \frac{1}{n}\,q g_{j} \le \frac{1}{n} .
+\]
+The computed roots are $\psi(x)+\epsilon_1$ and $\psi(z)+\epsilon_2$ with $0\le\epsilon_1,\epsilon_2\le2^{-b'}$.
+Writing $q=z\psi(x)/(z\psi(x)+x\psi(z))$ and $\hat q$ in the same way,
+\[
+ |\hat q-q|\le\frac{xz\,|\epsilon_1\psi(z)-\epsilon_2\psi(x)|}{(z\psi(x)+x\psi(z))^2}\le\frac{2^{-b'}\max(\psi(x),\psi(z))}{4\,\psi(x)\psi(z)}\le\frac{2^{-b'}}{4\hat\sigma}<2^{-(b'+1)} .
+\]
+By Lemma~\ref{lem:largest-remainder-tv} with $N=2$ and $Q=2^b$ the rounding moves $\hat q$ by at most $2^{-(b+1)}$.
+So the probability in use differs from $q$ by less than $2^{-(b+1)}(1+2^{-4})=\frac{17}{32}2^{-b}$, which changes the first-order term by at most twice this amount.
+
+One round changes one balance by at most one.
+Hence the conditional expectation of the increase of $\Psi$ in one round is at most $1/n+\frac{17}{16}2^{-b}+1/(2\hat\sigma)$, whatever the outcome.
+Summing over $T$ rounds and using $\mathrm{Cal}_T\le\Psi$ and $\Psi(0)=(n+1)\hat\sigma$ gives the first inequality in~\eqref{eq:alg-b-bound}.
+The sum $(n+1)x+T/(2x)$ is smallest at $x_0=\sqrt{T/(2(n+1))}$, where it is $\sqrt{2(n+1)T}$, and $x_0\le\hat\sigma\le x_0+2^{-b'}$.
+So the first and third terms exceed $\sqrt{2(n+1)T}$ by at most $(n+1)2^{-b'}\le3T/(64T)=\frac3{64}$, and the last term is at most $\frac{17}{64}$; together this is $\frac5{16}$.
+Finally $n\ge T^{1/3}$ and $n+1\le3T^{1/3}$ give the last inequality.
+\end{proof}
+
+The exponent $2/3$ is what this analysis gives and not a lower bound for the algorithm: over all grid sizes $n$, the bound $T/n+\sqrt{2(n+1)T}$ is of order at least $T^{2/3}$.
+
+\begin{remark}[Below $2/3$ in polynomial time]\label{rem:polybit-external-compiler}
+To improve this upper bound one needs several scales.
+\citet[Theorem~1.1]{noarov} constructs an anytime forecaster that uses $O(\log(2t))$ time in round $t$ and attains the minimax exponent $g_*$ up to $o(1)$ without knowing it; with Theorem~\ref{thm:poisson_valley} its error is $T^{\gfPVGFrac+o(1)}$.
+We do not reprove that result here.
+\end{remark}

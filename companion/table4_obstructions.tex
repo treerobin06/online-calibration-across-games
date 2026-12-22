@@ -1,0 +1,41 @@
+\begin{table}[!htp]
+\caption{\textbf{Fourteen walls: what each family of proofs provably cannot do.}
+Scope: every row bounds a proof family, never a game value $F$, $B$, $O$, or $V$.
+To pass a wall, drop the assumption in the fourth column.
+The last column names the theorem of this paper that has done so, or the open frontier of Section~\ref{sec:frontiers} that the wall constrains.
+Row~S is the corresponding limit for means on a segment.
+Lean checks row~6 and the closing inequality of row~1; the rest is Tier~III.
+Proofs are all contained in this companion report: row~2 in Section~\ref{app:gaussian-arrays}; rows~1, 3, 4, 6, 9 in Section~\ref{app:obstructions}; rows~10--11 in Section~\ref{app:planar-obstructions}; rows~7, 8, 13, 14 in Section~\ref{sec:comp-lb-ceilings}; row~5 in Section~\ref{sec:comp-extended-data}; rows~12a--12b in Section~\ref{sec:comp-multiclass-ext}; and row~S in Section~\ref{sec:comp-slice-spine-ext}.}\label{tab:obstructions}
+\centering
+\footnotesize
+{\setlength{\tabcolsep}{3.0pt}%
+\begin{tabularx}{\textwidth}{@{}rP{.275\textwidth}P{.325\textwidth}P{.195\textwidth}Y@{}}
+\toprule
+ & Family of proofs & Certified limit & Assumption to drop & Passed by \\
+\midrule
+\multicolumn{5}{@{}l}{\rule{0pt}{9.5pt}\textbf{I. The wall of time}}\\
+1 & Volume potentials $M^kF(A/M)$ & $g>\gfWallThreshold>3/5$ for all $k>0$ and continuous $F$ & A potential of volume form & Thm.~\ref{thm:gaussian} \\
+\midrule
+\multicolumn{5}{@{}l}{\rule{0pt}{9.5pt}\textbf{II. Walls of the path law, in the accounting of Lemma~\ref{lem:excursion_cut}}}\\
+2 & Gaussian paths and their scale mixtures & $H\ge H_G(q)$, hence $g\ge g_G$ & Gaussianity, or rule~\eqref{eq:insertion} & Thm.~\ref{thm:master} \\
+3 & Fractional noise and causal filters $(1-B)^d$ & Insertion power at most $1/(1+\cos\pi H)$ & Filters of bounded steps & Thm.~\ref{thm:master} \\
+4 & Stationary determinantal paths; schemes with fixed lookahead & Power at most $1/2$; divergence at $n=7$ & Two-valued steps; lookahead & Frontier 1 \\
+5 & Our valley proof, one profile per block & \best{$g=\gfPVArchWall$ fails} by at least $0.000116880$ & One profile per block & Frontier 1 \\
+\midrule
+\multicolumn{5}{@{}l}{\rule{0pt}{9.5pt}\textbf{III. Walls of the binary adversary}}\\
+6 & One word on $n\le\gfFiniteNoGoMaxN$ letters & Proves less than $553/953<0.580273$ & A small alphabet & Thm.~\ref{thm:lower5coord} \\
+7 & Fair valley trees on public iid terrain & Growth rate at most $g=\gfLBCeilOUDec$ & Independent public terrain & Frontier 1 \\
+8 & Order moments of the conditional Ornstein--Uhlenbeck walk & $g\le\gfLBCeilOUDec$ & The comparison with this walk & Frontier 1 \\
+9 & Four-date walks at $K=r=2$, symmetric signs & Pressure at most $1$, so no gain & Separate prices for each date & Frontier 5 \\
+\midrule
+\multicolumn{5}{@{}l}{\rule{0pt}{9.5pt}\textbf{IV. Walls of the plane}}\\
+10 & Planar island cuts; straight Gaussian cuts & Regluing one cut costs $\Theta_H(M)$, not $M^H$; straight cuts need $\rho\ge1-1/\sqrt2$ & Bills charged per component & Frontier 3 \\
+11 & Row-by-row accounting, Gaussian rows & $g\ge0.710295$ & Separate or Gaussian rows & Thm.~\ref{thm:multiclass_upper}(b) \\
+12a & Ternary ledger, full price in the first row, Gaussian pair $(q,q)$ & $h\le2/5$ impossible: no exponent up to $\gfMultKThreeOldLedgerWallFrac$ & Full first-row price, or a Gaussian $(q,q)$ & Thm.~\ref{thm:multiclass_upper}(b) \\
+12b & Ternary ledger, any first row, Gaussian pair $(q,q)$ or $(\alpha,2)$ & \best{$h\le1/3$ impossible}: no exponent up to $\gfMultKThreeScalarWall$; for $(q,q)$, numerically up to $\gfMultKThreeOwnLedgerNum$ & A Gaussian pair $(\alpha,2)$ & Frontier 3 \\
+13 & Radial digit words, any predictable tilt in $[\frac12,1]$ & $g<\gfMultKThreeCeilTilt=0.6488$ & Radial digit words & Thm.~\ref{thm:multiclass_lower}(b) \\
+14 & Ternary trees with product witnesses & \best{$g<\gfMultKThreeCeilTemplate=\gfMultKThreeCeilTemplateDec$} & Witnesses paid by layer & Frontier 3 \\
+S & Slices: one tilted peak walk, tilt in $[\frac54,2)$ & $g<\gfSliceSingleTiltCeilingFrac<\gfSliceHiFrac$ & A single tilt & Open \\
+\bottomrule
+\end{tabularx}}
+\end{table}

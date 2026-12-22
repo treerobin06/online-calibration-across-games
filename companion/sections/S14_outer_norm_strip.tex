@@ -1,0 +1,734 @@
+\section{Outer Norms with Three or More Outcomes: The Intermediate Strip \texorpdfstring{$1<r<2$}{1 < r < 2}}\label{sec:comp-outer-strip}\label{app:kr_phase}
+This section proves the intermediate strip $1<r<2$ for $K\ge3$ outcomes (including the sharp bracket $[\gfKrThreeThreeHalfLoFrac,\,\gfKrThreeThreeHalfHiFrac]$ at $K=3$, $r=3/2$) and displays the complete $(K,r)$ phase table.
+
+\begin{table}[t]
+\caption{\textbf{Growth exponents of $C_{T,r}$ for $K$ outcomes.}
+Entries bracket the growth of $B_{T,r}^{(K)}=O_{T,r}^{(K)}\le V_{T,r}^{(K)}$, with endpoints rounded outward; the corner $K=2$, $r=1$ is $g_*$ and covers all four games.
+\best{Bold} entries are exact, with constants $\gfKrExactConstLo$ and $2$ and no logarithmic gap, and the shaded row gives the common limit of $\underline g(K,r)$ and $\overline g(K,r)$.
+All upper ends at $K=2$ and at $r=1$ come from valley paths; at $r=4$ the gain over the Gaussian bound is below the last printed digit.}\label{tab:kr_phase_diagram}
+\centering
+\footnotesize
+{\setlength{\tabcolsep}{2.8pt}%
+\begin{tabularx}{\textwidth}{@{}l*{5}{>{\centering\arraybackslash}X}@{}}
+\toprule
+$K$ & $r = 1$ & $r = 3/2$ & $r = 2$ & $r = 3$ & $r = 4$ \\
+\midrule
+$2$ & $(\gfLBGOutSeven,\,\gfPVGOutSix)$ & $(\gfBinaryLThreeHalfLoOut,\,\gfBinaryLThreeHalfHiOut)$ & $(\gfBinaryLTwoLowerOutSix,\,\gfBinaryLTwoOutSix)$ & $(\gfBinaryLThreeLoOut,\,\gfBinaryLThreeHiOut)$ & $(\gfBinaryLFourLoOut,\,\gfBinaryLFourHiOut)$ \\
+\rule[-4.5pt]{0pt}{14pt}$3$ & $[\gfMultKThreeLowerAllH,\,\gfMultKThreePureOut)$ & $[\gfKrThreeThreeHalfLoDec,\,\gfKrThreeThreeHalfHiOut)$ & \best{$\boldsymbol{1/2}$} & \best{$\boldsymbol{1/3}$} & \best{$\boldsymbol{1/4}$} \\
+$4$ & $[\gfMultKFourLower,\,\gfMultKFourOut)$ & $[0.523809,\,\gfKrFourThreeHalfHiOut)$ & \best{$\boldsymbol{1/2}$} & \best{$\boldsymbol{1/3}$} & \best{$\boldsymbol{1/4}$} \\
+$5$ & $[\gfMultKFourLower,\,\gfMultKFiveOut)$ & $[0.527777,\,\gfKrFiveThreeHalfHiOut)$ & \best{$\boldsymbol{1/2}$} & \best{$\boldsymbol{1/3}$} & \best{$\boldsymbol{1/4}$} \\
+$10$ & $[\gfMultKFourLower,\,\gfMultKTenOut)$ & $[0.531531,\,\gfKrTenThreeHalfHiOut)$ & \best{$\boldsymbol{1/2}$} & \best{$\boldsymbol{1/3}$} & \best{$\boldsymbol{1/4}$} \\
+\rowhl $K\to\infty$ & \best{$\boldsymbol{1}$} & \best{$\boldsymbol{2/3}$} & \best{$\boldsymbol{1/2}$} & \best{$\boldsymbol{1/3}$} & \best{$\boldsymbol{1/4}$} \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+
+This appendix proves Theorem~\ref{thm:outer_lr}(c), that is, the bounds for $K\ge3$ and $1<r<2$. Part (b) of that theorem, the exact phase $r\ge2$, is proved in the main text.
+
+\subsection{Results}\label{app:kr_phase_laws}
+
+Before seeing $Y_t\in\{e_1,\ldots,e_K\}$ the forecaster announces a price $p_t$ in the simplex. For each exact price $p$ write
+\[
+ B_p(t)=\sum_{s\le t:\,p_s=p}(Y_s-p),\qquad
+ C_{t,r}=\Bigl(\sum_p\lVert B_p(t)\rVert_1^r\Bigr)^{1/r}.
+\]
+The loss is $\E C_{T,r}$. Constants may depend on $K$, $r$, and fixed parameters of a construction, but not on $T$ or the policy.
+An adaptive opponent sees past forecasts and outcomes, but not the current private move.
+
+\begin{theorem}[Upper bound]\label{thm:kr_upper}
+For $K\ge3$, $1\le r\le2$, and $d=K-1$ let $(q,H)$ solve
+\begin{equation}\label{eq:kr_W}
+ \begin{gathered}
+ H = H_q=\frac1\pi\arccos\Bigl(1-\frac1q\Bigr), \qquad t = r(2q - 1) - H, \qquad
+ 2q = d - 1 + 2H + \min\Bigl\{H,\, \frac{1+H}{t+1}\Bigr\},\\
+ U(K,r) = \frac{1}{r}\Bigl(1 - \frac{2-r}{K+H}\Bigr).
+ \end{gathered}
+\end{equation}
+Then $V_{T,r}^{(K)} \le \widetilde O_{K,r}(T^{U(K,r)})$.
+\end{theorem}
+
+The right side of the equation for $2q$ is continuous and decreasing in $q\ge1$, exceeds $2$ at $q=1$, and is bounded, so the solution is unique and has $q>1$ and $t>0$.
+Put
+\begin{equation}\label{eq:kr_A}
+ A := d - 1 + 3H - 2q = \max\{0,\, (Ht - 1)/(t+1)\}.
+\end{equation}
+At $r=1$ the theorem is Theorem~\ref{thm:multiclass_upper}(a), and $U(K,2)=1/2$.
+
+\begin{theorem}[Lower bounds]\label{thm:kr_lower}
+Let $1<r<2$ and $\Delta=1/r-1/2$. The following powers are lower exponents for oblivious opponents.
+\begin{enumerate}[label=(\alph*)]
+\item For $K\ge4$, with $a=K-3$,
+\[
+ g_0=\frac12+\Delta\,\frac{a}{a+2+2a/(2-r)} .
+\]
+\item For $K\ge3$ and every integer $k>1/\Delta$,
+\[
+ g_{\rm med}(r,k)=\frac12+\frac{k\Delta-1}{k+2^{k+1}+2(k-r)/(2-r)}>\frac12 .
+\]
+\item For $K=3$ and $r=3/2$, $\ 970891/1901817>0.51$.
+\item For $K\ge87$, and also for all $r\ge1$, $\ \displaystyle\frac1r-\frac5{10+\log_2(3(K-1)/8)}$.
+\end{enumerate}
+Together with $C_{T,r}\le2T^{1/r}$ for fresh prices, part (d) shows that both exponents tend to $1/r$ as $K\to\infty$, as stated in Theorem~\ref{thm:outer_lr}(c).
+\end{theorem}
+
+\begin{theorem}[Three outcomes at $r=3/2$]\label{app:strip-strip}
+For $K=3$ and $r=3/2$ the simultaneous value is at most $C(1+\log(2T))^{C'}T^{\gfKrThreeThreeHalfHiFrac}$, and hence $O(T^{\gfKrThreeThreeHalfHiPureFrac})$.
+\end{theorem}
+
+With the lower bound of Theorem~\ref{thm:kr_lower}(c) this leaves a window of width less than $\gfKrThreeThreeHalfWidthOut$.
+
+Part (d) of Theorem~\ref{thm:kr_lower} follows from Theorem~\ref{app:classes-lower-theorem}(b): at most $T$ prices are used, so $C_{T,r}\ge T^{1/r-1}C_{T,1}$ by H\"older's inequality.
+The other parts use one law on complete strings for each horizon, drawn independently of the forecaster's private tape. After the tape is fixed, only finitely many prices occur.
+
+\subsection{An occupation estimate for an exact price}\label{app:strip-occupation}
+
+We end a random active schedule by repeating one fresh uniform vertex.
+For a previous price, a positive coordinate balance cannot shrink if the
+matching vertex is repeated, and a negative one cannot shrink if a
+different vertex is repeated. This holds whatever the policy does during
+padding. Conditional on the active history, each old absolute coordinate
+therefore retains at least \(1/K\) of its size in expectation. Jensen for
+the outer norm gives \(\mathbb E C_{\rm active}\le K\mathbb E C_{T,r}\).
+With draws supported on three vertices we may use just these three:
+unsupported balances are nonpositive and cannot increase towards zero.
+
+\begin{lemma}[Occupation at a fixed mean]\label{app:strip-clock}
+Let \(1\le r<2\). In a block of \(L\) conditionally independent draws
+with common mean \(\mu\), assume three fixed supported coordinates have
+mass at least \(c>0\). The group \(G\) of prices and the mean may be fixed
+given the latent schedule and opening history, before any block innovation.
+Write \(S,E\) for the initial and final restricted norms and suppose
+\(\mathbb E(S+E)\le u\varepsilon\), \(u\ge1\), allowing a mixture of
+such blocks. Put \(a_L=1\) for \(r>1\), and \(a_L=1+\log(2L)\) for
+\(r=1\). For \(0<\delta\le1\), expected visits to prices in \(G\) at
+distance at least \(\delta\) from \(\mu\) in \(\ell_1\) are at most
+\[
+ C\varepsilon\bigl(L+a_L\delta^{-(2-r)}u^r\bigr).
+\]
+Without a separation condition the bound is
+\(C\varepsilon(L+a_LL^{1-r/2}u^r)\).
+\end{lemma}
+\begin{proof}
+For each \(p\) choose a Euclidean unit vector \(v_p\) supported on the
+three coordinates, orthogonal to their ones and to the restriction of
+\(\mu-p\); normalize the first nonzero projected basis vector. This
+works even off the supporting face. On predictable visits to \(p\),
+\(v_p\cdot(Y-p)\) is centered, bounded by 2, and has variance at least
+\(c\sum_{i\in I}(v_{p,i}-\mu\cdot v_p)^2\ge c\),
+where \(I\) is the chosen set of three coordinates. Let \(W_p\)
+sum these increments from zero, \(M_p\) sum \(Y-\mu\) on the same
+visits, \(n_p\) count visits, and \(W_p^*=\max|W_p|\). For any common
+stopping time,
+\[
+ \mathbb E\sum_{p\in G}\bigl(n_p^{r/2}+\lVert M_p\rVert_1^r\bigr)
+ \le C\mathbb E\sum_{p\in G}(W_p^*)^r
+ \le C_r a_L\mathbb E\sum_{p\in G}|W_p({\rm end})|^r .
+\]
+Indeed, after \(m\) visits, run until exit from
+\([-\eta\sqrt m,\eta\sqrt m]\), another \(m\) visits, or termination.
+Starting in the band, expected additional visits are at most
+\((2\eta\sqrt m+2)^2/c\) by martingale orthogonality. Thus
+\(\Pr(n_p\ge2m)\le\Pr(W_p^*>\eta\sqrt m)+p_0\Pr(n_p\ge m)\), with
+\(p_0<2^{-r/2}/2\) for small fixed \(\eta\) and large \(m\).
+Sum at dyadic \(m\) with weight \(m^{r/2}\) and absorb the shifted
+tail. The finitely many smaller terms cost \(O(\Pr(n_p\ge1))\);
+the conditional \(r\)th absolute moment at first touch is at least
+\(c/2^{2-r}\). For a scalar coordinate of \(M_p\), truncate at
+\(\lceil z^2\rceil\) visits. For \(z\ge1\) its maximal tail is bounded by
+\[
+ z^{-2}\mathbb E\min(n_p,\lceil z^2\rceil)+\Pr(n_p>\lceil z^2\rceil).
+\]
+Integrating against \(rz^{r-1}\), splitting at \(\sqrt{n_p}\) for each
+count, costs \(O(\mathbb E n_p^{r/2})\) since \(r<2\); below 1 use
+the first-touch probability. Sum over the fixed number of coordinates.
+For \(r>1\), stopping at first crossing gives
+\(\lambda\Pr(W_p^*\ge\lambda)\le
+\mathbb E[|W_p({\rm end})|\mathbf1_{\{W_p^*\ge\lambda\}}]\);
+integration and H\"older cost \((r/(r-1))^r\).
+For \(r=1\) integrate from 1 to \(2L\); optional sampling at first touch
+and its positive conditional first absolute moment pay for the part below 1.
+
+Stop the whole group at its first \(\ell_r\)-norm crossing of \(u\).
+The stopped norm is at most \(u+2\); its expectation is at most the
+expected full norm by Jensen, hence at most \(\mathbb E(S+E)\) by
+projection and the triangle inequality. Crossing has probability at most
+\(\varepsilon\). The two count and noise terms at this stop cost
+\(O(a_L\varepsilon u^r)\). Discard also \(S+E>u\), losing at most
+\(2\varepsilon L\) visits altogether. Else
+\[
+ n_p(\mu-p)=B_p({\rm end})-B_p({\rm start})-M_p,
+ \qquad (S+E)^r\le u^{r-1}(S+E).
+\]
+The sum of the drift powers in expectation on these paths has the
+same bound. For \(n_p\le\delta^{-2}\), use
+\(n_p\le\delta^{-(2-r)}n_p^{r/2}\); for larger \(n_p\) use
+\(n_p\le\delta^{-(2-r)}(\delta n_p)^r\).
+Without a gap use \(n_p\le L^{1-r/2}n_p^{r/2}\).
+At no point is an innovation centered conditional on a good terminal event.
+\end{proof}
+
+\subsection{Four or more outcomes: a deterministic grid}\label{app:strip-grids}
+Let \(a=K-3\ge1\) and \(M=n^a\), and run all grid points
+\(\theta_i=(j_i+1/2)/n\), \(0\le j_i<n\), in deterministic order.
+Their means are
+\[
+ \mu=K^{-1}\mathbf1+(2Ka)^{-1}\sum_{i=1}^a\theta_i(e_i-e_K).
+\]
+All entries are at least \(1/(2K)\). Use disjoint open \(\ell_1\) balls
+of radius \(\delta=1/(4Kan)\) (centers are at least \(2\delta\) apart).
+For \(M\) blocks of length \(L\), the prior either runs them all or stops
+after a uniform number from \(0,\ldots,M\), with equal branch probabilities;
+pad both branches. The all-block comparison then has expected full-end
+norm at most \(2Kx\), and the sum of expected opening and ending norms
+at a uniform comparison block is at most \(12Kx\), \(x=\mathbb E C_{T,r}\).
+This is because each endpoint has positive cut mass, and the policy
+does not observe the cut. Either \(x\ge c_0u\),
+\(u=(\delta^{2-r}L)^{1/r}\), or Lemma~\ref{app:strip-clock} gives at least
+\(L/2\) hits on average for small \(c_0\); eventually \(u\ge1\).
+
+For a given matched price take a unit contrast orthogonal to the ones,
+the \(a\) grid directions and the center minus the price: there are at
+most \(a+2=K-1\) constraints. The projected ledger is centered throughout
+the active grid. For the vector \(W\) of separate price contrasts earned
+in the designated block, \(\mathbb E\lVert W\rVert_2^2\ge cL/2\) by
+orthogonality and the hit count. Also \(\mathbb E\lVert W\rVert_2^4=O(L^2)\):
+in the expansion of \(\lVert W+X\rVert_2^4\) the term linear in the
+centered increment disappears; the rest costs \(O(1+\lVert W\rVert_2^2)\)
+since \(\lVert X\rVert_2\le2\) and
+\(\mathbb E\lVert W_t\rVert_2^2\le4t\). H\"older gives
+\(\mathbb E\lVert W\rVert_2\ge c'\sqrt L\), including on the mixture
+of comparison blocks. By conditional Jensen both the starting and ending
+expected projected norms in a ball are bounded by its full-end expected
+projected norm. The triangle inequality, \(r\le2\), and summation thus
+give total expected restricted full-end norms at least \(c'M\sqrt L/2\);
+disjoint balls and H\"older give \(x\ge c_KM^{1/r}\sqrt L\).
+Take \(\beta=2+2a/(2-r)\), \(L=\lceil n^\beta\rceil\), and maximize \(n\)
+with \(ML\le T\). Both alternatives give the power \(g_0\), and integer rounding costs only a constant factor. This proves Theorem~\ref{thm:kr_lower}(a).
+
+\subsection{Three outcomes: a scalar median}\label{app:strip-median}
+Choose \(k>1/\Delta\) integral, \(m=2^k\), \(W=2^m\). Visit \(m\)
+successive medians among \(W-1\) ranks, each time retaining a random
+half; add an unused coin after the last visit. Nest \(d\) independent
+levels depth first. The \(M=m^d\) visited cells are distinct.
+Use their midpoints in \([1/4,1/2]\) and
+\(\mu=(\theta,1/4,3/4-\theta,0,\ldots,0)\); match first coordinates
+within \(\delta=1/(8W^d)\). Apply the same hidden cut and three-vertex
+padding. Unless \(x\) pays the \(c_0u\) alternative, average hits are at
+least \(L/2\). The preceding moment argument, with the contrast for this
+mean only, bounds the sum of projected \emph{block-end} norms below by
+\(cM\sqrt L\): Jensen within a block pays for arbitrary opening balances
+by a factor two. Freeze a signed norming dual \(w\) at each block end.
+Keep the more valuable of the two groups according to the sign of
+\(w_p v_p\cdot(e_1-e_3)\); its endpoint contribution is at least half.
+One unused coin per level suffices to keep all later leaves on the right
+side for that test, by first temporal divergence. The event has conditional
+probability \(2^{-d}\) before revealing the schedule; thereafter the
+innovations are fresh. Disjoint groups cost at most
+\(M^{1-1/r}C_{\rm active}\), giving \(x\ge c2^{-d}M^{1/r}\sqrt L\).
+Balancing the alternatives at
+\(L=\lceil2^{d[2m+2(k-r)/(2-r)]}\rceil\) gives the power \(g_{\rm med}(r,k)\), where \(m=2^k\). Three of the labels suffice, so the bound holds for every \(K\ge3\). This proves Theorem~\ref{thm:kr_lower}(b).
+
+\subsection{Three outcomes: a guard that rotates}\label{app:strip-rotation}
+For a three-vector of zero sum, \(\lVert b\rVert_1=2\sum_h(b_h)_+\).
+The full norm on a price group is at most twice the sum of its three
+positive-coordinate \(\ell_r\) norms. Thus one need protect only a
+chosen \emph{positive} coordinate, not six signed readings. A single
+monotone coordinate on its own does not suffice.
+
+Fix \(0<\ell<m\) and \(N=\binom m\ell\). A word visits the central
+\((m-1,\ell-1)\) subword first, then a left or right copy of
+\((m-1,\ell)\) selected by a fresh fair coin. Endpoints
+\(\ell=0,m\) have one ordinal. Pascal's identity gives \(N\) ordinals;
+each address traverses at most \(\ell\) central decisions. With central
+width \(C\), flank width \(F\), and current time size \(n\), use offsets
+\(F+n,0,F+2n+C\) for center, left and right. Total width is
+\(V=C+2F+2n\), with \(V=1,x=0\) at a terminal node. Separation from
+the central interval is at least \(n+1\). With \(P=\binom m\ell2^{m-\ell}\),
+\(P_c+2P_f=P\) and \(2n\le2P\) imply \(V\le(2m+1)P\) inductively.
+For anchor \(h\) and the other two coordinates in cyclic order the digit is
+\[
+ (z_h,z_{h+1},z_{h+2})=(t,x,-t-x),\qquad
+ 0\le t<N,\qquad \lVert z\rVert_\infty\le B=(2m+2)P .
+\]
+The anchor increases at each later ordinal. Taking all unused central-exit
+coins right guards the second coordinate; all left guards the third:
+at first temporal divergence the scalar gap is at least \(n+1\), while
+the change of \(t\) is at most \(n-1\). The buffer is local to this node.
+Pad each nonanchor test separately with fresh dummy coins to exactly
+\(\ell\) tests. Its conditional probability through the ordinal is
+\(2^{-\ell}\); none of the outgoing choices has placed an earlier observation.
+
+Let \(b=2^{1+\lfloor\log_2(8B+8)\rfloor}\). Nest three independent
+boards in depth-first order with respective anchors \(1,2,3\), using
+fresh inner boards in each parent slot. The \(A=N^3\) leaves carry
+\(Z=b^2z_1+bz_2+z_3\), and \(S=b^3\). At first divergence an integer
+coordinate differs by at least one; the later digits, with differences at
+most \(2B\), cannot erase it. The same reasoning preserves the strict
+inequality for a guarded coordinate. Each coordinate pays in exactly two
+nonanchor blocks, hence has conditional sufficient guard probability
+\(q=2^{-2\ell}\), irrespective of the ordinal. The three events need not
+be independent. Recurse to depth \(d\) in independent superwords, using
+prefix centers
+\[
+ \tfrac13\mathbf1+\alpha\sum_{j=1}^i Z_j/S^j,\qquad \alpha=1/12.
+\]
+The full center is the leaf mean. Since
+\(B(b^2+b+1)<(S-1)/4\), its distance from a depth-\(i\) center is
+less than \(\alpha S^{-i}/4\). All means are interior. Depth-\(i\)
+measuring cubes of radius \(\alpha S^{-i}/3\) are nested and disjoint
+at fixed depth: distinct realized centers lie on a mesh of width
+\(\alpha S^{-i}\). On all \(i\) guards for \(h\), every later
+depth-\(i\) center is larger in \(h\) by at least one mesh step, so
+all its descendant means exceed every \(p_h\) in the present cube.
+This event has probability \(q^i\) conditional through an endpoint in
+the current prefix. At depth zero use all prices.
+
+\begin{lemma}[Independent cuts and transport]\label{app:strip-transport}
+Put \(J=Aq>1\); choose \(H\ge S\), \(H^{2-r}\ge J\), \(n=\lceil H^{2d}\rceil\)
+and the largest \(d\) with \(A^dn\le T\). There is an oblivious prior
+for which \(x=\mathbb E C_{T,r}\) satisfies
+\[
+ x+1\ge c(d+1)^{-7}H^dJ^{d/r},\qquad
+ \liminf_{T\to\infty}\frac{\log B_{T,r}^{(3)}}{\log T}
+ \ge\frac{\log H+(\log J)/r}{\log A+2\log H}.
+\]
+\end{lemma}
+\begin{proof}
+Each leaf length is zero, \(n\), or uniform on \(\{0,\ldots,n-1\}\),
+each component with probability \(1/3\). Each internal node is independently
+flagged with probability \(1/D\), \(D=d+1\). An unflagged node executes
+all children ordinarily. A flagged node chooses a uniform descendant
+address: earlier sibling subtrees run ordinarily, flags on the chosen
+path are ignored, and execution stops at its leaf endpoint. Pad at the
+actual end of the root. Geometry, flags, addresses, lengths, innovations
+and padding can all be sampled in advance.
+
+Compare a guided root prefix to an independent uniform leaf. Let \(v_i\)
+be the expected norm in its depth-\(i\) cube at the chosen endpoint.
+Extending the chosen leaf fictitiously to \(n\) fresh dates gives opening
+and full-end expected norms each at most \(3v_i\), since the policy
+sees neither length component nor cut. All such histories fit the horizon.
+
+For one fixed positive coordinate, guarded depth-\(i\) nodes form a
+branching count. Offspring in \([0,A]\) have mean \(J\), independent
+across parents but not necessarily within a sibling family. Put
+\(b_i=D^4[J(1+1/d)]^i\). Given at most \(b_i\) parents, exceeding
+\(b_{i+1}\) has probability at most
+\(\exp(-2J^2b_i/(A^2d^2))\): tilted variance is at most \(A^2/4\),
+so integrating the centered log moment generating function twice bounds
+it by \(\lambda^2 A^2/8\), and exponential Markov gives the claim.
+Union over levels and coordinates bounds the eligible population by
+\(3\mathrm e D^4J^i\) at every level, except with probability
+\(O(d\exp(-c d^2))\).
+
+Select a depth-\(i\) node when all proper ancestors are unflagged and
+itself flagged (omit its flag at a leaf). Its selection probability
+\(\rho_i\ge1/(4D)\). Given selection, earlier siblings and the guided
+prefix have precisely the comparison law conditional on that time prefix.
+At its endpoint choose the largest positive-coordinate norm, at least
+one sixth of the restricted norm, and freeze a nonnegative norming dual
+on those prices. The chosen coordinate is guarded with probability \(q^i\)
+given this history. Only now condition on geometry and lengths: all later
+innovations remain fresh, and every subsequent matching-price update has
+nonnegative conditional drift on the guard. At depth zero the selected
+root ends there. The expected guarded full-end test is therefore at least
+the expected endpoint test times \(q^i\). Summing over all \(A^i\)
+prefixes gives at least \(\rho_i J^i v_i/6\).
+By disjointness and H\"older the signed terminal sum is at most
+the eligible count to power \(1-1/r\) times \(C_{\rm active}\), even
+if some tests finish negative. The exceptional expectation is \(o(1)\):
+\(2TA^d\) bounds the sum deterministically and \(T\) grows at most
+exponentially in \(d\). Padding gives \(\mathbb E C_{\rm active}\le3x\).
+It follows that
+\begin{equation}\label{app:strip-prefix}
+ v_i\le C D^5(x+1)J^{-i/r},\qquad 0\le i\le d .
+\end{equation}
+
+Set \(U_i=H^dJ^{(d-i)/r}\). If \(v_i\le\varepsilon U_i\) for all \(i\),
+apply Lemma~\ref{app:strip-clock} in the full \(n\)-date comparison leaf
+with error parameter \(6\varepsilon\). Outside its depth-\(i\) cube
+but inside its parent, the separation is at least
+\(\alpha S^{-i}/12\). Charge to the parent: each shell costs at most
+\[
+ C\varepsilon[n+a_n S^{(2-r)i}H^{dr}J^{d-i+1}]
+ \le C'\varepsilon a_n n
+\]
+by both constraints on \(H\). The innermost cube costs at most
+\(C\varepsilon[n+a_n n^{1-r/2}H^{dr}]\le C'\varepsilon a_n n\).
+Together these sets contain all \(n\) visits. Since \(a_n=O(D)\),
+\(\varepsilon=(2C''D^2)^{-1}\) is impossible. Now
+\eqref{app:strip-prefix} gives the asserted inequality. Consecutive
+admissible horizons have bounded ratio; every exponent strictly below
+the logarithmic bound absorbs the polynomial in \(d\).
+\end{proof}
+
+For \(r=3/2\), take \(m=65536,\ell=6704\). Integer comparisons give
+\begin{align*}
+ 2^{31202}<N<2^{31203},&\qquad \log_2 b=90055,\\
+ H=S=2^{270165},&\qquad 80198<\log_2J<80201,\qquad J^2\le H .
+\end{align*}
+The right side of Lemma~\ref{app:strip-transport} is strictly larger than
+\[
+ \frac{3\cdot270165+2\cdot80198}{3(3\cdot31203+2\cdot270165)}
+ =\frac{970891}{1901817}
+ =\frac{51}{100}+\frac{96433}{190181700}.
+\]
+This proves Theorem~\ref{thm:kr_lower}(c); the strict
+slack removes the logarithmic loss. Two small examples explain the
+buffer and the rotation. At \(m=2,\ell=1\) without the left buffer the
+first point is \((0,1,-1)\), and its only successors \((1,0,-1)\) and
+\((1,6,-7)\) give the third coordinate no strict guard. Without rotating
+the three anchors, a first second-coordinate reading of \(197379\) is
+strictly exceeded by every successor on only \(16/128=1/8\) of the
+equally likely boards, not \(1/4\).
+
+\subsection{The upper bound for all \texorpdfstring{$K$}{K}}\label{app:kr_phase_proofW}
+This section proves Theorem~\ref{thm:kr_upper}. It runs the rectangular scheme of Appendix~\ref{app:multiclass_upper} with weighted placement prices and with accounts split into clones of bounded capacity.
+
+Fix $(q, H, t, A)$ as in \eqref{eq:kr_W} and~\eqref{eq:kr_A}, $L = O(\log(2T)) \ge 1$, and a sufficiently large dyadic $M \approx T^{1/(K+H)}$.
+All shapes have $d$ independent dyadic cell counts $n_j \in [n_*, M]$, where $n_*$ is the smallest power of two $\ge 4dK$.
+Set
+\begin{align*}
+ m &= \max_j n_j, \quad u = \frac{M}{m}, \quad w_j = \frac{m}{n_j}, \quad v = \max_j w_j, \\
+ W &= \prod_{j=1}^d w_j, \quad D_0 = \max\!\Big(uv,\, \frac{u^2}{v^t}\Big), \quad D = 16 n_* D_0, \quad c = r - 1.
+\end{align*}
+In particular, $D \ge 16 n_* M / n_j$, and neighboring shapes (coordinate ratios in $[1/2, 2]$) have comparable $D$ up to fixed $(K,r)$-factors.
+Adopt the pivot chart (largest mean coordinate), floor indices $i_j$, and simultaneous signed offsets from Appendix~\ref{app:multiclass_upper}: virtual price $\max(0, (i_j-1)/n_j)$ for $+$ and $(i_j+2)/n_j$ for $-$, placing remaining mass in the pivot (slack $\ge 1/(2K)$).
+At a same-cell placement or transverse update, signed drift lies in $[0, 2/n_j]$ and is $\ge 1/n_j$ unless clipped at zero in the first cell (where signed balance stays nonnegative).
+The pivot balance is minus the sum of nonpivot balances, costing at most a factor of two.
+
+\paragraph{Weighted word estimate.}
+A hit is specified by its chart and finest cell; an action picks a shape and $d$ signs, determining a virtual ledger $a = (\text{chart}, \text{shape}, \text{cell}, \text{signs})$.
+Let $E^s_{j,b}$ be the event that every later letter of the same chart and transverse cells satisfies $s(i'_j - i_j) \ge -4D n_j / b$ for dyadic $1 \le b \le n_j$, and set $E_{j,b} = E^+_{j,b} \cup E^-_{j,b}$.
+Charge the chosen hit the weighted placement price
+\[
+ P := \sum_{\text{hits}} \sum_{j=1}^d \frac{w_j^c}{n_j}\, \one_{E^{\sigma_j}_{j, n_j}}.
+\]
+Opening fees $F_0$ remain $M/D$ once per used ledger and $b$ once per $(a, j, b)$ with a chosen hit witnessing $E_{j,b}$.
+We establish a deterministic prefix rule satisfying, uniformly for every word of length $\le T$,
+\begin{equation}\label{eq:kr_word_bound}
+ P + L F_0 \;\le\; \tO\!\big(T/M + M^{d+H}\big).
+\end{equation}
+
+Use the decorated-word matrix of Appendix~\ref{app:multiclass_upper}: a hidden decoration attaches at most one coupon per fee type to a legal witnessing hit, payable only if that action is chosen.
+Set uniform discard threshold $\tau = 1/(2 \cdot 2^d \cdot \#\text{shapes})$, so $\tau^{-1} = O_K(L^d)$, and scale coupon amounts to $\text{fee} \cdot L/\tau$.
+For any law on decorated words, let $h$ be the minimum conditional expected current total cost at the visible prefix; bounding $\E \sum h$ establishes the mixed guarantee.
+Truncate $h' = \min(h, d/n_*)$: any excess is bounded by the all-$n_*$ shape with fixed signs (placement price $\le d/n_*$, only $O_K(1)$ coupon types, $M/D \le n_*$, total cost $\tO(1)$).
+Hits with $h' \le 4d/M$ contribute at most $4dT/M$.
+
+At any other prefix, call coordinate $j$ \emph{high} for shape $n$ if $(w_j^c / n_j)\min_s \Pr(E^s_{j,n_j} \mid \text{prefix}) \ge h'/(2d)$.
+At $n_j = n_*$ the tolerance covers the entire axis with weight $\ge 1/n_*$; at $n_j = M$ the weight is $1/M$ and the vertex is low on axis $j$.
+Color each vertex of the dyadic log-size cube by its least zero log-coordinate if any, else a high coordinate if any, else color $0$.
+Cubical Sperner parity (Appendix~\ref{app:multiclass_upper}) yields an all-low vertex and, for each $j$, a $j$-high vertex inside a single unit cube (chosen by prefix-only tie rules).
+At the all-low shape, picking the cheaper sign per axis gives expected placement price $< h'/2$, so expected coupon cost is $\ge h'/2$.
+
+Fix the all-low shape, signs, and a $j$-high neighbor ($O_K(1)$ choices given shape, chart, and $j$), and filter by these prefix choices.
+Group by transverse indices at their componentwise finer resolutions ($O_K(\prod_{l \neq j} n_l)$ rows), filter on axis $j$ by $i_j \bmod S$ with $S = \lceil C D n_j / b \rceil$ ($C = C_{K,r}$), and rank by quotient.
+Distinct ranks differ by at least $S$ original cells (at least $S/2 - 1$ at the neighbor), so a high-vertex success or an original $E^s_{j,b}$ forces a weak same-direction record in the filtered subword.
+Compressing equal runs and retaining first-hit prefix information ensures both future weak directional probabilities are at least $\delta_j = c_0 n_j / (M w_j^c)$ (since $h' > 4d/M$, $n'_j \ge n_j/2$, $w'_j \le 4w_j$), with no future-dependent thinning and at most one coupon of a fixed type per run.
+
+Applying the weak-record pressure bound from Appendix~\ref{app:multiclass_upper} with $N = \max(1, \lceil n_j / S \rceil)$ bounds expected runs without survival by $O(N^H \delta_j^{-2q})$ and expected runs with either weak success by $O(N^H \delta_j^{1-2q})$.
+Combining $\min(S, n_j)$ residues ($\min(S,n_j) N^H \le 2^H n_j^H S^{1-H}$), multiplying by $b$, and summing over dyadic $b \le n_j$ ($\sum b^H = O_H(n_j^H)$) bounds total raw coordinate fees up to a $(K,r)$-constant by
+\begin{equation}\label{eq:kr_raw_coord}
+ M^{2q-1} \Big(\prod_{l \neq j} n_l\Big) n_j^{2-2q+H} D^{1-H} w_j^{c(2q-1)}.
+\end{equation}
+For the \emph{same selected coupons}, pick a coordinate $f$ with $n_f = m$, its high neighbor, and $b = m$ on its reference subdivision; since $w_f = 1$, $\delta_f \ge c_0 m/M$ does not degrade.
+Counting all eligible runs without axis-$f$ survival and summing over axis-$j$ fee sizes ($\sum b < 2n_j$) or paying base fee $M/D$ bounds the same population by
+\begin{equation}\label{eq:kr_raw_base}
+ M^{2q} \Big(\prod_{l \neq f} n_l\Big) m^{H-2q} D^{1-H} \cdot \big(n_j \;\text{ or }\; M/D\big).
+\end{equation}
+
+Dividing \eqref{eq:kr_raw_coord} and \eqref{eq:kr_raw_base} by $M^{d+H}$ and using $\prod_l n_l = m^d / W$ produces three normalized bounds:
+\begin{equation}\label{eq:kr_norm_bounds}
+ \frac{u^{-A}}{W} \Big(\frac{D_0}{u^2}\Big)^{1-H} w_j^t, \qquad
+ \frac{u^{-A}}{W} \Big(\frac{D_0}{u^2}\Big)^{1-H} \frac{u}{w_j}, \qquad
+ \frac{u^{-A}}{W} \Big(\frac{u^2}{D_0}\Big)^H.
+\end{equation}
+The exponent of $w_j$ in \eqref{eq:kr_raw_coord} is $2q - 1 - H + c(2q-1) = t$, while its $m$-exponent before changing variables is $d - (2q - 1 - H)$ rather than $d - t$, keeping $A$ independent of the weight.
+Taking the minimum of the first two expressions replaces the last factor by at most $\min(v^t, u^{t/(t+1)})$.
+If $v \le u^{1/(t+1)}$, then $D_0 = u^2 / v^t$, and both coordinate and base bounds are $\le u^{-A} v^{Ht} / W \le 1$ because $W \ge v$ and $A \ge \max\{0, (Ht - 1)/(t+1)\}$.
+If $v \ge u^{1/(t+1)}$, then $D_0 = uv$, so the coordinate bound is
+\[
+ \frac{v}{W}\, u^{-A + (Ht-1)/(t+1)}\, \Big(\frac{v}{u^{1/(t+1)}}\Big)^{-H} \;\le\; 1,
+\]
+and the base bound divided by this expression is $u^{1/(t+1)} / v \le 1$.
+Summing over $O(L^d)$ shapes and restoring $L/\tau$ bounds $\E \sum h$ by $\tO(T/M + M^{d+H})$.
+
+For determinization, finite minimax gives marginal choices $\lambda_a$ at each prefix.
+Discard entries with $\lambda_a < \tau$ (at most half the mass), scale retained weights by at most $2$, and run the prefix debt recursion $z'_a = \max(0, z_a + \one_{\text{chosen}=a} - 4\lambda_a)$ minimizing $\sum_a \exp(z'_a)$ (Appendix~\ref{app:multiclass_upper}).
+Each $z_a \le \log(N_0(T+1))$ with $N_0 = O_K(M^d)$ ledgers, so the selected count on any interval is at most $4\sum \lambda_a + O(L)$.
+Surviving eligible hits for each ledger-axis form a suffix (hence an interval), and the additive rounding error is $O(L \sum_a \sum_j w_j^c / n_j) = \tO(M^d)$ (since $0 \le c \le 1$).
+Attaching every realized opening fee to its witnessing hit gives one legal decoration, and retained $\lambda_a \ge \tau$ pays $\ge L$ times the fee, proving \eqref{eq:kr_word_bound} pathwise even against adaptive words.
+
+\paragraph{Sharding the forecasting game.}
+Keep one logical ledger for \eqref{eq:kr_word_bound}, but split \emph{placements} into physical clones of placement capacity $Mm$ for that shape; once a clone fills, new placements go to the next clone, while \emph{old clones remain eligible for corrections forever}.
+Preassign distinct physical prices within $\varepsilon \le T^{-3}$ of virtual prices for the $\le T+1$ potential clones per logical ledger.
+Given a prior on pure opponents with conditional mean $x$, before issuing any placement check every used clone in its chart and every eligible axis $j$ for the correction test $|Z_j| > 1$, matching transverse cells, and $\mathrm{sgn}(Z_j)\sigma_j(x_j - p_j) \le -D / \min(|Z_j|, n_j)$.
+If eligible, play that clone; otherwise issue a placement letter to the current clone.
+
+Write $P_a \le Mm$ and $R_a$ for placements and corrections to clone $a$.
+Using the Huber-quadratic potential $\Phi_n(z) = z^2$ on $[-n, n]$ extended linearly by tangents ($|\Phi'| \le 2n$), each placement or transverse update increases expected potential by $\le 5$, while a targeted correction decreases it by at least $2D - 1$.
+Summing over coordinates yields
+\begin{equation}\label{eq:kr_corr_global}
+ \sum_a D(a)\, \E[R_a] \;\le\; 5 d T.
+\end{equation}
+For a \emph{per-clone} tail estimate, each centered step of the summed potential is bounded by $4dm$ on visits and zero otherwise.
+Conditional Hoeffding at rate $\eta = c_K / m^2$ union-bounded over the polynomial list of clones (failure probability $\le T^{-B}$ for arbitrarily large fixed $B$) yields noise $\le P_a + R_a + O_{K,B}(m^2 L)$.
+Telescoping from $0$ and using $D \ge 16 n_*$ simultaneously gives
+\begin{equation}\label{eq:kr_corr_clone}
+ D R_a \;\lesssim_K\; P_a + m^2 L, \qquad \frac{D R_a}{M} \;\lesssim_K\; M L.
+\end{equation}
+
+On the same high-probability event, every suffix of $v_0$ visits to a clone has centered coordinate noise $O_{K,B}(\sqrt{v_0 L})$.
+Applying the stretch decomposition clone by clone for $z = |Z_j(T)| > 2$ (taking $b = n_j$ if $z \ge 2n_j$, else largest dyadic $b \le z/2$, and completing squares against $P'$ stretch placements, targeted corrections, and transverse corrections, where filled clones remain eligible) yields
+\begin{equation}\label{eq:kr_clone_z}
+ z \;\lesssim\; \one_{\{Z_j(T)>0\}} \frac{P'}{n_j} + \one_{P'>0}\, n_j L + \frac{D R_a}{M} + \frac{M L}{D}.
+\end{equation}
+Each logical fee is paid at most once per clone per type: initial fees are paid by \eqref{eq:kr_word_bound}, while extra clones (at most placement count divided by $Mm$) each incur duplicate fees $\le C_K m$ ($M/D \le m$, $\sum_{b \le n_j} b \le 2m$), so total duplicate fees and total extra clones are both $O_K(T/M)$.
+
+Raise each nonnegative term in \eqref{eq:kr_clone_z} to the $r$-th power separately and divide by $M^{r-1}$.
+Since $P' \le Mm$, the key placement term obeys
+\[
+ \frac{(P'/n_j)^r}{M^{r-1}} \;\le\; w_j^{r-1} \frac{P'}{n_j},
+\]
+matching the exact weighted placement price in \eqref{eq:kr_word_bound}.
+By \eqref{eq:kr_corr_clone}, $(D R_a / M)^r / M^{r-1} \le O(L^{r-1}) D R_a / M$, summable in expectation via \eqref{eq:kr_corr_global}.
+All remaining fee and $z \le 2$ terms are $O(ML)$ per clone, contributing $O(L^{r-1})$ times their $\ell_1$ sum ($O_K(M^d)$ initial clones).
+Since $P'$-charges across clones partition the logical ledger's hits, combining $\|B\|_1^r \le (2d)^r \sum_{j\text{ nonpivot}} |Z_j|^r$ gives good-event expected total power
+\begin{equation}\label{eq:kr_power_final}
+ \tO_{K,r}\!\big(M^{r-1} [T/M + M^{d+H}]\big).
+\end{equation}
+On the exceptional event $C_{T,r} \le 2T$ (choose $B > r + 2$), and physical perturbation changes $C_{T,r}$ by $\le \varepsilon T$.
+Removing the opponent prior by finite matrix minimax on \emph{expected power} over the fixed dictionary, applying Jensen for the rooted norm, and balancing $M^{d+H} = T/M$ proves Theorem~\ref{thm:kr_upper}.
+
+\subsection{Three outcomes at \texorpdfstring{$r=3/2$}{r=3/2}: powered opening charges}\label{app:strip-upper}
+
+This section proves Theorem~\ref{app:strip-strip}.
+It uses two results of Appendix~\ref{app:multiclass_upper}: the bound~\eqref{app:cells-eq-30} for weak records, valid for every $h\ge H_q$, and the transfer with pivot charts, decorated words, a coloring with one high neighbor for each axis, prefix mixing with exponential debts, and concentration on all suffixes.
+
+Fix
+\[
+ r=\frac32,\quad c=r-1=\frac12,\quad k=c^2=\frac14,\quad q=\frac{212}{125},\quad h=\frac{731}{2000}.
+\]
+Then $h>H_q$. Indeed $1-1/q=87/212$. Put $x_0=(333/106)h=243423/212000$, so that $0<x_0<\pi h<\pi/2$, and let $S_8$ be the Taylor polynomial of the cosine of degree $8$, which is an upper bound for it. Exact arithmetic gives $S_8(x_0)<0.41012<0.41037<87/212$, hence $\cos(\pi h)<\cos x_0\le S_8(x_0)<1-1/q$.
+
+Choose dyadic
+\(M\asymp T^{1/(3+h)}\), absorbing bounded horizons into the constant.
+A chart takes the largest mean coordinate as pivot and has two nonpivot
+dyadic axis sizes \(n_j\in[n_*,M]\), \(n_*=32\). Put
+\begin{align*}
+ m&=\max_j n_j,\qquad u=M/m,\qquad w_j=m/n_j,\qquad v=\max_j w_j,\\
+ D&=16n_*D_0,\qquad D_0=\max(uv,u^{3/2}v^{-5/3}).
+\end{align*}
+In two dimensions \(\prod_j w_j=v\) and
+\(D\ge16n_* M/n_j\). All weights and reserves vary only by constant
+factors on adjacent dyadic shapes. If a residue subdivision exceeds
+an axis, its quotient alphabet is a singleton.
+
+Cap \emph{placements} per physical clone at \(J=\lceil M^{2-r}m^r\rceil\);
+\(m^2\le J\le2Mm\). A full clone remains available for corrections.
+On axis \(j\) charge the selected placement \(\lambda_j/n_j\), with
+\(\lambda_j=u^{-k}w_j^c\). Charge an opening with threshold \(b\)
+at \(b^r/M^c\), and a base opening at \(M/D^r\). Charges are on actual
+witnesses, without an independence assumption.
+
+\begin{lemma}[Prefix budget]\label{app:strip-invoice}
+Writing \(P\) for total weighted placement charge, \(F\) for the
+opening charges including bases, there is a deterministic prefix rule
+on every word of length at most \(T\) with
+\[
+ P+LF=\widetilde O(T/M+M^{2+h}),\qquad 1\le L=O(\log(2T)).
+\]
+Here and below the tilde hides fixed powers of \(1+\log(2T)\).
+\end{lemma}
+\begin{proof}
+For virtual chart corners, let \(i_j\) be the current finest-cell index.
+The sign event at scale \(b\) requires
+\(s(i'_j-i_j)\ge-4Dn_j/b\) for every later letter in the same
+transverse cells of the same chart. Placements use the chosen sign at
+\(b=n_j\); an opening uses either sign, once per logical ledger, axis
+and scale with a selected witness. Give each opening one adversarial
+coupon attachable to any legal witness and inflate by \(L/\tau\),
+where \(\tau\) is the reciprocal of twice the number of actions;
+\(\tau^{-1}\) is polylogarithmic at fixed dimension.
+
+Under a prior on decorated words, at a prefix let \(H\) be the minimum
+conditional expected action charge, \(H'=\min(H,2/n_*)\).
+The excess over \(H'\) is bounded by the coupons for using a fixed
+sign at the all-\(n_*\) shape (placement price at most \(2/n_*\),
+finitely many opening types of bounded unit cost). Prefixes with
+\(H'\le8/M\) cost \(O(T/M)\) in the truncated bill. Otherwise color
+axis \(j\) high when its cheaper conditional sign-survival probability
+times \(\lambda_j/n_j\) is at least \(H'/4\).
+Always color \(n_j=n_*\) high, even if the discount defeats this test.
+At \(n_j=M\) the weight is one and the color is low. Use Lemma~\ref{app:cells-lem-coloring}: in a fully labelled simplex choose an all-low vertex
+and one high neighbor per axis, with fixed prefix tie rules. The two
+cheaper signs at the all-low vertex have joint placement charge
+less than \(H'/2\), hence that action has conditional coupon charge
+at least \(H'/2\). These selections estimate the minimax cost; they
+are not extra moves of the forecaster.
+
+Filter by choices, chart and signs. There are \(O(n_{\rm other})\)
+transverse rows on axis \(j\). For a coupon at \(b\), split by residues
+modulo \(S=\lceil C Dn_j/b\rceil\) for large fixed \(C\); distinct
+quotient ranks then have the signed separation needed on both neighboring
+shapes. Compress consecutive equal ranks and retain all entry
+information. Genuine high neighbors and \(H'>8/M\) give both weak
+record floors at least a constant times
+\[
+ \eta_j=\frac{n_j}{M\lambda_j}=u^{k-1} w_j^{-r}\le1 .
+\]
+For forced lower boundaries \(n_j\le2n_*\) and \(S\ge n_j\), so the
+compressed row has one rank and both weak survivals are certain.
+Success at any run hit implies weak success at its head. A run has at
+most one coupon of the given type: transverse indices, rank, residue
+and signs determine the logical ledger.
+
+Counting rows and residue groups with the alphabet factor \(N^h\)
+costs at most \(C n_{\rm other}n_j^h S^{1-h}\). This also holds
+for \(S>n_j\) since \(h<1\).
+Multiply by \(\eta_j^{1-2q}b^r/M^c\) and sum dyadic \(b\le n_j\);
+\(r-1+h>0\). A direct coordinate bill is therefore
+\[
+ C_j=n_{\rm other}n_j^{r+h}D_0^{1-h}\eta_j^{1-2q}/M^c.
+\]
+Alternatively count \emph{all} eligible runs on a fine axis \(f\) with
+\(n_f=m\), \(S=\lceil CD\rceil\), \(\eta_f=u^{k-1}\). With no success
+requirement the bounds are
+\[
+ L_f=n_{{\rm other}(f)}m^hD_0^{1-h}\eta_f^{-2q},\qquad
+ C'_j=L_f n_j^r/M^c,\qquad C_{\rm base}=L_f M/D_0^r.
+\]
+A fine run pays at most a constant times \(n_j^r/M^c\) for the dyadic
+coordinate openings, and at most one base of that type. The two counts
+bound the \emph{same} marked population: use \(\min(C_j,C'_j)\),
+not a product of axis probabilities.
+
+Here is the shape calculation. Write \(a=\log u\), \(b=\log v\), \(w=\log w_j\in\{0,b\}\), and \(d=\log D_0=\max(a+b,\,3a/2-5b/3)\). Set
+\[
+ A'=1+3h-2q+2qk=-\tfrac{179}{400},\qquad t=r(2q-1)-h=\tfrac{1289}{400}.
+\]
+After division by \(M^{2+h}\) the coordinate and base logarithms, up to fixed constants, are
+\begin{align*}
+ \Phi(w)&=(-A'-c)a-b+(1-h)(d-2a)+\min\{ka+(t-c)w,\ a-(1+c)w\},\\
+ \Psi&=(-A'+2h)a-b-(h+c)d .
+\end{align*}
+These functions are positively homogeneous and piecewise linear on the quadrant $a,b\ge0$. The two terms of $d$ are equal at $b/a=3/16$, and the two terms of the minimum with $w=b$ are equal at $b/a=(1-k)/(t+1)=100/563$; there are no other breaks. Table~\ref{tab:k3-r32-8ray} lists the values on eight rays with increasing slopes, among them the two breaks. All values are negative, so the three functions are negative on the whole quadrant except at the origin.
+
+\begin{table}[ht]
+\centering
+\caption{The three forms on the eight rays of the fan.}
+\label{tab:k3-r32-8ray}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Ray $(a,b)$ & $\Phi(0)$ & $\Phi(b)$ & $\Psi$ \\
+\midrule
+$(1,0)$       & $-479/4000$      & $-479/4000$   & $-479/4000$ \\
+$(6,1)$       & $-347/125$       & $-107/2000$   & $-69/250$ \\
+$(563,100)$   & $-1092677/4000$  & $-3677/4000$  & $-92677/4000$ \\
+$(50,9)$      & $-4901/200$      & $-101/200$    & $-401/200$ \\
+$(16,3)$      & $-16177/2000$    & $-1177/2000$  & $-1177/2000$ \\
+$(3,1)$       & $-3353/2000$     & $-1853/2000$  & $-1853/2000$ \\
+$(2,1)$       & $-2479/2000$     & $-2479/2000$  & $-2479/2000$ \\
+$(0,1)$       & $-731/2000$      & $-3731/2000$  & $-3731/2000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Thus the per-shape bill is bounded. Sum \(O(\log^2 M)\) shapes, a
+bounded number of neighbor orientations and chart/sign choices, and
+restore the coupon multiplier. This bounds the sum of minimum charges
+under every decorated-word prior. Apply finite prefix mixing and
+the exponential debts of Section~\ref{app:cells-sec11-2}. Surviving placement
+hits form a suffix of eligible hits for each ledger; its additive
+logarithmic rounding loss is weighted by \(\lambda_j/n_j\).
+Since \(\lambda_j\le w_j^c\), the sum is at most
+\(\widetilde O(M^2)\) as in that section. Retain only actions with marginal
+probability at least \(\tau\). A realized opening has an actual witness
+and its coupon pays at least \(L\) times the fee. The resulting bound
+holds for every decoration, including one chosen after the deterministic
+word, hence also on words responding to previous completed moves.
+\end{proof}
+
+\paragraph{Transfer and duplicate accounting.}
+For a prior on pure simultaneous opponent tables use its conditional
+mean before each draw. Fix in advance a finite physical dictionary
+with every needed clone a distinct simplex point within \(T^{-3}\) in
+\(\ell_1\) of the legal virtual corner. Use virtual balances but separate
+predictable masks per physical clone. Before a placement, scan all used
+clones of the chart for a correction satisfying the chart balance test.
+If one qualifies, correct it. Otherwise feed a new letter to
+Lemma~\ref{app:strip-invoice} and use the current not-full clone. An old
+full clone can preempt placement and receive arbitrarily many corrections.
+
+The tangent-truncated square with cap \(n_j\) has expected increase
+at most 5 on placement/transverse axes and at most \(1-2D\) on a
+targeted correction axis. Conditional exponential bounds for centered
+increments of size \(O(m)\) on visits, and a union bound over the
+polynomial catalogue, give on a common event of probability at least
+\(1-T^{-B}\), for any fixed \(B\),
+\[
+ DR_c\le C(P_c+m^2\log(2T))
+\]
+per clone, with \(P_c,R_c\) its placement and correction counts.
+Telescoping the nonnegative potentials gives \(\sum_c D\mathbb E R_c=O(T)\),
+with the reserve evaluated at each clone's shape. Since \(P_c\le J\le2Mm\)
+and \(m\le M\), the event implies \(DR_c/M=O(M\log(2T))\).
+For \(x\) in this range, \(x^r/M^c=x(x/M)^c\) is at most a
+logarithmic power times \(x\). Summing gives normalized cost
+\(\widetilde O(T/M)\).
+
+Apply the all-suffix final-excursion comparison to each virtual
+coordinate of each clone; \(D\ge16n_* M/n_j\) is exactly the
+needed lower reserve. Pay a constant if the terminal amplitude is at
+most 2, and \(O(b)\) for a small witnessed excursion at \(b<n_j\).
+Otherwise the absolute balance is bounded by
+\[
+ O\!\left(\mathbf1_{+}\frac{P'}{n_j}
+   +\mathbf1_{\{P'>0\}} n_j L+\frac{D R_c}{M}+\frac{ML}{D}\right).
+\]
+Here \(P'\) counts stretch placements disjoint over clones, the first
+term requires the sign-specific full-threshold event, and the second an
+either-sign \(n_j\) opening. A subsequent placement breaking the row
+test would have been preempted by a correction to that still-eligible
+clone. This explains why filled clones must stay available. These are
+high-probability signed-drift and predictable-mask estimates, not pathwise
+bounds on innovations. Uniform suffix control permits the retrospective
+start, including clipping a zero coordinate.
+
+Raise to \(r\) at a constant factor and normalize by \(M^c\). The cap
+\(P'\le 2M^{2-r}m^r\) gives
+\[
+ (P'/n_j)^r/M^c\le2^c u^{-k}w_j^c P'/n_j .
+\]
+The \(b,n_j\) terms and base now cost precisely the opening charges
+of the prefix budget, up to logarithms, for the first clone. For
+\emph{each extra clone}, the geometric sum over all dyadic coordinate
+openings and the base costs \(O(m^r/M^c)\), since \(M/D\le m\).
+All earlier clones of that ledger had to fill, so the number of extras
+is at most its total placements divided by \(J\). At each shape
+\(m^r/(M^c J)\le1/M\); summing its actual placements gives \(O(T/M)\)
+over all shapes, apart from logarithms. Small amplitudes cost
+\(O(M^{-c})\) per coordinate; there are \(\widetilde O(M^2)\) first
+clones, and the extra small fees are already covered. Charging each
+clone the undiscounted \(m\) would miss this bound.
+
+The pivot residual is minus the sum of the other two, so the inner
+\(\ell_1\)-power is bounded by a constant times their powers. Choosing
+\(B>r+3\) handles the exceptional event by \((2T)^r T^{-B}\). Thus
+\[
+ \mathbb E\sum_p\lVert B_p\rVert_1^r
+ \le\widetilde O\!\left(M^c[T/M+M^{2+h}]\right).
+\]
+Switching from virtual to physical balances on the \emph{same physical
+tree} changes rooted loss by at most \(T\cdot T^{-3}\) by Minkowski;
+it also preserves the powered bound by the constant-factor power
+inequality. There is no continuity assumption on opponents across
+dictionaries. Finite minimax on expected \emph{power} produces one
+policy against every simultaneous opponent; Jensen then bounds expected
+rooted loss. At \(M\asymp T^{1/(3+h)}\) the exponent is
+\[
+ \frac1r\Bigl(1-\frac{2-r}{3+h}\Bigr)=\frac{11462}{20193},
+\]
+and the power \(5677/10000\) absorbs the logarithms, since it is larger by \(15661/201930000\). This proves Theorem~\ref{app:strip-strip}. Even \(h=0\) would give only \(5/9\) in this bill, so a better path alone cannot go below that value.

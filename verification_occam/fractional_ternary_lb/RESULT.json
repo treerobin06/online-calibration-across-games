@@ -1,0 +1,27 @@
+{
+  "claims": {
+    "O3_above_6500": false,
+    "all_T_F3": "649127/1000000",
+    "liminf_F3": "1622818057/2500000000",
+    "slice_liminf": "81/127",
+    "slice_upper": "9/14",
+    "wedge_game_transfer": false
+  },
+  "finite_tests_are_asymptotic_proof": false,
+  "fractional_prior": "U23 \u00a7\u00a71\u20135 exogenous words; weights and mask extension of \u00a7\u00a76\u20137",
+  "global_novelty_claim": false,
+  "independently_recertified_upstream_pressure": false,
+  "mutation_tests_rejected": 28,
+  "mutation_tests_total": 28,
+  "normal_exit": 0,
+  "optimized_exit": 0,
+  "originals_verified": [
+    "60a6305c089e8f7be24f830beb6b746119ff82d062f57d37e74b9d195e77b5bf",
+    "0503c6c880440a28c80a5d4d54523ce71935c2da0515259bf640083be42c6c0d"
+  ],
+  "os": "Darwin 25.6.0 arm64",
+  "outputs_byte_identical": true,
+  "parent_check_run": false,
+  "same_constant_at_liminf": false,
+  "status": "PROVED_F3_TARGET_O3_OPEN"
+}

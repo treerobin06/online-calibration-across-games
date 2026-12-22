@@ -1,0 +1,185 @@
+{
+  "alpha": "2343/4196",
+  "analytic": {
+    "above_target_counterexample": false,
+    "all_n_threshold": "unresolved",
+    "arbitrary_selected_start_or_hidden_profile": "not covered",
+    "dependency": "W17 section 8 kernel certificate as supplied",
+    "discrete_single_ray": "S_N(q0) <= N^(-2343/4196+o(1))",
+    "ordinary_bridge": "same rate bound, equal endpoint heights, natural exit only",
+    "public_iid": "limsup log sup_(start,deterministic cap) Z_s0(n)/log n <= 402/1049"
+  },
+  "finite_checks": {
+    "11": {
+      "center_Z_micro": {
+        "fair": [
+          1035352,
+          1035377
+        ],
+        "levy_jump_embedding": [
+          977051,
+          977075
+        ],
+        "nonnegative_bridge": [
+          1135239,
+          1135280
+        ],
+        "simple_bridge": [
+          1080064,
+          1080093
+        ]
+      },
+      "global_max_Z_micro": [
+        1148587,
+        1148632
+      ],
+      "states": 11264
+    },
+    "13": {
+      "center_Z_micro": {
+        "fair": [
+          1066602,
+          1066633
+        ],
+        "levy_jump_embedding": [
+          988808,
+          988838
+        ],
+        "nonnegative_bridge": [
+          1171901,
+          1171951
+        ],
+        "simple_bridge": [
+          1116522,
+          1116557
+        ]
+      },
+      "global_max_Z_micro": [
+        1187723,
+        1187785
+      ],
+      "states": 53248
+    },
+    "3": {
+      "center_Z_micro": {
+        "fair": [
+          954771,
+          954776
+        ],
+        "levy_jump_embedding": [
+          954771,
+          954776
+        ],
+        "nonnegative_bridge": [
+          943458,
+          943469
+        ],
+        "simple_bridge": [
+          971729,
+          971735
+        ]
+      },
+      "global_max_Z_micro": [
+        1000000,
+        1000000
+      ],
+      "states": 12
+    },
+    "5": {
+      "center_Z_micro": {
+        "fair": [
+          944069,
+          944079
+        ],
+        "fgn_two_signs": [
+          943982,
+          943991
+        ],
+        "levy_jump_embedding": [
+          944681,
+          944690
+        ],
+        "nonnegative_bridge": [
+          982766,
+          982782
+        ],
+        "simple_bridge": [
+          968410,
+          968421
+        ]
+      },
+      "global_max_Z_micro": [
+        1000000,
+        1000000
+      ],
+      "states": 80
+    },
+    "7": {
+      "center_Z_micro": {
+        "fair": [
+          965981,
+          965996
+        ],
+        "levy_jump_embedding": [
+          951927,
+          951941
+        ],
+        "nonnegative_bridge": [
+          1041345,
+          1041369
+        ],
+        "simple_bridge": [
+          997883,
+          997899
+        ]
+      },
+      "global_max_Z_micro": [
+        1046821,
+        1046841
+      ],
+      "states": 448
+    },
+    "9": {
+      "center_Z_micro": {
+        "fair": [
+          1000393,
+          1000413
+        ],
+        "levy_jump_embedding": [
+          964256,
+          964274
+        ],
+        "nonnegative_bridge": [
+          1090546,
+          1090578
+        ],
+        "simple_bridge": [
+          1039211,
+          1039234
+        ]
+      },
+      "global_max_Z_micro": [
+        1102440,
+        1102471
+      ],
+      "states": 2304
+    }
+  },
+  "g": "1451/2500",
+  "normalized_arrival_example": {
+    "E_p_minus": "301/586",
+    "E_p_plus": "301/586",
+    "E_product": "93/293",
+    "condition_position": 3,
+    "covariance": "18395/343396",
+    "expected_visits": "293/256",
+    "n": 5,
+    "start": 3
+  },
+  "q": "1250/1049",
+  "s": "402/1049",
+  "schema": 1,
+  "scope": "numerical tests are finite; the analytic result is an asymptotic upper bound for the public-iid fixed-interval construction, not an all-n nonviolation certificate",
+  "status": "PARTIAL_THEOREM",
+  "unit": "integer endpoints divided by 1000000, outward rounding"
+}

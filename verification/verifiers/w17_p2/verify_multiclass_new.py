@@ -9,7 +9,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 HALF = Q(1, 2)
-MANIFEST = "48ce62aa61212f0c11e37304767b6b59a8b2bd6d280efa8e3a483d772f8a94aa"
+MANIFEST = "4c457e2421eee5ddb768552b6cf711b5a375cbd62f5382c18168cda2db87322c"
 PROOF = "16b9076016c724801ccdb438cb0fb2c9138fdd655174019213b9bfe670abe961"
 DEN = 10**15
 

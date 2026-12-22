@@ -1,0 +1,468 @@
+\section{The Ternary Ledger}\label{app:ternary-upper}
+For three outcomes there is a sharper transfer than Lemma~\ref{lem:transfers}(b).
+It turns two or three pressure bounds and a short table of rational numbers into an upper bound for \(V_T^{(3)}\).
+We state and prove the general transfer here; Appendix~\ref{app:sharpened-upper-bounds} supplies the calibrated valley instance behind Theorem~\ref{thm:multiclass_upper}(b), while the Gaussian-only instance and method walls appear in the companion technical report (Section~12).
+
+\subsection{Schedules and the theorem}\label{app:ledger-theorem}
+At each of $T$ stages a forecaster reports one point $p_t$ of the probability simplex in $\mathbb R^3$, while an opponent produces one coordinate vector $Y_t$.
+The moves are simultaneous, past pairs are public, and the current private randomizations are independent.
+For the exact-price score put
+\[
+ C_T=\sum_p\left\|\sum_{t:p_t=p}(Y_t-p)\right\|_1,
+ \qquad V_T^{(3)}=\inf_{\mathcal F}\sup_{\mathcal A}{\mathbb E}C_T .
+\]
+Fix $0<h<1/2$ and put $c=1-h$.
+A \emph{schedule} for $h$ consists of powers $q,a,a'>1$ and $1<b'\le2$, an activation exponent $r\ge1$, knots $0=y_0<y_1<y_2<y_3=Y$, rows $(d_i,e_i,g_i)$, $0\le i\le3$, and for each of the three intervals between the knots one choice of the payments for placements,
+\begin{equation}\label{eq:ternary-modes}
+ (P_f^{\rm own},P_l^{\rm own}),\qquad(P_f^{\rm wide},P_l^{\rm own}),\qquad\text{or}\qquad(P_f^{\rm wide},P_l^{\rm full}).
+\end{equation}
+Put $t_0=2q-1-h$ and
+\[
+ \mathcal E=\{(q,q),(a,2),(a',b')\}.
+\]
+The set $\mathcal E$ has only two elements if $(a',b')=(a,2)$.
+Between the knots the row $(d,e,g)$ is interpolated linearly in $y$.
+The schedule is \emph{admissible} if the following four conditions hold.
+\begin{description}
+\item[(L1) Pressure.] For every $(\alpha,\gamma)\in\mathcal E$ there is a constant $C$ with $M_{\alpha,\gamma}(N)\le CN^h$ for all $N\ge1$. Reversing the order of the ranks gives the same bound for $(\gamma,\alpha)$.
+\item[(L2) Order.] At every knot $0<d_i\le g_i$, $0<e_i\le g_i$, and $1+y_i\le g_i$. At both ends of every interval on which $P_f^{\rm wide}$ is chosen, also $d_i\le1+y_i$.
+\item[(L3) Activation.] $rc<1$, $c<r$, and $c/r<r$. Moreover either $2-b'+c(1/r-1)>0$, or $r=1$ and $(a',b')=(a,2)$.
+\item[(L4) Budget.] At both ends of each of the three intervals every exponent in~\eqref{eq:ternary-52}, with the payments chosen for that interval, is less than $2-t_0+y$. Moreover $c(1+Y)<2-t_0+Y$ and $1-Y+c(1+Y)<2-t_0+Y$.
+\end{description}
+All conditions except (L1) are comparisons of rational numbers.
+The second alternative in (L3) is the simplest form of the ledger: with $r=1$ a single asymmetric pair $(a,2)$ does the work of both $(a,2)$ and $(a',b')$.
+
+\begin{theorem}[Ternary ledger]\label{thm:ternary_ledger}
+If an admissible schedule for $h$ exists, then there is a constant $C$ with
+\[
+ V_T^{(3)}\le C\,T^{1-1/(3+h)}(1+\log(2T))^8\qquad(T\ge1).
+\]
+\end{theorem}
+
+All constants denoted by $C$ may change from line to line but are independent of $T$, the mesh, the prior, and the activation scales.
+The symbols $\lesssim$ and $\asymp$ have this same uniform meaning.
+The proof fills Sections~\ref{app:ledger-word}--\ref{app:ledger-ledger}.
+
+\subsection{From strict to weak records}\label{app:ledger-word}
+Consider a finite random word on $N$ ordered ranks.  At an entry, all
+information available at that entry, including auxiliary signals, is allowed;
+future letters may be dependent and the word may stop.  Let $a_+$ and $a_-$ be
+the conditional probabilities that the remaining ranks are respectively all
+strictly greater and all strictly less.  By (L1), for every pair of $\mathcal E$ in either order,
+\begin{equation}\label{eq:ternary-5}
+ {\mathbb E}\sum a_+^\alpha a_-^\gamma\lesssim N^h .
+\end{equation}
+If neighbors are unequal, let $p_+,p_-$ use non-strict comparisons.  For
+entries with both probabilities at least $\delta$ and at least one at least
+$b_0$, $0<\delta,b_0\le1$,
+\begin{equation}\label{eq:ternary-6}
+ {\mathbb E}\sum_*1\lesssim N^h\delta^{-\alpha}b_0^{-\gamma},\qquad
+ {\mathbb E}\sum_*(p_++p_-)
+ \lesssim N^h\delta^{-\alpha}b_0^{1-\gamma}.
+\end{equation}
+The sums include reach probabilities, so these statements apply to compressed
+subwords carrying the full pre-action history.
+
+To derive \eqref{eq:ternary-6} from \eqref{eq:ternary-5}, let $F$ be the next direction, adding an independent fair
+direction at termination, and put $r_s=\Pr(F=s\mid\text{entry})$ and
+$b=\min_s r_s$.  Bin entries by $B/2<b\le B$, $B=2^{-l}$, and by
+$2^k\delta\le\max_s p_s<2^{k+1}\delta$.  Mark with probability $b/r_F$, reveal
+the mark but not $F$, and use conditional fairness.  At each rank record the
+signed length of the latest constant marked-departure run, emitting a rank
+paired with its pre-update value only when its magnitude is at most three.
+Lexicographic order on the $7N$ pairs is strict after a weak success.  The two
+strict probabilities at an emission, with the larger assigned exponent
+$\gamma$, give the lower product
+\[
+ C^{-1}\delta^\alpha(2^k\delta)^\gamma B^{-\min(\alpha,\gamma)} .
+\]
+Every skipped mark injects into the fourth preceding mark, and four equal
+marked departures have conditional probability at most $2(1/2)^4$.  Hence at
+least $7/8$ of marks emit.  Applying \eqref{eq:ternary-5} and summing the geometric bins gives
+\eqref{eq:ternary-6}.
+
+\subsection{Martingales, convex remainders, and the finite fixed point}\label{app:ledger-martingale}
+Use a finite filtered tree with times $1,\ldots,T+1$, the first $T$ before
+rounds and the last after the final outcome.  For a bounded martingale $Z$ put
+$\Delta Z_t=Z_{t+1}-Z_t$ and, for differentiable convex $F$,
+\[
+ D_F(x,y)=F(y)-F(x)-F'(x)(y-x).
+\]
+For stopping times $\tau\le\nu$,
+\begin{equation}\label{eq:ternary-18}
+ {\mathbb E}_\tau\sum_{t=\tau}^{\nu-1}D_F(Z_t,Z_{t+1})
+ ={\mathbb E}_\tau F(Z_\nu)-F(Z_\tau).
+\end{equation}
+The identity follows by conditional cancellation of the linear terms; all
+nonnegative sub-sums may be dropped.
+
+Define $U_\delta(z)=0$ for $z\le0$, with $U_\delta(0)=U_\delta'(0)=0$ and
+$U_\delta''(z)=1/(\delta+z)$ for $z>0$.  Then
+\begin{equation}\label{eq:ternary-19}
+ 0\le U_\delta(z)\le z_+\log(1+1/\delta),\qquad
+ D_{U_\delta(\cdot)+U_\delta(-\cdot)}(x,y)
+ \ge\frac{|y-x|^2}{2(\delta+|x|+|y-x|)}.
+\end{equation}
+Consequently, for any indicator $I$, $n\ge1$ and fixed $\kappa>0$,
+\begin{equation}\label{eq:ternary-20}
+ I|y-x|\le I\kappa(\delta+|x|)/n+C_\kappa nD_F(x,y).
+\end{equation}
+For $b=1,1/2,1/4,\ldots$, let $F_b$ vanish through $b/4$, equal
+$(z-b/4)^2$ through $2b$, and continue linearly.  Then $0\le F_b\le4b$ and
+\begin{equation}\label{eq:ternary-21}
+ |y-x|^2\lesssim\sum_b\sum_{\sigma=\pm1}D_{F_b}(\sigma x,\sigma y).
+\end{equation}
+Indeed choose $b\le\max(|x|,|y|)<2b$ and the sign making the larger endpoint
+positive; an eighth of the segment has second derivative two.
+
+We also need a finite fixed point.  Triangulate a rectangular integer box by
+permutation simplices.  Color by $0,\ldots,d$ using the least zero coordinate
+on lower faces, forbidding color $j$ on upper face $j$.  Induction on $d$ shows
+that a fully colored simplex exists: internal facets are counted twice, upper
+facets lack a required color, and the lower face at the last coordinate has an
+odd incidence count.  Applying this coloring on meshes to a continuous map of
+a box and taking a convergent sequence of fully colored simplices gives a
+fixed point.  Affine rescaling handles every finite product of intervals.
+
+\subsection{Catalogue, patterns, and the continuous forecast rule}\label{app:ledger-catalogue}
+Let $M>128$ be dyadic.  Use three charts, each indexed by the least maximizer
+of a candidate mean $x\in\Delta_2$; its pivot mass is at least $1/3$.  In each
+chart the two nonpivot coordinates are indexed by $1,2$.  A shape
+$n=(n_1,n_2)$ has dyadic sizes from $32$ to $M$, and cell indices
+$i_j=\lfloor n_jx_j\rfloor$.  For signs $s_j\in\{\pm1\}$ define
+\begin{equation}\label{eq:ternary-22}
+ p_j=\begin{cases}\max(0,(i_j-1)/n_j),&s_j=+1,\\
+ (i_j+2)/n_j,&s_j=-1,
+ \end{cases}
+\end{equation}
+with the pivot equal to the remaining mass.  Each nonpivot differs from $x_j$
+by at most $2/n_j$.
+
+For each internal chart-price label $\ell=(c,p)$ (recording both the chart $c\in\{1,2,3\}$ and the physical price $p\in\Delta_2$ from~\eqref{eq:ternary-22}; we abbreviate $\ell$ by $p$ whenever the chart is fixed by the active pattern) and each history, let $z_{p,j}\in[-1,1]$ for the two nonpivot coordinates $j=1,2$ of chart~$c$, setting $z_{p,j}=1$ when $p_j=0$, and write
+\begin{equation}\label{eq:ternary-23}
+ d_p(x)=\sum_jz_{p,j}(x_j-p_j),\qquad u_p=\sum_j|z_{p,j}|/n_j .
+\end{equation}
+Call axis $j$ high when, for each sign, a corner label has
+$s_jz_{p,j}\ge4n_j/M$; declare it high at $n_j=32$ and never at $n_j=M$.
+Color the square of logarithmic sizes by the least lower-face axis, otherwise
+by any high axis, and by zero if neither is high.  The finite fixed point yields
+a shape with neither axis high and a neighboring high shape for each axis, with
+all size ratios between $1/2$ and $2$.  Choosing missing signs at the central
+shape gives
+\begin{equation}\label{eq:ternary-24}
+ d_p(x)+u_p\le24/M .
+\end{equation}
+A pattern consists of the chart, the central shape and signs, two neighboring
+shapes, and their witness corner signs.  It supplies at most five labels and
+\begin{equation}\label{eq:ternary-25}
+ |p_j-x_j|\le4/n_j .
+\end{equation}
+There are $O((1+\log M)^2)$ patterns.  Give a pattern a continuous quality
+$w\in[0,1]$: the placement factor is one for $M(d_p+u_p)\le24$, zero at $48$,
+and linear between; each nonautomatic witness factor is one at
+$Ms_jz_{p,j}/n'_j\ge4$, zero at two, and linear between.  The minimum is $w$.
+A positive-quality occurrence satisfies \eqref{eq:ternary-24} with $48$ and, in main sizes,
+\begin{equation}\label{eq:ternary-26}
+ s_jz_{p,j}\ge\delta_j,\qquad \delta_j=n_j/M .
+\end{equation}
+Automatic sizes are at most $64$ and have singleton rank alphabets.
+
+Write $n_f=m=\max n_j$, $n_l=m/v$ (breaking ties by coordinate one),
+$u=M/m$, so $\delta_f=1/u$ and $\delta_l=1/(uv)$.  For
+$v\le u^{Y}$ define $y=\log_u v$ (and $y=0$ when $u=1$), and let $(d,e,g)$ be the
+interpolated row of the schedule at $y$.  Set $D_f=K_0u^d$, $D_l=K_0u^e$, $G=K_0u^g$, $K_0=2^{16}$, and for
+$v>u^{Y}$ set all three to $K_0uv$.  By (L2),
+$K_0\le D_j\le G$ and $K_0uv\le G$ everywhere, and $D_f\le K_0uv$ wherever $P_f^{\rm wide}$ is chosen.
+
+At each hit of a fixed pattern, every earlier hit $s$ has tag $\beta_s$.  Let
+$L(x)=\max(0,\min(1,x-1))$ and let $J$ be zero outside $(1/4,2)$, one on
+$[1/2,1]$, and linear in between.  A general correction has score
+\begin{equation}\label{eq:ternary-28}
+ zL(\beta_sz),\qquad z=(-Md_p(x_t)/G)_+ .
+\end{equation}
+A row correction on axis $j$ from an earlier hit $s$ in the same off-axis cell ($i_{k,s}=i_{k,t}$ for $k\ne j$) has positive displacement
+$R=|i_{j,t}-i_{j,s}|>0$, sign $\epsilon=\operatorname{sgn}(i_{j,t}-i_{j,s})$, divisibility
+$R\equiv0\pmod{2^{\lceil\log_2(A^rD_j)\rceil}}$, and score
+\begin{equation}\label{eq:ternary-29}
+ (R/D_j)^{1/r}J(A\beta_s)L(-8\epsilon z_{p,j,t}/\delta_j)
+ \max(0,\min(1,2-1024|z_{p,k,t}|/(R\delta_k))).
+\end{equation}
+Include current placement with score one, call the maximum $F_t$, and set
+$\beta_t=w_t/F_t$.  Give each offer weight
+\begin{equation}\label{eq:ternary-30}
+ (w_t-1/2)_+(\operatorname{score}-F_t/2)_+ .
+\end{equation}
+Normalize and sample.  A positive placement has $\beta_t\ge1/4$ and
+$d_p(x_t)+u_p\le48/M$; a positive row correction has
+\[
+ 1/4<A\beta_s<2,\quad R\ge A^rD_j,\quad
+ -\epsilon z_{p,j,t}\ge\delta_j/8,\quad |z_{p,k,t}|\le R\delta_k/512,
+\]
+so
+\begin{equation}\label{eq:ternary-31}
+ -d_p(x_t)\ge R|z_{p,j,t}|/(2n_j)\ge R/(16M).
+\end{equation}
+If $B\le(R/D_j)^{1/r}<2B$, then $F_t<4B$ and $\beta_t\ge1/(8B)$.  If
+$\beta_t\ge1/(C_1B)$ and a source has tag at least $1/(C_2B)$, then
+\begin{equation}\label{eq:ternary-32}
+ d_p(x_t)\ge-\max(C_1,2C_2)BG/M .
+\end{equation}
+Finally, if both tags lie in $(1/(2A),1/A]$, same off-axis cells are used, and
+$R\ge(2A)^rD_j$ is divisible as above, then
+\begin{equation}\label{eq:ternary-33}
+ -\epsilon z_{p,j,t}\le\delta_j/4
+ \quad\hbox{or}\quad |z_{p,k,t}|>R\delta_k/1024 .
+\end{equation}
+These are deterministic consequences of the scores and hold even when a
+correction is the first visit to its price.
+
+\subsection{Common law and joint terminal-sign martingales}\label{app:ledger-law}
+Fix a prior on pure opponent policies on the finite public histories.  Condition
+that prior on tables consistent with the public past; the conditional mean
+$x_t$ is independent of the current label draw.  At a terminal node and for each internal chart-price label $\ell=(c,p)$ (again written $p$ with its chart fixed), set for its two nonpivot coordinates $j\in\{1,2\}$
+\begin{equation}\label{eq:ternary-34}
+ Z_{p,j,T+1}=\operatorname{sgn}_+\left(\sum_{t:\,\ell\ \mathrm{drawn}}(Y_{t,j}-p_j)\right),
+ \qquad \operatorname{sgn}_+(0)=1 .
+\end{equation}
+Take all nonterminal guesses as coordinates of a finite box, compute the
+behavioral rule, and backward-average the terminal signs.  This is a continuous
+self-map, without division by reach probabilities, so the fixed-point argument
+above supplies fixed guesses $z_{p,j,t}=Z_{p,j,t}$.  Under the resulting law, $Z_{p,j,t}$ are bounded
+martingales adapted to the full pre-action history.
+
+If $I_{\ell,t}$ indicates the selected internal label $\ell=(c,p)$, then on every fixed internal label $\ell$ the pivot coordinate of chart~$c$ is fixed across all visits to $\ell$, so its balance equals the negative sum of the two nonpivot balances of $\ell$.  Merging the at most three chart ledgers that share the same physical price $p\in\Delta_2$ only decreases the physical calibration score $C_T$ by the triangle inequality.  Expanding the terminal signs on each internal ledger, applying the tower rule and current conditional independence, and replacing each terminal sign by its next-step conditional expectation (at cost at most the absolute martingale increment) therefore yield
+\begin{equation}\label{eq:ternary-35}
+ {\mathbb E}C_T\le2{\mathbb E}\sum_{t,\ell}I_{\ell,t}
+ \left(d_\ell(x_t)+\sum_{j=1}^2|\Delta Z_{\ell,j,t}|\right),
+\end{equation}
+including private sampling noise.  In the remainder of the proof every pattern fixes a single chart $c$, so we revert to writing $p$ for the chart-price label $(c,p)$.
+
+\subsection{Rank counts at one pattern}\label{app:ledger-counts}
+Let $L_M=1+\log(2M)$ and, for $k\ne j$, define
+\begin{equation}\label{eq:ternary-36}
+ N_j(P)=n_kn_j^hP^c\delta_j^{-2q},\qquad
+ N_{j,\alpha}(P)=n_kn_j^hP^c\delta_j^{-\alpha}.
+\end{equation}
+Work in a tag bin $\beta_t\in(1/(2A),1/A]$.  A $j$-exceptional hit has an
+earlier same-$k$-cell hit with separation $R\ge A^rD_j$ and a listed price
+satisfying $|Z_{p,k,t}|>R\delta_k/1024$.  Whether a hit $t$ is $j$-exceptional
+is measurable with respect to the full pre-action history at time $t$.  Discard
+all $j$-exceptional hits predictably before compressing runs: on the remaining
+non-exceptional hits in the tag bin, choose a dyadic $P\ge8A^rD_j$, group by
+the other cell and the residue of $i_j$ modulo $P$, and emit rank
+$1+\lfloor i_j/P\rfloor$ at the first non-exceptional hit and whenever it
+changes.  In each non-exceptional run stop at the first later emitted
+non-exceptional rank in the adverse witness direction, with $T+1$ if absent.
+Because the stopped hit is non-exceptional, the second alternative
+$|Z_{p,k,t}|>R\delta_k/1024$ in \eqref{eq:ternary-33} is excluded, so
+$-\epsilon z_{p,j,t}\le\delta_j/4$ holds surely and optional sampling gives a
+weak record floor $3\delta_j/4$ on the filtered word.  Therefore, for the
+non-exceptional runs,
+\begin{equation}\label{eq:ternary-37}
+ \#\{\text{non-exceptional runs}\}\lesssim N_j(P),\qquad
+ \#\{\text{non-exceptional runs successful on a fixed side}\}\lesssim\delta_jN_j(P).
+\end{equation}
+If one side has conditional probability at least $b_0$, the two bounds become
+$CN_{j,\alpha}(P)b_0^{-\gamma}$ and
+$CN_{j,\alpha}(P)b_0^{1-\gamma}$.
+
+To count the discarded $j$-exceptional hits by their distinct cells, put
+\begin{equation}\label{eq:ternary-38}
+ H_k^*=\max(D_k,1/\delta_j,G/D_j),\qquad
+ X_j=(D_j\delta_k)^{-2}N_{k,a}(H_k^*).
+\end{equation}
+At the first $j$-exceptional hit $t$ of a cell, let $s<t$ and $p$ be the witnessing earlier same-$k$-cell hit (at $j$-separation $R\ge A^rD_j\ge D_j$ and tag $\beta_s\in(1/(2A),1/A]$) and listed price with $\sigma Z_{p,k,t}>R\delta_k/1024$ for a sign $\sigma\in\{\pm1\}$.
+Group these first $j$-exceptional hits of cells along axis $k$ at spacing
+$P\asymp K_0A^rH_k^*$ and apply the general-correction inequality
+\eqref{eq:ternary-32} directly (without invoking \eqref{eq:ternary-33}).
+At any later hit $t'$ in the same $j$-cell as $t$ and at an adverse $k$-rank
+separated by $R_k\ge P$, the $j$-axis contribution to $d_p(x_{t'})$ is at most
+$(R+4)/n_j=(R+4)/(\delta_jM)$, whereas a signed $k$-posterior
+$\sigma Z_{p,k,t'}>R\delta_k/2048$ would force a negative $k$-axis drift of at
+least $(R\delta_k/2048)(R_k-4)/n_k\asymp RR_k/(2048M)$.  Because
+$R_k\ge P\asymp K_0A^rH_k^*$ with $H_k^*\ge\max(1/\delta_j,G/D_j)$ and
+$R\ge A^rD_j\ge D_j$, this negative drift dominates both $(R+4)/(\delta_jM)$
+and the general-correction floor $CAG/M$ of \eqref{eq:ternary-32}.  Hence the
+first adverse $k$-rank has signed posterior at most $R\delta_k/2048$
+unconditionally, while optional sampling gives a one-sided floor
+$R\delta_k/2048\ge D_j\delta_k/2048$ (paired with the regular witness floor
+$\delta_k$).  The expected number of distinct $j$-exceptional cells in the bin
+is therefore $\lesssim A^{rc}X_j$.  Combining
+distinct cells from non-exceptional runs and $j$-exceptional cells gives
+\begin{equation}\label{eq:ternary-39}
+ \lesssim A^{rc}\Lambda,\qquad \Lambda=N_f(D_f)+X_f,
+\end{equation}
+for the expected number of distinct labels in the bin, with the $X_f$ term omitted in the outer regime $v>u^{Y}$.  A predictable
+filter with tag lower bound $1/(C_1B)$ uses $O(L_M)$ bins.
+
+\subsection{Payment of placements and corrections}\label{app:ledger-payments}
+For placements, apply \eqref{eq:ternary-20} with $\kappa=1/2$ to each coordinate.  The drift
+leaves at most $49/M$ and remainders weighted by $Cn_j$.  On non-exceptional
+placement hits, stopping each run at the first later non-exceptional adverse
+rank and applying \eqref{eq:ternary-18}, \eqref{eq:ternary-37}, and the $U_{\delta_j}$
+bound pays at most $CL_Mn_j\delta_jN_j(D_j)$.  All discarded $j$-exceptional
+placement hits---across arbitrarily many repeat visits---occur on at most
+$O(X_j)$ distinct $j$-exceptional cells (at placement scale $A=O(1)$), each
+carrying at most $O(1)$ internal labels; charging each such label once from its
+first $j$-exceptional hit through $T+1$ via \eqref{eq:ternary-18}--\eqref{eq:ternary-19}
+pays at most $CL_Mn_jX_j$ in total.  Combining the filtered and discarded
+contributions yields, up to $CL_M$, the own-axis payment
+\begin{equation}\label{eq:ternary-40}
+ P_j^{\rm own}=n_j\delta_jN_j(D_j)+n_jX_j .
+\end{equation}
+For the wider grouping, take the dyadic multiple $P=2^{\lceil\log_2((2A)^rK_0uv)\rceil}\asymp K_0uv$ (using $A=O(1)$ at placement scale and $D_f\le K_0uv$, so $P$ is a multiple of $2^{\lceil\log_2(A^rD_f)\rceil}$); any multiple separation
+$R\ge P\ge(2A)^rD_f$ satisfies $R\delta_l/1024\ge K_0/1024=64>1\ge|Z_{p,l,t}|$, so the
+second alternative of \eqref{eq:ternary-33} is vacuous and no hits are
+discarded; up to constants this gives
+\begin{equation}\label{eq:ternary-41}
+ P_f^{\rm wide}=n_f\delta_fN_f(K_0uv),\qquad
+ P_l^{\rm full}=n_l\Lambda .
+\end{equation}
+The three placement choices are those of~\eqref{eq:ternary-modes}.
+
+The wide grouping is the only step that needs $D_f\le K_0uv$.
+The own-axis payments group at spacing $D_j\le G$.
+The targeted corrections below use only $K_0uv\le G$ and $D_j\le G$.
+And if $D_f>K_0uv=K_0/\delta_l$, there are no $f$-exceptional hits at all: such a hit would need $R\ge D_f$ and $|Z_{p,l,t}|>R\delta_l/1024>1$.
+So the bound $X_f\ge0$ on their number stays valid, and $d_i>1+y_i$ is allowed on an interval with own-axis payments.
+
+A positive general correction from a source tag in $(1/(2A),1/A]$ has
+$-d_p\ge AG/M$.  A distant row correction with $R\ge AG$ has the same
+bound up to a factor $16$.  The inequality
+\[
+ |b|\le\lambda+b^2/(4\lambda),\qquad \lambda=AG/(64M),
+\]
+absorbs linear increments into negative drift.  Starting at first availability,
+\eqref{eq:ternary-18} pays all subsequent square increments.  Since the label count is
+$\lesssim A^{rc}\Lambda$, summing dyadic $A$ gives
+\begin{equation}\label{eq:ternary-42}
+ C(M/G)\Lambda .
+\end{equation}
+
+For a remaining row correction with $A^rD_j\le R<AG$, put
+$B\le(R/D_j)^{1/r}<2B$.  By \eqref{eq:ternary-20} with $n=n_j/R$ and by
+\eqref{eq:ternary-31}, the drift absorbs the increment of the targeted coordinate up
+to a remainder of weight $Cn_j/R$.  If $R\ge A\delta_jG$, this weight is at most
+$CM/(AG)$, and the label count pays it as in \eqref{eq:ternary-42}, up to a factor
+$L_M$.  If $R<A\delta_jG$, group at spacing $P\asymp K_0BG$.  Since $R<A\delta_jG\le2BG\ll P$ and $K_0uv\le G$ by
+(L2) (so the same-$k$-cell transverse error is at most $4/n_k\le 4G/(K_0M)$),
+the general-correction inequality \eqref{eq:ternary-32} forces
+$-\epsilon z_{p,j,t}\le\delta_j/4$ at the first adverse $j$-rank directly
+without invoking \eqref{eq:ternary-33} (no hits are discarded).  The stopping
+argument for placements then yields, up to powers of $L_M$,
+\begin{equation}\label{eq:ternary-targeted}
+ \frac{n_j\delta_j}{A^rD_j}N_j(P),\qquad B\le(A\delta_jG/D_j)^{1/r}.
+\end{equation}
+The transverse increment obeys
+\begin{equation}\label{eq:ternary-43}
+ |\Delta Z_{p,k,t}|\le R/(64M)+16(M/R)|\Delta Z_{p,k,t}|^2 .
+\end{equation}
+Large jumps cost $O(M^2)$ per pattern and are charged once.  At dyadic level
+$b$ in \eqref{eq:ternary-21}, put
+\begin{equation}\label{eq:ternary-44}
+ W=\max\{B^rD_k,B^rD_jn_k/n_j,B\delta_kG\} .
+\end{equation}
+Group at the dyadic ceiling of $2^{12}W/b$ (and $K_0/\delta_j$).  At the first
+adverse transverse rank, \eqref{eq:ternary-32} and \eqref{eq:ternary-25} give
+\begin{equation}\label{eq:ternary-45}
+ |x_{t',j}-p_j|\le(4B^rD_j+5)/n_j,\quad
+ -\sigma(x_{t',k}-p_k)\ge(P-5)/n_k,\quad
+ \sigma Z_{p,k,t'}\le b/4 .
+\end{equation}
+Thus \eqref{eq:ternary-18} has terminal value zero at the adverse stop and at most $4b$ on
+success.  The current witness supplies a regular floor; \eqref{eq:ternary-45} supplies an
+additional one-sided floor $b/4$ when $b\ge2\delta_k$.  Two estimates of the
+same remainder sum are used.  They are the dual weak-record versus total-variation
+accounting: one pays by the current weak-record probability, while the other pays
+all future total variation of a label from its first availability:
+\begin{equation}\label{eq:ternary-46}
+ CL_M\frac{M}{A^rD_j}b^{2-\gamma}N_{k,\alpha}(P),
+\end{equation}
+from current rank counts, and
+\begin{equation}\label{eq:ternary-47}
+ C\frac{M}{B^rD_j}bA^{rc}\Lambda ,
+\end{equation}
+from all future remainders of each label beginning at first availability.
+Use \eqref{eq:ternary-47} when $bAG\le B^rD_j$; its geometric sum is bounded by a multiple
+of \eqref{eq:ternary-42}.  Otherwise, using $(a,2)$ when the first term in $W/b$ dominates
+and $(a',b')$ when $B\delta_kG/b$ dominates gives
+\begin{equation}\label{eq:ternary-48}
+ CL_M^3\frac{M}{D_j}\bigl[N_{k,a}(W_j^*)+N_{k,a'}(W_j')\bigr],
+\end{equation}
+where
+\begin{equation}\label{eq:ternary-49}
+ W_j^*=\max\{D_kG/D_j,Gn_k/n_j\},\qquad
+ W_j'=\delta_kG(G/D_j)^{1/r} .
+\end{equation}
+The inequalities of (L3) make all tag, distance, and band sums converge.  No
+independence between the two coordinate records is used.
+
+If $r=1$ and $(a',b')=(a,2)$, the last sum over $b$ has exponent $2-b'+c(1/r-1)=0$ and is not geometric, but it is short.
+Now all three terms of $W$ are linear in $B$, and $B<bAG/D_j$ in the present range, so $b$ cancels:
+\begin{equation}\label{eq:ternary-one-pair}
+ \frac Wb<A\max\Bigl\{\frac{D_kG}{D_j},\ \frac{Gn_k}{n_j},\ \frac{\delta_kG^2}{D_j}\Bigr\}=A\max\{W_j^*,W_j'\}.
+\end{equation}
+By (L2) we have $G\delta_k\ge1$, hence $1/\delta_j\le Gn_k/n_j$, and the same bound holds for the spacing $P$ up to a constant.
+The factor $b^{2-\gamma}$ in~\eqref{eq:ternary-46} is one, because $\gamma=2$.
+For each $A$ there are $O(L_M)$ dyadic values of $b$ and $O(L_M)$ of $B$, which together with the tag bins give the factor $L_M^3$ of~\eqref{eq:ternary-48} and nothing more.
+The sum over $A$ has exponent $c-1=-h$ and converges.
+So~\eqref{eq:ternary-48} holds with $a'=a$.
+
+\subsection{The shape ledger and the finite minimax transfer}\label{app:ledger-ledger}
+Normalize by
+\begin{equation}\label{eq:ternary-50}
+ P_0=m\delta_fN_f(1)=M^{2+h}/(vu^{2-t_0}).
+\end{equation}
+For $v\le u^{Y}$ put $y_f=0$, $y_l=y$, $d_f=d$, $d_l=e$, and
+$\nu_j=(2+t_0)y_j$.  Then
+\begin{equation}\label{eq:ternary-51}
+ \frac{N_j(1)}{N_f(1)}=u^{\nu_j},\quad
+ \chi_j=\nu_k+(a+2-2q)(1+y_k)-2d_j
+ +c\max\{d_k,1+y_j,g-d_j\},\quad
+ \lambda=\max(cd,\chi_f).
+\end{equation}
+The normalized exponents for all payments are
+\begin{equation}\label{eq:ternary-52}
+\begin{array}{c|l}
+\text{payment}&\text{exponent of }u\\\midrule
+\eqref{eq:ternary-42}&2-g+\lambda\\
+P_j^{\rm own}&\max\{t_0y_j+cd_j,1-y_j+\chi_j\}\\
+P_f^{\rm wide}&c(1+y)\\
+P_l^{\rm full}&1-y+\lambda\\
+\text{targeted remainder, \eqref{eq:ternary-targeted}}&t_0y_j-d_j+c\bigl(g+(g-1-y_j-d_j)/r\bigr)\\
+\eqref{eq:ternary-48},\ W_j^*&w_j(a)+c\max\{d_k+g-d_j,g+y_j-y_k\}\\
+\eqref{eq:ternary-48},\ W_j'&w_j(a')+c\bigl(g-1-y_k+(g-d_j)/r\bigr),
+\end{array}
+\end{equation}
+where $w_j(\alpha)=2-d_j+\nu_k+(\alpha-2q)(1+y_k)$.  The budget $M^{2+h}$ has
+exponent $2-t_0+y$ in this normalization.  With one choice of placement payments
+for each interval, expanding every maximum gives $20$ affine expressions for
+$(P_f^{\rm own},P_l^{\rm own})$ and $17$ for each of the other two choices.  By
+linearity it suffices to compare them with the budget at the ends of the
+intervals, which is (L4).
+For $v>u^{Y}$ there are no remaining-row terms; the two ratios to the
+budget are $u^{t_0-2}v^{-1}(uv)^c$ and $u^{t_0-2}v^{-1}(u/v)(uv)^c$.  Since $c<1$,
+both decrease strictly in $v$ for $v>u^{Y}$; at the boundary $v=u^{Y}$ both
+equal $1$ when $u=1$ and are strictly less than $1$ for every $u>1$ by the last
+part of (L4), so both are strictly less than $1$ throughout $v>u^{Y}$.
+
+Under (L1)--(L4) the rule therefore satisfies, uniformly over every prior,
+\begin{equation}\label{eq:ternary-55}
+ {\mathbb E}C_T\le C\left(T/M+M^{2+h}(1+\log(2M))^8\right).
+\end{equation}
+To pass from a prior-dependent behavioral response to one forecaster, take the
+finite matrix of pure opponent policies.  If the convex hull of response rows
+were disjoint from the coordinatewise box defined by \eqref{eq:ternary-55}, minimize squared
+distance to that box.  The positive part of the displacement separates the hull
+and the box, and normalizing it gives a prior for which every row exceeds the
+bound, a contradiction.  Thus one row mixture works against every pure table;
+fixing an opponent's private random tape extends this to independently
+randomized adaptive opponents.
+
+It remains to choose $M$.  For $T$ large let $M$ be the largest dyadic number with
+$M\le T^{1/(3+h)}$.  Then $T/M$ and $M^{2+h}$ are both at most a constant times
+$T^{1-1/(3+h)}$, and~\eqref{eq:ternary-55} is the bound of Theorem~\ref{thm:ternary_ledger}.
+For bounded $T$ use $C_T\le2T$.
+This completes the proof of Theorem~\ref{thm:ternary_ledger}. \qed
+
+Appendix~\ref{app:sharpened-upper-bounds} inserts a valley datum in the slot $(q,q)$ and one Gaussian pair $(a,2)$ into Theorem~\ref{thm:ternary_ledger} to prove Theorem~\ref{thm:multiclass_upper}(b) ($V_T^{(3)}=O(T^{\gfMultKThreePureFrac})$). The Gaussian-only instance ($0.706410$) and the proof of the ledger walls at $\gfMultKThreeOldLedgerWallFrac$ and $\gfMultKThreeScalarWall$ appear in the companion technical report (Section~12).

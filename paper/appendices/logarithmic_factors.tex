@@ -1,0 +1,553 @@
+\section{The Logarithmic Factors in the Four-Game Comparison}\label{app:polylog}
+This appendix proves Theorem~\ref{thm:common} with the stated powers of $L=1+\lfloor\log_2T\rfloor$.
+It is completely self-contained (qualitative transfers and the computability of $s_*$ appear separately in the companion technical report, Section~1).
+
+\subsection{Theorem and information model}\label{app:polylog_theorem}
+Set $L(t)=1+\lfloor\log _2t\rfloor$.  In simultaneous play, the current
+private point $p_t\in[0,1]$ and current bit $y_t$ are chosen without
+seeing one another, and private tapes are independent.  At horizon $T$
+the exact-bucket loss is
+\[
+  \sum_p\left|\sum_{t:p_t=p}(y_t-p)\right|.
+\]
+A fractional policy places a deterministic finite law $z_t$ at each bit
+prefix and incurs $\sum_p|\sum_tz_t(p)(y_t-p)|$.  Let $F_T$ be the
+infimum worst-string loss of fractional policies, let $B_T$ be the
+supremum over presampled string laws of the best expected point loss
+when the law is known but the draw is not, let $O_T$ be the infimum
+randomized-point worst-fixed-string expected loss, and let $V_T$ be the
+adaptive value, where the opponent may use earlier realized prices and
+bits.
+
+A word is a finite probability tree of arrivals on $[n]$, with possible
+auxiliary entry signals refining earlier entries (including the current
+letter but not automatically revealing the continuation tape).
+Repetitions, empty words and early termination are legal.  For entry
+$i$, let $p_i^+$ and $p_i^-$ be the probabilities that every subsequent
+letter lies strictly above, respectively strictly below, its letter; an
+empty future succeeds in both directions.  Put
+\[
+ a=1+s/2,
+ \qquad D_s(n)=\sup_{\text{finite trees}}\mathbb E\sum_i(p_i^+p_i^-)^a,
+\]
+\[
+ s_* = \min\{s\in[0,1]:D_s(n)\le n^s\ \text{for every }n\ge2\},
+ \qquad g_*=\frac{1+s_*}{2+s_*}.
+\]
+Unless an argument of $D$ is being varied, write $s=s_*$,
+$g=g_*$, and $a=1+s/2$.  Constants below may depend on this fixed
+$s$, but not on horizons, alphabets, or selected groups.
+
+\begin{theorem}[Binary comparison]
+For cumulative scalar error there are positive absolute constants $c,C,C'$
+such that, for every integer $T\ge1$,
+\[
+ cT^gL(T)^{-3(1-g)}\le F_T\le B_T=O_T\le V_T\le CT^gL(T)^{2-g},
+ \qquad 1\le \frac{V_T}{F_T}\le C'L(T)^{5-4g}.
+\]
+If the independently certified binary bound
+\[
+ g>\frac{24216785303321}{41731742120121}
+\]
+is used, then the displayed ratio exponent is strictly less than
+\[
+ \frac{111791569387321}{41731742120121}<2.678814.
+\]
+The symbolic comparison itself does not use that numerical certificate.
+\end{theorem}
+
+\paragraph{Game-order transfer.}
+Freeze a point tape to a finite pure forecast tree.  Round every distinct
+price once across that tree to its two neighboring fractions of
+ denominator at most $T$, preserving its mean, and simulate the original
+internal decisions.  A pre-merge bucket with $j\le T$ visits and count
+$k$ has cost $|k-jp|$, affine between the neighboring fractions.  Merging
+balances cannot increase the norm.  Thus a finite dictionary suffices in
+both fixed-string formulations and finite matrix minimax gives
+$B_T=O_T$.  Taking point marginals at every bit prefix in a finite mixed
+policy gives a feasible fractional policy; Jensen on the whole ledger
+for each fixed string gives $F_T\le O_T$.  Finally $O_T\le V_T$ by
+inclusion.  This rounding is not used against an adaptive opponent.
+
+\paragraph{Criticality.}
+Independent substitution of a fresh inner word at every outer arrival in
+lexicographic order gives
+$D_s(nm)\ge D_s(n)D_s(m)$: success at both levels suffices, hidden outer
+continuation stays independent of each fresh copy, and expected weighted
+counts multiply.  The outer generator advances even on empty copies.
+Padding and powers imply
+\[
+ \lim_{n\to\infty}\log_nD_s(n)=\sup_{m\ge2}\log_mD_s(m)=:d(s).
+\]
+Indeed, sandwich $n$ above $m^{\lfloor\log_mn\rfloor}$.  Pathwise there
+are at most $n$ strict records of each sign, so
+$\mathbb E\sum_ip_i^\pm\le n$ and Cauchy--Schwarz gives
+$\mathbb E\sum_i\sqrt{p_i^+p_i^-}\le n$.  H\"older interpolation of this
+half-power with $1+t/2$, for $0\le s<t\le1$, gives
+\[
+ D_t(n)\le D_s(n)\le n^{(t-s)/(1+t)}D_t(n)^{(1+s)/(1+t)}.
+\]
+The pressure is therefore bounded by $n$, $d$ is continuous and
+nonincreasing, and $d(1)\le1$.  The word that emits $2$ and then
+emits $1$ or $3$ equiprobably gives $D_0(3)\ge5/4$.  Hence there is a
+unique crossing $d(s)=s>0$, which is exactly the minimum in the theorem.
+At criticality $D_s(n)\le n^s$ and
+$2^{-sr}D_s(2^r)=2^{o(r)}$; no rate of convergence is used.
+
+\subsection{Pressure at a useful scale}\label{app:polylog_pressure}
+Take a large nominal horizon $N$, put $J=L(N)$ and
+$U=\sqrt N/1024>1$.  Let $e_r=2^{-sr}D_s(2^r)\le1$.  Some $r\ge J$
+satisfies $e_{r-j}\le2e_r$ for all $0\le j\le J$: otherwise,
+starting at $kJ$ and descending by at most $J$ indices while doubling
+would give $2^ke_{kJ}>1$ eventually.  Set $M=2^r$ and take a finite
+word of pressure at least $D_s(M)/2$.  Then, for every relevant $j$,
+\[
+ D_s(M/2^j)\le2\,2^{-sj}D_s(M).
+\]
+
+Use binary leading digits of letters $0,\ldots,M-1$.  At an original
+entry with positive strict product let $P_k^\pm$ be the conditional
+weak directional probabilities of its length-$k$ prefix (equality
+allowed), so $P_0^\pm=1$.  Let $j+1$ be the first $k$ for which
+$2^{(2+s)k}/(P_k^+P_k^-)^a\ge U$; it exists by $k=J$.  Bin
+$P_j^+$ and $P_j^-$ into factor-two bins with dyadic lower endpoints
+$A,B$ (using endpoint $1$ at $1$), and put
+\[
+ n=2^j,\quad P=AB=2^{-h},\quad R=\frac{n^s}{P^a},\quad
+ H=n^2R\le4^aU\le8U,
+\]
+\[
+ \alpha=\frac{a-1}{a},\qquad \beta=a-1,\qquad
+ \omega=(H/U)^\alpha.
+\]
+The class is $(j,h)$, its type is $u$ with $A=2^{-u}$, and there are
+$O(J)$ types since $2^{ah}\le8U$.  A run is a contiguous stretch of
+the same depth-$j$ prefix.  Count one representative at the first class
+member in each run and call the number $N_{jh}$.
+
+For a block of $m$ consecutive letters and a run in that block, let
+$E_\pm$ be the two weak block events at the first designated hit, with
+probabilities $P_\pm$ in bins with lower endpoints $p,q>0$.  Tilt the
+conditional continuation by
+\[
+ \frac{1}{2}\left(\frac{\mathbf 1_{E_+}}{P_+}+\frac{\mathbf 1_{E_-}}{P_-}\right).
+\]
+At later designated hits in the run the conditional density lies between
+$1/2$ and $2$.  A global strict success of sign $d$ implies $E_d$ and
+inner strict success on designated hits until exit, so under the tilt its
+probability is at least the original global strict probability divided by
+$4P_d$.  Keeping original entry histories as signals and applying the
+definition of $D_s(m)$ bounds the original strict pressure of these hits
+by $C(pq)^aD_s(m)$, conditional on first arrival.
+
+Now fix a parent type at its first hit.  Child-prefix probabilities have
+bins with lower endpoints $Ax,By$, where $x,y\le2$ are positive dyadics.
+The crossing test gives
+\[
+ xy\le X=\left(\frac{2^{2+s}H}{U}\right)^{1/a}.
+\]
+For fixed bins take the first designated hit of each left-child run.
+Their negative weak child successes are disjoint, because a right-child
+visit destroys the earlier success.  Each implies the parent negative
+event.  Conditioning on child entries bounds their expected number by
+$2B/(By)=2/y$; right-child runs use the positive event and $2/x$.
+Apply the tilt bound within each child with $m=M/(2n)$, pad to $M/n$, and
+sum.  The dyadic sum is
+\[
+ \sum_{x,y\le2,\ xy\le X}(xy)^a(1/x+1/y)\le C_aX^{a-1}.
+\]
+For example, sum $x^ay^{a-1}$ over $y\le X/x$, then reflect the other
+term.  The expected original pressure of this type is at most
+$C\omega P^aD_s(M/n)$ at first occurrence.  If the representative has
+type $u_0$, the chance of encountering type $u$ before leaving the run
+is at most $\min(1,2^{1-|u-u_0|})$, using the fixed parent sign event
+and the appropriate negative or positive direction.  Summing this
+geometric bound removes a type-count loss.  Every positive-pressure
+entry belongs to a class, and cancellation of $D_s(M)$ gives
+\begin{equation}\label{eq:polylog-1}
+ c\le\sum_{j,h}\omega\,\frac{\mathbb EN_{jh}}{R}.
+\end{equation}
+
+Take all depth-$j$ runs of one class as a no-equal-neighbors word.  A
+represented run is observed at its representative, otherwise at exit
+(which may expose the next run's first letter but no further letter).
+At a representative the weak probabilities are $P_j^\pm$.  Let $d$ be
+the rarer direction of the next run move (fixed ties; use an independent
+fair direction on termination), let $r_\pm$ be its probabilities, and
+let $b$ be the dyadic lower endpoint of $\min r_\pm$.  A weak success
+implies the corresponding departure or termination, hence
+$P_j^\pm\le2r_\pm$.  If $m_i$ is the expected representative count for
+$i=(j,h,b,d)$, mark a selected hit with probability $b_0/r_D$ when the
+actual next direction is $D$, where $b_0=\min r_\pm$, using an
+independent coin.  Disclose only the mark in addition to old information.
+The mark probability is $2b_0$; conditional on a mark, each direction
+has probability $1/2$, and the marked weak-success probability on side
+$e$ is at least $w_e/(4r_e)$, where $w_e$ is the old weak probability.
+
+Track on each letter the signed run length of consecutive marked
+departure signs, regardless of skipped outputs, and append its pre-update
+coordinate to the current letter in lexicographic order.  Emit when that
+coordinate lies in $[-3,3]$.  On a positive weak success marked returns
+have strictly increasing pre-update coordinates; reflect for a negative
+success.  A skipped mark has four preceding equal departures, and the
+map from a skip to the first of these four is injective.  At a marked
+start the probability of four equal departures is at most
+$2\cdot2^{-4}$, so the expected emitted count is at least
+$(7/8)2b\,m_i$.  Reflect and rename the type coordinate if necessary so
+the rare direction is positive.  Every emission of type $u$ has guards at
+least $A/(8b)$ and $B/4$.  Since $P_j^\pm\le2r_\pm$, one has
+$A\le P_j^+\le2r_+<4b$ and $B\le P_j^-\le1$, so $P/b\le4$ and
+\begin{equation}\label{eq:polylog-2}
+ cbm_i(P/b)^a\le D_s(7n)\le(7n)^s,
+ \qquad k_i:=\frac{m_i}{Rb^\beta}\le C.
+\end{equation}
+Selection, reflection, and skipping are a finite filtered comparison word,
+never a choice based on realized future successes.
+
+Set $R'=Rb^a$, $H'=n^2R'$, and $w_i=\omega b^\beta$.  Equation \eqref{eq:polylog-1}
+is $c\le\sum_iw_ik_i$.  For fixed $j$, $H$ grows by $2^a$ as $h$
+increases by one up to $8U$, while $b$ runs over negative powers of two.
+Choose fixed $E$ with $E\alpha>2$.  By \eqref{eq:polylog-2}, groups with
+$H<UJ^{-E}$ or $b<J^{-E}$ contribute at most
+$C(J^{1-E\alpha}+J^{1-E\beta})=o(1)$.  On the good set,
+\begin{equation}\label{eq:polylog-3}
+ \sum_iw_ik_i\ge c,\qquad UJ^{-E(1+a)}\le H'\le8U.
+\end{equation}
+Put
+\[
+ v=1+\log_2(8U/H')=1+r+az,\quad
+ r=\log_2(8U/H)\ge0,\quad z=\log_2(1/b)\ge0.
+\]
+For each depth $r$ lies on a shifted lattice of spacing $a$, $z$ is
+integral, and $w_i=8^\alpha2^{-\alpha r-\beta z}$.  Geometric series
+with each fixed polynomial moment converge uniformly over the shift, so
+$\sum_iw_iv^K\le C_KJ$.  Therefore a good group satisfies
+$k_i\ge c_Kv^K/J$.
+
+\subsection{Matched strict words and an all-horizon filler}\label{app:polylog_matching}
+For that group the strict word on $7n$ letters has expected count
+$\sum_u\mathbb EZ_u\ge ck_iR'$.  At every type-$u$ output run an
+independent reflected copy of the whole word, retaining only type $u$.
+Selection uses entry information and the outer future stays hidden during
+the inner call.  Independent inner and outer directional successes imply
+success of the lexicographic pair, including empty intervening calls.
+For each matched type both opposite guard products are at least
+\[
+ \xi=\frac{P}{32b}.
+\]
+The resulting word on $m=(7n)^2$ symbols has all entry guards at least
+$\xi$ and length $Z$ satisfying
+\begin{equation}\label{eq:polylog-4}
+ \mathbb EZ=\sum_u(\mathbb EZ_u)^2\ge \frac{ck_i^2(R')^2}{J}.
+\end{equation}
+This is an expected-count identity obtained by conditioning at each outer
+entry, not a pathwise product count.
+
+Let $A_0=(R')^2$.  Conditioning at any reached entry leaves a legal
+continuation with the same future guards, hence its future expected count
+is at most $D_s(m)/\xi^{2a}\le CA_0$.  Chronological pair counting gives
+\[
+ \mathbb EZ^2\le(1+2CA_0)\mathbb EZ.
+\]
+Since $R'\ge4^{-a}n^s$ and
+$H'=n^2R'$, one has
+$R'\ge4^{-2a/(2+s)}(H')^{s/(2+s)}$, which grows faster than every
+power of $J$ on the good set.  With $B_0=\lfloor A_0\rfloor$, Cauchy--Schwarz
+and $Z^2/\min(Z,B_0)\le Z+Z^2/B_0$ (zero at $Z=0$) give
+$\mathbb E\min(Z,B_0)\ge c\mathbb EZ$.  Truncation preserves guards.
+
+For a word of cap $B$ and uniform two-direction guard $\xi$, call
+$m^2B$ its budget and $m\xi\mathbb EZ$ its gain.  Independent
+lexicographic substitution multiplies budgets and at least multiplies
+gains.  Since
+\[
+ 2-1/a=2g,\qquad 2+s/a=4g,
+\]
+we have
+\begin{equation}\label{eq:polylog-5}
+ m^2A_0=7^4(H')^2,\qquad
+ m\xi A_0=\frac{49}{32}(H')^{2g}.
+\end{equation}
+Thus $N_0=m^2B_0\asymp(H')^2$ is at most $N$ because
+$7^4(8/1024)^2<1$, and at least $cN/J^{2E(1+a)}$.  The capped word
+has gain at least $cN_0^gk_i^2/J$.  First take $K=0$: every large integer
+horizon $t=N$ has a word of budget at most $t$ and gain at least
+$ct^g/L(t)^C$ for a fixed $C>3+2E(1+a)g$; one terminating letter handles
+bounded $t$.  For an arbitrary $N$, choose $K=C/2$.  Then the gain is
+at least $cN_0^gv^C/J^3$.  If $t=\lfloor N/N_0\rfloor$, then
+$N_0t\ge N/2$ and $L(t)\le C'v$, because
+$N/N_0\le C''(U/H')^2$.  Substituting the coarse word at $t$ fits the
+budget, and its logarithm is paid by $v^C$, yielding a strict word of
+budget at most $N$ and gain at least
+\[
+ cN^g/L(N)^3. 
+\]
+This all-horizon filler never recurses on calibration.
+
+\subsection{From guarded letters to fractional error}\label{app:polylog_fractional}
+Put rank $i$ at $\nu_i=1/4+i/(2m)$, $1\le i\le m$.  For a word of
+cap $B$ and $T\ge m^2B$, presample its hidden generator and generate
+$m^2$ independent Bernoulli bits of the emitted mean at each visit.  Fill
+remaining rounds by repeating one independent fair bit, even if the fill
+is empty.  The law of the entire string is independent of the forecast
+policy.  A successful sign means all later means are on that side at
+distance at least $1/(2m)$.
+
+Fix a fractional policy.  Its possible prices across the finite prefix
+tree form a finite set.  For one price in one block let $B_-$ and $B_+$
+be pre- and post-balances and put $e=B_+-B_-$.  If
+$|p-\nu|\le1/(12m)$, choose $d=\operatorname{sign}(e)$ with positive
+ties;
+otherwise choose $d=\operatorname{sign}(\nu-p)$.  Write
+\[
+ u=(dB_+)_+-(dB_-)_+,
+ \qquad 2u=|B_+|-|B_-|+de.
+\]
+Charge $u$ only when sign $d$ succeeds and the fill bit favors it
+(one for $+$).  Near charges are pathwise nonnegative.  At far prices
+$d$ is fixed at entry and the conditional expected $u$ is nonnegative by
+predictable nonnegative signed drift and convexity.  Conditional on
+arrival and past, current noise is independent of generator continuation;
+at near prices condition on block noise to fix $d,u$, while at far prices
+factor the success probability before taking the sign of the expectation.
+The expected charges therefore dominate $\xi/2$ times the expected sum
+of the $u$'s.
+
+Conversely condition on the means and fill bit.  For each price take the
+maximal final suffix of blocks far from the price on the fill side.  Every
+charged far block lies in this suffix; uncharged increments of the
+fill-side positive part there have nonnegative expectation.  A charged
+near block forces all later blocks far on that side by spacing, so at most
+one occurs and it immediately precedes the suffix.  Its charge is bounded
+by the fill-side positive part at suffix entry.  Telescoping and
+monotonicity during fill bound all expected charges by terminal norm.
+
+At a reached block let $f$ be the conditional expected fraction of mass
+assigned to far prices.  The summed far $de$ has conditional mean at
+least $mf/12$.  With
+$v=m^2\nu(1-\nu)\ge3m^2/16$, total centered noise $S$ has
+\[
+ \mathbb ES^4=3v^2+v(1-6\nu(1-\nu))\le3v^2,
+\]
+so H\"older yields
+$\mathbb E|S|\ge(\mathbb ES^2)^{3/2}/(\mathbb ES^4)^{1/2}\ge m/4$.
+Far centered noise has expected absolute size at most $m\sqrt f/2$ by
+predictable orthogonality and the fact that the squared far-mass
+proportion is at most that proportion.  Near drift loses at most
+$m(1-f)/12$; near $\sum de$ dominates the absolute sum of increments.
+For $f\ge1/8$ use far drift alone.  For $f<1/8$ the combined lower
+bound is
+\[
+ m\left(\frac{1}{6}-\frac{\sqrt f}{2}+\frac{f}{6}\right)\ge \frac{m}{96},
+\]
+as the function decreases up to $1/8$ and the endpoint satisfies the
+inequality.  Summing $2u$ over prices and blocks telescopes absolute-value
+changes to the nonnegative pre-fill norm.  Comparing the charge bounds
+proves
+\[
+ F_T\ge \frac{\xi m\,\mathbb EZ}{384}.
+\]
+The prescribed string prior is policy-independent, so this is a
+worst-string lower bound for every fractional policy.
+
+\subsection{Reaching every horizon with fewer logarithms}\label{app:polylog_horizon}
+A bounded finite word with $\mathbb EZ\ge4k$, $k\ge1$ integer, has a
+fixed reached output prefix after which the first $k$ remaining letters
+have conditional expected count at least $k/2$.  Otherwise every reached
+prefix whose length is divisible by $k$ would have probability below
+$1/2$ of surviving the next $k$ letters; iterated conditioning gives
+$\Pr(Z\ge jk)\le2^{-j}$ and then $\mathbb EZ\le2k$, a contradiction.
+Choose the prefix offline and condition on reaching it, not on future
+success.  Uniform entry guards average down to ordinary emitted prefixes;
+conditioning on a reached nonempty suffix equals conditioning on the
+concatenated old prefix, and cutting the future short only increases
+successes.  No prediction rounds are played in the removed prefix.
+
+For actual $T$, let $I=L(T)$, $N=TI^3$, and $J=L(N)$; then
+$I\le J\le4I$.  Use \eqref{eq:polylog-3}--\eqref{eq:polylog-4} with $K=5$ to obtain
+$\mathbb EZ\ge c_1A_0v^{10}/J^3$.  Equation \eqref{eq:polylog-5} gives
+$m^2A_0=7^4(16U)^2 2^{-2v}$.  Choose fixed $\eta>0$ satisfying
+\[
+4\eta\le c_1,\qquad
+\eta\left(\frac{7^4\cdot256}{1024^2}\right)
+ \sup_{v\ge1}v^{10}2^{-2v}\le1.
+\]
+Set $k=\lfloor\eta A_0v^{10}/J^3\rfloor$.  Uniformly for large $T$,
+$k\asymp\eta A_0v^{10}/J^3$.  Rerooting gives cap $k$, expected length
+at least $k/2$, and the same $m,\xi$.  Its integer budget $T_0=m^2k$ obeys
+\[
+ cTv^{10}2^{-2v}\le T_0\le T,
+\]
+using $T/64\le N/J^3\le T$.  Thus $t=\lfloor T/T_0\rfloor\ge1$,
+$tT_0\ge T/2$, and $L(t)\le C v$.  From \eqref{eq:polylog-5},
+\[
+ \frac{m\xi k}{2}
+ =c_*T_0^g(k/A_0)^{1-g}/2
+ \ge cT_0^gv^{10(1-g)}J^{-3(1-g)},
+ \qquad c_*=\frac{49}{32\cdot7^{4g}}.
+\]
+Substitute the coarse $t^g/L(t)^3$ filler at each emission.  Since
+$10(1-g)\ge10/3>3$, the product budget fits within $T$ and the product
+gain is at least $cT^g/I^{3(1-g)}$.  Applying the bound
+$F_T\ge\xi m\,\mathbb EZ/384$ of Section~\ref{app:polylog_fractional}
+only now gives the lower bound in the theorem.  A fair constant fill string
+handles bounded horizons: the first fractional forecast costs $1/2$, and
+later increments have the same sign in each bucket.
+
+\subsection{Adaptive point upper bound}\label{app:polylog_point_upper}
+In a no-equal-neighbors word of length at most $T$ on $n$ letters, mark
+every eligible hit using the balanced next-direction rule above.  If
+$\min r_d=0$ the weak product is zero.  Otherwise put
+$b_0=\min r_d$.  The marked directional guards from weak successes have
+product at least $w_+w_-/(16r_+r_-)$; multiplying its $a$-power by
+$2b_0$ dominates $16^{-a}(w_+w_-)^a$ because
+$r_+r_-\le b_0$.  Stop the word before a signed coordinate exceeds
+\[
+ K=1+\left\lceil\log _2(4T^2)\right\rceil.
+\]
+An overflow requires at least $K$ identical marked signs, whose
+conditional probability is at most $2^{-K}$; at most $T$ starts, two signs,
+and $T$ lost scores cost at most $2T^2 2^{-K}\le1$.  Therefore
+\begin{equation}\label{eq:polylog-6}
+ \mathbb E\sum_i(w_i^+w_i^-)^a
+ \le C\{D_s(n(2K+1))+1\}
+ \le Cn^sL(T)^s.
+\end{equation}
+An unweighted skipped-count bound would not control heterogeneous pressure.
+
+\paragraph{Finite allocation game.}
+Put $\Delta=2^{-\lceil(\log_2T)/2\rceil}$.  A word of at most $T$ requests
+names dyadic cells of width $\Delta$, including $1$ in the last cell.  At
+each prefix allocate unit mass among $(h,j,d)$, where
+$h=1,1/2,\ldots,\Delta$, $j$ is the containing cell, and $d=\pm$.
+A plus placement survives if every later request index at width $h$ is
+at least $j-3$; minus uses at most $j+3$.  Charge $h$ times directionally
+surviving mass and, for each signed label, $\gamma/h$ times the maximum
+mass deposited when either sign survives.  Encode the maximum by a hidden
+coupon on at most one eligible visit per signed label.  The decorated
+words form a finite set.  For a prior on them, the cheapest conditional
+action at a request has cost
+\[
+ r=\min_{h,d}\{h\Pr(S_{h,d}\mid H)+(\gamma/h)\Pr(Q_{h,d}\mid H)\}.
+\]
+Here $H$ is the observable request prefix, $S_{h,d}$ is the event that a
+placement of sign $d$ made now at width $h$ survives, and $Q_{h,d}$ is the
+event that the coupon of its signed label sits on this visit.  Costs against fixed decorated
+words are linear in prefix allocations, so finite minimax turns a uniform
+bound on expected $\sum r$ into a deterministic fractional prefix table
+with the same worst charge against every word.
+
+Let $R=\min(1,r)$.  At root width one survival is certain and its two
+coupons bound expected excess above one by $2\gamma$.  Hits with
+$R<4\Delta$ contribute at most $4T\Delta$.  At another hit, call
+a width $h$ qualifying if both survival probabilities are at least
+$R/(2h)$; the coarsest width qualifies and the finest does not.  Choose the finest qualifying
+width $h$.  A failing sign at $h/2$ has conditional coupon probability at
+least $Rh/(4\gamma)$.  For fixed width and index residue modulo eight,
+retain qualifying hits and compress consecutive visits into a run.  If
+$E_d$ is its weak directional event, then
+$P_{i,d}=\Pr(E_d\mid H_i)\ge R_i/(2h)$.  A finer coupon implies one
+$E_d$, and there are at most four such coupons per run.  Since
+$R_i\le2h\min_dP_{i,d}$,
+\begin{equation}\label{eq:polylog-7}
+ \mathbb E\sum_{i\ {\rm in\ run}}R_i^{2+s}
+ \le C\gamma h^s\,
+ \mathbb E[(\mathbf1_{E_+}+\mathbf1_{E_-})\min(M_+,M_-)^{1+s}],
+\end{equation}
+where $M_d=\max_{i\ {\rm in\ run}}P_{i,d}$.
+
+At exit let $U_d=\Pr(E_d\mid\text{exit})$, and let $f_d$ be the decreasing
+rearrangement of $U_d$.  If $\mathcal Hf(x)=x^{-1}\int_0^xf$, first crossing
+and level-set rearrangement give
+$M_d^*(x)\le\mathcal Hf_d(x)$ and
+\[
+\begin{aligned}
+ &\mathbb E[(\mathbf1_{E_+}+\mathbf1_{E_-})\min(M_+,M_-)^{1+s}]\\
+ &\quad\le2\int_0^1(\mathcal Hf_+\mathcal Hf_-)^a\\
+ &\quad\le2\left(\frac{a}{a-1}\right)^a\int_0^1(f_+f_-)^a .
+\end{aligned}
+\]
+Indeed $f_d\le\mathcal Hf_d$, $uv^{1+s}\le(uv)^a$ for $u\ge v$,
+and the product of two decreasing-function averages is bounded by the
+average of their product.  The Hardy inequality~\citep{hardy}
+$\|\mathcal Hf\|_a\le a\|f\|_a/(a-1)$ follows by integration by parts
+and H\"older.
+
+To pay this integral, enrich the run entry by a signal.  Choose a hidden
+fair direction, sort exit atoms decreasingly by $U_d$ for that direction,
+spread each atom uniformly over its cumulative-probability interval, and
+disclose only the cell of the common refinement of both orderings.
+For either direction the rank is uniform, and on each signal cell the
+weak probability for side $d$ is at least $f_d(C)/2$.  Earlier ranks concern
+no later continuation and add no information.  Averaging over cells pays
+$4^{-a}\int(f_+f_-)^a$ in weak pressure.  The comparison word has at most
+$1/h$ letters and length at most $T$, with no equal consecutive symbols;
+\eqref{eq:polylog-6} bounds the sum by $Ch^{-s}L(T)^s$ per residue and width.  Multiplying
+by $h^s$, summing eight residues and $O(L)$ widths gives
+\[
+ \mathbb E\sum_{\rm retained}R_i^{2+s}\le C\gamma L^{1+s}.
+\]
+H\"older over time and Jensen then yield
+\begin{equation}\label{eq:polylog-8}
+ J_\gamma\le4T\Delta+2\gamma+
+ CT^{1-1/(2+s)}(\gamma L^{1+s})^{1/(2+s)}.
+\end{equation}
+Here $J_\gamma$ is fractional charge, not calibration loss.
+
+\paragraph{Rounding the allocation.}
+Let $D$ be twice the number of levels, $M<4/\Delta$ the total number of
+signed labels, set $\Gamma=8L$ for $T\ge2$, and put $\gamma=2D\Gamma$.
+Delete fractional options below $1/(2D)$; at least half the mass remains.
+In the normalized lottery each label has probability at most $2\lambda$.
+Update debt by $d\leftarrow\max(0,d+\mathbf1_{\rm chosen}-4\lambda)$.
+The expected multiplier before reflection in $e^d$ is at most
+$e^{-4\lambda}(1+2\lambda(e-1))\le1$; reflection adds at most one per
+label.  A supported choice minimizing total updated exponentials keeps
+sum at most $M(T+1)$.  Therefore every label count on any interval is at
+most four times its fractional mass plus $\log(M(T+1))$.  For one signed
+label survival is a suffix, so the extra $h\log(M(T+1))$ per label sums to
+$O(L^2)$.  A nonzero pure opening has $\lambda\ge1/(2D)$ and already
+covers the opening charge.  Hence
+\[
+ J_\Gamma^{\rm pure}\le4J_\gamma+O(L^2).
+\]
+
+\paragraph{Return to clipped point prices.}
+For each interval $[x,x+h)$ use two labels with prices
+$p_+=\max(0,x-h)$ and $p_-=\min(1,x+2h)$.  Merging equal prices helps.
+Against any prior on pure adaptive opponents on this grid, let $e$ be the
+conditional mean of the current bit at each reached history.  A
+predictable point choice cannot change this current conditional law.  If
+some label of balance $B$ has $\sigma B>1$ and
+$\sigma(e-p)\le-h$, reuse it with fixed priority; otherwise issue the
+finest-cell request of $e$ and use the pure table.
+
+Fix a label of width $h$ and terminal sign $\sigma$.  Let $X$ be its signed
+increment, zero when unused and masked to zero on opposite-sign reuses;
+set $c=3h$ on new placements matching $\sigma$ and zero otherwise.  A
+bounded centered increment in a unit interval has exponential moment at
+most $e^{h^2/8}$, so conditionally
+$\mathbb E e^{h(X-c)}\le1$.  A matching placement has expected signed
+increment at most $2h$, an opposite placement at most $-h$ unless clipping
+makes it pathwise nonpositive, and a matching reuse has drift at most
+$-h$.  Exponential Markov and a union bound over at most $2MT^2$ tests
+therefore give, with probability at least $1-1/T$,
+\[
+ \sum X\le\sum c+\frac{\log(4MT^3)}{h},
+ \qquad \log(4MT^3)\le8L.
+\]
+If terminal $\sigma B>1$, take the last crossing into the terminal stretch.
+It is a placement: an aligned reuse requires preexisting excess and an
+opposite reuse cannot cross in one step.  Every placement in this stretch
+survives for $\sigma$, because a later index at least four cells away
+would have triggered a reuse.  Matching placements charge $3h$ to
+surviving mass, the crossing pays one opening, and the initial threshold
+costs one per label.  On the bad event total cost is at most $T$.
+Combining this with \eqref{eq:polylog-8}, using $D=O(L)$, $\gamma=O(L^2)$,
+$M,T\Delta=O(\sqrt T)$,
+$1-1/(2+s)=g$, and $(3+s)/(2+s)=2-g$, gives
+\[
+ V_T\le CT^gL(T)^{2-g}.
+\]
+Dividing by the lower bound in the theorem gives the ratio exponent
+$(2-g)+3(1-g)=5-4g$.

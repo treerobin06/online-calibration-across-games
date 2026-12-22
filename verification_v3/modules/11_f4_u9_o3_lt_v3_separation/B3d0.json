@@ -1,0 +1,14 @@
+{
+  "T": 3,
+  "den": 3000000,
+  "depth_2_3_4": [
+    0,
+    0,
+    0
+  ],
+  "last_states": 270,
+  "lower": 2.104657,
+  "num": 6313971,
+  "root_regions": 3,
+  "stage_lps": 279
+}

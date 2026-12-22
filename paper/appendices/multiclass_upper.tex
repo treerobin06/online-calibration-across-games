@@ -1,0 +1,462 @@
+\section{Upper Bounds for \texorpdfstring{$K$}{K} Outcomes}\label{app:multiclass_upper}
+\begingroup
+\setlength{\emergencystretch}{2em}
+
+This appendix proves Theorem~\ref{thm:multiclass_upper}(a) via rectangular cells, finite Sperner coloring, and scale-level opening fees. A simpler coupled-grid precursor ($2q=K-2+2H$, giving $5/7$ at $K=3$) appears in the companion technical report (Section~12).
+
+\subsection{Setup, charts, and scalar pressure}\label{app:cells-sec1}
+
+Let $K\ge3$ be a fixed integer and $T\ge1$ a known integer. Write $d=K-1$ and
+$\Delta_{K-1}=\{p\in[0,1]^K:\sum_jp_j=1\}$. At time $t$ a forecaster emits one point $p_t\in\Delta_{K-1}$ and an opponent selects one coordinate vector $Y_t\in\{e_1,\ldots,e_K\}$. They move simultaneously. Both may use the public past and independent private randomness. The opponent knows the algorithm but cannot observe the current private draw before choosing the outcome. The score and value are
+\[
+C_T=\sum_{p}\left\|\sum_{t:p_t=p}(Y_t-p)\right\|_1,\qquad
+ V_T^{(K)}=\inf_{\mathcal F}\sup_{\mathcal A}\E C_T .
+\]
+Equality of forecasts is literal. No partial allocations are scored. For two classes the vector norm would be twice the absolute first-coordinate balance.
+
+Throughout this appendix $H=H_q$, with $q$ fixed in~\eqref{app:cells-eq-25a}, for the function
+\begin{equation}
+H_q=\tfrac12-\pi^{-1}\arcsin(1-1/q),\qquad q\ge1.\label{app:cells-eq-3}
+\end{equation}
+
+Logarithms are natural unless the base is displayed. We use finite minimax in the following form. If for each mixture over columns some row of a finite payoff matrix has average at most $b$, a mixture over rows has every column payoff at most $b$. To see this, let $C$ be the compact convex hull of the row vectors and $D=(-\infty,b]^m$ for $m$ columns. If disjoint, choose $a\in C$ minimizing the squared distance to $D$ and set $z_j=(a_j-b)_+$. Differentiating the squared distance $\sum_j(x_j-b)_+^2$ along segments in $C$ gives $z\cdot(x-a)\ge0$ for all $x\in C$. But $z\ne0$, $z\ge0$ and $z\cdot a=b\sum z_j+\|z\|_2^2$, contradicting the premise for column weights proportional to $z$.
+
+\subsection{Scalar pressure}\label{app:cells-sec2}
+
+At each reached entry of a finite random word tree on ranks $1,\ldots,N$, condition on its full entry history, including the current letter and any signals revealed by then. Denote the probabilities of all later letters being strictly larger and strictly smaller by $a,b$. Both events include the empty suffix. As in~\eqref{eq:pressure} let
+\[
+M_q(N)=\sup\E\sum_\mathrm{entries}(ab)^q ,
+\]
+where repetitions, optional termination and all finite horizons are allowed and the expectation counts each visited entry once. Theorem~\ref{thm:gaussian} gives
+\begin{equation}
+M_q(N)\le N^{H_q}\qquad(q\ge1).
+\label{app:cells-eq-4}
+\end{equation}
+
+\subsubsection{Charts, cells and physical prices}\label{app:cells-sec4-1}
+
+A candidate $x\in\Delta_{K-1}$ is a point used for the decision and noise bookkeeping. Its chart has pivot $k$ the least index attaining $\max_j x_j$, so $x_k\ge1/K$. Use the other $d$ coordinates in their natural order, with index set $I_k=[K]\setminus\{k\}$. At level $n$ let
+$i_j=\min(n-1,\lfloor n x_j\rfloor)$ for $j\in I_k$. The cell index is $i=(i_j)_{j\in I_k}$. This convention includes the right endpoint only in the last cell and respects dyadic nesting. An internal ledger is indexed by $(k,n,i,\sigma)$, where $\sigma\in\{+1,-1\}^{I_k}$. The one physical price on it is
+\begin{equation}
+p_j=
+ \begin{cases}
+     \max(0,(i_j-1)/n), & \sigma_j=+1,\\
+     (i_j+2)/n, & \sigma_j=-1,
+ \end{cases}
+ \qquad p_k=1-\sum_{j\in I_k}p_j .\label{app:cells-eq-15}
+\end{equation}
+At a leaf use one ledger $(k,M,i)$ with $p_j=i_j/M$ for $j\in I_k$ and the same pivot convention. At first placement each nonpivot internal price deviates from $x_j$ by at most $2/n$. Therefore the nonnegative nonpivot prices sum to at most $1-1/K+2d/n\le1-1/(2K)$. Leaf rounding only decreases the sum. These are legal simplex prices. Reusing any such ledger emits its unchanged price. Ledgers sharing a physical price may be kept distinct internally. The triangle inequality bounds the score after merging them.
+
+On an internal ledger $a$ store all the signed \textbf{observed} balances
+\begin{equation}
+Z_{a,j}=\sigma_j\sum_{t:a_t=a}(Y_{t,j}-p_j),
+                     \qquad j\in I_k .\label{app:cells-eq-16}
+\end{equation}
+Use only the actually selected ledger $a_t$ each round. If $x_j$ lies in the ledger's $j$th cell, then
+\begin{equation}
+0\le \sigma_j(x_j-p_j)\le2/n,\qquad
+ \sigma_j(x_j-p_j)\ge1/n\quad\text{unless }\sigma_j=+1,\ i_j=0.\label{app:cells-eq-17}
+\end{equation}
+In that exception $p_j=0$ and every signed observed increment is nonnegative. At $i_j=1$ with plus the price also equals zero and the lower drift estimate holds.
+
+\subsection{A sharper bound using rectangular cells}\label{app:cells-sec8}
+
+\begin{theorem}[Rectangular cells and scale-level opening fees]\label{app:cells-thm-rectangular}
+In the game of Section~\ref{app:cells-sec1}, let $d=K-1\ge2$ and use the unique $q>1$ solving
+\begin{equation}
+H=H_q,\qquad 2q=d-1+2H+\min\left\{H,\frac{1+H}{2q-H}\right\}.\label{app:cells-eq-25a}
+\end{equation}
+Here and throughout Sections~\ref{app:cells-sec8}--\ref{app:cells-sec12}, $q,H$ denote these new values. Then
+\begin{equation}
+V_T^{(K)}\le C_K T^{\,1-1/(K+H)}
+                (\log(2T))^{2/(K+H)} .\label{app:cells-eq-26a}
+\end{equation}
+For $K=3$ this is $O(T^{\,1-1/(3+H)}(\log(2T))^{2/(3+H)})$ with $2q=1+3H$. For $K=5$ one has $q=2$, $H=1/3$ and power $13/16$. The certified upper powers for $K=3,4,10,100$ are strictly below $0.710296$, $0.771765$, $0.902169$ and $0.990007$, respectively; Section~\ref{app:cells-sec13-1} gives the root intervals.
+\end{theorem}
+
+To verify existence, $H_q$ from \eqref{app:cells-eq-3} is continuous and strictly decreasing from $1/2$ to zero on $[1,\infty)$. Both terms in the minimum decrease strictly, since $2q-H_q$ is positive and increasing. At one the right side of \eqref{app:cells-eq-25a} is $d+1/2>2$, and as $q$ tends to infinity it tends to $d-1$. This proves existence and uniqueness. Since $H_q<1/2$ for every $q>1$, the unique solution satisfies $H<1/2$ for every $K\ge3$.
+
+\textbf{What changes.} A ledger with many placements can be expensive even when few of those placements survive. We will charge a large opening price for coordinate $j$ only when there is a placement with a surviving directional event in that coordinate. Each coordinate can use its own cell width. A finite coloring argument finds neighboring widths with the two directional probabilities simultaneously large for whichever coordinate needs the opening. This permits one physical price to carry all $d$ signs. A clipped quadratic potential counts the corrections in expectation, including near-zero fluctuations. Small terminal balances use a larger tolerance in their survival tests.
+
+All estimates needed are proved below, and no multiclass extension of a binary theorem is invoked. Section~\ref{app:cells-sec9} controls a finite word game, Section~\ref{app:cells-sec10} proves the counting estimates for that game, Section~\ref{app:cells-sec11} sums the estimates and rounds the policy, and Section~\ref{app:cells-sec12} transfers it to play. We use the finite minimax principle, scalar pressure~\eqref{app:cells-eq-4}, charts and drift bounds~\eqref{app:cells-eq-15}--\eqref{app:cells-eq-17}, and the elementary inequality $\log(1+z)\ge z-z^2$ for $|z|\le1/2$.
+
+\subsubsection{Parameters and one geometric estimate}\label{app:cells-sec8-1}
+
+Set
+\begin{equation}
+t=2q-1-H>0,\qquad A=d-1+3H-2q
+      =\max\{0,(Ht-1)/(t+1)\}.\label{app:cells-eq-27a}
+\end{equation}
+The equality follows from $t+1=2q-H$. In particular the minimum in \eqref{app:cells-eq-25a} is $H$ when $Ht\le1$. At $d=2$ we have $t\le2H$ by \eqref{app:cells-eq-25a}, proving the ternary formula. For $d=4$, substitution of $q=2,H=1/3$ gives $Ht=8/9<1$, verifying the stated special case.
+
+We will use $Ht\ne1$. If equality held, $t=d-2+2H$ and $H(d-2+2H)=1$. For $d\le3$ this is impossible since $H<1/2$. The case $d=4$ was evaluated above. For $d\ge5$ equality forces $H<2/7$, since $(2/7)(3+4/7)>1$. But then $2q=1+H+1/H$ and \eqref{app:cells-eq-3} give
+\[
+1-\cos(\pi H)=\frac{2H}{1+H+H^2}>\frac{\pi^2 H^2}{2}.
+\]
+The strict inequality follows from $\pi^2<10$ and $10(2/7)(1+2/7+4/49)<4$. It contradicts $1-\cos x\le x^2/2$. A rational justification of the bound on $\pi$ is given in Section~\ref{app:cells-sec13}.
+
+Let $L=\lceil\log_2(2T)\rceil$, let $n_*$ be the least power of two at least $4dK$, and let $M>4n_*$ be a power of two at most $T$ to be set in Section~\ref{app:cells-sec12}. All bounds until the final optimization are uniform in such $T,M$. Write $\mathbf n=(n_1,\ldots,n_d)$ for a rectangular shape with dyadic sizes $n_j\in[n_*,M]$. Define
+\[
+\begin{gathered}
+m=\max_j n_j,\quad u=M/m,\quad w_j=m/n_j,\quad v=\max_j w_j,\\
+W=\prod_j w_j,\quad D_0=\max\{uv,u^2/v^t\},\quad D=16n_*D_0 .
+\end{gathered}
+\]
+Thus $D\ge 16n_* M/n_j$ for each $j$. Use the following weight for the shape.
+\begin{equation}
+B(\mathbf n)=
+ \frac{v}{W}
+ \begin{cases}
+   u^{-A}v^{Ht-1},&v\le u^{1/(t+1)},\\[2mm]
+   u^{-A+(Ht-1)/(t+1)}(v/u^{1/(t+1)})^{-H},
+                    &v\ge u^{1/(t+1)} .
+ \end{cases}\label{app:cells-eq-28}
+\end{equation}
+The branches agree at equality. We have $0<B\le1$. In the first branch, if $Ht-1<0$ use $u,v\ge1$ and $A\ge0$, otherwise use the upper bound on $v$ and \eqref{app:cells-eq-27a}. In the second use \eqref{app:cells-eq-27a} and $H>0$.
+
+\textbf{A scale-dependent pressure parameter.} The shape and the target power are determined by $q$ from \eqref{app:cells-eq-25a}. The pressure bound \eqref{app:cells-eq-4} can be applied with a nearby exponent $p$ separately for each estimate. We bound the resulting factors and their sum. Write
+\[
+\begin{gathered}
+N_*=\log_2 M,\quad X=\log_2 u,\quad Y=\log_2 v,\\
+V_j=\log_2 w_j,\quad a_j=X+V_j=\log_2(M/n_j),\\
+Z=\log_2 D_0=\max(X+Y,2X-tY).
+\end{gathered}
+\]
+In particular $0\le a_j\le N_*$ and $0\le Z\le2N_*$. For
+$\eta=-H'_q=1/(\pi q\sqrt{2q-1})>0$ put
+\[
+\lambda_j=2a_j-\eta(N_*-a_j-Z).
+\]
+The derivative follows by differentiating \eqref{app:cells-eq-3}. There exist $c>0$ and a compact interval of exponents inside $(1,\infty)$, depending only on $K$, so that for each $j$ some $p$ in this interval gives
+\begin{equation}
+\left(\frac{M}{n_j}\right)^{2(p-q)}
+ \left(\frac{n_j}{D_0}\right)^{H_p-H}
+             \le 2^{-c\lambda_j^2/N_*}.\label{app:cells-eq-28a}
+\end{equation}
+Indeed take a closed interval of radius $(q-1)/2$ about $q$. On it the second derivative of \eqref{app:cells-eq-3} is bounded in absolute value by a finite $C_K$ by continuity. Taylor's theorem bounds the base-two logarithm on the left by
+$\lambda_j(p-q)+C_K N_*(p-q)^2$, since $|N_*-a_j-Z|\le2N_*$. Put $p=q-\kappa\lambda_j/N_*$, with $\kappa>0$ so small that $\kappa(2+2\eta)\le(q-1)/2$ and $C_K\kappa\le1/2$. This proves \eqref{app:cells-eq-28a} with any $0<c\le\kappa/2$. Decrease $c$ if necessary so $c(2+2\eta)^2\le1$. Define
+\[
+G(\mathbf n)=\max_j 2^{-c\lambda_j^2/N_*},\qquad
+ \widetilde B(\mathbf n)=B(\mathbf n)G(\mathbf n).
+\]
+Then $1/M\le G\le1$ and we claim
+\begin{equation}
+\mathcal B:=\sum_{\mathbf n}\sqrt{\widetilde B(\mathbf n)}
+                        \le C_K\sqrt L.\label{app:cells-eq-29}
+\end{equation}
+
+Choose distinct indices $i,l$ with $V_i=0,V_l=Y$ (possible even at $Y=0$) and upper bound the sum by summing over all at most $d(d-1)$ choices. Let $\alpha=0$ when $Ht<1$, and $\alpha=1/(t+1)$ when $Ht>1$. By \eqref{app:cells-eq-28},
+\[
+B(\mathbf n)\le
+           2^{-c_1|Y-\alpha X|}\prod_{j\ne i,l}2^{-V_j}
+ \quad\text{with } c_1=\min(|Ht-1|,H)>0.
+\]
+For $Ht>1$ the two slopes in $Y$ are $Ht-1$ and $-H$, and after removing $v/W$ the value at $X/(t+1)$ is one. For $Ht<1$ the value at zero is one and both slopes are at most $-c_1$.
+
+Fix the integer $z=Y-\lfloor\alpha X\rfloor$ and all $V_j$ other than $V_i,V_l$. Vary $X$ over the allowed integers. Replace $Y$ by $\bar Y=\alpha X+z$ in $Z$ and in $V_l$, keeping the other $V_j$ fixed. The resulting $\bar\lambda_j$ differs from $\lambda_j$ by at most $C_K$, since $|Y-\bar Y|\le1$ and a maximum of two numbers changes by at most the maximum change of its arguments. As a function of $X$, $\bar Z$ is a maximum of affine functions of slopes $1+\alpha$ and $2-t\alpha$, both at least one. Each $\bar a_j$ has slope at least one. Thus
+$\bar\lambda_j=(2+\eta)\bar a_j+\eta\bar Z-\eta N_*$ increases by at least two per unit of $X$. The number of allowed integer $X$ with $|\lambda_j|\in[r\sqrt{N_*},(r+1)\sqrt{N_*})$ is therefore at most $C_K\sqrt{N_*}$ for each nonnegative integer $r$, by enlarging the two intervals for $\bar\lambda_j$ by the bounded error at both ends. Summing $2^{-c r^2/2}$ over $r$ gives a finite constant by geometric comparison. Sum over the $d$ indices to bound $\sum_X\sqrt G\le C_K\sqrt{N_*}$. Finally $|Y-\alpha X|\ge|z|-1$, so the sum over $z\in\mathbb Z$ and the sums over nonnegative integers $V_j$, $j\ne i,l$, are all bounded geometric series. As $N_*\le L$, this proves \eqref{app:cells-eq-29}.
+
+\subsubsection{Weak records with a probability floor}\label{app:cells-sec8-2}
+
+Here we need a slightly sharper estimate than a conversion with a logarithmically enlarged alphabet. Let the exponent $p>1$ range over a fixed compact interval in $(1,\infty)$, and write $H_p$ for \eqref{app:cells-eq-3}. Consider a random word of finite horizon on $N$ ranks with arbitrary finite entry signals and no equal adjacent ranks. At an entry denote by $p_+,p_-$ the conditional probabilities of all later ranks being respectively at least, at most, the current rank. For $0<\delta\le1$, let $\sum_*$ range over entries with both probabilities at least $\delta$. We claim
+\begin{equation}
+\E\sum_*1\le C N^{H_p}\delta^{-2p},
+ \qquad
+ \E\sum_*(p_++p_-)\le C N^{H_p}\delta^{1-2p}.\label{app:cells-eq-30}
+\end{equation}
+The constant is uniform in the word length, $N,\delta$ and in the indicated compact interval.
+
+Write $F$ for the next direction, using an independent fair sign on termination. Given entry history let $r_s=\Pr(F=s)$, $b=\min_s r_s$. For a counted entry $b>0$ because $r_s\ge p_s/2$. Divide counted entries into bins
+\[
+B/2<b\le B,\quad B=2^{-l},\ l\ge1,\qquad
+ 2^a\delta\le\max_s p_s<2^{a+1}\delta,\quad a\ge0 .
+\]
+Bin membership is known at entry. Work with one bin at a time. Mark only entries in this bin, with probability $b/r_F$ using an independent coin. The next direction always refers to the original word. Expose the mark and the original entry information, withholding $F$ and the auxiliary random draw used for marking. The marking probability is $2b$, and conditional on marking, $F$ is fair. Weak success on side $s$ then has probability at least $p_s/(4r_s)$, because before selection its intersection with $F=s$ has probability at least $p_s/2$. Only termination can lose a factor two. Earlier lookaheads are resolved by the current arrival, and earlier auxiliary coins give no further information about the future.
+
+For every rank maintain the signed length of the current run of equal marked departure signs there, starting at zero. A marked $+$ increments a positive value by one and sets every nonpositive value to 1. A marked $-$ decreases a negative value by one and sets every nonnegative value to $-1$. At a marked entry emit the rank paired with its coordinate \textbf{before} this update if the absolute pre-value is at most 3. Otherwise skip the emission. Update on every mark, even if skipped. The paired alphabet has $7N$ ranks in lexicographic order. On weak success every marked departure from the current rank before any subsequent return must have the required sign since adjacent original ranks differ. Thus at each later emitted return the paired rank is strictly on that side. Different ranks already satisfy strictness. Conditional on marking, whether to emit is determined by the pre-value. The emission reports only the mark and past and current entry information, withholding $F$ and the post-update coordinate. The effect of revealing the mark was included in the conditional probabilities above. The original history and the earlier marking information may be included as entry signals in \eqref{app:cells-eq-4}.
+
+Each skip can be mapped to the first of the four preceding marks at its rank. These four signs coincide, and the map is injective on each path (the mark of ordinal $i$ at that rank maps to ordinal $i-4$). Given any marked arrival the probability it starts four such identical marked departures is at most $2\cdot 2^{-4}=1/8$. For either specified sign iterate conditional fairness at successive marked arrivals of this rank, with an absent return counted as failure. More explicitly, conditional on the history and the mark, the first sign has probability $1/2$ of matching. Conditional on matching, integrate over the next marked arrival histories, whose total probability is at most one, and apply the same bound inductively to the remaining signs. This argument allows the selection of the next mark to depend on past directions. Hence expected emissions are at least $7/8$ of expected marks, and the latter are at least $B$ times the expected number of entries in the bin.
+
+At every emission the product of conditional strict probabilities is at least
+$p_+p_-/(16r_+r_-)\ge 2^a\delta^2/(16B)$ since $r_+r_-=b(1-b)\le B$. Applying \eqref{app:cells-eq-4} on $7N$ bounds the expected number of bin entries by
+\[
+\tfrac87 16^p(7N)^{H_p}\delta^{-2p} B^{p-1}2^{-ap}.
+\]
+For the second estimate multiply by $2^{a+2}\delta$, which bounds $p_++p_-$ in this bin. Both double sums are geometric, with ratios bounded away from one on the compact interval since $p>1$. This proves \eqref{app:cells-eq-30}.
+
+\subsection{The rectangular placement game}\label{app:cells-sec9}
+
+\subsubsection{Words, actions and fees}\label{app:cells-sec9-1}
+
+A letter is a chart $k$ and the $d$ finest cell indices of a candidate $x$ in that chart at mesh $1/M$, using Section~\ref{app:cells-sec4-1}. We restrict to attainable letters. All coarser cells can be read from them by dyadic nesting. Within a chart reindex nonpivot coordinates in their original order as $1,\ldots,d$. An action consists of one shape $\mathbf n$ and a vector $\sigma\in\{+1,-1\}^d$. Write $i_j=\lfloor n_j x_j\rfloor$ with the same endpoint convention as before. The resulting ledger is $a=(k,\mathbf n,i,\sigma)$ with price \eqref{app:cells-eq-15} using $n_j$ in place of $n$ on each axis. Its pivot has slack at least $1/(2K)$ by $n_j\ge n_*$. For a fixed input letter there are exactly $2^d$ available actions per shape and one resulting ledger per action. Across all letters there are at most
+$K2^d(\sum_n n)^d\le K4^d M^d$ distinct ledgers, where the sum is over dyadic $n\in[n_*,M]$.
+
+For a coordinate $j$, sign $s$ and dyadic $b$ between 1 and $n_j$, the event $E_{j,b}^s$ for a hit of this ledger's cell means that every later letter in the same chart and same transverse cells at shape $\mathbf n$ satisfies
+\begin{equation}
+s(i'_j-i_j)\ge -4D\,n_j/b.\label{app:cells-eq-31}
+\end{equation}
+There is no restriction on letters outside this row. The event uses all later input letters, independently of the actions there. Write $E_{j,b}=E_{j,b}^+\cup E_{j,b}^-$.
+
+For any action sequence, charge the sum of
+
+\begin{itemize}
+\item the placement price $\sum_j n_j^{-1}\one_{E_{j,n_j}^{\sigma_j}}$ for each chosen action,
+\item a base fee $M/D$ for each used ledger,
+\item a fee $b$ for each triple $(a,j,b)$ with a chosen hit of $a$ at which $E_{j,b}$ holds.
+\end{itemize}
+
+The latter two are opening fees, each invoiced at most once per label or triple. Write $P$ for the total placement price, $F$ for the total of both sorts of opening fees. We will construct a deterministic prefix policy with
+\begin{equation}
+P+L F\le C_K\big(T/M+M^{d+H}L^2\big)\label{app:cells-eq-32}
+\end{equation}
+on every word of length at most $T$.
+
+For each shape put
+\[
+\tau_{\mathbf n}=\frac{\sqrt{\widetilde B(\mathbf n)}}{2^{d+1}\mathcal B}.
+\]
+Then $\sum_{\mathbf n}2^d\tau_{\mathbf n}=1/2$. Consider a finite auxiliary game. A column specifies a word and a hidden decoration of it. For each ledger it can attach one base coupon to at most one hit where that ledger is available. For each triple it can attach its one coupon to at most one such hit with $E_{j,b}$. Different coupons may coincide in time. A coupon pays only when the corresponding action is taken, and its amount is the associated fee times $L/\tau_{\mathbf n}$. The placement price is unchanged. Rows are deterministic policies seeing only the successive input letters. The decoration and the word are fixed in each column, independently of the policy. Empty words and missing coupons are allowed.
+
+Fix any probability distribution on columns. At each visible prefix let $r$ be the least conditional expected current charge over actions. All conditionings in this game are on visible input prefixes, without revealing coupons. The expected cost of choosing a minimizing action at each entry is $\E\sum r$, since the prefix law does not depend on actions. It suffices to bound this quantity uniformly before applying finite minimax.
+
+\subsubsection{Finding neighboring high probabilities for every axis}\label{app:cells-sec9-2}
+
+At a prefix set $r'=\min(r,d/n_*)$. The total expected excess $\E\sum (r-r')$ is bounded by the expected coupon expense of always using the all-$n_*$ shape and a fixed sign vector, since its placement price is at most $d/n_*$. This is at most $C_K L/\tau_{\mathbf n_*}$, where $\mathbf n_*=(n_*,\ldots,n_*)$. Indeed the number of ledgers and triples at this fixed shape is bounded in $K$ and $M/D\le n_*$. To bound the reciprocal threshold here, $v=W=1$ in \eqref{app:cells-eq-28} gives
+$1/\tau_{\mathbf n_*}\le C_K\sqrt L\,M^{1/2}(M/n_*)^{A/2}$ by \eqref{app:cells-eq-29} and $G\ge1/M$. Since $0\le A\le H$, the excess is bounded by $C_K M^{d+H}L^2$. Discard hits with $r'\le4d/M$ at total truncated cost at most $4dT/M$.
+
+At each remaining hit put, for each shape,
+\[
+g_j(\mathbf n)=n_j^{-1}\min_{s\in\{+,-\}}
+                         \Pr(E_{j,n_j}^s\mid\text{visible prefix}).
+\]
+Here $E$ refers to the current cell of the given shape. Call coordinate $j$ high when $g_j\ge r'/(2d)$. When $n_j=n_*$ it is high, since the tolerance $4D\ge n_*$ makes both events certain. When $n_j=M$ it is low because $g_j\le1/M<r'/(2d)$. These statements hold independently of all other sizes.
+
+\begin{lemma}[Finite Sperner coloring]\label{app:cells-lem-coloring}
+There is a shape $\mathbf n$ where every coordinate is low and for each $j$ a shape $\mathbf n^{(j)}$ where $j$ is high, with each component ratio between any two of these shapes in $[1/2,2]$.
+\end{lemma}
+
+\begin{proof}
+Take the integer lattice of log sizes $z_j=\log_2(n_j/n_*)$ on the cube $[0,J]^d$, $J=\log_2(M/n_*)$. At a vertex with some zero coordinate choose the least such index as color. At any other vertex choose the least high index if one exists and color zero otherwise. Color $j$ cannot occur on $z_j=J$. Divide each unit cube into simplices by ordering the fractional coordinates, equivalently taking all paths from its lower to upper corner by unit steps in permutation order. This partitions the cube, with common boundaries for equal fractional coordinates, and the induced partitions agree on shared faces.
+
+The number of simplices with all colors $0,1,\ldots,d$ is odd. In one dimension the endpoints have colors 1 and 0, so there are an odd number of changes. In dimension $d$ count incidences with facets having exactly the colors $1,\ldots,d$. Interior such facets count twice. On an upper boundary face one required color is absent. On a lower face $z_i=0$ with $i<d$, color $d$ is absent by the first-zero rule. On the remaining face $z_d=0$, relabel $d$ as zero. This yields the same boundary rules in dimension $d-1$ (the only interior rule needed is that colors belong to the permitted list). By induction the boundary count is odd. A simplex containing zero and all nonzero colors contributes once. One containing all nonzero colors without zero has just one repeat and contributes twice. Every other simplex contributes zero. This proves oddness and the lemma, as vertices of a simplex lie in one unit cube.
+\end{proof}
+
+Select such vertices by fixed tie rules depending only on the visible prefix. At the all-low vertex choose for each coordinate its cheaper sign under the conditional law, using a fixed tie rule. The total conditional placement price is below $r'/2$, while every action has conditional cost at least $r\ge r'$. Thus the selected action's \textbf{conditional coupon cost} is at least $r'/2$. We may bound $\E\sum r'$ over these hits by twice the expected total of their selected coupons. The high vertices will serve as pressure witnesses. These selections are made solely to bound the matrix game. They need not be the minimizing policy.
+
+\subsection{Counting the selected coupons}\label{app:cells-sec10}
+
+Fix an all-low shape $\mathbf n$, one chart, one selected sign vector, a reference direction $j$ and its selected high shape $\mathbf n'=\mathbf n^{(j)}$. For a given $\mathbf n$ the number of choices of these other parameters is bounded solely in $K$, since neighboring sizes change by factors $1/2,1,2$. Filter to hits having these parameters. All filtering depends only on the current visible prefix. With $D'$ computed at $\mathbf n'$, $D'\le C_0 D$ for $C_0=\max(8,4\cdot4^t)$. Indeed $u'/u\le2$ and $1/4\le v'/v\le4$.
+
+Fix a dyadic $b\le n_j$. Subdivide the filtered hits according to their transverse cell indices at the componentwise finer sizes $\max(n_l,n'_l)$, $l\ne j$. This has at most $2^{d-1}\prod_{l\ne j} n_l$ rows and guarantees agreement of transverse cells at both shapes within a row. Subdivide each row by the residue of $i_j$ modulo
+\[
+S=\lceil32 C_0 D\, n_j/b\rceil .
+\]
+Use ranks $1+\lfloor i_j/S\rfloor$ within a residue. Two different such ranks have index difference of magnitude at least $S$, in the same order. At the other size $n'_j$ their index difference in the same direction is at least $S/2-1$ by dyadic nesting. This exceeds $4D'$, and $S>4D n_j/b$. Hence high-vertex survival on either specified side implies weak survival on that side in this subword. So does survival on that side for \eqref{app:cells-eq-31} at $\mathbf n,b$.
+
+Compress consecutive equal ranks in the subword into runs, emitting the first entry of each run. Give each emitted entry the visible input prefix through that hit as a signal. Knowing that the entry is selected and starts its run adds no information to this prefix, as comparisons with earlier hits require no future data. The resulting word is a finite random word without equal neighbors. Its conditional weak probabilities $p_\pm$ at run entry satisfy
+\begin{equation}
+p_\pm\ge \frac{r' n'_j}{2d}
+                           \ge \frac{n_j}{M}=:\delta_j,\label{app:cells-eq-33}
+\end{equation}
+using the high condition, $r'>4d/M$ and $n'_j\ge n_j/2$. A coupon of type $(a,j,b)$ at \textbf{any} hit of that run implies that the whole run's emitted rank is a weak record on at least one side. All intervening hits in that subword had equal rank. Moreover, all hits of the run have the same ledger, since the rank and residue specify $i_j$ and the chart, other indices, shape and signs agree. Thus at most one coupon of this type is attached in the run.
+
+The conditional probability of either weak event is at most $p_++p_-$. Apply \eqref{app:cells-eq-30} to the compressed word, using \eqref{app:cells-eq-33} at every entry. The expected number of these coupons within this subword is bounded by
+\begin{equation}
+C_K N^H\delta_j^{-(2q-1)},\qquad
+                      N=\lceil n_j/S\rceil .\label{app:cells-eq-34}
+\end{equation}
+For a coupon attached without any survival condition on the reference axis, provided at most one can occur per run, use the first bound in \eqref{app:cells-eq-30}. This gives \eqref{app:cells-eq-34} with exponent $2q$ in place of $2q-1$. The latter bound will use $b=n_j$ for the subdivision. It can also count a different coordinate's fixed coupon type, since the ledger stays fixed throughout a run. Both estimates work with $q,H$ replaced by $p,H_p$ from \eqref{app:cells-eq-28a}, keeping the shape, the subdivisions, and $D$ fixed.
+
+There are at most $\min(S,n_j)$ nonempty residues, and
+\[
+\min(S,n_j)\lceil n_j/S\rceil^H
+                 \le 2^H n_j^H S^{1-H}.
+\]
+If $S\le n_j$, use $\lceil n_j/S\rceil\le2n_j/S$. For $S>n_j$ the alphabet is a singleton and the left side equals $n_j$. This handles large tolerances without postulating ranks of size less than one.
+
+For the moment omit the common factor $L/\tau_{\mathbf n}$ in the coupon prices. Multiplying \eqref{app:cells-eq-34} by the fee $b$ and summing over residues, rows, charts, signs, high neighbors and dyadic $b$ bounds the expected selected fees for coordinate $j$ by
+\begin{equation}
+C_K M^{2q-1}
+        \left(\prod_{l\ne j}n_l\right)n_j^{\,2-2q+H}D^{1-H}.\label{app:cells-eq-35}
+\end{equation}
+Indeed $S\le C_K D n_j/b$, so the sum in $b$ involves
+\[
+\sum_b b(n_j/b)^{1-H}=n_j\sum_b(b/n_j)^H\le n_j/(1-2^{-H}).
+\]
+
+There is a second bound for the same fees. Use as reference a coordinate $f$ with $n_f=m$, taking its own high vertex, and subdivide with $b=m$ in that coordinate. For any fixed type count all runs without requiring a survival event on axis $f$. Summing the fees on axis $j$ now uses $\sum_{b\le n_j}b<2n_j$. For base coupons use their price $M/D$ in place of this sum. The resulting bounds are
+\begin{equation}
+C_K M^{2q}\left(\prod_{l\ne f} n_l\right)m^{H-2q}D^{1-H}
+             \begin{cases} n_j,&\text{axis }j,\\ M/D,&\text{base}.\end{cases}\label{app:cells-eq-36}
+\end{equation}
+Both calculations upper bound actual selected coupons for the same original set of hits with all-low shape $\mathbf n$. The grouping can differ between the calculations, since each sum ranges over all the auxiliary groups. This justifies taking the smaller bound for each coordinate.
+
+\subsection{The shape sum and a pure placement policy}\label{app:cells-sec11}
+
+\subsubsection{Comparing the two counts}\label{app:cells-sec11-1}
+
+Divide the estimates by $M^{d+H}$ and absorb constants depending only on $K$. Using $\prod n_l=m^d/W$, $n_j=m/w_j$, $m=M/u$ and $t=2q-1-H$, \eqref{app:cells-eq-35} becomes at most a constant times
+\begin{equation}
+\frac{u^{-A}}{W}(D_0/u^2)^{1-H}w_j^t .\label{app:cells-eq-37}
+\end{equation}
+In detail the original size factor is $m^{d-t}w_j^t/W$, and $d-t=A+2-2H$, so $M^{2q-1}m^{d-t}/M^{d+H}=u^{-A-2+2H}$. The two lines of \eqref{app:cells-eq-36} in the same units become at most constants times
+\begin{equation}
+\frac{u^{-A}}{W}(D_0/u^2)^{1-H}\frac{u}{w_j},
+        \qquad
+        \frac{u^{-A}}{W}(u^2/D_0)^H,\label{app:cells-eq-38}
+\end{equation}
+respectively. This follows by taking the expression in \eqref{app:cells-eq-37} for $j=f$ and multiplying by $M n_j/m^2$ or $M^2/(m^2D)$, respectively, with $D=16n_*D_0$.
+
+For $1\le w_j\le v$, the smaller of $w_j^t$ and $u/w_j$ is at most $\min(v^t,u^{t/(t+1)})$, by splitting at $w_j=u^{1/(t+1)}$. If $v\le u^{1/(t+1)}$, then $D_0=u^2/v^t$. Substitution bounds the minimum of the two coordinate estimates and the base estimate by $u^{-A}v^{Ht}/W=B(\mathbf n)$. If $v\ge u^{1/(t+1)}$, then $D_0=uv$. The coordinate estimate is at most
+\[
+\frac{u^{-A}}{W}(v/u)^{1-H}u^{t/(t+1)}=B(\mathbf n).
+\]
+The base estimate divided by this last expression is $u^{1/(t+1)}/v\le1$. This proves the bound $B$ for every shape.
+
+We now include the gain in \eqref{app:cells-eq-28a}. Repeating \eqref{app:cells-eq-35} with $p,H_p$ multiplies the size expression by $(M/n_j)^{2(p-q)}\allowbreak(n_j/D)^{H_p-H}$. The analogous factor for both estimates in \eqref{app:cells-eq-36} uses $j=f$. Constants are uniform on the compact interval of \eqref{app:cells-eq-28a} by \eqref{app:cells-eq-30} and the positive minimum of $H_p$ there, which bounds the geometric sums. Replacing $D$ by $D_0$ in each factor costs at most a constant since $D/D_0=16n_*$. For each estimate use the exponent supplied by \eqref{app:cells-eq-28a} for its reference direction, obtaining a common upper factor $C_K G(\mathbf n)$. These are bounds on counts under the same law and the same fixed choices, with no change to the game or to which coupons are counted. Thus the minimum and base estimates just proved hold with $C_K\widetilde B$ in place of $C_K B$.
+
+Restoring the coupon multiplier, the total expected expense of selected coupons is at most
+\[
+C_K M^{d+H}L\sum_{\mathbf n}\widetilde B(\mathbf n)/\tau_{\mathbf n}
+ = C_K M^{d+H}L\,2^{d+1}\mathcal B^2
+ \le C'_K M^{d+H}L^2.
+\]
+Together with the excess and discarded hits from Section~\ref{app:cells-sec9}, this bounds $\E\sum r$ by the right side of \eqref{app:cells-eq-32} for every law on decorated words.
+
+\subsubsection{Deterministic rounding}\label{app:cells-sec11-2}
+
+Finite minimax from Section~\ref{app:cells-sec1} gives a mixed prefix policy with that expected charge for each decorated word. For every visible prefix take the marginal action probabilities $\lambda_a$ under this mixture run on that input prefix, setting unavailable entries to zero. These are functions of the prefix alone. For a fixed decorated word the mixed price is exactly the corresponding weighted sum of charges, by linearity since all indicators use just the word and the selected action at that hit.
+
+Discard actions with $\lambda_a<\tau_{\mathbf n}$ and renormalize the rest. At most $1/2$ mass is discarded, so the remaining lottery gives each label probability at most $2\lambda_a$. Keep a nonnegative debt $z_a$ initially zero for every possible ledger, updating all of them at each hit by
+\[
+z'_a=\max\{0,z_a+\one_{\{a\ \mathrm{chosen}\}}-4\lambda_a\}.
+\]
+Among retained choices choose one minimizing $\sum_a e^{z'_a}$ with a fixed tie rule. Before reflection, under the retained lottery the mean exponential multiplier for any label is at most
+$e^{-4\lambda_a}(1+2\lambda_a(e-1))\le1$, using $e<3$. Reflection adds at most one per label. If there are $N_0$ possible ledgers then the deterministic sum is at most $N_0(1+T)$ at every step. Hence every ledger on every interval of hits is selected at most four times the sum of its marginal masses there plus $\log(N_0(1+T))\le C_K L$. This follows by summing the lower bounds on debt increments and dropping the nonnegative starting debt.
+
+For a fixed ledger and coordinate, eligible hits satisfying $E_{j,n_j}^{\sigma_j}$ form a suffix of its eligible hits. At any later such cell occurrence the same row, sign and threshold apply to a shorter remaining word. The interval bound therefore pays $P$ by four times the fractional placement price plus at most $C_K L N_0$ in total, using $\sum_j1/n_j\le d$. For every base fee or coordinate fee actually incurred, attach its coupon at one witnessing selected hit. These attachments form a permitted single decoration of the word. The chosen action there had marginal mass at least $\tau_{\mathbf n}$, so the mixed coupon cost pays at least $L$ times this fee. Combining with the mixed bound on that decoration proves \eqref{app:cells-eq-32}, since $N_0=O_K(M^d)$ and $H>0$. All decisions of the resulting deterministic rule are prefix decisions. This makes \eqref{app:cells-eq-32} valid also on adaptively generated words.
+
+\subsection{From the placement game to the calibration game}\label{app:cells-sec12}
+
+\subsubsection{A predictable best response}\label{app:cells-sec12-1}
+
+All possible prices of the rectangular game are a fixed finite set, independent of the opponent. Restrict the forecaster to this set and consider any prior over the opponent's pure adaptive policies on the resulting finite public histories. For this prior we design a deterministic forecaster. At each reached history compute the conditional mean $x$ of the next outcome. The mean is predictable because the move is simultaneous. Specify arbitrary legal actions at zero-probability histories. We will remove the prior at the end.
+
+On each used ledger $a$ keep the signed observed balances $Z_{a,j}$ of \eqref{app:cells-eq-16} using the local chart ordering, with its chosen signs fixed. For a candidate $x$ first search for any used ledger of its chart and any coordinate $j$ satisfying the following conditions.
+\begin{equation}
+\begin{gathered}
+    |Z_{a,j}|>1,\\
+    x_l\text{ is in the ledger's cell on every axis }l\ne j
+                        \text{ other than the pivot},\\
+    \operatorname{sgn}(Z_{a,j})\,\sigma_j(x_j-p_j)
+                       \le -D/\min(|Z_{a,j}|,n_j).
+ \end{gathered}\label{app:cells-eq-39}
+\end{equation}
+In this notation $x_j,p_j$ denote nonpivot coordinates in the ledger's chart. If any pair qualifies, choose one by fixed priority, use that ledger's price and do not issue a placement request. This is a correction targeting $j$. Otherwise issue the chart and finest cell indices as one letter to \eqref{app:cells-eq-32}, take its selected shape and signs and place at their ledger. Update all observed coordinates on the ledger actually used. This rule can correct \textbf{either} sign of an observed balance. A correction in one coordinate may increase the balance in another.
+
+\subsubsection{The expected number of corrections}\label{app:cells-sec12-2}
+
+For $n>0$ put
+\[
+\Phi_n(z)=
+ \begin{cases} z^2,&|z|\le n,\\ 2n|z|-n^2,&|z|>n.\end{cases}
+\]
+It is nonnegative and has derivative $2\max(-n,\min(z,n))$, which is 2-Lipschitz. Integrating the derivative difference gives
+$\Phi_n(z+y)-\Phi_n(z)\le\Phi'_n(z)y+y^2$.
+
+For one ledger let $P_a$ be its placement count, $R_{a,j}$ its correction count targeting $j$, and $R_a=\sum_j R_{a,j}$. All counts in this section concern actual visits. A signed observed increment has absolute value at most 1. Its conditional mean on a placement or transverse update is between zero and $2/n_j$ by \eqref{app:cells-eq-17}. The corresponding conditional increase of $\Phi_{n_j}$ is at most 5. For a targeted update, \eqref{app:cells-eq-39} makes this increase at most $1-2D$. Apply these bounds at every round to this ledger's potential summed over coordinates, with change zero on other ledgers. Telescoping in expectation from zero to a nonnegative value gives
+\[
+2D\,\E R_a\le 5d\,\E(P_a+R_a).
+\]
+Since $D\ge 16n_*\ge5d$, it follows that
+\begin{equation}
+\sum_a D(a)\,\E R_a\le5dT.\label{app:cells-eq-40}
+\end{equation}
+The sum is over the deterministic finite label list and $D(a)$ is fixed by its shape. This argument pays for fluctuations of the absolute balances near zero without treating their signs as fixed.
+
+\subsubsection{Terminal balances and opening fees}\label{app:cells-sec12-3}
+
+With probability at least $1-T^{-2}$, for every ledger, coordinate and terminal suffix of actual rounds,
+\begin{equation}
+\left|\sum_{s\text{ in suffix}:a_s=a}
+                              (Y_{s,j}-x_{s,j})\right|
+                        \le C_K\sqrt{v_0 L},\label{app:cells-eq-41}
+\end{equation}
+where $v_0$ counts that ledger's visits in the suffix. For a proof take $W_0=\log(2dN_0 T^4)$ and rates $\eta=\pm\min(1/2,\sqrt{W_0/l})$ for $1\le l\le T$. Starting at any fixed round, multiply by $1+\eta(Y_{s,j}-x_{s,j})$ on the chosen ledger and by one otherwise. The conditional mean multiplier is one by predictability, so the product has mean one. A union bound and Markov's inequality over at most $2dN_0 T^2$ choices keep all products below $e^{W_0}$ except with probability at most $T^{-2}$. Since $\log(1+z)\ge z-z^2$ for $|z|\le1/2$ (the difference has derivative $z(1+2z)/(1+z)$ and vanishes at zero), $\eta S-\eta^2 v_0\le W_0$ for the indicated sum $S$. If $v_0>4W_0$, use $l=v_0$ and the aligned sign, giving $|S|\le2\sqrt{v_0 W_0}$. If $v_0\le4W_0$, use $|S|\le v_0$. This includes $v_0=0$, and $W_0=O_K(L)$ proves \eqref{app:cells-eq-41}.
+
+Work on \eqref{app:cells-eq-41}. Fix a used ledger and coordinate, let $n=n_j$, $z=|Z_{a,j}(T)|$, and for $z>2$ put $\xi=\operatorname{sgn}(Z_{a,j}(T))$. The charge for $z\le2$ will be at most two per coordinate per ledger. For $z>2$ choose $b=n$ if $z\ge2n$, and otherwise take the largest dyadic $b\le z/2$. Then $1\le b\le n$, $b\le z/2$, and if $b<n$ then $z<4b$. Take the last stretch on which $\xi Z_{a,j}>b$, including the crossing from a value at most $b$. When $b>1$, a correction targeting $j$ can itself cause that crossing by an upward fluctuation of at most one from a pre-value in $(1,b]$. In that case the pre-value has sign $\xi$ since a step of size at most one cannot reach a value above $b\ge1$ from a nonpositive value. Thus on every realized path a targeted update $s$ in the stretch, including a targeted crossing, has $\xi\sigma_j(x_{s,j}-p_j)\le-D/n$ by \eqref{app:cells-eq-39}. In this terminal calculation, drift means the predictable mean increment multiplied pathwise by the realized sign $\xi$. We never condition on that sign or on the stretch.
+
+Every placement of this ledger in the stretch satisfies $E_{j,b}^{\xi\sigma_j}$. Indeed a subsequent adverse letter of the placement word in the same row would be displaced in the forbidden direction by more than $4D n/b$ cells. Formula \eqref{app:cells-eq-15} and the cell width give displacement from the price in that direction of at least $(4D n/b-2)/n\ge D/b$. This implication uses $p_j\in[(i_j-1)/n,(i_j+2)/n]$ even at a clipped edge. Immediately before that later placement, $\xi Z_{a,j}>b$, so \eqref{app:cells-eq-39} holds and a correction would have preempted all placements. This proves the assertion. The later letter need not use the same shape.
+
+If $b<n$ and there is any such placement, its opening fee pays $b$ and therefore controls $z<4b$. In all other cases let $P',R',R''$ count respectively placements, corrections targeting $j$, and transverse corrections in this stretch. Thus $P'=0$ or $b=n$. For $\xi=+1$ the placement drift is at most $2/n$ each. For $\xi=-1$ it is at most $-1/n$ each, since the clipped exception in \eqref{app:cells-eq-17} would make $\xi Z_{a,j}>b$ impossible. Transverse drift is at most $2/n$ regardless of $\xi$. Equation \eqref{app:cells-eq-41} and the starting value give
+\[
+\begin{aligned}
+z&\le b+\frac{2\,\one_{\{\xi=+1\}}-\one_{\{\xi=-1\}}}{n}P'
+          -\frac{D}{n}R'+\frac2n R''\\
+ &\quad{}+C_K\left(\sqrt{LP'}+\sqrt{LR'}+\sqrt{LR''}\right).
+\end{aligned}
+\]
+The square-root terms bound the noise of the whole suffix by subadditivity, without conditioning on the random stretch. For $a_0>0$ the inequality $C_K\sqrt{Lx}\le a_0 x+C_K^2L/(4a_0)$ follows by completing a square. Use $a_0=1/n$ on placements when $P'>0$, $D/n$ on targeted corrections and $D/M$ on transverse corrections. Since $n\le M$ and $1/n\le D/M$, and $b\le z/2$, this gives
+\begin{equation}
+z\le C_K\left(
+     \frac{\one_{\{\xi=+1\}}P'}{n}
+     + \one_{\{P'>0\}} nL
+     +\frac{D R_a}{M}+\frac{ML}{D}
+          \right).\label{app:cells-eq-42}
+\end{equation}
+In the first term, whenever present, $b=n$ and all those placements pay their directional price in $P$. In the second term, whenever present, the witness at $b=n$ pays the corresponding opening fee in $F$, including for a negative terminal sign. The last term is $L$ times the base fee for this ledger. This argument also covers a stretch entirely made up of corrections.
+
+Sum \eqref{app:cells-eq-42} and the two earlier cases over coordinates and ledgers. Each charged placement-coordinate pair is used at most once, and so is each charged coordinate fee. The pivot balance is the negative sum of the nonpivot balances and merging physical prices only lowers the norm, costing at most a factor two. On \eqref{app:cells-eq-41} we get
+\[
+C_T\le C_K\left(N_0+P+L F+M^{-1}\sum_a D(a)R_a\right).
+\]
+The realized placement word is a valid word of length at most $T$ even if many actual rounds were corrections. Use \eqref{app:cells-eq-32} pathwise and \eqref{app:cells-eq-40} in expectation, dropping the good-event restriction on the nonnegative correction term. On the exceptional event pay at most $2T$. Thus for every opponent prior the predictable best response has
+\begin{equation}
+\E C_T\le C_K\big(T/M+M^{d+H}L^2+2/T\big).\label{app:cells-eq-43}
+\end{equation}
+
+\subsubsection{Removing the prior and optimizing}\label{app:cells-sec12-4}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{app:cells-thm-rectangular}]
+The finite set of physical prices was chosen before the prior. The payoff matrix has deterministic forecaster policies on finite public histories for rows and deterministic opponent policies for columns. Each prior used above is a column mixture. The constructed forecaster for that prior is a row because its internal state and the conditional means are determined along histories, with arbitrary completions elsewhere. Finite minimax gives a row mixture valid against each pure opponent. Sampling its policy privately produces one price each round. Against a randomized adaptive opponent fix its independent tape first, obtaining a pure policy on these histories, and then average. This uses simultaneity at every step. It proves \eqref{app:cells-eq-43} for the game in Section~\ref{app:cells-sec1}.
+
+For large $T$ choose the largest dyadic $M\le(T/L^2)^{1/(K+H)}$. This satisfies the earlier size conditions for all sufficiently large $T$ at fixed $K$. Now $M^{d+H}L^2\le T/M$ and taking the dyadic floor loses at most a factor two in $T/M$. Bounded smaller horizons are covered by $C_T\le2T$ after increasing the constant. This proves \eqref{app:cells-eq-26a}.
+\end{proof}
+
+\subsection{The roots}\label{app:cells-sec13}\label{app:cells-sec13-1}
+
+Let $a=\arctan(1/5)$ and $b=\arctan(1/239)$. Then $\tan(2a)=5/12$, $\tan(4a)=120/119$ and $\tan(4a-b)=1$ by the addition law. Also $0<4a-b<4/5<\pi/2$, where $\pi>2$ follows, for example, from $\pi/4=\int_0^1(1+x^2)^{-1}dx>1/2$. Hence $\pi=16a-4b$. For each arctangent use the sum of terms $j=0,\ldots,23$ of $(-1)^j x^{2j+1}/(2j+1)$ as a lower bound and include term 24 for an upper bound. These follow by integrating the finite geometric expansion of $1/(1+x^2)$ with its signed remainder. Combining endpoints and rounding outwards to multiples of $10^{-32}$ gives $3.14159265<\pi<3.14159266$, in particular $\pi^2<10$.
+
+For each rational $0\le h\le1/2$ enclose $\cos(\pi h)$ by taking the upper and lower endpoints for $\pi$ in that order, using monotonicity of cosine on the resulting range. At argument $x$, use terms $j=0,\ldots,19$ of $(-1)^j x^{2j}/(2j)!$ for a lower bound and add term 20 for an upper bound. The series is the Taylor series with remainder tending to zero by bounded derivatives, and the terms decrease in magnitude from $j=1$ since $x^2<3$.
+
+To enclose the root of~\eqref{app:cells-eq-25a}, let $c<1$ be an endpoint of the enclosure of $\cos(\pi h)$ for rational $0<h<1/2$, and put $R=2/(1-c)$. By~\eqref{app:cells-eq-3}, $\cos(\pi H_q)=1-1/q$, so $R=2q$ when $H_q=h$ and $c=\cos(\pi h)$. Test the sign of
+\[
+R-\left(K-2+2h+\min\{h,(1+h)/(R-h)\}\right).
+\]
+At each fixed $h$ this expression increases with $c$ because $R$ increases and the fraction decreases. As $h$ increases with the true cosine, $R$ decreases and both arguments of the minimum increase. Positive lower and negative upper signs at successive rational endpoints thus enclose the unique root. The power increases with $h$ and the log power decreases. In particular Theorem~\ref{app:cells-thm-rectangular} at $K=3$ satisfies
+\[
+\begin{aligned}
+ 0.451790309585169&<H<0.451790309585170,\\
+ 0.710295264105953&<1-1/(3+H)<0.710295264105954,\\
+ 0.579409471788092&<2/(3+H)<0.579409471788093.
+ \end{aligned}
+\]
+All displayed finite decimals in these intervals denote exact rationals.
+
+The following root intervals use the common denominator $10^{15}$; the exponent at $K=5$ is exact.
+
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$K$ & $10^{15}H$ & $1-1/(K+H)$ \\
+\midrule
+$3$ & $(451790309585169,451790309585170)$ & $<0.710296$ \\
+$4$ & $(381434952285221,381434952285222)$ & $<0.771765$ \\
+$5$ & $10^{15}/3$                        & $13/16$ (exact) \\
+$10$ & $(221672522513862,221672522513863)$ & $<0.902169$ \\
+$100$ & $(64372192965948,64372192965949)$  & $<0.990007$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\par\endgroup

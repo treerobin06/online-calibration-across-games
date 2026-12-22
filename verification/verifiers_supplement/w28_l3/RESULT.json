@@ -1,19 +1,30 @@
 {
-  "job_id": "gf1-v2.1",
+  "game": "simultaneous exact-bucket vector-l1 K=3",
+  "gaps_to_811_1250_and_13_20": [
+    "59/100000",
+    "179/100000"
+  ],
+  "higher_K": "unchanged: K>=4 lower power 2/3; K>=87 uniform factor 2^-20 for W27 (26)",
+  "horizon": "liminf lower power; all integer T for each strictly smaller power, with exponent-dependent positive constant; no endpoint constant claimed",
+  "improvement": "555380017025279/19764910634809900000",
+  "not_ruled_out": [
+    "arbitrary coupled horizontal/vertical noise repair",
+    "general 2D self-repelling construction",
+    "other nonbinary vertical encodings"
+  ],
+  "positive_construction": "predictable profile tilt plus original signed binary vertical words, nu=tau",
+  "previous_lower_power": "128112573425731/197649106348099",
+  "proved_lower_power": "64821/100000",
+  "restricted_no_go": "bounded predictable tilt [1/2,1] in W27 entropy/moment pair, with original repair and specified binary/radial Markov constant-composition vertical costs, strictly below 811/1250",
+  "scope": "supplied W27 record improved; neither requested threshold proved; not an impossibility result for the game",
   "status": "NEW_CERTIFICATE",
   "threshold_status": "NO_GO",
-  "scope": "supplied W27 record improved; neither requested threshold proved; not an impossibility result for the game",
-  "game": "simultaneous exact-bucket vector-l1 K=3",
-  "horizon": "liminf lower power; all integer T for each strictly smaller power, with exponent-dependent positive constant; no endpoint constant claimed",
-  "proved_lower_power": "64821/100000",
-  "previous_lower_power": "128112573425731/197649106348099",
-  "improvement": "555380017025279/19764910634809900000",
-  "gaps_to_811_1250_and_13_20": ["59/100000","179/100000"],
-  "positive_construction": "predictable profile tilt plus original signed binary vertical words, nu=tau",
-  "restricted_no_go": "bounded predictable tilt [1/2,1] in W27 entropy/moment pair, with original repair and specified binary/radial Markov constant-composition vertical costs, strictly below 811/1250",
-  "not_ruled_out": ["arbitrary coupled horizontal/vertical noise repair","general 2D self-repelling construction","other nonbinary vertical encodings"],
-  "higher_K": "unchanged: K>=4 lower power 2/3; K>=87 uniform factor 2^-20 for W27 (26)",
-  "verification": {"chords":13,"cells_each":2048,"minimum_downward_margin":"3649/100000000","tamper_controls_rejected":21,"optimized_replay_byte_identical":true,"independent_polynomial_replay":true},
-  "hostname": "yao-gpu01",
-  "device": "yao-gpu01-apostle-annal-9e-icloud"
+  "verification": {
+    "cells_each": 2048,
+    "chords": 13,
+    "independent_polynomial_replay": true,
+    "minimum_downward_margin": "3649/100000000",
+    "optimized_replay_byte_identical": true,
+    "tamper_controls_rejected": 21
+  }
 }

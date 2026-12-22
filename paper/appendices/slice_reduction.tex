@@ -1,0 +1,316 @@
+\section{One-Dimensional Slices and the Quadratic Word Game}\label{app:predictable-requests}
+
+This appendix establishes the reduction from one-dimensional calibration slices in $\Delta_{k-1}$ ($k\ge3$) to a deterministic word game with a quadratic charge, proves that all four games share one universal slice exponent $g_{\mathrm{slice}}$, and establishes the upper bound $g_{\mathrm{slice}}\le 9/14$.
+The broader predictable-request theory, exact two-round multiclass separations, and the structural break at three classes appear in the companion technical report (Section~5).
+Throughout we write $k$ for the number of classes, which is $K$ in the main text.
+
+\subsection{Conventions and finite reductions}\label{sec:pr-conventions}
+
+Write $P_k = \{p \in [0,1]^k : \sum_{i=1}^k p_i = 1\}$ for the $(k-1)$-dimensional probability simplex and $U_k = \{e_1, \ldots, e_k\}$ for its vertices. Fix a horizon $T \ge 1$ and $k \ge 2$. An allocation $z_t$ is a finitely supported probability distribution on $P_k$; point play corresponds to a point mass $z_t = \delta_{p_t}$. For outcomes $Y_t \in U_k$, the exact-price $\ell_1$ calibration cost is
+\begin{equation}\label{eq:pr-cost}
+  C(z,Y) = \sum_{p} \Bigl\|\sum_{t=1}^T z_t(p)(Y_t - p)\Bigr\|_1.
+\end{equation}
+Equal prices always merge. At each round, the physical forecast and the outcome are chosen simultaneously using independent private randomization, and all past pairs are public. We study four minimax values, suppressing $T$ when fixed:
+\begin{itemize}
+  \item $F^{(k)}$: deterministic allocations $z_t$ depending on past labels, evaluated against the worst label string, with each allocation entering the accounts directly.
+  \item $O^{(k)}$: randomized point policies against the worst fixed label string.
+  \item $B^{(k)}$: the supremum over label-string laws of the optimal expected point cost when the forecaster is told the law in advance.
+  \item $V^{(k)}$: randomized point policies against an adaptive opponent who observes past realized prices and labels.
+\end{itemize}
+Policies are Borel measurable on finite histories with independent private tapes, and infima allow arbitrarily small slack. In particular, the fixed-string point game is $O^{(k)}$; disclosing deterministic labels in advance would change the game.
+
+\paragraph{Finite reductions.}
+For an integer $m \ge 1$, let $P_{k,m} = P_k \cap m^{-1}\mathbb{Z}^k$. Define the rounding map $R_m : P_k \to P_{k,m}$ by flooring each coordinate $m p_i$ and assigning the remaining units to the coordinates with the largest remainders under a fixed tie-breaking rule. Then $R_m$ is Borel, has finite image, and satisfies $\|R_m p - p\|_1 \le k/m$ for all $p \in P_k$. Consistently rounding every forecast price throughout a virtual play raises the calibration score by at most $kT/m$ pathwise: this follows by first summing the virtual ledgers in each merged bucket and then applying the triangle inequality to the price shifts. In the adaptive game, any opponent of the rounded policy induces a legal opponent of the virtual policy by applying $R_m$ to past reported prices only. The same argument applies under any fixed convex constraint on conditional outcome laws, and the forecaster may retain all internal labels.
+
+On a finite price grid, a prior over the opponent's deterministic response tables fixes the conditional law of the next label at every reached public history independently of the current forecast draw. Indeed, conditioning on the tables consistent with all previously observed labels at the corresponding public histories yields an identical forecaster likelihood factor across all agreeing tables, even when refined by private past choices; at unreachable histories one may assign arbitrary laws. Finite minimax therefore permits a best response that knows this prior when establishing an upper bound. Under a prescribed convex polytope of conditional label laws, one uses tables of vertices while keeping current label draws private: mixing tables produces all allowed conditional laws, and conversely behavioral mixtures can be presampled in advance.
+
+For oblivious play, the columns are label strings (or the vertices of the allowed string-law polytope). For fractional play, the rows form a compact product of simplices indexed by label prefixes, and the payoff is convex in the row and linear in the string law. Applying finite minimax on a finite net of rows and averaging the winning mixture by convexity, then passing to finer nets by uniform continuity on this fixed finite dictionary, shows that the fractional value equals the worst known-law fractional optimum. Uniform price rounding removes the grid restriction in these statements, establishing $B^{(k)} = O^{(k)}$. Finally, at each fixed label prefix, taking the price marginals of a mixed finite point tree over its private tape produces a fractional strategy whose cost on every string is bounded by the mixed point cost there by Jensen's inequality. Passing to the grid limit yields
+\begin{equation}\label{eq:pr-hierarchy}
+  F^{(k)} \le B^{(k)} = O^{(k)} \le V^{(k)}.
+\end{equation}
+
+\subsection{A deterministic word problem with a quadratic charge}\label{sec:pr-word-slice}
+
+Consider a deterministic word game in which a request $x_t \in P_k$ is revealed \emph{before} the forecast at round $t$. The account functional is
+\begin{equation}\label{eq:pr-H}
+  H(z,x) = \sum_{p} \left( \Bigl\|\sum_{t=1}^T z_t(p)(x_t - p)\Bigr\|_1 + \sqrt{\sum_{t=1}^T z_t(p)^2} \right).
+\end{equation}
+Let $H_k^F, H_k^O, H_k^V$ denote the respective minimax values for deterministic allocations against worst words, randomized point play against fixed words, and point play against adaptive requests chosen from past pairs. The adaptive game $H_k^V$ has perfect information and attains the same infimum over deterministic point policies. On finite alphabets this follows by backward induction. On the continuum, rounding each incoming request and each forecast price to $P_{k,m}$ costs at most $kT/m$ each; the quadratic terms can only decrease upon merging by the triangle inequality in $\ell_2^T$. Against a restricted request alphabet, any continuum policy can be rounded while exposing only rounded reports to the opponent. These two comparisons establish convergence in both directions and construct finite-table Borel strategies within arbitrary slack. By Jensen's inequality and policy inclusion, $H_k^F \le H_k^O \le H_k^V$.
+
+Let $S_k^G$ ($G \in \{F, B, O, V\}$) be the corresponding calibration value with $k+1$ classes when every legal conditional outcome mean is restricted to the affine slice
+\begin{equation}\label{eq:pr-slice-map}
+  A(x) = (x/2, 1/2), \qquad x \in P_k.
+\end{equation}
+For $G \in \{F, O\}$, the value is the worst expected cost over presampled label laws satisfying~\eqref{eq:pr-slice-map} given each positive-probability label prefix; for $G = V$, the constraint holds given past pairs. These restrictions are compatible with the finite minimax reductions of Section~\ref{sec:pr-conventions}: on label strings, requiring the child with class $k+1$ to carry half the parent's probability is a linear equality even at null prefixes.
+
+\begin{theorem}[Slice-to-word transfer]\label{thm:pr-slice-word}
+Set $b_k = 1 + 2\sqrt{k}$, $L = 1 + \lceil \log_2(2T)\rceil$, $C_k = k + 2 + (k+1)\lceil\log_2(k+2)\rceil$, and
+\[
+  c_k = 12 + (4 b_{k+1} + 1)(16 + 24 C_k).
+\]
+Then for every $k \ge 2$, $T \ge 1$, and $G \in \{F, O, V\}$,
+\begin{equation}\label{eq:pr-thm1}
+  G_k \le b_k H_k^G, \qquad S_k^G \le b_{k+1} H_k^G, \qquad H_k^G \le c_k L S_k^G \le c_k L G_{k+1}.
+\end{equation}
+\end{theorem}
+
+This yields a power-one logarithmic equivalence between the $k$-class quadratic word game and the $(k+1)$-class slice game; by itself it does not compare distinct game superscripts in the same dimension. Before proving Theorem~\ref{thm:pr-slice-word}, we establish three elementary martingale estimates for predictable stakes on any finite filtered tree.
+
+\begin{lemma}[Predictable-stake martingale bounds]\label{lem:pr-stakes}
+Let $a_t \ge 0$ be predictable stakes on a finite filtered tree, and set $Q_t = (\sum_{s \le t} a_s^2)^{1/2}$.
+\begin{enumerate}
+  \item If $M_t = \sum_{s \le t} a_s (Y_s - \mathbb{E}_{s-1} Y_s)$ in $j$ coordinates, then
+  \begin{equation}\label{eq:pr-bdg-upper}
+    \mathbb{E}\|M_T\|_1 \le b_j \mathbb{E} Q_T, \qquad b_j = 1 + 2\sqrt{j}.
+  \end{equation}
+  \item If $N_t$ is a scalar martingale with $N_0 = 0$ and $|\Delta N_t| = a_t / 2$, and $D_t' = \max_{s \le t} |N_s|$, then
+  \begin{equation}\label{eq:pr-bdg-lower}
+    \mathbb{E} Q_T \le 8 \mathbb{E} D_T'.
+  \end{equation}
+  \item If $a_t \le 1$ for all $t$, then for every $u \in (0, T]$,
+  \begin{equation}\label{eq:pr-doob-log}
+    \mathbb{E} D_T' \le u + \ln(T/u)\,\mathbb{E}|N_T|.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~\eqref{eq:pr-bdg-upper}, define $D_t = (Q_t^2 + \|M_t\|_2^2)^{1/2}$. Updating $Q_{t-1}$ to $Q_t$ at fixed $M_{t-1}$ increases $D$ by at most $Q_t - Q_{t-1}$. For the remaining martingale increment, take conditional expectation and use concavity of the square root: the expected increase is at most $a_t^2 / (2 Q_t)$ (interpreting $0/0 = 0$), because the conditional trace variance of a categorical indicator vector is at most $1$. Since $a_t^2 / Q_t \le 2(Q_t - Q_{t-1})$, summing over $t$ gives $\mathbb{E} D_T \le 2 \mathbb{E} Q_T$, and $\|M_T\|_1 \le \sqrt{j} D_T$ yields $\mathbb{E}\|M_T\|_1 \le 2\sqrt{j}\,\mathbb{E} Q_T \le b_j \mathbb{E} Q_T$. (In fact, $1 + 2\sqrt{j}$ accommodates adding the deterministic drift term when needed; revealing the forecaster's draw just before the current outcome makes the stakes predictable without altering the outcome law by simultaneity.)
+
+For~\eqref{eq:pr-bdg-lower}, set $R_t = Q_t / 2$ and $B_t = (R_t^2 + (D_{t-1}')^2)^{1/2}$, which is predictable and nondecreasing. The increments of $(R_t^2 + (D_t')^2)^{1/2}$ are bounded by $D_t' - D_{t-1}' + (\Delta N_t)^2 / B_t$. Taking expectations, the numerator $(\Delta N_t)^2$ may be replaced by $N_t^2 - N_{t-1}^2$. Skipping initial zero denominators and setting $1/B_{T+1} = 0$, summation by parts together with $|N_t| \le D_{t-1}' + |\Delta N_t| \le \sqrt{2} B_t$ bounds the sum pathwise by
+\[
+  \sum_{t=1}^T \min\{(D_T')^2, 2 B_t^2\}\left(\frac{1}{B_t} - \frac{1}{B_{t+1}}\right)
+  \le \int_0^\infty \min\{(D_T')^2, 2v^2\}\, v^{-2}\, dv
+  = 2\sqrt{2}\, D_T'.
+\]
+Hence $\mathbb{E} R_T \le (1 + 2\sqrt{2})\mathbb{E} D_T'$, which gives~\eqref{eq:pr-bdg-lower} because $2(1 + 2\sqrt{2}) < 8$.
+
+For~\eqref{eq:pr-doob-log}, stop $N$ at the first time $|N|$ reaches level $v > 0$. Conditional Jensen on each crossing atom gives $v \Pr(D_T' \ge v) \le \mathbb{E}|N_T|$. Integrating over $v \in [0, T]$, using the trivial bound $1$ on $[0, u]$, yields~\eqref{eq:pr-doob-log} without conditioning on a last visit.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pr-slice-word}]
+For the first two inequalities in~\eqref{eq:pr-thm1}, fix an opponent prior as in Section~\ref{sec:pr-conventions}. Feed its next conditional mean (or its unique preimage under $A$ on the slice) as the request to the appropriate word policy, and report either the chosen price or its image under $A$. The mean-drift part of the calibration accounts is bounded by the first term of~\eqref{eq:pr-H} (with an extra factor $1/2$ on the slice), while~\eqref{eq:pr-bdg-upper} bounds the centered martingale part. In the oblivious point game, the entire mean word is a function of the label string, independent of the word policy tape. In the adaptive game, the pathwise deterministic policy of the perfect-information word game handles every realized word. In the fractional game, the mean at every label prefix is known to the response. By the rounding estimates for $H_k^G$, all responses can share a finite price catalogue fixed before the prior. Finite minimax removes the prior, and letting the rounding error tend to zero gives $G_k \le b_k H_k^G$ and $S_k^G \le b_{k+1} H_k^G$.
+
+For the reverse inequality, round a near-optimal slice policy to denominator $m = (k+1)T$. Its expected cost $R$ satisfies $R \le S_k^G + 1 + \varepsilon$ uniformly, and it uses at most $D = (m+1)^{k+1}$ distinct prices. We first verify that $S_k^G \ge 1/2$. For each price $q$, let $L_q$ be the terminal $(k+1)$-st coordinate of its ledger and define
+\[
+  N_{q,t} = \sum_{s \le t} z_s(q)(1_{\{Y_s = e_{k+1}\}} - 1/2), \qquad
+  L_q = N_{q,T} + (1/2 - q_{k+1}) \sum_{t=1}^T z_t(q).
+\]
+Because the drift $(1/2 - q_{k+1})\sum_t z_t(q)$ has constant sign,
+\begin{equation}\label{eq:pr-slice-drift}
+  |1/2 - q_{k+1}|\,\mathbb{E}\sum_{t=1}^T z_t(q) = |\mathbb{E} L_q| \le \mathbb{E}|L_q|, \qquad
+  \mathbb{E}|N_{q,T}| \le 2\mathbb{E}|L_q|.
+\end{equation}
+By conditional Jensen, $\sum_q \mathbb{E}|N_{q,T}| \ge \sum_q \mathbb{E}|N_{q,1}| = 1/2$. Since every ledger sums to zero across coordinates, its $\ell_1$ norm is at least $2|L_q|$, giving $R \ge \sum_q 2\mathbb{E}|L_q| \ge 1/2$ on every finite grid and hence $S_k^G \ge 1/2$ on the continuum by grid convergence. Applying~\eqref{eq:pr-bdg-lower}, \eqref{eq:pr-doob-log} with $u = 1/D$, and~\eqref{eq:pr-slice-drift}, and summing over at most $D$ prices gives
+\begin{equation}\label{eq:pr-quad-bound}
+  \mathbb{E} \sum_q \sqrt{\sum_{t=1}^T z_t(q)^2} \le 8 + 8 \ln(TD) R.
+\end{equation}
+
+To convert this slice policy into a word policy, associate to each grid price $q$ a closest point $A(p(q))$ in the slice in $\ell_1$ (a finite lookup table). Run the slice policy internally, output $p(q)$, and \emph{after} that choice simulate a fresh categorical outcome from $A(x_t)$ while retaining $q$ internally. Against a fixed request word, the simulated labels follow an allowed presampled slice law. Against an adaptive request strategy, the opponent can compute the same requests from past projected reports and draw from $A(x_t)$ independently of the current move. For fractional play, take the expected projected allocations over the simulated past at each fixed request prefix; these are causal, consistent across continuations, and Jensen's inequality for both terms of~\eqref{eq:pr-H} bounds their cost by the simulation average.
+
+On any trajectory, set $B_q = \sum_{t=1}^T z_t(q)(A(x_t) - q)$ and $n_q = \sum_{t=1}^T z_t(q)$. Whenever $n_q > 0$, the average $\sum_t z_t(q) A(x_t)/n_q$ lies in the slice, so $n_q \|q - A(p(q))\|_1 \le \|B_q\|_1$, and therefore
+\[
+  \Bigl\|\sum_{t=1}^T z_t(q)(x_t - p(q))\Bigr\|_1 \le 4\|B_q\|_1,
+\]
+which holds trivially when $n_q = 0$. Merging projected accounts only decreases the upper estimate. By~\eqref{eq:pr-bdg-upper}, $\mathbb{E}\sum_q \|B_q\|_1$ is at most $R$ plus $b_{k+1}$ times the left-hand side of~\eqref{eq:pr-quad-bound}. Thus
+\[
+  H_k^G \le 4R + (4 b_{k+1} + 1)\bigl(8 + 8 \ln(TD) R\bigr).
+\]
+Letting $\varepsilon \downarrow 0$ and using $S_k^G \ge 1/2$ gives $R \le 3 S_k^G$. Since $m + 1 \le (k+2)T$, we have $\ln(TD) \le C_k L$ with $C_k = k + 2 + (k+1)\lceil\log_2(k+2)\rceil$, yielding $H_k^G \le c_k L S_k^G$. In the adaptive request game, this first yields a randomized policy; on a finite request grid backward induction yields a deterministic policy on the same finite projected price set with at most the same worst-case cost, and passing to arbitrarily fine request grids completes the proof.
+\end{proof}
+
+
+\subsection{One exponent on a ternary slice}\label{sec:pr-ternary-slice}
+
+Consider the canonical three-class slice of Section~\ref{sec:pr-word-slice} with two free classes ($k = 2$): every conditional outcome distribution has the form
+\begin{equation}\label{eq:pr-canon-slice}
+  A(x) = \left(\frac{x}{2},\ \frac{1-x}{2},\ \frac{1}{2}\right), \qquad 0 \le x \le 1,
+\end{equation}
+where $x$ may vary arbitrarily across rounds (and may depend on all earlier forecast samples in adaptive play), while the forecaster may predict anywhere in the full simplex $P_3$.
+
+\paragraph{A distinct-letter test.}
+On a finite probability tree, emit ordered ranks in $[n]$ with \emph{no rank repeated on any path}. The current entry includes its emitted rank and all prior signals (extra signals are allowed). Require at every reached entry that, separately for the upward and downward directions, the conditional probability that the entire remaining suffix lies strictly on that side is at least $\eta$ (the empty suffix succeeds in both directions). For real $s \ge 1$, define
+\[
+  M(s) = \sup\bigl\{\mathbb{E} J : n \ge 1,\ 0 < \eta \le 1,\ n/\eta \le s,\ J \text{ is the length of such a word}\bigr\}.
+\]
+Optimizing jointly over $n$ and the tree law gives $1 \le M(s) \le s$ and monotonicity of $M$.
+
+\begin{theorem}[One exponent on the ternary slice]\label{thm:pr-ternary-slice}
+The limit
+\[
+  \varrho = \lim_{s \to \infty} \frac{\log M(s)}{\log s} = \sup_{s > 1} \frac{\log M(s)}{\log s}
+\]
+exists and lies in $[1/2, 1]$. For every $T \ge 2$, set
+\[
+  J_T = \max\bigl\{j \in \mathbb{Z}_{\ge 0} : M(2^{j+1}) \le T\, 2^{-2j}\bigr\}, \qquad
+  R = 2^{-J_T}, \qquad
+  L_0 = 3 + \lceil \log_2 T\rceil.
+\]
+Then
+\begin{equation}\label{eq:pr-thm9-word}
+  \frac{RT}{1024} \le H_2^F(T) \le H_2^O(T) \le H_2^V(T) \le 141 L_0^2 R T.
+\end{equation}
+Consequently, the four calibration games on the slice~\eqref{eq:pr-canon-slice} satisfy the explicit cubic-logarithmic transfer
+\begin{equation}\label{eq:pr-thm9-slice}
+  S_2^F(T) \le S_2^B(T) = S_2^O(T) \le S_2^V(T) \le 141 \cdot 1024\, b_3 c_2 L_0^3 S_2^F(T),
+\end{equation}
+where $b_3 = 1 + 2\sqrt{3}$ and $c_2$ is the constant from Theorem~\ref{thm:pr-slice-word}. All three word values and all four slice values share the exact common asymptotic exponent
+\begin{equation}\label{eq:pr-g-slice}
+  g_{\mathrm{slice}} = \frac{1 + \varrho}{2 + \varrho}.
+\end{equation}
+In particular, $F_T^{(3)} \gtrsim T^{3/5} / L_0$ (and likewise for $B_T^{(3)}$, $O_T^{(3)}$, and $V_T^{(3)}$).
+\end{theorem}
+
+\begin{proof}
+We divide the proof into four steps.
+
+\paragraph{Step 1: Supermultiplicativity and $\varrho \ge 1/2$.}
+Substituting an independent fresh copy of an inner word at each emission of an outer word and emitting pairs in lexicographic rank order (advancing the outer process even on an empty inner invocation, exposing prior entries and both current entries but no future choices) preserves distinctness. Simultaneous directional success of the remaining inner and outer suffixes suffices for lexicographic directional success, so conditional success probabilities and expected lengths both multiply. Thus $M(st) \ge M(s)M(t)$ for all $s, t \ge 1$. For any fixed $s > 1$, bracketing $t \in [s^n, s^{n+1})$ and using monotonicity yields $\lim_{t \to \infty} (\log M(t))/\log t = \sup_{s > 1} (\log M(s))/\log s$.
+
+For integer $n \ge 1$, start at rank $1$ and advance by $1$, stopping after each emission with conditional probability $1/n$ (and deterministically at rank $n$). Both directions succeed with probability at least $1/n$ (upward by monotonicity, downward by immediate termination), and the expected length is $n(1 - (1 - 1/n)^n) \ge n/2$. Taking $n = \lfloor\sqrt{s}\rfloor$ yields $M(s) \ge \sqrt{s}/4$, whence $\varrho \ge 1/2$.
+
+\paragraph{Step 2: Upper bound by charging every opening.}
+Identify $P_2$ with $[0,1]$ (vector drift norm equals twice the scalar absolute drift). Partition $[0,1]$ into dyadic cells of widths $h \in \{1, 1/2, \ldots, 2^{-\lceil\log_2 T\rceil - 2}\}$ ($L_0$ widths, half-open except at $1$). An abstract request is a finest-cell index; an option is a containing cell $I = [l, l+h)$ of any width paired with a sign $\sigma \in \{+1, -1\}$. Call a placement $(I, +1)$ \emph{surviving} if every later request at width $h$ has cell index at least the current index minus $1$ (and for $(I, -1)$, at most the current index plus $1$). Put $A = 2/R$ and charge a fractional request policy by
+\begin{equation}\label{eq:pr-Jreq}
+  J_{\mathrm{req}} = \sum_{\text{surviving}} h \lambda + A \sum_{I,\sigma} \max_{\text{occurrences}} \lambda_{I,\sigma},
+\end{equation}
+where each request allocates mass $1$ across its options (empty maxima equal $0$, and opening costs are paid regardless of survival).
+
+We first show that for any $R \in [T^{-1/2}, 1]$, there is a deterministic fractional table achieving
+\begin{equation}\label{eq:pr-Jreq-bound}
+  J_{\mathrm{req}} \le RT + A + 16 A L_0 M(2/R)
+\end{equation}
+on every word of length at most $T$. Adjoining at most one hidden ticket per signed cell $(I, \sigma)$ at an occurrence of that cell recovers the maxima in~\eqref{eq:pr-Jreq} as a finite bilinear game. For any law on ticketed words, given the visible request prefix, the cheapest expected unit price is
+\[
+  r = \min_{I, \sigma}\bigl\{h \Pr(\text{survival} \mid \text{prefix}) + A \Pr(\text{ticket now} \mid \text{prefix})\bigr\},
+\]
+and averaging a minimax response mixture at each prefix produces a deterministic fractional table attaining $\mathbb{E}\sum r$. Set $u = \min(1, r)$. The total expected excess $(r - 1)_+$ is at most $A$ (by testing a fixed coarsest signed ticket), and entries with $u < R$ contribute at most $RT$. At every entry with $u \ge R$, select the finest width $h$ for which both survival probabilities are at least $u/(2h)$; the coarsest width $h = 1$ qualifies, while the finest width $h \le R/4$ cannot qualify. At width $h/2$, a predictably chosen failing sign has survival probability below $u/h$ and hence must have ticket probability at least $u/(2A)$.
+
+Fix a width $h$. Within any single cell $I$ at width $h$, at most $4$ of those width-$(h/2)$ tickets can exist (two signs on each half-cell), so the expected sum of $u$ over all selected hits in $I$ is at most $8A$ times the probability that $I$ is selected. Splitting cell indices by parity and keeping only the first selected hit of each cell within each parity yields a distinct-rank word on alphabet size $n = 1/h$: on a survival event, every later retained rank of the same parity differs by at least $2$ and thus lies strictly on the required side. Because $u \ge R$, both directional probabilities at every retained entry are at least $Rn/2$, so each parity has expected length at most $M(2/R)$. Summing over both parities and $L_0$ widths yields~\eqref{eq:pr-Jreq-bound}.
+
+At each request, deterministically select an option of largest fractional mass (at least $1/(2L_0)$) while keeping the internal fractional table unchanged; this multiplies~\eqref{eq:pr-Jreq} by at most $2L_0$. To implement these pure choices on actual requests $x_t \in [0,1]$, have $(I, +1)$ report $l$ and $(I, -1)$ report $l + h$, tracking the signed scalar balance $B = \sigma \sum (x - p)$ of each label separately. Before issuing an abstract request, if any opened label has $B \ge 1$ and $\sigma(x_t - p) < 0$, use it by fixed priority (updating $B$ by an amount in $[-1, 0)$ while keeping $B \ge 0$). Otherwise issue the finest-cell abstract request and execute its pure placement (updating $B$ by an amount in $[0, h]$). On every path, the terminal balance $B$ of any label is at most $1$ plus the sum of widths of its surviving placements: once $B \ge 1$ after its last crossing from below $1$, any later request violating survival would have been preempted by a correction. For $N$ uses of an opened label, $\sqrt{N} \le RN + 1/R$; since $2 + 1/R \le 2A$, merging coincident prices gives
+\[
+  H_2^V(T) \le RT + 4 L_0\bigl(RT + A + 16 A L_0 M(2/R)\bigr).
+\]
+For the chosen $J_T$ (nonempty since $M(2) \le 2$ and finite since $M \ge 1$), we have $R \ge T^{-1/2}$ and $M(2/R) \le T R^2$, giving $H_2^V(T) \le 141 L_0^2 RT$.
+
+\paragraph{Step 3: Lower bound by separated constant blocks.}
+For any $r \in [T^{-1/2}, 1]$, let $M = M(2/r)$, pick a distinct-letter word with $n/\eta \le 2/r$ and $\mathbb{E} J \ge M/2$, and set $m = \lceil r^{-2}\rceil \le T$ and $b = \lfloor T/m\rfloor \ge T r^2 / 4$. Every conditional subtree satisfies the same hypotheses, so conditional expected remaining length is at most $M$ at every entry; decomposing $J^2 = J + 2\sum_{i<j}\mathbf{1}_{\{i,j\text{ reached}\}}$ and conditioning on the earlier entry $i$ yields $\mathbb{E} J^2 \le (1 + 2M)\mathbb{E} J$. By Cauchy--Schwarz and $J^2 / \min(J, b) \le J + J^2/b$,
+\begin{equation}\label{eq:pr-trunc-J}
+  \mathbb{E}\min(J, b) \ge \frac{b\,\mathbb{E} J}{b + 1 + 2M} \ge \frac{1}{8}\min(b, M) \ge \frac{1}{32}\min(T r^2, M).
+\end{equation}
+Retain only the first $b$ emissions (preserving all conditional directional guarantees). For each emitted rank $i \in [n]$, output a block of $m$ copies of the request $x = \frac{1}{4} + \frac{i}{2n}$, and pad remaining rounds with copies of an independent fair draw from $\{0, 1\}$.
+
+Consider any deterministic fractional policy. For a price $p \in [0,1]$, let $B, B'$ be its scalar drift balance before and after a block, $e = B' - B$, $d' = \operatorname{sgn}_+(x - p)$, and $U = (d' B')_+ - (d' B)_+$. Then $U \ge 0$ and $2U = |B'| - |B| + |e|$. Charge $U$ only when the remaining word strictly succeeds in direction $d'$ and the filler agrees with $d'$ (conditional probability at least $\eta/2$ given the block entry). All charged blocks for a fixed price share the same sign, and from the first charged block onward every subsequent block and filler update has nonnegative increment in that sign; telescoping bounds the charged sum pathwise by the terminal absolute balance, while summing $2U = |B'| - |B| + |e|$ gives
+\begin{equation}\label{eq:pr-far-drift}
+  \mathbb{E}\sum_p |B_{p,T}| \ge \frac{\eta}{4}\,\mathbb{E}\sum_{\text{nonfill } t, p} z_t(p)|x_t - p|.
+\end{equation}
+Call a price $p$ \emph{near} to a block if $|x_t - p| < 1/(4n)$. By distinctness and separation $1/(2n)$, each price is near in at most one block, so its quadratic term $\sqrt{\sum_t z_t(p)^2}$ in~\eqref{eq:pr-H} pays at least $1/\sqrt{m} \ge r/\sqrt{2}$ per unit of near mass by Cauchy--Schwarz. On far mass, twice~\eqref{eq:pr-far-drift} pays at least $\eta/(8n) \ge r/16$ per unit in expectation. Hence every nonfill round earns at least $r/16$ in expectation, and combining with~\eqref{eq:pr-trunc-J} and $mr \ge 1/r$ gives
+\begin{equation}\label{eq:pr-H2F-lb}
+  H_2^F(T) \ge \frac{1}{512 r}\min\{T r^2, M(2/r)\}.
+\end{equation}
+If $R/2 \ge T^{-1/2}$, setting $r = R/2$ makes the minimum equal $T r^2$ by maximality of $J_T$, yielding $H_2^F(T) \ge RT/1024$. Otherwise $R < 2 T^{-1/2}$, and the quadratic terms alone sum to at least $\sqrt{T} > RT/2$, proving~\eqref{eq:pr-thm9-word} in all cases.
+
+\paragraph{Step 4: Passing to powers.}
+By definition of $J_T$, $M(2/R) \le T R^2 < 4 M(4/R)$. As $T \to \infty$, $R \to 0$, so taking logarithms gives $\log T = (2 + \varrho + o(1))\log(1/R)$, proving~\eqref{eq:pr-g-slice} via~\eqref{eq:pr-thm9-word} and Theorem~\ref{thm:pr-slice-word}. Since $L \le L_0$, Theorem~\ref{thm:pr-slice-word} and~\eqref{eq:pr-thm9-word} immediately yield~\eqref{eq:pr-thm9-slice}. Finally, $T R^2 \ge M(2/R) \ge \sqrt{2/R}/4$ implies $RT \gtrsim T^{3/5}$, giving $F_T^{(3)} \gtrsim T^{3/5}/L_0$.
+\end{proof}
+
+\subsection{The upper bound 9/14 for a slice}\label{sec:pr-quantitative-slice}
+
+\begin{theorem}[Upper bound for a slice]\label{thm:pr-quantitative-slice}
+The exponents of Theorem~\ref{thm:pr-ternary-slice} satisfy
+\begin{equation}\label{eq:pr-thm10}
+  \varrho \le \frac{4}{5}, \qquad g_{\mathrm{slice}} \le \frac{9}{14}.
+\end{equation}
+\end{theorem}
+
+\begin{remark}\label{rem:pr-slice-sharpening}
+The theorem concerns slices; it is not an upper bound for the unrestricted game with three classes.
+The lower bounds $\gfSliceTiltFreeLoFrac$ and $\gfSliceLoFrac$ are proved in Appendix~\ref{app:three-exponents}.
+Every lower bound for three classes holds for more classes: restrict the outcomes to the first three classes and merge classes $3, \ldots, k$ of each forecast into class $3$. This linear map does not increase $\ell_1$ norms, merging equal prices only reduces the cost, and an adaptive opponent of the ternary game can run on the projected past prices.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pr-quantitative-slice}]
+The proof is a Laplace excursion argument in the spirit of Section~\ref{sec:saddle}.
+On any distinct-rank word in $[n]$, let $p^+, p^-$ be the two strict directional conditional probabilities at each entry. We prove that
+\begin{equation}\label{eq:pr-laplace-prod}
+  \mathbb{E}\sum p^+ p^- \le C \sqrt{n}.
+\end{equation}
+For $n \le 2$ this is immediate by distinctness. For $n \ge 3$, introduce an auxiliary random walk independent of the word: let $X_1, \ldots, X_{n-1}$ be i.i.d.\ Laplace random variables with density $\frac{1}{2}\exp(-|x|)$, set $S_i = \sum_{j < i} X_j$, and assign column $i \in \{1, \ldots, n\}$ height $w + S_i$. Call taking Lebesgue integration over the vertical shift $w \in \mathbb{R}$ followed by expectation over the walk \emph{integration}. At any interior column $i \in \{2, \ldots, n-1\}$, the integrated indicator of starting a run of strictly positive heights equals $\mathbb{E}(X_{i-1})_+ = 1/2$, and likewise for ending a run. A run is \emph{complete} if it has a nonpositive neighbor at both ends.
+
+Interior columns may hold blocking thresholds $s \ge 0$ (initially $+\infty$); a positive column blocks its run when its height reaches $s$. Define the potential
+\[
+  \Phi = \frac{n - 2}{2} - \int \#\{\text{complete runs without a block}\}.
+\]
+Initially, $\Phi_0$ integrates the count of interior starts whose run reaches the right edge (at most one per shift $w$, over shifts of total length at most $\max S - \min S$). Since $\operatorname{Var}(S_i) = 2(i-1) \le 2n$, Doob's maximal bound (stopping at the first crossing of level $r$) gives $\Pr(\max_i |S_i| \ge r) \le 2n/r^2$, and integrating $\min(1, 2n/r^2)$ yields $\Phi_0 \le C\sqrt{n}$.
+
+Assign each block a sign ($+$ or $-$) keeping all plus blocks strictly to the left of all minus blocks. Pay a plus block the integrated indicator that it is the first block in its run and the run has a left nonpositive neighbor; pay a minus block the analogous integrated indicator as the last block with a right nonpositive neighbor. Cutting between the plus and minus groups and counting interior starts on the left and interior ends on the right (total integrated resource $(n-2)/2$) shows that total payments never exceed $\Phi$, because each paid indicator uses a distinct resource and each complete unblocked run uses at least one unused resource.
+
+At a free interior column $i$, change variables from $w$ to its height $y > 0$. Let $f(y)$ and $g(y)$ be the conditional probabilities of reaching a nonpositive height to the left and right, respectively, before hitting any block or the boundary; these two events are independent as they use disjoint increments. Set
+\[
+  A(s) = \int_s^\infty f(y)\,dy, \qquad
+  B(s) = \int_s^\infty g(y)\,dy, \qquad
+  D(s) = \int_s^\infty f(y) g(y)\,dy.
+\]
+These tails are continuous, finite, vanish at $+\infty$, and satisfy $A(0), B(0) \ge 1/2$ by immediate neighbors. Inserting a threshold $s$ at column $i$ yields prospective payment $A(s)$ (if $+$) or $B(s)$ (if $-$) and increases $\Phi$ by exactly $D(s)$; deleting a threshold never increases $\Phi$. Shifting both $y$ and $X_{i-1}$ upward by $b \in [0,1]$ preserves all heights to the left while changing the Laplace density by at most a factor $e$, so $f(y) \le e f(y + b)$. Integrating over $b \in [0,1]$ gives $f(y) \le e A(s)$ for all $y \ge s$, whence
+\begin{equation}\label{eq:pr-laplace-D}
+  D(s) \le e A(s) B(s).
+\end{equation}
+
+Now process the distinct-rank word sequentially: upon arriving at rank $i$, erase every plus block at rank $\ge i$ and every minus block at rank $\le i$. Let $d_0$ be the conditional probability of terminating immediately, and put $u = p^+ - d_0$, $v = p^- - d_0$. Whenever $uv > 0$, rank $i$ is interior and free; by continuity choose $s \ge 0$ such that $A(s) B(s) = \lambda^2 uv$ with $\lambda = 1/4$ (using only the entry information), and assign it the sign of the next move (discarding it on termination). Signs remain ordered. On a nonempty strict positive suffix, the inserted plus block survives to the end with all blocks to its left frozen, paying $A(s)$; symmetrically, a nonempty strict negative suffix pays $B(s)$. Hence the expected total final payment is at least $\mathbb{E}\sum (u A(s) + v B(s)) \ge 2\lambda\,\mathbb{E}\sum uv$, while by~\eqref{eq:pr-laplace-D} it is at most $\Phi_0 + e\lambda^2\,\mathbb{E}\sum uv$. Since $2\lambda - e\lambda^2 = \frac{1}{2} - \frac{e}{16} > 0$, $p^+ p^- \le uv + 2 d_0$, and $\mathbb{E}\sum d_0 \le 1$, \eqref{eq:pr-laplace-prod} follows. For any word defining $M(s)$, \eqref{eq:pr-laplace-prod} gives
+\[
+  \mathbb{E} J \le \min\Bigl\{n,\ \frac{C\sqrt{n}}{\eta^2}\Bigr\} \le \min\bigl\{n,\ C s^2 n^{-3/2}\bigr\} \le C' s^{4/5}
+\]
+(splitting at $n = s^{4/5}$), proving $\varrho \le 4/5$ and $g_{\mathrm{slice}} = (1+\varrho)/(2+\varrho) \le 9/14$.
+\end{proof}
+
+\subsection{Universal one-dimensional slices and polytope transfer}\label{sec:pr-polytope-universality}
+
+The canonical exponent $g_{\mathrm{slice}}$ of Theorems~\ref{thm:pr-ternary-slice}--\ref{thm:pr-quantitative-slice} does not depend on having a literal constant class of probability $1/2$: it is universal across every nondegenerate one-dimensional segment in $P_k$ with at least three active classes, as a consequence of a general affine polytope transfer.
+
+For any fixed compact convex polytope $D \subseteq P_k$, let $G[D]$ ($G \in \{F, B, O, V\}$) denote the minimax calibration value when all conditional outcome means are restricted to $D$ (with the timing of Section~\ref{sec:pr-word-slice}, while the forecaster may predict anywhere in $P_k$).
+
+\begin{theorem}[Polytope transfer and 1D slice universality]\label{thm:pr-polytope-univ}
+Let $D \subseteq P_k$ be a fixed convex polytope of affine dimension $j - 1 \ge 1$, and let $I = \{i \in [k] : \max_{x \in D} x_i > 0\}$ be its set of active coordinates. If $|I| \ge j + 1$, then there is a constant $C_D > 0$ (depending on $D$ and $k$) such that for all $G \in \{F, O, V\}$ and $T \ge 2$,
+\begin{equation}\label{eq:pr-polytope-transfer}
+  G[D](T) \le C_D H_j^G(T), \qquad H_j^G(T) \le C_D L_0\, G[D](T).
+\end{equation}
+In particular, for every nondegenerate closed line segment $D \subseteq P_k$ with at least three active classes ($j = 2$, $|I| \ge 3$),
+\begin{equation}\label{eq:pr-segment-univ}
+  G[D](T) \asymp_{D, k, \log} H_2^G(T), \qquad
+  V[D](T) \le C_{D,k} L_0^3 F[D](T),
+\end{equation}
+and all four games $F[D], B[D], O[D], V[D]$ share the exact same asymptotic exponent $g_{\mathrm{slice}} = (1 + \varrho)/(2 + \varrho)$ of~\eqref{eq:pr-g-slice}.
+\end{theorem}
+
+\begin{proof}
+Convexity of $D$ ensures that the restricted known-law minimax reductions of Section~\ref{sec:pr-conventions} apply (on strings, conditional-mean membership in the polytope $D$ translates into linear inequalities on child probabilities after multiplying by prefix probability, yielding compact polytopes of kernels and laws).
+
+\paragraph{Upper bound ($G[D] \le C_D H_j^G$).}
+In the $(j-1)$-dimensional affine hull of $D$, enclose $D$ inside a nondegenerate simplex $A(P_j)$ (for instance, bound $D$ in affine coordinates by a box and use its coordinate lower bounds together with a sufficiently large upper bound on the coordinate sum; vertices of $A(P_j)$ need not lie in $P_k$). Given a known conditional mean in $D$, pass its barycentric coordinates under $A$ as the request to a word policy for $H_j^G$; map each output word price through $A$ and project it to an $\ell_1$-closest point in $D$ (using a finite price catalogue by rounding as in Section~\ref{sec:pr-word-slice}). For every bucket with positive total allocation mass, the allocation-weighted average of the physical means lies in $D$, so projecting onto $D$ increases the drift norm by at most a factor of $2$ by the triangle inequality. The linear part of $A$ has bounded operator norm, \eqref{eq:pr-bdg-upper} pays for the centered martingale noise, merging coincident prices only decreases cost, and finite minimax yields $G[D] \le C_D H_j^G$.
+
+\paragraph{Lower bound ($H_j^G \le C_D L_0 G[D]$).}
+Choose a nondegenerate inner simplex $B(P_j) \subseteq D$ on which every active coordinate $i \in I$ is bounded below by a positive constant (e.g., a small homothetic copy of a spanning simplex centered at a relative interior point of $D$, where every active coordinate is strictly positive). The restrictions to $I$ of vectors parallel to the affine hull of $D$ span a $(j-1)$-dimensional subspace orthogonal to $\mathbf{1}_I$. Since $|I| \ge j + 1$, there exists a transverse contrast vector $v \in \mathbb{R}^k$ supported on $I$, nonconstant on $I$, orthogonal to the affine hull of $D$, and normalized so $\|v\|_\infty = 1$. Then $v \cdot x = a$ is constant throughout $D$, and by compactness and strict positivity on $I$ there exists $\sigma_0 > 0$ such that
+\[
+  \operatorname{Var}_{Y \sim x}(v \cdot Y) \ge \sigma_0^2 \qquad \text{for all } x \in B(P_j).
+\]
+
+Round a near-optimal policy for $G[D]$ to denominator $kT$, and simulate labels of mean $B(x_t)$ after each word forecast as in Theorem~\ref{thm:pr-slice-word}. For stakes $z_t(p)$ at a fixed grid price $p$, define
+\[
+  M_t = \sum_{s \le t} z_s(p)(v \cdot Y_s - a), \qquad
+  Q_t^2 = \sum_{s \le t} z_s(p)^2, \qquad
+  A_t = \max_{s \le t} |M_s|.
+\]
+Here $|\Delta M_t| \le 2 z_t(p)$ and $\mathbb{E}[(\Delta M_t)^2 \mid \mathcal{F}_{t-1}, z_t] \ge \sigma_0^2 z_t(p)^2$. Setting $D_t' = (Q_t^2 + A_{t-1}^2)^{1/2}$, we have $|M_t| \le A_{t-1} + 2 z_t(p) \le \sqrt{5} D_t'$, so the summation-by-parts argument of~\eqref{eq:pr-bdg-lower} yields
+\[
+  \mathbb{E} Q_T
+  \le \mathbb{E} A_T + \mathbb{E}\sum_{t=1}^T \frac{z_t(p)^2}{D_t'}
+  \le \mathbb{E} A_T + \sigma_0^{-2} \mathbb{E}\sum_{t=1}^T \frac{M_t^2 - M_{t-1}^2}{D_t'}
+  \le \Bigl(1 + \frac{2\sqrt{5}}{\sigma_0^2}\Bigr) \mathbb{E} A_T.
+\]
+Since the drift $(a - v \cdot p)\sum_{t=1}^T z_t(p)$ has constant sign, $\mathbb{E}|M_T| \le 2\mathbb{E}\|L_p\|_1$, where $L_p$ is the terminal vector ledger at $p$, exactly as in~\eqref{eq:pr-slice-drift}, and~\eqref{eq:pr-doob-log} (with $2T$ in place of $T$) summed over the polynomial grid gives $\mathbb{E}\sum_p Q_T(p) \le C_D(1 + L_0(G[D] + 1))$ up to arbitrarily small slack. Fixing a single interior law $x_0 \in B(P_j)$ across all rounds gives $G[D] \ge \frac{1}{2}\mathbb{E}_{Y \sim x_0}|v \cdot Y - a| > 0$ from round $1$ alone by conditional Jensen, absorbing the additive constant. Projecting physical prices onto $B(P_j)$ and applying the bounded inverse of the linear part of $B$ on its image, together with conditional allocation averaging (for $G = F$) and deterministic purification (for $G = V$) as in Theorem~\ref{thm:pr-slice-word}, completes~\eqref{eq:pr-polytope-transfer}. Setting $j = 2$ and combining with Theorem~\ref{thm:pr-ternary-slice} yields~\eqref{eq:pr-segment-univ}.
+\end{proof}
+
+\begin{remark}[Two-class segments]\label{rem:pr-two-class-seg}
+A nondegenerate closed line segment supported on only two classes ($|I| = 2$) does not fall under Theorem~\ref{thm:pr-polytope-univ}: coordinate merging reduces it without loss to a binary subinterval (with reverse inclusion by forecasting on that edge), because no nonconstant transverse contrast $v$ of positive variance exists on $I$.
+\end{remark}

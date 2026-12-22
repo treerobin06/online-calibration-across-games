@@ -1,0 +1,81 @@
+{
+  "binary_continuous_walks": {
+    "boundary_profiles_symbolic": 53,
+    "interior_numeric_leaves": 161,
+    "interior_splits": 142,
+    "interior_symbolic_leaves": 12,
+    "largest_numeric_upper": "20465431678768910952631/20480000000000000000000",
+    "maximum_split_depth": 6,
+    "scope": "all positive fixed step lengths and reflection-symmetric joint sign laws; separate ordinal slot accounting",
+    "weak_order_triangle_types": 31
+  },
+  "binary_correlated": {
+    "equality_profiles": 1,
+    "new_game_bound": false,
+    "other_profiles_upper": "2434019303/2500000000",
+    "profiles": 175,
+    "relaxed_max_profile": [
+      [
+        1,
+        "1/4"
+      ],
+      [
+        2,
+        "1/2"
+      ],
+      [
+        4,
+        "1/2"
+      ],
+      [
+        5,
+        "1"
+      ]
+    ],
+    "walks": 1125
+  },
+  "binary_transport": {
+    "interpolation_improvement": false,
+    "s2_lower": "4666819/10000000",
+    "s2_upper": "233341/500000",
+    "tangent_height_upper": "441/1000",
+    "w26_height_lower": "221/500",
+    "w26_moment_low": "2441/2000"
+  },
+  "files_sha256": {
+    "PROOFS.md": "d00992826d95a8643f806c4e4d46bba05591bee4aab0cfb017729b261d3795fd",
+    "scout_search.py": "912c3cf6c27002f90d9ea83c9426752be2822209486e42fb8f5cd393ce87bbed",
+    "test_s7.py": "bef7cd5d1069d28759eebce9186b51269969c3c459dae910fed628fbb0ad57f2",
+    "verify_s7.py": "f6d2c5fd073857c4707c7197bc3f14eac71e26189d607838567719df582fd7c5"
+  },
+  "finite_adaptive_energy": {
+    "expected_projection_energy": "393751/262144",
+    "paths": 243
+  },
+  "multiclass": {
+    "attained_lower": "270661/535731",
+    "ell": 3072,
+    "grid_r_3_2": {
+      "10": {
+        "new": "59/111",
+        "old": "65/123"
+      },
+      "4": {
+        "new": "11/21",
+        "old": "17/33"
+      },
+      "5": {
+        "new": "19/36",
+        "old": "25/48"
+      }
+    },
+    "log2_H": 80347,
+    "log2_J_lower": 14810,
+    "log2_N_upper": 17883,
+    "m": 65536,
+    "old_lower": "1178/2355",
+    "padded_type_ceiling_test": "51/100"
+  },
+  "scope": "oblivious multiclass lower improved; binary tested classes did not improve",
+  "status": "completed"
+}

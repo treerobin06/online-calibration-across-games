@@ -1,0 +1,21 @@
+{
+  "model": "simultaneous_ternary_exact_price_vector_l1_poisson_valley_sym_2pair",
+  "status": "proved_sharpest_k3_r1_2pair",
+  "theorem": "V_3(T) <= C * T^{2401/3401} (pure power, 0 log factor) via inner V_3(T) <= C * T^{48019/68019} * (1 + log 2T)^8",
+  "h": "401/1000",
+  "h0": "8019/20000",
+  "power": "2401/3401",
+  "inner_power": "48019/68019",
+  "power_floor_1e15": "705968832696265",
+  "sealed_p4_power": "24061/34061",
+  "previous_v57_power": "4807/6807",
+  "strict_improvement_over_p4": "51000/115841461",
+  "strict_improvement_over_v57": "5000/23150607",
+  "symmetric_q": "139/100",
+  "m_holder": "5",
+  "r_activation": "1",
+  "moment_pair_count": "2",
+  "cert": "CERT.json",
+  "proof": "PROOFS.md",
+  "verifier": "verify_v59_k3_ub.py"
+}

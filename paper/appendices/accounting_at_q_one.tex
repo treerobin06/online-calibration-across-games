@@ -1,0 +1,279 @@
+\section{The Accounting and the Cosine Law: Complete Proofs}\label{app:valley-word}
+This appendix proves the Excursion-Cut Lemma, the two halves of the Heat--Valley Saddle, and the Fractional Gaussian Law (Section~\ref{sec:rotate}). Expanded step-by-step details for the elementary $3/5$ warm-up (already proved in Section~\ref{sec:warmup} and Lean~4) and the slope bound at $q=1$ appear in the companion technical report (Section~10).
+
+\subsection{The Excursion-Cut Lemma}\label{app:excursion-cut}
+We use the setting and the notation of Section~\ref{sec:cut}.
+
+\begin{proof}[Proof of Lemma~\ref{lem:excursion_cut}]
+\emph{(i)} For a fixed path, a run starts at rank $i\ge2$ for a set of heights $w$ of length $(X_{i-1})_+$.
+So each rank $2,\dots,n-1$ starts runs of mass $c$ and, since the steps are centered, ends runs of mass $c$.
+The rest is Step~2 of Section~\ref{sec:warmup} with $c$ in place of $2/3$: cut between the last plus and the first minus, and give every bill and every complete unblocked run a stub of its own.
+The run that is still open at rank $n$ needs a value of $Y$ at most $0$ and a positive one, which happens for heights of total length at most $\max_jS_j-\min_jS_j$.
+
+\emph{(ii)} The new marker removes from $N_{\mathrm{free}}$ the complete unblocked runs that pass rank $i$ at some height $y\ge t$.
+With $y=w+S_i$ in place of $w$, which preserves Lebesgue measure, these are the events $E_L(y)\cap E_R(y)$, and their mass is $J(t)$.
+In the same way the bills are $A(t)$ and $B(t)$.
+
+\emph{(iii)} We play the word against the markers.
+When a letter $i$ appears, first erase every plus marker that is not strictly to the left of $i$ and every minus marker that is not strictly to its right.
+Given the history, let $d$ be the probability that the word stops here, $u$ the probability that it continues and all later letters are larger, and $v$ the probability that it continues and all later letters are smaller.
+Then $d+u+v\le1$, and the survival probabilities of the letter are $d+u$ and $d+v$.
+The derivative of $(d+u)^\alpha(d+v)^\beta$ in $d$ is at most $\max\{\alpha,\beta\}(2d+u+v)$, and integration from $0$ to $d$ gives
+\begin{equation}\label{eq:stop_split}
+ (d+u)^\alpha(d+v)^\beta\le x+\max\{\alpha,\beta\}\,d,\qquad x=u^\alpha v^\beta .
+\end{equation}
+If $x=0$ we place nothing.
+If $x>0$, then larger and smaller letters exist, so $i$ is an interior rank, and it is free after the erasure.
+Place a marker there at the height $t$ for which
+\begin{equation}\label{eq:threshold}
+ A(t)^{\theta}B(t)^{1-\theta}=\lambda\,x^{(\sigma-1)/\sigma}.
+\end{equation}
+Such a $t$ exists.
+Indeed $A$ and $B$ decrease continuously to $0$, and $A(0),B(0)\ge c$ because the neighboring rank alone is at most $0$ on a set of mass $c$.
+The right side is at most $\lambda/\tau\le c$, because $x^{1/\sigma}=u^\theta v^{1-\theta}\le1/\tau$ and $\sigma-1\ge1$.
+By~\eqref{eq:insertion} the marker raises $P$ by at most $\mu\bigl(A(t)^\theta B(t)^{1-\theta}\bigr)^{\sigma/(\sigma-1)}=\mu\lambda^{\sigma/(\sigma-1)}x$.
+Make it a plus if the next letter is larger and a minus if the next letter is smaller, and remove it if the word stops or repeats the letter.
+
+While a plus marker at $i$ survives, all later letters are larger than $i$, so no marker to its left is added or removed, and its bill keeps the value $A(t)$.
+It survives to the end with probability $u$.
+The mirrored statement holds for a minus marker.
+By the weighted inequality between arithmetic and geometric means, the bill that this marker still sends at the end has conditional expectation
+\[
+ uA(t)+vB(t)\ge\tau\bigl(uA(t)\bigr)^\theta\bigl(vB(t)\bigr)^{1-\theta}=\tau\,x^{1/\sigma}\cdot\lambda\,x^{(\sigma-1)/\sigma}=\tau\lambda\,x .
+\]
+When the word stops, all plus markers lie to the left of all minus markers.
+By (i) the bills at that time sum to at most $P$, which is at most $P_0+\mu\lambda^{\sigma/(\sigma-1)}\sum x$ because erasing markers only lowers $P$.
+Taking expectations over the word gives
+\[
+ \tau\lambda\,\E\sum x\le P_0+\mu\lambda^{\sigma/(\sigma-1)}\,\E\sum x .
+\]
+All sums are finite, and $\E\sum d\le1$ since a word stops only once.
+With~\eqref{eq:stop_split} this is~\eqref{eq:word_bound}.
+\end{proof}
+
+\subsection{Independent steps: the heat bound}\label{app:heat-bound}
+\begin{proof}[Proof of the upper bound~\eqref{eq:heat}]
+Let the steps be independent with density $\tfrac12e^{-|x|}$, so $c=1/2$.
+Fix a free rank $i$ and any markers.
+Conditioning on the first step to the left gives $f(y)=\int\tfrac12e^{-|z-y|}\phi(z)\,dz$, where $\phi(z)\in[0,1]$ is the probability of success from height $z$ at the neighboring rank.
+Since $|z-y-v|\le|z-y|+v$, we have $f(y+v)\ge e^{-v}f(y)$ for $v\ge0$, and therefore
+\[
+ A(y)=\int_0^\infty f(y+v)\,dv\ge f(y).
+\]
+In the same way $B(y)\ge h(y)$.
+Hence $2fh\le fB+hA=-(AB)'$, and integration gives $J(t)\le\frac12A(t)B(t)$.
+This is~\eqref{eq:insertion} with $\alpha=\beta=1$ and $\mu=1/2$.
+Lemma~\ref{lem:excursion_cut}(iii) with $\lambda=1=\tau c$ gives $M_1(n)\le1+\frac23P_0$ for $n\ge3$.
+
+It remains to compute $P_0$, the mass of the runs that start at one of the ranks $2,\dots,n-1$ and stay positive through rank $n$.
+A run starts at a height with density $\frac12e^{-y}$ on $y>0$, which is the law of a positive step.
+So $P_0=\sum_{m=2}^{n-1}\pi_m$, where $\pi_m$ is the probability that a random walk with these steps stays positive for $m$ steps.
+Split a walk of $m$ steps at its maximum, which is unique with probability one.
+The steps before it, read backwards, and the steps after it both keep the walk below the maximum, so $\sum_{j=0}^m\pi_j\pi_{m-j}=1$ for every $m$.
+The generating function of $\pi$ thus has square $1/(1-z)$, and $\pi_m=c_m$ \citep{sparre}.
+Since $c_0+c_1=3/2$,
+\[
+ M_1(n)\le1+\frac23\sum_{k=2}^{n-1}c_k=\frac23\sum_{k=0}^{n-1}c_k .
+\]
+For $n=2$ no letter has both a larger and a smaller successor, so $a_vb_v$ is at most the probability of stopping at $v$, and $M_1(2)\le1$, which is the value of the sum.
+Finally $c_m\le(3m+1)^{-1/2}$ by induction, and $\frac49(2n-1)^2<n(3n-2)$ gives the bound $\sqrt n$.
+\end{proof}
+
+\subsection{The peak-collapse word}\label{app:peak-collapse}
+We prove~\eqref{eq:valley}: for $n=2h+1$ with $h\ge1$, the word described in Section~\ref{sec:saddle} has $\E\sum_va_vb_v=1+\frac12\sum_{k=1}^hc_k$.
+
+\paragraph{The word.}
+Number the ranks $0,1,\dots,2h$ and start from the profile $\eta_j=\min(j,2h-j)$.
+The walker starts on the summit $i=h$.
+On arrival at a peak $i$ it emits the letter $i$.
+If $\eta_i=0$ the word stops.
+Otherwise lower $\eta_i$ by two, toss a fair coin, and walk uphill to the next peak on the side that the coin has chosen.
+The profile always has slopes $\pm1$ and heights at least $-1$, the two end ranks keep height $0$, and the total height decreases, so the word is finite.
+The profile is public and the future coins are not.
+
+\paragraph{Survival probabilities.}
+Let the walker arrive at a peak $i$ of height $d=\eta_i>0$.
+Let $G$ be the probability that a simple random walk that starts at height $d$ in rank $i$ and moves right one rank per step reaches height $0$ before it exceeds the profile, and let $F$ be the mirror image to the left.
+We claim that $a=G$ and $b=F$.
+By symmetry it suffices to treat $a$.
+If the walker goes right and later returns to $i$, it passes over $i$ to the left and emits a smaller letter, so $a$ is the probability that it goes right and never returns.
+
+Give each rank $k>i$ its own sequence of fair coins, the $m$-th of which is used when the walker lowers $k$ during its $m$-th entry into $k$ from the left.
+Such an entry ends in one of two ways.
+Either the word stops, or the walker leaves $k$ to the left again, and then $k$ has been lowered exactly once, because the slope to the left of $k$ must change from $+1$ to $-1$.
+How often does the walker enter $k+1$ from the left meanwhile?
+If the slope to the right of $k$ is $-1$ when the walker arrives, then $k$ is a peak and is lowered at once; a left coin gives no entry into $k+1$, and a right coin gives one.
+If that slope is $+1$, the walker first passes on to $k+1$, and after its return $k$ is lowered; a left coin gives one entry in total, and a right coin gives two.
+After a left coin the slope to the right of $k$ is $+1$ when the walker has left, and after a right coin it is $-1$.
+Let $R_k$ be a number of entries into $k$ and $R_{k+1}$ the number of entries into $k+1$ that they generate when the word has not stopped.
+Adding up,
+\begin{equation}\label{eq:entries}
+ R_{k+1}=R_k+\one\{\sigma_k=+1\}-\one\{\text{the $R_k$-th coin at $k$ is left}\},
+\end{equation}
+where $\sigma_k=\eta_{k+1}-\eta_k$ is the slope before the first of these entries.
+Set $z_k=\eta_k-2R_k+2$.
+Then~\eqref{eq:entries} says that $z_{k+1}-z_k=\pm1$, with the sign decided by one fresh fair coin.
+If the first coin at $i$ is right, then $R_{i+1}=1$ and $z_{i+1}=d-1$, so $z$ is a simple random walk that left height $d$ in rank $i$.
+The value $z_k$ is the height at which the walker finds rank $k$ on its last allowed entry.
+Follow $z$ until it is $0$ or exceeds the profile; one of the two must happen, because the last rank has height $0$.
+If $z_k=0$ comes first, the word stops during the allowed entries, since $k$ is then a peak of height $0$ at the latest on the walker's return from the right.
+If $z_k>\eta_k$ comes first, then $R_k=0$ and every entry so far has found a positive height, so the word has not stopped; the walker never comes to $k$, and it returns to $i$.
+Together with the first coin this proves $a=G$.
+
+\paragraph{The account.}
+We now run the accounting of Lemma~\ref{lem:excursion_cut} with a path that makes fair steps $\pm1$, raised by all integers $w$ for which $Y_j=w+S_j$ has the parity of $j$, each with mass one.
+Runs start and end at odd ranks, with mass $\frac12$ at each.
+There are $h$ odd interior ranks, so the budget in use is $P=h/2-N_{\mathrm{free}}$, where $N_{\mathrm{free}}$ is the mass of complete runs that meet no block, and the cut argument applies as before.
+Whenever a peak is lowered to height $\eta_i$, block the runs with $Y_i>\eta_i$ there from now on.
+These blocks are never erased, but we call one of them \emph{live} as a plus if all letters after the last lowering of $i$ are larger than $i$, and as a minus if they are all smaller.
+
+At every moment the complete unblocked runs are exactly the runs that stay below the profile, $0<Y\le\eta$.
+Indeed every interior local minimum of $\eta$ is a lowered rank, so $\eta_j$ is the minimum of $\eta_k+|j-k|$ over the lowered ranks and the two ends $k$.
+A run that respects the blocks and is complete satisfies all these inequalities, where for a rank $k$ outside the run one uses that $Y$ is $0$ next to the run and that $\eta_k\ge-1$, with equality only at odd ranks.
+Lowering the peak $i$ from height $d$ removes the runs with $Y_i=d$.
+There is one admissible $w$ with this value, and the two arms are independent, so $P$ grows by exactly $FG$.
+To the left of a peak the profile already forces $Y_i\le d$.
+So the runs with a start whose first block from the left is the new one have mass $F$, and this is the bill of a plus block; a minus block bills $G$.
+A bill does not change while its block is live.
+
+When the word stops at a peak $e$ of height $0$, the live bills use up the whole budget: their sum is exactly $P$.
+To see this, cut at $e$, which is an even rank.
+No unblocked run contains $e$, so $P$ is the mass of the starts to the left of $e$ and the ends to the right of $e$ that do not belong to unblocked complete runs.
+Follow such a start to the right.
+The rank next to $e$ has height $-1$, so the run is blocked at a lowered rank $k<e$; charge it to the first such $k$.
+If $k$ is live, its blocks to the left have not changed since it was last lowered, and the charge is its bill.
+If $k$ is not live, the walker last crossed $k$ from left to right without stopping, so $k-1$ was lowered after $k$ and $\eta_{k-1}=\eta_k-1$.
+Then a run that respects the block at $k-1$ also respects the one at $k$, and a run that starts at $k$ has $Y_k=1\le\eta_k$, because $k$ is then odd and $\eta_k=\eta_{k-1}+1\ge0$; the charge is $0$.
+The ends to the right of $e$ are treated in the same way.
+
+\paragraph{The value.}
+A letter at which the word does not stop is live as a plus at the end with probability $a=G$ and then pays $F$, and live as a minus with probability $b=F$ and then pays $G$.
+Its expected payment is $2FG$.
+Summing over these letters and comparing with the final budget gives
+\[
+ 2\,\E\sum FG=P_0+\E\sum FG,\qquad\text{so}\qquad \E\sum FG=P_0 .
+\]
+The last letter contributes $1$, and therefore $\E\sum a_vb_v=1+P_0$.
+Without blocks, $P_0$ is the mass of the runs that start at an odd rank and stay positive through rank $2h$.
+A run that starts at rank $2h-2k+1$ has to survive $2k-1$ fair steps from height $1$, which has probability $c_k$ by the reflection principle, and starts have mass $\frac12$.
+Hence $P_0=\frac12\sum_{k=1}^hc_k$, which proves~\eqref{eq:valley}.
+
+\paragraph{The constant.}
+Since $c_k\sim(\pi k)^{-1/2}$, the upper bound grows like $\frac43\sqrt{n/\pi}$ and the lower one like $\sqrt{n/(2\pi)}$, so $\alpha(1)=1/2$ and the ratio tends to $4\sqrt2/3$.
+It stays below this limit: it is less than $\frac43x_h$ with $x_h=\frac{(4h+1)c_{2h}}{(2h+1)c_h}$, and $x_{h+1}/x_h=\frac{16h^2+32h+15}{16h^2+32h+12}>1$, so $x_h$ increases to $\sqrt2$.
+
+\subsection{The Fractional Gaussian Law}\label{app:gaussian-law}
+\begin{proof}[Proof of Theorem~\ref{thm:gaussian}]
+If $\alpha=1$ or $\beta=1$, then $H=\frac12$ and $M_{\alpha,\beta}(n)\le M_1(n)\le\sqrt n$ by Theorem~\ref{thm:heat_valley}.
+Also $M_{\alpha,\beta}(1)\le1$, because on one letter a survival probability is the probability of stopping.
+Let $\alpha,\beta>1$ and $n\ge2$.
+Choose $\varepsilon\in(0,\frac12)$ such that $\rho:=\sin(\pi\varepsilon)$ satisfies $\rho^2<(1-1/\alpha)(1-1/\beta)$, and put $H=\frac12-\varepsilon$.
+Let $(X_j)$ be the stationary centered Gaussian sequence with
+\[
+ \E X_jX_k=\int_{-\pi}^{\pi}e^{i(j-k)\vartheta}\,w(\vartheta)\,\frac{d\vartheta}{2\pi},\qquad w(\vartheta)=|1-e^{i\vartheta}|^{2\varepsilon}.
+\]
+Constants $C$ below depend on $\alpha$, $\beta$, $\varepsilon$, and $\delta$, but not on $n$, the rank, or the markers.
+
+\medskip\noindent\emph{Step 1. The spread is $n^H$.}
+Splitting the integral at $|\vartheta|=1/\ell$ bounds the variance of a sum of $\ell$ consecutive steps by
+\[
+ \int_{-\pi}^{\pi}\Bigl|\frac{\sin(\ell\vartheta/2)}{\sin(\vartheta/2)}\Bigr|^2w(\vartheta)\frac{d\vartheta}{2\pi}\le C\ell^{1-2\varepsilon}=C\ell^{2H}.
+\]
+The maximum of $2n$ centered Gaussian variables with variance at most $Cn^{2H}$ has mean at most $Cn^H\sqrt{\log(2n)}$, so Lemma~\ref{lem:excursion_cut}(i) gives $P_0\le Cn^H\sqrt{\log(2n)}$.
+
+\medskip\noindent\emph{Step 2. The two sides have correlation at most $\rho$.}
+Let $U=\sum_{j\le0}\xi_jX_j$ and $V=\sum_{k\ge1}\zeta_kX_k$ be finite real combinations, and put $\hat\xi(\vartheta)=\sum\xi_je^{-ij\vartheta}$ and $\hat\zeta(\vartheta)=\sum\zeta_ke^{ik\vartheta}$.
+Then $\E UV=\int\hat\xi\hat\zeta\,w\,\frac{d\vartheta}{2\pi}$, and $\hat\xi\hat\zeta$ contains only positive frequencies $e^{im\vartheta}$, $m\ge1$.
+The function $(1-e^{i\vartheta})^{2\varepsilon}$ has only nonnegative frequencies, so its product with $\hat\xi\hat\zeta$ integrates to zero.
+We may therefore subtract any multiple of it from $w$.
+Write $(1-e^{i\vartheta})^{2\varepsilon}=w(\vartheta)\chi(\vartheta)$.
+The number $1-e^{i\vartheta}$ lies in the right half-plane, so $|\chi|=1$ and $|\arg\chi|\le\pi\varepsilon$.
+With the multiple $m=\cos(\pi\varepsilon)$,
+\begin{equation}\label{eq:hardy}
+ |1-m\chi|^2=1+m^2-2m\operatorname{Re}\chi\le1-m^2=\sin^2(\pi\varepsilon)=\rho^2 .
+\end{equation}
+By the Cauchy--Schwarz inequality,
+\[
+ |\E UV|=\Bigl|\int\hat\xi\hat\zeta\,(1-m\chi)\,w\,\frac{d\vartheta}{2\pi}\Bigr|
+ \le\rho\int|\hat\xi||\hat\zeta|\,w\,\frac{d\vartheta}{2\pi}\le\rho\,(\E U^2)^{1/2}(\E V^2)^{1/2}.
+\]
+This spectral-phase inequality yields the exact cosine correlation bound.
+
+\medskip\noindent\emph{Step 3. A marker costs at most a power of its bills.}
+We first pass from linear functions to events.
+Let $U$ and $V$ be Gaussian vectors, jointly Gaussian, whose linear functions have correlation at most $\rho$, and let $r_L,r_R>1$ satisfy $(r_L-1)(r_R-1)\ge\rho^2$.
+Then for all events
+\begin{equation}\label{eq:events}
+ \Pr(U\in E,\,V\in F)\le\Pr(U\in E)^{1/r_L}\,\Pr(V\in F)^{1/r_R} .
+\end{equation}
+To prove this, choose coordinates in which $U$ and $V$ are standard, so that their cross-covariance matrix $R$ has norm at most $\rho$.
+Let $(U_t,V_t)$, $0\le t\le1$, be Brownian motions from $0$ with cross-covariance $R\,dt$, so that $(U_1,V_1)$ has the law of $(U,V)$.
+Let $u(t,x)$ be the power $1/r_L$ of the probability that $U_1\in E$ given $U_t=x$, and define $v(t,y)$ for $V$, $F$, and $r_R$ in the same way.
+The function $u^{r_L}$ solves the backward heat equation, hence $\partial_tu+\frac12\Delta u=-\frac{r_L-1}2|\nabla u|^2/u$, and the analogous equation holds for $v$.
+By It\^o's formula the drift of $u(t,U_t)\,v(t,V_t)$ is
+\[
+ -\frac{r_L-1}2\,\frac vu|\nabla u|^2-\frac{r_R-1}2\,\frac uv|\nabla v|^2+\nabla u^{\!\top}R\,\nabla v
+ \le\bigl(\rho-\sqrt{(r_L-1)(r_R-1)}\,\bigr)|\nabla u||\nabla v|\le0 .
+\]
+So $\E\,u(t,U_t)v(t,V_t)$ decreases from the right side of~\eqref{eq:events} at $t=0$ to the left side at $t=1$.
+(To keep every term bounded, replace the indicators by $\max(\one,\nu)$, stop at time $1-\nu$, and let $\nu\to0$.)
+
+Now fix a free rank $i$ and any markers, and write $f(y)=\Pr(E_L(y))$ and $h(y)=\Pr(E_R(y))$.
+The events $E_L$ and $E_R$ depend on the steps to the left and to the right of $i$.
+In the notation of~\eqref{eq:powers} we have $(1/p_L-1)(1/p_R-1)=(1-1/\alpha)(1-1/\beta)>\rho^2$.
+So we can choose $r_L<1/p_L$ and $r_R<1/p_R$, both larger than one, with $(r_L-1)(r_R-1)\ge\rho^2$.
+Put $a=1/r_L>p_L>\theta$ and $b=1/r_R>p_R>1-\theta$.
+Step~2, \eqref{eq:events}, and H\"older's inequality give
+\begin{equation}\label{eq:J_first}
+ J(t)\le\int_t^\infty f^ah^b\,dy\le\Bigl(\sup_{y\ge t}f\Bigr)^{a-\theta}\Bigl(\sup_{y\ge t}h\Bigr)^{b-(1-\theta)}A(t)^\theta B(t)^{1-\theta} .
+\end{equation}
+To bound the suprema by the integrals, we shift the path.
+Raise the start from $y$ to $y+z$ with $z\in[0,1]$ and change the one step to the left of $i$ by the same amount; all heights to the left of $i$ stay as they were.
+Shifting one coordinate of a Gaussian vector with covariance matrix $\Sigma$ by $z$ changes its law by a density whose $L^{1/\delta}$ norm is $\exp\bigl(\frac12(\frac1\delta-1)\,z^2(\Sigma^{-1})_{jj}\bigr)$.
+This is bounded, because for every vector $x$
+\[
+ x_j^2=\Bigl|\int_{-\pi}^{\pi}\sum_kx_ke^{i(k-j)\vartheta}\,\frac{d\vartheta}{2\pi}\Bigr|^2\le x^{\!\top}\Sigma\,x\cdot\int_{-\pi}^{\pi}\frac{1}{w}\,\frac{d\vartheta}{2\pi},
+\]
+that is, $(\Sigma^{-1})_{jj}\le\int w^{-1}\frac{d\vartheta}{2\pi}<\infty$.
+H\"older's inequality gives $f(y)\le Cf(y+z)^{1-\delta}$ for each $\delta\in(0,1)$.
+Averaging over $z\in[0,1]$ yields $f(y)\le C\bigl(\int_0^1f(y+z)\,dz\bigr)^{1-\delta}\le CA(t)^{1-\delta}$ for all $y\ge t$, and likewise $h(y)\le CB(t)^{1-\delta}$.
+Inserting this into~\eqref{eq:J_first} we obtain
+\begin{equation}\label{eq:J_final}
+ J(t)\le C\,A(t)^{p'_L}B(t)^{p'_R},\qquad
+ \begin{aligned}
+ p'_L&=\theta+(1-\delta)(a-\theta),\\
+ p'_R&=(1-\theta)+(1-\delta)\bigl(b-(1-\theta)\bigr).
+ \end{aligned}
+\end{equation}
+
+\medskip\noindent\emph{Step 4. Constants disappear.}
+Fix $\delta>0$ so small that $p_L<p'_L<1$ and $p_R<p'_R<1$.
+By~\eqref{eq:powers} these are the insertion powers of the pair
+\[
+ \alpha'=\frac{p'_L}{p'_L+p'_R-1}\in[1,\alpha],\qquad \beta'=\frac{p'_R}{p'_L+p'_R-1}\in[1,\beta],
+\]
+because the fraction $x/(x+y-1)$ decreases in both variables when $x,y\le1$.
+Lemma~\ref{lem:excursion_cut}(iii) with a small constant $\lambda$ and Step~1 give $M_{\alpha,\beta}(m)\le M_{\alpha',\beta'}(m)\le Cm^H\sqrt{\log(2m)}$ for every $m\ge3$.
+Substituting words into words gives $M_{\alpha,\beta}(n)^k\le M_{\alpha,\beta}(n^k)$.
+Hence
+\[
+ M_{\alpha,\beta}(n)\le\bigl(C\,n^{kH}\sqrt{\log(2n^k)}\bigr)^{1/k}\longrightarrow n^H\qquad(k\to\infty).
+\]
+Finally let $\rho^2=\sin^2(\pi\varepsilon)=\cos^2(\pi H)$ increase to $(1-1/\alpha)(1-1/\beta)$.
+Then $H$ decreases to the value in~\eqref{eq:gaussian_pair}.
+
+\medskip\noindent\emph{The number.}
+At $q=1+s/2$ we have $1-1/q=s/(2+s)$, so $M_{1+s/2}(n)\le n^s$ holds for all $n$ as soon as $\cos(\pi s)\le s/(2+s)$.
+The left side decreases and the right side increases on $(0,1/2)$, so this happens exactly from $s_G$ on.
+At $s=1/2$ the left side is $0$ and the right side is $1/5$.
+Hence $s_G<1/2$ and $g_G<3/5$, before any computation.
+For the digits put $\bar s=\gfSGHiFrac$ and $\bar\vartheta=3.14159265358979323846\,\bar s<\pi\bar s$.
+Then
+\[
+ \cos(\pi\bar s)<\cos\bar\vartheta\le\sum_{k=0}^{12}\frac{(-1)^k\bar\vartheta^{2k}}{(2k)!}<\frac{\bar s}{2+\bar s},
+\]
+where the last step compares two rational numbers.
+So $s_G<\bar s$, and $(1+\bar s)/(2+\bar s)$ is the fraction in~\eqref{eq:gG}.
+\end{proof}
+
+The Lean proof runs the same argument at the one power $q$ that $g_*<\gfGGShortFrac$ needs.

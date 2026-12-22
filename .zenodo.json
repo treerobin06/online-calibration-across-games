@@ -1,8 +1,8 @@
 {
-  "title": "Online Calibration Below the Square-Root Barrier Across Games and Dimensions (Preprint v2.1 + Lean 4.19.0 Formalization & Verification Artifacts)",
+  "title": "Online Calibration Below the Square-Root Barrier Across Games and Dimensions (arXiv Preprint, Companion Technical Report, Lean 4 Formalization, and Exact-Rational Verifiers)",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "Preprint v2.1 (December 22, 2026; 228 pages, Appendices A-R), self-contained LaTeX source, 80-module / 5,029-theorem Lean 4.19.0 formal verification library (0 warnings, 0 sorry, standard axioms only), and 19 read-only pure-Fraction verification suites for 'Online Calibration Below the Square-Root Barrier Across Games and Dimensions'. Unifies all four simultaneous binary calibration games (F_T <= B_T = O_T <= V_T) within zero-iterated-log ratio O(L^{5-4g_*}) to one computable exponent g_* inside (24216785303321/41731742120121, g_NG] with g_NG = 31975523574641397/54149023574641397 < 0.590509698307 < 0.5905097 < g_G < 0.5905097047 < 3/5 (width < 0.010214), proving Gaussianity is not sharp via nonlinear tent-harmonic transport; completes the two-parameter (K,r) phase diagram with exact zero-log-gap Theta(T^{1/r}) for all K>=3, r>=2 versus binary r=2 (0.339534, 0.355770), intermediate 1<r<2 oblivious lowers strictly past 1/2 and lim_{K->infty} underline_g = lim_{K->infty} overline_g = 1/r, universal fractional collapse F_{T,r}^{(K)} = 0 for r>1, upgraded ternary bracket [0.648210, 0.710296), K>=4 >= 2/3, exact V_2^{(3)}=32/15, and eleven method-level obstructions.",
+  "description": "Preprint (90 pages: 18-page main text, 2-page references, and core Appendices A-N proving every main theorem), standalone Companion Technical Report (126 pages: Sections 1-14 covering qualitative transfers, short-horizon games, nonlinear duals, quantization, general predictable-request theory, all fourteen method-level obstructions, full result index, secondary single-point valley data, superseded precursors, exact certificate tables, and the intermediate outer-l_r strip), self-contained LaTeX sources, Lean 4.19.0 formal verification libraries (80-module / 5,029-theorem main library plus 12-module / 71-theorem unified rational-arithmetic suite; 0 warnings, 0 sorry, standard axioms only), and exact-rational Python verification suites (no verification decision relies on floating-point arithmetic, -B == -B -O) for 'Online Calibration Below the Square-Root Barrier Across Games and Dimensions'. Unifies all four binary calibration games (F_T <= B_T = O_T <= V_T) within O(L^{5-4g_*}) to one computable exponent g_* in (24216785303321/41731742120121, 1436009/2436009] (width < 0.009196 < 1%), breaking 3/5 and the Gaussian floor g_G via Poisson-valley excursions; proves uniform non-Gaussian improvements for all K >= 4 (r = 1) and all real r >= 1 (K = 2); certifies the ternary bracket [649127/1000000, 2401/3401) (width < 0.056842); proves strict three-exponent separation g_* <= 1436009/2436009 < 73746442445/114886987912 <= g_slice <= 9/14 < 649127/1000000 <= underline_g(3) with sub-10^{-3} universal 1D slice width (< 0.000953); and resolves the outer-l_r dimensional cliff with exact Theta(T^{1/r}) for all K >= 3, r >= 2 versus binary r = 2 in (0.339534, 0.355627].",
   "creators": [
     {
       "name": "Jiang, Bowen",
@@ -25,6 +25,7 @@
     "online learning",
     "minimax theory",
     "fractional Gaussian noise",
+    "Poisson process",
     "formal verification",
     "Lean 4"
   ],

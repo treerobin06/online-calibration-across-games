@@ -1,0 +1,253 @@
+\section{Uniform Families of Valleys}\label{app:infinite-valleys-and-polybit}
+The data of Appendices~\ref{app:poisson_valleys} and~\ref{app:sharpened-upper-bounds} belong to single pairs $(K,r)$.
+Here one closed formula gives a valley datum, and hence an upper bound below the Gaussian one, for every integer $K\ge4$ at $r=1$ and for every real $r\ge1$ at $K=2$.
+The gains are small but explicit.
+The first family keeps the cutoff $M_0=50$ in (V6).
+In the second the cutoff has to grow with $r$, and the last theorem locates the norm $r_*\approx24.43$ at which $50$ stops being enough.
+
+\subsection{One datum from four inequalities}\label{subsec:infinite-family-valleys}
+\begin{lemma}[A closed-form datum]\label{lem:master-cosh-cap}
+Let $H \in (0, 1/2)$, $\delta > 0$, $q > 1$, $s = H + \delta \in (0, 1/2)$, and $\rho = \cos(\pi H) \in (0, 1)$. Consider the valley datum with
+\begin{align*}
+  p &= p_* = \frac{q}{2q - 1} \in \left(\frac{1}{2}, 1\right), &
+  \kappa &= \sqrt{1 - \frac{1}{q}}, &
+  \Delta &= \rho - \left(1 - \frac{1}{q}\right), \\
+  d &= d' = \frac{4}{H} > 8, &
+  a &= a' = H, &
+  b &= b' = H\left(1 - \frac{\rho}{\kappa}\right),
+\end{align*}
+with $\Lambda = d + 4$, $B_d = (4 - 2\tanh 2)/H$, $P = \sqrt{b/(H^2 B_d)}$, the common profile
+\[
+  Z(x) = W(x) = P\left(1 - \frac{\cosh(Hx)}{\cosh 2}\right)\mathbf{1}_{|x| \le d/2},
+\]
+$u_0 = (1 - s)/(q - 1)$, $\bar{p} = p - \delta/(16 u_0 (2q - 1)^2)$, $\eta = \varepsilon = \delta/(16(2q - 1))$, $\varepsilon' = \delta/(8(2q - 1))$, a cutoff $M_0\ge50$, H\"older order $m = \lceil 1/(1 - p) \rceil = \lceil (2q - 1)/(q - 1) \rceil \ge 2$, and for any real $D \ge 4$,
+\[
+  \gamma = \frac{1 - p}{4D}, \qquad
+  C = 4\gamma, \qquad
+  c = \frac{1}{1 + \rho}, \qquad
+  F_0^{\mathrm{lb}} = \frac{1 - \rho/\kappa}{4}.
+\]
+Assume the four scalar hypotheses:
+\begin{enumerate}
+  \item[\textnormal{(H1)}] $\rho < \kappa$ and $0 < \Delta \le \min\bigl\{1/4,\; \rho/2,\; 2\rho/d^2,\; \frac{1}{4}\gamma F_0^{\mathrm{lb}}\bigr\}$.
+  \item[\textnormal{(H2)}] Either $\rho \le 1/3$ or $D\kappa > 3/4$.
+  \item[\textnormal{(H3)}] $D \ge 4$ and $p D \ge d + \ln(5m^2/\eta)$.
+  \item[\textnormal{(H4)}] $\delta + q u_0 < M_0$.
+\end{enumerate}
+Then these numbers form a valley datum: conditions \textnormal{(V1)--(V6)} of Definition~\ref{def:valley_datum} hold.
+\end{lemma}
+
+\begin{proof}
+We verify each of the six conditions in turn.
+
+\emph{Packing (V1).}
+In the joint kernel expansion $k(\omega) = H/(H^2 + \omega^2) + \sum_{j \ge 1} c_j(j - H)/((j - H)^2 + \omega^2)$ with $c_j > 0$ and $\sum_{j \ge 1} c_j = 1$, dropping the nonnegative tail gives $k(\omega) > H/(H^2 + \omega^2)$. Since $R(\omega) = \rho/\cosh(\pi\omega) \in (0, \rho]$ and $\rho < \kappa$ by (H1), we have $1 - R(\omega)/\kappa \ge 1 - \rho/\kappa > 0$, whence
+\[
+  k(\omega)\left(1 - \frac{R(\omega)}{\kappa}\right) > \frac{H(1 - \rho/\kappa)}{H^2 + \omega^2} = \frac{b}{a^2 + \omega^2},
+  \qquad
+  k(\omega) > \frac{H}{H^2 + \omega^2} > \frac{b}{a^2 + \omega^2}.
+\]
+Because $Hd/2 = 2$, $Z$ is even, nonnegative, continuous, supported on $[-d/2, d/2]$ with $d > 8 \ge 3$, and vanishes at $\pm d/2$. Since $-Z'' + H^2 Z = P H^2$ on $(-d/2, d/2)$, integration by parts yields $\int_{-d/2}^{d/2} (Z'^2 + H^2 Z^2)\,dx = P H^2 \int_{-d/2}^{d/2} Z\,dx = P^2 H^2 B_d = b$, verifying (V1).
+
+\emph{Angle (V2).}
+By (H1), $\rho < \kappa$, and direct algebra gives $p(1 + \kappa^2) = \frac{q}{2q - 1}(2 - \frac{1}{q}) = 1 \le 1$.
+
+\emph{Scalar entropy (V3).}
+Write $e_0 = 1 - p$. Multiplying (V3) by $2$ (with $d = d'$), we must show for all $x \ge 0$ and $v \in \mathbb{R}$ that $2e_0k_*(x) + C(x - cv)^2 + p(v^2 - 2D)_+ \ge \gamma x^2$, where $x(t) = \varphi(t)/Q(t)$ and $k_*(x(t)) = -\ln Q(t) - x(t)^2/2$ increase in $t$ (since $x'=x(x-t)\in(0,1)$ gives $k_*'(x)=(1-x(x-t))/(x-t)>0$). Replacing $v$ by $|v|$ does not increase the left-hand side, and weighted Cauchy--Schwarz with $J = Cp/(p + Cc^2)$ gives $C(x - c|v|)^2 + p(v^2 - 2D)_+ \ge J(x - c\sqrt{2D})_+^2$. Because $e_0 < 1/2$, $D \ge 4$, and $c < 1$, we have $\gamma = e_0/(4D) \le e_0/16 < 1/32$, so $4\gamma c^2 < 1/8 < 1/2 < p$. Hence $J = 4\gamma p/(p + 4\gamma c^2) > 2\gamma$ and $J/(J - \gamma) < 2$. Completing the square yields
+\[
+  \sup_{x \ge 0}\bigl\{\gamma x^2 - J(x - c\sqrt{2D})_+^2\bigr\}
+  = \frac{2\gamma J c^2 D}{J - \gamma}
+  < 4\gamma c^2 D = e_0 c^2 < e_0.
+\]
+Splitting at the three anchors $t = -1, 0, 2$:
+\begin{itemize}
+  \item For $t = -u \le -1$, integration by parts gives $Q(u)\ge\varphi(u)/(2u)$, while $Q(-u)\ge 3/4$ and $u\varphi(u)\le\varphi(1)<1/4$, so $-\ln Q(-u)\ge Q(u)\ge\frac98 x(t)^2$ and hence $2e_0k_*(x) \ge e_0 x^2 \ge \gamma x^2$.
+  \item For $t \in [-1, 0]$, the bound $2k_*(x(-1))/x(0)^2 > 82559/200000 > 1/8 > 1/(4D)$ yields $2e_0k_*(x) \ge 2e_0k_*(x(-1)) > \gamma x(0)^2 \ge \gamma x^2$.
+  \item For $t \in [0, 2]$, the bound $2k_*(x(0))/x(2)^2 > 66553/500000 > 1/8 > 1/(4D)$ yields $2e_0k_*(x) \ge 2e_0k_*(x(0)) > \gamma x(2)^2 \ge \gamma x^2$.
+  \item For $t \ge 2$, $2k_*(x(2)) > 241777/125000 > 1$ gives $2e_0k_*(x) \ge 2e_0k_*(x(2)) > e_0 > \sup_{x \ge 0}\{\gamma x^2 - J(x - c\sqrt{2D})_+^2\}$.
+\end{itemize}
+Thus (V3) holds for all $x \ge 0$ and $v \in \mathbb{R}$.
+
+\emph{Spectrum (V4).}
+Since $Z = W$, dividing (V4) by $d k(\omega) > 0$ gives the equivalent inequality
+\[
+  B(1 - pB) + F(\omega)\bigl[\gamma - 4\gamma(1 - cB)^2\bigr] \ge 0,
+  \qquad
+  B = b_\pm(\omega) = 1 \pm R(\omega),
+  \qquad
+  F(\omega) = \frac{z(\omega)^2}{d k(\omega)}.
+\]
+Cauchy--Schwarz on $[-d/2, d/2]$ for $Z$ and $Z'$ yields $(a^2 + \omega^2)z(\omega)^2 \le d b$, which combined with (V1) gives $0 \le F(\omega) \le b/((a^2 + \omega^2)k(\omega)) \le 1 - R(\omega)/\kappa$ for all $\omega \in \mathbb{R}$.
+
+For the minus mode $B_-(\omega) = 1 - R(\omega) \in [1 - \rho, 1]$, if $\rho \le 1/3$ then $0 \le 1 - c B_-(\omega) \le 2\rho/(1+\rho) \le 1/2$, so both terms are nonnegative. Otherwise (H2) gives $D\kappa > 3/4$; since $F(\omega) \le 1 - (1 - B_-(\omega))/\kappa < B_-(\omega)/\kappa$, $1 - pB_- \ge 1 - p$, and $\gamma - 4\gamma(1 - cB_-)^2 \ge -3\gamma$, we obtain
+\[
+  B_-(1 - pB_-) + F(\omega)\bigl[\gamma - 4\gamma(1 - cB_-)^2\bigr]
+  \ge B_-(1 - p)\left(1 - \frac{3}{4D\kappa}\right) > 0.
+\]
+
+For the plus mode $B_+(\omega) = 1 + R(\omega) \in [1, 1 + \rho]$, we have $0 \le 1 - cB_+(\omega) \le \rho/(1+\rho) < 1/2$, so $\gamma - 4\gamma(1 - cB_+(\omega))^2 > 0$ everywhere. Whenever $B_+(\omega) \le 1/p$, both terms are nonnegative. Whenever $B_+(\omega) > 1/p = 1 + \rho - \Delta$, we have $\rho(1 - 1/\cosh(\pi\omega)) < \Delta \le \rho/2$, so $\cosh(\pi\omega) < 2$. Using $\cosh x - 1 \ge x^2/2$ yields $\pi^2 \omega^2 / 4 < (\cosh(\pi\omega) - 1)/\cosh(\pi\omega) < \Delta/\rho$, hence $\omega^2 < 4\Delta/(\pi^2\rho) < \Delta/(2\rho)$ and $(d\omega)^2 < d^2\Delta/(2\rho) \le 1$ by (H1). Because $Z \ge 0$ on $[-d/2, d/2]$ and $\cos(\omega x) \ge 1 - (d\omega)^2/8 > 7/8$, we have $z(\omega) > \frac{7}{8} z(0)$, and since $k(\omega) \le k(0)$, $F(\omega) > \frac{49}{64} F(0) > \frac{3}{4} F(0)$. Moreover, $z(0)^2 = (bd/H^2)(1 - (\tanh 2)/2) > bd/(2H^2)$ (using $1 - (\tanh 2)/2 > 258993/500000 > 1/2$) and $k(0) \le 1/H + 1/(1 - H) < 2/H$ (since $H < 1/2$), so $F(0) > b/(4H) = F_0^{\mathrm{lb}}$. Finally, $0 \le 1 - cB_+(\omega) = (B_+(0) - B_+(\omega))/(1+\rho) < \Delta \le 1/4$ implies $\gamma - 4\gamma(1 - cB_+(\omega))^2 \ge \frac{3}{4}\gamma$, while $B_+(pB_+ - 1) \le (1 + \rho)p\Delta < 2\Delta$. By (H1),
+\[
+  F(\omega)\bigl[\gamma - 4\gamma(1 - cB_+(\omega))^2\bigr]
+  > \frac{9}{16}\gamma F_0^{\mathrm{lb}}
+  > \frac{1}{2}\gamma F_0^{\mathrm{lb}}
+  \ge 2\Delta > B_+(pB_+ - 1),
+\]
+establishing (V4) for all $\omega \in \mathbb{R}$ and both signs.
+
+\emph{Payment (V5).}
+Set $w = e^{-pD}$ and $\lambda_0 = \eta e^{-(d + 0.02)}(1 - e^{-3}) < \eta < 1/32 < 1$. For $N \sim \mathrm{Poisson}(\lambda_0)$ and any integer $k \ge 1$,
+\[
+  \mathbb{E}[N^k] = \sum_{j=1}^k S(k, j)\lambda_0^j
+  \le \lambda_0 \sum_{j=1}^k S(k, j)
+  = \lambda_0 B_k \le \lambda_0 k^k,
+\]
+where $S(k,j)$ are Stirling numbers of the second kind and $B_k$ is the Bell number. The bound $B_k\le k^k$ holds because a set partition of $\{1,\dots,k\}$ is determined by the function that sends every element to the minimum of its block. Using $\binom{m}{k} \le m^k$ and $k \le m$,
+\[
+  \mathbb{E}\!\left[\left(1 + \frac{N}{\lambda_0}w\right)^m\right] - 1
+  = \sum_{k=1}^m \binom{m}{k}\frac{w^k}{\lambda_0^k}\mathbb{E}[N^k]
+  \le \lambda_0 \sum_{k=1}^m \left(\frac{m^2 w}{\lambda_0}\right)^k.
+\]
+By (H3), $w = e^{-pD} \le \frac{\eta}{5m^2} e^{-d}$. Since $4 e^{0.02}/(1 - e^{-3}) < 2147311/500000 < 5$, we have $m^2 w / \lambda_0 \le e^{0.02}/(5(1 - e^{-3})) < 1/4 < 1/2$, so the geometric series is bounded by $2 m^2 w$. Multiplying by $2(1 - p)/d$ gives
+\[
+  \frac{2(1 - p)}{d}\cdot 2m^2 w
+  \le \frac{4(1 - p)}{5d} e^{-d}\,\eta
+  < \eta = \varepsilon
+\]
+(since $4(1-p) < 2$, $5d > 40$, and $e^{-d} < e^{-8}$), which is (V5).
+
+\emph{Insertion (V6).}
+We have $\Lambda = d + 4 > d + 3.01$, $\varepsilon = \eta < 2\eta = \varepsilon'$, and $1 - u_0(q - 1) = s = H + \delta$. Since $u_0(2q - 1) = (1 - s)(2q - 1)/(q - 1) > 1 > \delta$, we get $\delta/(16 u_0 (2q - 1)^2) < 1/(2(2q - 1)) = p - 1/2$, so $1/2 < \bar{p} < p = p_*$. Because $q - (2q - 1)\bar{p} = \delta/(16 u_0(2q - 1))$,
+\[
+  (2\bar{p} - 1)\delta - 2\bar{p}\eta - \varepsilon' - u_0\bigl[q - (2q - 1)\bar{p}\bigr]
+  > \left(1 - \frac{1}{8} - \frac{1}{8} - \frac{1}{8} - \frac{1}{16}\right)\frac{\delta}{2q - 1}
+  = \frac{9}{16}\frac{\delta}{2q - 1} > 0.
+\]
+With $\delta + q u_0 < M_0$ from (H4) this completes the proof.
+\end{proof}
+
+\subsection{Every number of classes \texorpdfstring{$K\ge4$}{K >= 4}}
+No angle is lost for large $K$.
+Since $1-\cos(\pi s_G)=1/q_G\sim2/K$, the Gaussian solution decreases only like $s_G\sim2/(\pi\sqrt K)$, and with $\rho_G=1-1/q$ we have $p_*(1+\rho_G^2)=1-(q-1)/(q(2q-1))<1$ for every $q>1$.
+
+\begin{theorem}[All $K\ge4$ at $r=1$]\label{thm:infinite-K-valleys}
+For $K\ge4$ let $(s_G,q_G)=(s_G(K),q_G(K))$ be the best pair for Gaussian paths in Lemma~\ref{lem:transfers}(b), that is, the solution of
+\[ \cos(\pi s_G)=1-\frac1{q_G},\qquad 2q_G=K-2+2s_G+\min\Bigl\{s_G,\frac{1+s_G}{2q_G-s_G}\Bigr\}, \]
+and let $g_{\mathrm{Gauss}}(K)=1-1/(K+s_G)$. Put
+\begin{equation}\label{eq:thm-A-params}
+  \Delta_s(K) = \frac{1}{360000\,K},
+  \qquad
+  D(K) = 39\sqrt{K},
+\end{equation}
+$\delta = \Delta_s/4$, $H = s_G - \frac{5}{4}\Delta_s$, $s_{\mathrm{valley}}(K) = s_G - \Delta_s$, and $q = q_G - 2\Delta_s$. Then Lemma~\ref{lem:master-cosh-cap} with $M_0=50$ gives a valley datum to which Lemma~\ref{lem:transfers}(b) applies. With $g_{\mathrm{valley}}(K) = 1 - 1/(K + s_{\mathrm{valley}}(K))$,
+\[
+  V_T^{(K)} \le C_K\, T^{g_{\mathrm{valley}}(K)} (\log 2T)^{2/(K + s_{\mathrm{valley}}(K))}
+\]
+and
+\begin{equation}\label{eq:thm-A-gain}
+  g_{\mathrm{Gauss}}(K) - g_{\mathrm{valley}}(K)
+  = \frac{\Delta_s(K)}{(K + s_G(K))(K + s_{\mathrm{valley}}(K))}
+  > \frac{1}{360000\,K(K + 1/2)^2} > 0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By the second equation $(K - 2)/2 < q_G < K/2$ and $q_G \ge q_G(4) > 1.571 > 3/2$. From $4s^2 \le 1 - \cos(\pi s) \le (\pi^2/2)s^2$ on $[0, 1/2]$, we obtain
+\[
+  \frac{2}{\pi\sqrt{K}} < \sqrt{\frac{2}{\pi^2 q_G}} \le s_G \le \frac{1}{2\sqrt{q_G}} < \frac{1}{\sqrt{K}}.
+\]
+We verify the hypotheses of the transfer and (H1)--(H4).
+\begin{enumerate}
+  \item \emph{The transfer.} Let $g_1(x) = K - 2 + 3x$ and $g_2(x) = x + \frac{1}{2}\bigl((K - 2 + x) + \sqrt{(K - 2 + x)^2 + 4(1 + x)}\bigr)$. For $K \ge 4$ and $x \in (0, 1/2)$, $g_1'(x) = 3$ and $g_2'(x) = \frac{3}{2} + (K + x)/(2\sqrt{(K - 2 + x)^2 + 4 + 4x}) < \frac{3}{2} + \frac{\sqrt{2}}{2} < 3$. Hence $2q_{\max}(K, s) = \min(g_1(s), g_2(s)) \ge 2q_G - 3\Delta_s > 2q_G - 4\Delta_s = 2q$, while $2q - (K - 3 + 2s) > 1 - 2\Delta_s > 0$ and $t = 2q - 1 - s > 3/2 > 0$.
+  \item \emph{Basic bounds.} Since $q > 3/2$ and $2q - 1 < K$, we have $1 - p = (q - 1)/(2q - 1) > 1/4$, $p > 1/2$, and $m = \lceil 1/(1 - p) \rceil \le 4$. Also $H > 0.999\,s_G > 1.998/(\pi\sqrt{K})$, so $d = 4/H < (4\pi/1.998)\sqrt{K} < \frac{13}{2}\sqrt{K}$.
+  \item \emph{Hypothesis (H3).} Since $\eta = \Delta_s/(64(2q - 1)) > 1/(64 \cdot 360000\,K^2)$, we have $5m^2/\eta < 5 \cdot 16 \cdot 64 \cdot 360000\,K^2 = 1.8432 \times 10^9\,K^2 < e^{22} K^2$. Using $44 \le 22\sqrt{K}$ and $\ln K \le \sqrt{K}$ for all $K \ge 4$,
+  \[
+    \frac{1}{p}\left(d + \ln\frac{5m^2}{\eta}\right)
+    < 2\left(\frac{13}{2}\sqrt{K} + 22 + 2\ln K\right)
+    = 13\sqrt{K} + 44 + 4\ln K
+    \le 39\sqrt{K} = D.
+  \]
+  \item \emph{Hypothesis (H1).} By the Mean Value Theorem and $\sin(\pi x) \le \pi x$, using $q > 3/2$ and $q_G > K/4$ (so $q q_G > \frac{3}{8}K \ge \frac{3}{4}\sqrt{K}$),
+  \begin{align*}
+    \Delta
+    &= (\cos\pi H - \cos\pi s_G) + \left(\frac{1}{q} - \frac{1}{q_G}\right)
+     \le \frac{5\pi^2}{4} s_G \Delta_s + \frac{2\Delta_s}{q q_G} \\
+    &< \left(\frac{5\pi^2}{4} + \frac{8}{3}\right)\frac{\Delta_s}{\sqrt{K}}
+     < \frac{16}{\sqrt{K}}\Delta_s
+     = \frac{1}{22500\,K^{3/2}}.
+  \end{align*}
+  Since $\kappa = \sqrt{1 - 1/q} > 1/\sqrt{3} > 1/2$, we have $1 - \rho/\kappa = \frac{1}{q(1+\kappa)} - \frac{\Delta}{\kappa} > \frac{1}{K} - 2\Delta > \frac{1}{2K}$, so $\rho < \kappa$ and $F_0^{\mathrm{lb}} > 1/(8K)$. With $\gamma = (1-p)/(4D) > 1/(624\sqrt{K})$,
+  \[
+    \frac{1}{4}\gamma F_0^{\mathrm{lb}}
+    > \frac{1}{4 \cdot 624 \cdot 8\,K^{3/2}}
+    = \frac{1}{19968\,K^{3/2}}
+    > \frac{1}{22500\,K^{3/2}} > \Delta.
+  \]
+  Moreover, $\rho > 1 - 1/q > 1/3$ gives $d^2\Delta/(2\rho) < \frac{169 K / 4}{2/3} \cdot \frac{1}{22500\,K^{3/2}} < \frac{1}{600} < 1$, and $\Delta < \min(1/4, \rho/2)$.
+  \item \emph{Hypotheses (H2) and (H4).} We have $D\kappa > 39 \cdot 2 \cdot \frac{1}{2} = 39 > \frac{3}{4}$, and $\delta + q u_0 < 10^{-6} + q/(q - 1) < 3.001 < 50$.
+\end{enumerate}
+Lemma~\ref{lem:master-cosh-cap}, Theorem~\ref{thm:master}, and Lemma~\ref{lem:transfers}(b) give the bound, and~\eqref{eq:thm-A-gain} follows because $s_{\mathrm{valley}}(K) < s_G(K) < 1/2$.
+\end{proof}
+
+\subsection{Every norm \texorpdfstring{$r\ge1$}{r >= 1} for two outcomes}
+\begin{theorem}[{All real $r\ge1$ at $K=2$}]\label{thm:binary-r-valleys}
+For real $r \ge 1$ let $s_G(r) \in (0.442, 1/2)$ solve $\cos(\pi s_G) = s_G/(2r + s_G)$, and let $u_{\mathrm{Gauss}}(r) = (r + s_G(r))/(r(r + 1 + s_G(r)))$. Put
+\begin{equation}\label{eq:thm-B-params}
+  \Delta_s(r) = \frac{1}{500000\,r(1 + \ln r)},
+  \qquad
+  D(r) = 46(1 + \ln r),
+  \qquad
+  M_0(r) = \max\{50,\,\lceil 2r\rceil + 3\},
+\end{equation}
+$\delta = \Delta_s/4$, $H = s_G - \frac{5}{4}\Delta_s$, $s_{\mathrm{valley}}(r) = s_G - \Delta_s$, and $q = 1 + s_{\mathrm{valley}}(r)/(2r)$. Then Lemma~\ref{lem:master-cosh-cap} gives a valley datum with the cutoff $M_0(r)$, and with the cutoff $50$ if $r\le24$. Hence $V_{T,r}\le T^{u_{\mathrm{valley}}(r)+o(1)}$ with $u_{\mathrm{valley}}(r) = (r + s_{\mathrm{valley}}(r))/(r(r + 1 + s_{\mathrm{valley}}(r)))$ and
+\begin{equation}\label{eq:thm-B-gain}
+  u_{\mathrm{Gauss}}(r) - u_{\mathrm{valley}}(r)
+  = \frac{\Delta_s(r)}{r\,(r + 1 + s_G(r))(r + 1 + s_{\mathrm{valley}}(r))}
+  > \frac{1}{500000\,r^2(1 + \ln r)(r + 3/2)^2} > 0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $s=s_{\mathrm{valley}}(r)$. Lemma~\ref{lem:transfers}(a) needs only $M_q(n)\le n^s$, so it remains to verify (H1)--(H4).
+\begin{enumerate}
+  \item \emph{Basic bounds and (H2).} Since $s_G(r) \ge s_G(1) > 11/25 + 1/1000$ and $\frac{5}{4}\Delta_s < 1/1000$, we have $H > 11/25 = 0.44$ and $s \in (11/25, 1/2)$. Hence $d = 4/H < 100/11 < 10$ and $\rho = \cos(\pi H) < \cos(\frac{11}{25}\pi) < 1/3$, so (H2) holds automatically for all $r \ge 1$. Moreover,
+  \[
+    1 - p = \frac{s}{2(r + s)} > \frac{11/25}{2(r + 11/25)} \ge \frac{11}{72\,r} > \frac{1}{8r},
+  \]
+  so $p > 3/4$ and $m = \lceil 1/(1 - p) \rceil \le 8r + 1 \le 9r$. Similarly, $1 - 1/q = s/(2r + s) \in (1/(6r),\, 1/(4r))$, so $\kappa = \sqrt{1 - 1/q} \in (1/\sqrt{6r},\, 1/(2\sqrt{r})) \subset (0, 1/2)$.
+  \item \emph{Hypothesis (H3).} Since $2q - 1 = 1 + s/r < 3/2$, we have $\eta = \Delta_s/(64(2q - 1)) > \Delta_s/96$. Using $1 + \ln r \le r$ for all $r \ge 1$,
+  \[
+    \frac{5m^2}{\eta}
+    < 5 \cdot 81 r^2 \cdot 96 \cdot 500000\,r(1 + \ln r)
+    = 1.944 \times 10^{10}\, r^3(1 + \ln r)
+    < e^{24} r^4.
+  \]
+  Dividing by $p > 3/4$ gives $\frac{1}{p}(d + \ln(5m^2/\eta)) < \frac{4}{3}(10 + 24 + 4\ln r) = \frac{136}{3} + \frac{16}{3}\ln r < 46(1 + \ln r) = D$.
+  \item \emph{Hypothesis (H1).} By the Mean Value Theorem,
+  \begin{align*}
+    \Delta
+    &= (\cos\pi H - \cos\pi s_G) + \left(\frac{s_G}{2r + s_G} - \frac{s}{2r + s}\right) \\
+    &\le \frac{5\pi}{4}\Delta_s + \frac{2r\,\Delta_s}{(2r + s_G)(2r + s)}
+     < \left(\frac{5\pi}{4} + \frac{1}{2}\right)\Delta_s < \frac{9}{2}\Delta_s.
+  \end{align*}
+  Since $\kappa < 1/2$ and $\Delta < 9/(1000000\,r) < \kappa/4$, we obtain $1 - \rho/\kappa = 1 - \kappa - \Delta/\kappa > 1/4$, so $\rho < \kappa$ and $F_0^{\mathrm{lb}} > 1/16$. With $\gamma = (1 - p)/(4D) > 1/(1472\,r(1 + \ln r))$,
+  \[
+    \frac{1}{4}\gamma F_0^{\mathrm{lb}}
+    > \frac{1}{94208\,r(1 + \ln r)}
+    > \frac{9/2}{500000\,r(1 + \ln r)} > \Delta.
+  \]
+  Finally, $\rho > 1 - 1/q > 1/(6r)$ and $d < 10$ give $d^2\Delta/(2\rho) < 100 \cdot \frac{9}{2} \cdot 3 / 500000 < 3/1000 < 1$.
+  \item \emph{Hypothesis (H4).} Since $q-1=s/(2r)$, we have $qu_0=q(1-s)/(q-1)=f_r(s)$ with $f_r(x)=(2r+x)(1-x)/x$. The inequality $\sin\pi x\ge2x$ on $[0,\frac12]$ gives
+  \[
+    1-2s_G\le\sin\bigl(\pi(\tfrac12-s_G)\bigr)=\cos(\pi s_G)=\frac{s_G}{2r+s_G}<\frac{s_G}{2r},
+    \qquad\text{hence}\qquad 2r\Bigl(\frac1{s_G}-1\Bigr)<2r+1,
+  \]
+  and $f_r(s_G)=2r(1/s_G-1)+1-s_G<2r+2-s_G<2r+1.56$. On $[0.44,\frac12]$ we have $|f_r'(x)|=2r/x^2+1<11.4\,r$, so $f_r(s)-f_r(s_G)\le11.4\,r\Delta_s<3\cdot10^{-5}$. With $\delta<10^{-6}$,
+  \[
+    \delta+qu_0<2r+1.57 .
+  \]
+  This is less than $\lceil2r\rceil+3\le M_0(r)$ for every $r\ge1$, and less than $50$ for $r\le24$.
+\end{enumerate}
+Lemma~\ref{lem:master-cosh-cap}, Theorem~\ref{thm:master}, and Lemma~\ref{lem:transfers}(a) give the bound, and~\eqref{eq:thm-B-gain} follows because $s_{\mathrm{valley}}(r) < s_G(r) < 1/2$.
+\end{proof}
+
+The companion technical report (Section~10) proves the exact reach $r_*\in[\gfBinaryRStarLoFrac,\,\gfBinaryRStarHiFrac]$ of the fixed cutoff $M_0=50$ and tabulates certified members across $K\le 10^6$ and $r\le 10^6$.

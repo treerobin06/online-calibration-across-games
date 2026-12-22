@@ -1,0 +1,34 @@
+{
+  "frozen_v52_sha256sums_untouched": "df568ed18812692f84072456616191e91083c64f593ac266c4ebd531b6903ac6",
+  "schema": "v58-fractional-slice-16-25-clean/1",
+  "status": "PASS",
+  "theorem_A": {
+    "all_T_F3": "649127/1000000",
+    "liminf_F3": "1622818057/2500000000"
+  },
+  "theorem_B": {
+    "f3_slice_gap": "43889/7000000",
+    "g_slice_lower": "16/25",
+    "g_slice_upper": "9/14",
+    "rho_slice_liminf": "7/9",
+    "slice_upper_citation": "[S] Theorem 10 Eq. (56)",
+    "slice_width": "1/350"
+  },
+  "verification": {
+    "ast_assert": 0,
+    "ast_div": 0,
+    "ast_float": 0,
+    "b_bo_byte_identical": true,
+    "cert_tamper_mutations_rejected": 9,
+    "live_cert_read": true,
+    "live_upstream_sha256": true,
+    "math_invariant_mutations_rejected": 13,
+    "occam_pruned": [
+      "excursion",
+      "survivors_wedge_halfplane_total"
+    ],
+    "predictable_isometry_simulated": "metrics[6] == metrics[9] over 2 x 729 paths",
+    "total_mutations_rejected": 22,
+    "verifier": "verify_v58_slice_16_25.py"
+  }
+}

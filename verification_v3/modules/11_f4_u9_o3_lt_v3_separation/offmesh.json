@@ -1,0 +1,17 @@
+{
+  "added_violating_directions": 8211,
+  "best": 3.6231884057971,
+  "best_price_num": [
+    2097152,
+    2097152,
+    2097152
+  ],
+  "center_value": 3.6231884057971,
+  "den": 6291456,
+  "inner_levels": 5,
+  "last_LPs": 1599606,
+  "max_stage_violation_before_cut": 0.0469914553544664,
+  "prices_tested": 1632,
+  "root_levels": 7,
+  "root_orbit_probes": 22
+}

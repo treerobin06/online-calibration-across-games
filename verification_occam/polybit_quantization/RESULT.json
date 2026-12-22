@@ -1,0 +1,407 @@
+{
+  "algorithm_b_smooth_l1": {
+    "exact_adaptive_dp": [
+      {
+        "T": 4,
+        "b_quant_bits": 4,
+        "b_sqrt_bits": 8,
+        "certified_upper_bound": "35995/5024",
+        "exact_worst_adaptive_loss": "267/128",
+        "m_bits": 1,
+        "n_bins": 2
+      },
+      {
+        "T": 6,
+        "b_quant_bits": 5,
+        "b_sqrt_bits": 9,
+        "certified_upper_bound": "2355/256",
+        "exact_worst_adaptive_loss": "206661/65536",
+        "m_bits": 1,
+        "n_bins": 2
+      },
+      {
+        "T": 8,
+        "b_quant_bits": 5,
+        "b_sqrt_bits": 9,
+        "certified_upper_bound": "2541805/227072",
+        "exact_worst_adaptive_loss": "126106027/33554432",
+        "m_bits": 1,
+        "n_bins": 2
+      }
+    ],
+    "finite_precision_witness": [
+      {
+        "T": 4,
+        "b_quant": 4,
+        "b_sqrt": 8,
+        "err_strictly_below_2_neg_bquant_plus_5": true
+      },
+      {
+        "T": 16,
+        "b_quant": 6,
+        "b_sqrt": 10,
+        "err_strictly_below_2_neg_bquant_plus_5": true
+      },
+      {
+        "T": 64,
+        "b_quant": 8,
+        "b_sqrt": 12,
+        "err_strictly_below_2_neg_bquant_plus_5": true
+      },
+      {
+        "T": 1024,
+        "b_quant": 12,
+        "b_sqrt": 16,
+        "err_strictly_below_2_neg_bquant_plus_5": true
+      }
+    ],
+    "per_step_potential_stress": [
+      {
+        "T": 16,
+        "all_step_drifts_certified": true,
+        "b_quant_bits": 6,
+        "b_sqrt_bits": 10,
+        "m_bits": 2,
+        "max_binary_search_steps": 2,
+        "n_bins": 4
+      },
+      {
+        "T": 32,
+        "all_step_drifts_certified": true,
+        "b_quant_bits": 7,
+        "b_sqrt_bits": 11,
+        "m_bits": 2,
+        "max_binary_search_steps": 2,
+        "n_bins": 4
+      },
+      {
+        "T": 64,
+        "all_step_drifts_certified": true,
+        "b_quant_bits": 8,
+        "b_sqrt_bits": 12,
+        "m_bits": 2,
+        "max_binary_search_steps": 2,
+        "n_bins": 4
+      }
+    ]
+  },
+  "artifact_binding": {
+    "bound_fields_checked": 27,
+    "cert_sha256": "91b104267ac7a13d88faabef894eef7cf73e0eeabf3edce1d66ba1e12eabe607",
+    "proofs_sha256": "0a68039db2e90c2b9ff7b25b3507be9b1a026d9d0fea1828b084c8d21ed0ed0f"
+  },
+  "ast_purity": {
+    "assert_count": 0,
+    "ast_div_count": 0,
+    "float_count": 0
+  },
+  "behavioral_quantization": {
+    "horizon_budgets": [
+      {
+        "N0_grid_size": 3,
+        "T": 2,
+        "b0_behav_bits": 3,
+        "behav_additive_bound": "3/8",
+        "grid_additive_bound": "1/2",
+        "m0_native_bits": 1,
+        "m1_general_bits": 1
+      },
+      {
+        "N0_grid_size": 3,
+        "T": 4,
+        "b0_behav_bits": 5,
+        "behav_additive_bound": "3/8",
+        "grid_additive_bound": "1/2",
+        "m0_native_bits": 1,
+        "m1_general_bits": 2
+      },
+      {
+        "N0_grid_size": 5,
+        "T": 8,
+        "b0_behav_bits": 8,
+        "behav_additive_bound": "5/16",
+        "grid_additive_bound": "1/2",
+        "m0_native_bits": 2,
+        "m1_general_bits": 3
+      },
+      {
+        "N0_grid_size": 5,
+        "T": 16,
+        "b0_behav_bits": 10,
+        "behav_additive_bound": "5/16",
+        "grid_additive_bound": "1/2",
+        "m0_native_bits": 2,
+        "m1_general_bits": 4
+      },
+      {
+        "N0_grid_size": 9,
+        "T": 64,
+        "b0_behav_bits": 15,
+        "behav_additive_bound": "9/32",
+        "grid_additive_bound": "1/2",
+        "m0_native_bits": 3,
+        "m1_general_bits": 6
+      },
+      {
+        "N0_grid_size": 17,
+        "T": 256,
+        "b0_behav_bits": 20,
+        "behav_additive_bound": "17/64",
+        "grid_additive_bound": "1/2",
+        "m0_native_bits": 4,
+        "m1_general_bits": 8
+      },
+      {
+        "N0_grid_size": 33,
+        "T": 1024,
+        "b0_behav_bits": 25,
+        "behav_additive_bound": "33/128",
+        "grid_additive_bound": "1/2",
+        "m0_native_bits": 5,
+        "m1_general_bits": 10
+      },
+      {
+        "N0_grid_size": 257,
+        "T": 65536,
+        "b0_behav_bits": 40,
+        "behav_additive_bound": "257/1024",
+        "grid_additive_bound": "1/2",
+        "m0_native_bits": 8,
+        "m1_general_bits": 16
+      },
+      {
+        "N0_grid_size": 1025,
+        "T": 1048576,
+        "b0_behav_bits": 50,
+        "behav_additive_bound": "1025/4096",
+        "grid_additive_bound": "1/2",
+        "m0_native_bits": 10,
+        "m1_general_bits": 20
+      }
+    ],
+    "largest_remainder_checks": 42
+  },
+  "exponents": {
+    "bracket_width_u34_minus_lb": "311616773405050400/33886299796764612363",
+    "g_alg_smooth_l1": "2/3",
+    "g_lb_v21": "24216785303321/41731742120121",
+    "g_noarov_ub": "200/329",
+    "g_p2": "71817/121817",
+    "g_u34": "1436009/2436009",
+    "g_zero_fbm": "3/5",
+    "g_zou_polybit": "500/779",
+    "g_zou_ub": "3000/4703",
+    "gap_3_5_minus_u34": "127982/12180045",
+    "gap_zou_polybit_minus_3_5": "163/3895",
+    "gap_zou_polybit_minus_u34": "5229131/99876369",
+    "gap_zou_ub_minus_3_5": "891/23515",
+    "gap_zou_ub_minus_u34": "554476673/11456550327",
+    "u34_log_exponent_2_minus_g": "3436009/2436009"
+  },
+  "finite_minimax_dyadic": {
+    "T2_behav_b": 1,
+    "T2_exact_adaptive_loss": "3/4",
+    "T2_grid_m": 1,
+    "T3_behav_b": 1,
+    "T3_exact_adaptive_loss": "21/16",
+    "T3_grid_m": 2
+  },
+  "grid_discretization": {
+    "deterministic_pathwise_checks": 400,
+    "memoized_unbiased_checks": 400,
+    "midpoint_equality_hits": 1
+  },
+  "indep_rand_round_separation": [
+    {
+      "48_times_exp_lo_sq_gt_T": true,
+      "T": 2,
+      "exp_indep_rand_cal": "9/16",
+      "exp_q_lo_only": "1/4",
+      "m": 3,
+      "orig_cal": "1/8"
+    },
+    {
+      "48_times_exp_lo_sq_gt_T": true,
+      "T": 4,
+      "exp_indep_rand_cal": "51/64",
+      "exp_q_lo_only": "3/8",
+      "m": 4,
+      "orig_cal": "1/8"
+    },
+    {
+      "48_times_exp_lo_sq_gt_T": true,
+      "T": 6,
+      "exp_indep_rand_cal": "495/512",
+      "exp_q_lo_only": "15/32",
+      "m": 5,
+      "orig_cal": "3/32"
+    },
+    {
+      "48_times_exp_lo_sq_gt_T": true,
+      "T": 8,
+      "exp_indep_rand_cal": "1155/1024",
+      "exp_q_lo_only": "35/64",
+      "m": 5,
+      "orig_cal": "1/8"
+    },
+    {
+      "48_times_exp_lo_sq_gt_T": true,
+      "T": 10,
+      "exp_indep_rand_cal": "20475/16384",
+      "exp_q_lo_only": "315/512",
+      "m": 6,
+      "orig_cal": "5/64"
+    }
+  ],
+  "metric_semantics": {
+    "cal_negative_ledger_exact": "1/2",
+    "cal_signed_cancellation_exact": "3/2",
+    "tv_disjoint_exact": "1",
+    "tv_uniform4_b1_exact": "1/2"
+  },
+  "module": "v59_polybit_v3",
+  "negative_control_count": 28,
+  "negative_controls": [
+    {
+      "name": "neg_01_u34_below_lb",
+      "reason": "false: U34 <= v2.1 LB",
+      "rejected": true
+    },
+    {
+      "name": "neg_02_u34_exceeds_3_5",
+      "reason": "false: U34 >= 3/5",
+      "rejected": true
+    },
+    {
+      "name": "neg_03_zou_polybit_beats_3_5",
+      "reason": "false: 500/779 <= 3/5",
+      "rejected": true
+    },
+    {
+      "name": "neg_04_zou_ub_beats_u34",
+      "reason": "false: 3000/4703 <= U34",
+      "rejected": true
+    },
+    {
+      "name": "neg_05_grid_too_coarse",
+      "reason": "coarse grid exceeds 1/2",
+      "rejected": true
+    },
+    {
+      "name": "neg_06_floor_round_half_bound",
+      "reason": "floor rounding exceeds half-step",
+      "rejected": true
+    },
+    {
+      "name": "neg_07_indep_rand_round_o1",
+      "reason": "indep rand round violates O(T*2^-m)",
+      "rejected": true
+    },
+    {
+      "name": "neg_08_indep_rand_round_sqrt_T_2m",
+      "reason": "indep rand round violates O(sqrt(T*2^-m))",
+      "rejected": true
+    },
+    {
+      "name": "neg_09_behav_bits_too_small",
+      "reason": "behav bits too small",
+      "rejected": true
+    },
+    {
+      "name": "neg_10_largest_rem_unnormalized",
+      "reason": "probabilities must sum to 1",
+      "rejected": true
+    },
+    {
+      "name": "neg_11_largest_rem_negative",
+      "reason": "negative probability",
+      "rejected": true
+    },
+    {
+      "name": "neg_12_largest_rem_tighter_tv",
+      "reason": "tighter TV bound N/(8*2^b) is false",
+      "rejected": true
+    },
+    {
+      "name": "neg_13_v2_below_3_4",
+      "reason": "cannot beat exact V_2 = 3/4",
+      "rejected": true
+    },
+    {
+      "name": "neg_14_v2_corrupted_policy",
+      "reason": "constant 1/2 incurs 1 > 3/4",
+      "rejected": true
+    },
+    {
+      "name": "neg_15_algB_wrong_sign_pair",
+      "reason": "boundary sign invariant violated",
+      "rejected": true
+    },
+    {
+      "name": "neg_16_algB_bad_sigma_zero",
+      "reason": "invalid Alg B parameters: require exact b_sqrt == b_quant + 4",
+      "rejected": true
+    },
+    {
+      "name": "neg_17_algB_beats_2_3_static_bound",
+      "reason": "static n-bin bound cannot beat T^(2/3)",
+      "rejected": true
+    },
+    {
+      "name": "neg_18_algB_quantization_too_coarse",
+      "reason": "b=0 drift > 1",
+      "rejected": true
+    },
+    {
+      "name": "neg_19_static_grid_n_too_small",
+      "reason": "n=1 drift 8 > 8^(2/3)=4",
+      "rejected": true
+    },
+    {
+      "name": "neg_20_ast_purity_rejects_div",
+      "reason": "ast.Div operator forbidden",
+      "rejected": true
+    },
+    {
+      "name": "neg_21_ast_purity_rejects_assert",
+      "reason": "ast.Assert forbidden",
+      "rejected": true
+    },
+    {
+      "name": "neg_22_ast_purity_rejects_float",
+      "reason": "float literal forbidden",
+      "rejected": true
+    },
+    {
+      "name": "neg_23_algB_sqrt_bits_too_small",
+      "reason": "invalid Alg B parameters: require exact b_sqrt == b_quant + 4",
+      "rejected": true
+    },
+    {
+      "name": "neg_24_tv_disjoint_not_lt_1",
+      "reason": "disjoint TV cannot be < 1",
+      "rejected": true
+    },
+    {
+      "name": "neg_25_cal_error_signed_cancellation_nonzero",
+      "reason": "signed cancellation must not zero out cal_error",
+      "rejected": true
+    },
+    {
+      "name": "neg_26_midpoint_strict_lt_fails",
+      "reason": "midpoint tie attains exact equality",
+      "rejected": true
+    },
+    {
+      "name": "neg_27_algB_sqrt_bits_overshoot",
+      "reason": "invalid Alg B parameters: require exact b_sqrt == b_quant + 4",
+      "rejected": true
+    },
+    {
+      "name": "neg_28_midpoint_tie_breaks_downward",
+      "reason": "midpoint 1/4 cannot round up",
+      "rejected": true
+    }
+  ],
+  "status": "PASS"
+}

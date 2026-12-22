@@ -1,0 +1,30 @@
+{
+  "canonical_module": "../../../v3_anti_earlystop/v3_final_package/modules/02_f2_u34_mixture_058949_wall",
+  "matched_hashlist_paths": [
+    [
+      "../../../v3_anti_earlystop/v3_final_package/modules/02_f2_u34_mixture_058949_wall/RESULT.json",
+      "8e48ce4f88cb888626db446f1ed8fb95734717af9251cedc2b8507d8143ac08e",
+      [
+        "../../../v3_anti_earlystop/v3_final_package/SHA256SUMS",
+        "../../../v3_anti_earlystop/v3_final_package/modules/02_f2_u34_mixture_058949_wall/SHA256SUMS"
+      ]
+    ],
+    [
+      "../../../v3_anti_earlystop/v3_final_package/modules/02_f2_u34_mixture_058949_wall/PROOFS.md",
+      "3ea1f61f81b8a7112c2e941868b12ffd23ee3c51b2c7560e0e5eb163c35663a1",
+      [
+        "../../../v3_anti_earlystop/v3_final_package/SHA256SUMS",
+        "../../../v3_anti_earlystop/v3_final_package/modules/02_f2_u34_mixture_058949_wall/SHA256SUMS"
+      ]
+    ],
+    [
+      "../../../v3_anti_earlystop/v3_final_package/modules/02_f2_u34_mixture_058949_wall/verify_s34_p2_push.py",
+      "fe4468971c8c8769d88c8f7a2c303443c24dda2d10b13512f6e928f91fcd52e9",
+      [
+        "../../../v3_anti_earlystop/v3_final_package/SHA256SUMS",
+        "../../../v3_anti_earlystop/v3_final_package/modules/02_f2_u34_mixture_058949_wall/SHA256SUMS"
+      ]
+    ]
+  ],
+  "unified_source_sha256": "b7e71a39f779de935785d819e0d100f358d3dd369cbed7b3f27b3fed089d2cff"
+}

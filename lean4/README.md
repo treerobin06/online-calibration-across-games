@@ -1,27 +1,23 @@
-# Lean 4.19.0 Formalization — Online Calibration Below the Square-Root Barrier
+# Lean 4 Formalization (`lean4/OneExponent/`)
 
-This directory contains the self-contained Lean 4.19.0 formalization accompanying:
+Compiled with **Lean 4.19.0** and Mathlib (**80 modules**, **5,029** audited kernel theorems / ~2,101 source-level `theorem`/`lemma` declarations, **0 warnings**, **0 `sorry`**, **0 `native_decide`**, **0 `Lean.ofReduceBool`**, **0 custom axioms** — strictly `{propext, Classical.choice, Quot.sound}`).
 
-> **Online Calibration Below the Square-Root Barrier Across Games and Dimensions**
+## Trust Scope (Matching Table 2 of the Paper)
 
-## Scope (Tier I Unconditional Kernel Theorems)
+### Tier I — Unconditional End-to-End Lean 4 Theorems
+- **Four-game ordering & upper transfer** (`FourGames.lean`, `UpperTransferComplete.lean`): $F_T \le B_T = O_T \le V_T$ and $V_T \le C T^{g_*} L^{2-g_*}$ (equivalent up to constants under $\lceil \log_2 T \rceil$).
+- **Heat--Valley Saddle** (`HeatThreeFifths.lean`, `ValleyLowerHalf.lean`, `FiniteNoGo73.lean`): $M_1(n) \le \sqrt{n}$ for all $n \ge 1$, the strict Catalan heat bound $M_1(n) < \sqrt{n}$ for all $n \ge 2$, and the peak-collapse lower bound for odd $n$.
+- **Fractional Gaussian Law & Sub-$3/5$ Breakthrough** (`GaussianSec3Complete.lean`): proves `Pass(442061/1000000)` and `gaussian_g_lt_three_fifths` ($g_* < 59051/100000 < 3/5$). *(Refined digits of $g_G < 180257539487677/305257539487677 < 0.5905097047$ and the sub-$0.59$ Poisson-valley bound $g_* \le 589897/1000000$ are Tier III written proofs + exact rational verifiers.)*
+- **Multiclass Dimensional Separation** (`MulticlassSeparation.lean` + `GaussianSec3Complete.lean`): unconditional $F_T^{(3)} \ge 2^{-19} T^{5/8}$ for all $T \ge 1$, hence $V_T = o(F_T^{(3)})$. *(Note: `MulticlassSelfContained.lean` checks exponent arithmetic only.)*
+- **Method-level Barriers** (`FiniteNoGo73.lean`, `UniversalWall0605.lean`): no single word on $n \le 73$ letters certifies $s = 153/400$; closing inequality of the volume-potential wall at $0.605432$ for admissible walks.
 
-- **Toolchain:** `leanprover/lean4:v4.19.0` (exact dependency lock in `lake-manifest.json`)
-- **Scale:** **80** modules (`OneExponent.lean` + `OneExponent/*.lean`), **5,029** formalized theorems, **0** compiler warnings, **0** `sorry`, standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
-- **Core results kernel-checked unconditionally:**
-  - Four-game binary equivalence ($F_T \le B_T = O_T \le V_T$) via the non-anticipative word-tree fixed point (`OneExponent/` frozen core).
-  - Exact $q=1$ Catalan heat upper bound ($M_1(n) < \sqrt{n}$) and peak-flip valley lower bound ($M_1(3) = 5/4$, $\alpha(1) = 1/2$).
-  - Anti-persistent fractional Gaussian noise upper bound $g_* \le g_G < 180257539487677/305257539487677 < 0.5905097047 < 59051/100000 < 3/5$ (`lt_three_fifths`).
-  - Ternary separation $F_T^{(3)} \ge 2^{-19} T^{5/8}$, $V_T = o(F_T^{(3)})$, and self-contained amplification `M_SELF` ($g_{\mathrm{self}}(3) = 367154/586571$).
-  - Unconditional binary word floor (`L_C1`), volume-potential universal wall ($g > 0.605432$), and direct Fekete no-go ($n \le 73$).
-- **Tier II (conditional interface, superseded by Tier III):** degree-six hidden-OU arithmetic module isolates its continuum bridge as an explicit hypothesis.
-- **Tier III:** analytic proofs with read-only pure-`Fraction` verifiers live in `../verification/`.
+### Tier II — Conditional Lean 4 Modules (Not Used as Unconditional Claims)
+- `MainEquivalence.lean`: proves the common four-game exponent given the lower bound on $F_T$ (which is proved in Appendix B of the paper).
+- `V2LowerWitness.lean`, `V2LowerOU0580276.lean`, `TSRWContinuumBridge.lean`: conditional lower-bound check ($g_* > 0.580276$) assuming a continuum bridge and integral bounds (unused in headline claims; the paper's $g_* > 0.5802965$ is Tier III in Appendix G + `verification/verify_all_v2.py`).
 
-## One-Command Replay
+## Verification
 
+From the repository root:
 ```bash
-chmod +x verify.sh
-./verify.sh
+./lean4/verify.sh
 ```
-
-Verified receipts from a clean cold build are included in `BUILD.log`, `AUDIT_ALL_DECLS.log`, `AXIOMS.log`, and `SHA256SUMS`. Negative-control tamper tests reside under `negative_controls/`.

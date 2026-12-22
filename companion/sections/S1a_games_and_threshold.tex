@@ -1,0 +1,171 @@
+\subsection{Comparison of the Four Games and the Scalar Threshold}\label{app:games}
+The horizon $T$ is known and private tapes are independent.
+The forecaster chooses $p_t\in[0,1]$ simultaneously with the bit $y_t$, and in adaptive play the past is public.
+The score is the expectation of $C_T$ in~\eqref{eq:score}, and prices are compared by exact equality.
+We sometimes omit the subscript $T$.
+In $F$ a deterministic, finitely supported forecast credits $z_t(p)(y_t-p)$ to the balance at $p$, against a fixed string.
+For point forecasts, $B$ is the largest value of the best response to a known law with hidden draws, $O$ the minimax value over unknown fixed strings, and $V$ the adaptive value.
+
+\paragraph{Notation of Appendices~\ref{app:games}--\ref{app:polylog}.}
+These appendices index the pressure~\eqref{eq:pressure} by $s$ instead of $q=1+s/2$: we write $D_s(n)=M_{1+s/2}(n)$, with growth exponent $d(s)=\alpha(1+s/2)$.
+The occurrence of a letter in a word is a \emph{hit}, and $p_i^+,p_i^-$ are the survival probabilities $a_v,b_v$ at the $i$th hit.
+A single word contributes $Z_s=\E\sum_i(p_i^+p_i^-)^{1+s/2}$ to the supremum $D_s(n)$.
+\emph{Weak} success on a side also allows later letters to equal the present one.
+
+For a multiclass string, once a point tree and its tape are fixed, each distinct price has cost $\|k-jp\|_1$, before rounded prices are merged, for an integer count vector $k$ and visit count $j\le T$. Cut the simplex at each $p_i=m/j$ for every admissible fraction. The cost is affine on every closed cell. Express the price as a convex combination of its cell vertices and round once for the entire tree. As in the binary proof below, this gives a finite dictionary independent of the string. It proves $F_T^{(K)}\le B_T^{(K)}=O_T^{(K)}\le V_T^{(K)}$, also for an oblivious policy with a continuous private tape. For fractional reports directly defined as Borel measures, take coordinate total variation in place of sums. A dominating measure obtained by adding the finitely many prefix laws then permits the lower proofs with densities and integration.
+
+\subsubsection{Game comparison}
+A fixed private tape turns a point policy into a finite tree indexed by past outcomes.
+The tree may use its earlier prices internally because each such price is already determined by the tape and the outcome prefix.
+Let $\mathcal P_T$ contain all fractions $k/j$ with $0\le k\le j\le T$ and $j>0$.
+Leave dictionary prices unchanged.
+Round each remaining price once per tree to its two bracketing points of $\mathcal P_T$, preserving its mean.
+We keep the original tree for all internal decisions.
+
+Fix a complete string, and let $j_p$ count visits to $p$ and $k_p$ count ones at those visits.
+We sum over prices visited on this string.
+Their counts are independent of the rounding.
+The function $u\mapsto |k_p-j_pu|$ is affine across the bracketing gap, since its only kink lies in $\mathcal P_T$.
+Writing $\widehat p$ for the rounded price gives
+\[
+ \mathbb E\sum_{q\in\mathcal P_T}
+ \left|\sum_{p:\widehat p=q}(k_p-j_pq)\right|
+ \ \le\ \sum_p\mathbb E|k_p-j_p\widehat p|
+ \ =\ \sum_p|k_p-j_p p|.
+\]
+The inequality allows collisions between distinct prices.
+The conclusion holds for each string and hence for any prior on strings.
+The finite minimax theorem on the resulting dictionary of policies gives $B=O$.
+An adaptive opponent can change later outcomes in response to a rounded quote, so the fixed-string comparison no longer applies.
+
+For each outcome prefix, use the marginal price distribution of an optimal mixture of these trees, averaging over the tape.
+The distribution is a legal fractional action.
+On each fixed string its signed balance at every price equals the expectation of the point policy's balance at that price.
+Jensen gives $F\le O$, and $O\le V$ follows by inclusion.
+
+\paragraph{Simplex-valued observations.}
+Some distributional formulations allow observations \(x_t\in\Delta_{K-1}\)
+in place of categorical vectors \(e_{y_t}\) \citep{fgms,harmonic}.
+They give the same fractional value. Restricting to vertices gives one
+inequality. For the other, run a categorical policy on all possible
+simulated histories, giving label \(i\) at time \(t\) probability
+\(x_t(i)\). At each prefix announce the weighted average of its
+finitely many proposed distributions. For any fixed sequence \(x\),
+the next simulated label is independent of the simulated past, so
+each price balance on \(x\) equals its expected balance on simulated
+strings. Jensen bounds the score by the worst categorical score.
+The averaging uses only the past observations and the bound is
+pathwise, including sequences chosen in response to these announcements.
+
+\subsubsection{Scalar limit}
+Independent lexicographic substitution of a fresh inner word at each outer hit gives $D_s(nm)\ge D_s(n)D_s(m)$.
+Advance the outer generator even on empty emissions, using original entry histories as signals.
+Products of directional successes suffice at the first differing digit.
+A single deterministic symbol witnesses $1\le D_t(n)$ for every admissible $t$.
+For any fixed $n\ge2$, choose $k$ with $n^k\le N<n^{k+1}$.
+Monotonicity in alphabet size and repeated substitution give
+\[
+ \log_N D_s(N)\ge\frac{k}{k+1}\log_n D_s(n).
+\]
+Taking the lower limit in $N$ and then the supremum over $n$ gives $d(s)=\sup_{n\ge2}\log_n D_s(n)$, since the reverse bound on the upper limit is immediate.
+
+On each path there are at most $n$ strict suffix records per direction.
+Cauchy--Schwarz thus bounds the expected sum of $\sqrt{p_i^+p_i^-}$ by $n$.
+For $s<t$ write $1+s/2$ as the convex combination of $1+t/2$ and $1/2$ with weight $(1+s)/(1+t)$ on the former.
+H\"older interpolation gives
+\[
+ 1\le D_t(n)\le D_s(n)\le n^{(t-s)/(1+t)}D_t(n)^{(1+s)/(1+t)}.
+\]
+Hence $d$ is nonincreasing and 1-Lipschitz. It crosses the identity uniquely. The hidden coin in Figure~\ref{fig:hero_mechanism}a has $Z_0=5/4$ on three letters, so $s_*>0$. Revealing the coin at entry instead gives $Z_0=1$, from the last hit alone. Strict violation at $s$ is equivalent to $s<s_*$. Finite strict violations persist under rational perturbations on positive support. The upper and lower implications below identify this threshold with the calibration power without assuming existence of that power.
+
+\textbf{Reading the exponent intervals.}
+Figure~\ref{fig:bracket_and_alpha}a shows the running bounds on the exponent of cumulative error.
+For the first intervals we use the classical endpoints $1/2$ and $2/3$ \citep{foster}, the adaptive lower exponent $0.528$ \citep{qv} and the oblivious lower exponent $0.54389$ \citep{dagan}.
+The unspecified strict upper savings of \citet{dagan} and \citet{zhang} are qualitative on this scale.
+The next explicit upper exponent is $0.662942288$ \citep{dai}.
+The widths of the last four intervals, those of \citet{chen}, \citet{zou}, \citet{noarov}, and this paper, are computed before rounding:
+\begin{gather*}
+ w_C=\frac{40}{61}-\frac{1387}{2500},\qquad
+ w_Z=\frac{3000}{4703}-0.5711468219,\\
+ w_N=\frac{200}{329}-0.58008,\qquad
+ w=\gfPVGFrac-\gfLBGFrac < \gfWidthOut .
+\end{gather*}
+The interval of width $w$ is shorter than one of width $w'$ by $(1-w/w')\cdot100\%$.
+
+\subsubsection{Computing the fixed point}\label{app:compute}
+Write $D(n;a)=M_a(n)$ for the pressure at an arbitrary power $a$ and $d_a=\alpha(a)$ for its growth exponent, so that $d(s)=d_{1+s/2}$.
+Fix $a>1$ and put $D(n)=D(n;a)$. Let $D^{[k]}(n)$ be the same supremum over words with at most $k$ hits. Let $W(n)$ be the supremum for weak success, over words without equal adjacent letters, with an arbitrary finite filtration and no common bound on their length. Define
+\[
+ \begin{aligned}
+ C_1(t)&=\frac{8\cdot64^t}{7(2^{t-1}-1)},\quad b=(1+a)/2,\quad
+ k_0=\lceil 2\log_2(7n)/(a-1)\rceil+1,\\
+ C_W(a,n)&=(k_0+1)C_1(a)+C_1(b)/(1-2^{-(a-1)/2}),\\
+ C_2(a)&=\frac{2\cdot256^a}{(1-2^{-a})^2}
+                                     \left(\frac{a}{a-1}\right)^a .
+ \end{aligned}
+\]
+For $n\ge2$ set $P=D^{[64(7n)^3]}(7n)$. Then
+\begin{equation}\label{eq:games-1}
+ \boxed{\displaystyle
+        \frac{\log P}{\log(7n)}\le d_a\le
+   \frac{\log P+\log\!\big(\tfrac43 C_2(a)C_W(a,n)\big)}{\log n}.}
+\end{equation}
+The interval width is $O_a((1+\log\log(3n))/\log n)$ uniformly on compact subintervals of $a>1$.
+
+\subsubsection{Compression with no run-length dependence}
+
+For $n,m\ge1$ we have
+\begin{equation}\label{eq:games-2}
+   D(nm)\le C_2(a) W(n)D(m),\qquad
+   W(nm)\le C_2(a) W(n)W(m).
+\end{equation}
+In particular, as soon as $W(n)$ is finite the first assertion and iteration yield $n^{d_a}\le C_2(a)W(n)$. Indeed $D(1)=1$ since a strict success on a one-letter alphabet requires termination at that hit. For any $n\ge2$, $\log_{n^j}D(n^j)\to d_a$ by independent substitution and embedding fixed alphabets as above.
+
+Partition the $nm$ letters into $n$ consecutive blocks of $m$ and compress runs of equal block indices. During one run let $Y_d$ be the indicators of weak suffix success of this block in the outer word. The events are unchanged at every hit in the run. Let $M_d$ be the maximum of the corresponding posteriors during the run. The filtration at its exit includes the first different block if present, or the termination. All the following expectations for this run are conditional on its entry.
+
+Bin these two posteriors at the individual hits with dyadic lower endpoints $u,v\in\{1,1/2,\ldots\}$. Hits with a zero posterior contribute nothing. Conditional on reaching the first hit in a bin pair, the expected total original pressure of those hits in this run is at most
+\[
+              2\cdot64^a (uv)^a D(m)
+\]
+in the strict problem. In the weak problem replace $D(m)$ by $W(m)$. Use the two-event density tilt of Appendix~\ref{app:lower}. The density at every selected later hit lies in $[1/2,2]$, and each tilted probability of the required inner success is at least the original one divided by $8u$ or $8v$. Here keep \textbf{all remaining inner letters from that first hit to the end of the run}, using just the selected scores for the lower comparison. This preserves the no-equal-neighbors rule in the weak case.
+
+The sum of $(uv)^a$ over reached bins is at most $(M_+M_-)^a/(1-2^{-a})^2$. To pay for this product let $f_d$ be the decreasing rearrangements of the exit posteriors, and take the rank-signal probabilities $p_d(I)$ and the average $\mathcal Hf(x)=x^{-1}\int_0^xf$ from Appendix~\ref{app:upper}. Rearrangement, the first-crossing maximal estimate, the product of averages inequality, and Hardy's inequality give
+\[
+ \mathbb E(M_+M_-)^a
+ \le \int_0^1(\mathcal H f_+\,\mathcal H f_-)^a
+ \le (a/(a-1))^a \int_0^1(f_+f_-)^a
+ \le 4^a(a/(a-1))^a\mathbb E(p_+(I)p_-(I))^a.
+\]
+The last step is the same finite rank signal with a hidden uniform direction. At every next run entry all previous signals depended only on revealed information and independent coins. Thus the outer comparison is a single weak word with no equal adjacent letters. Summing the bounds over all runs proves \eqref{eq:games-2}. A sum over the length of the original word or its number of filtration atoms would not give this conclusion.
+
+\subsubsection{Controlling all weak products}
+
+For every $n$,
+\begin{equation}\label{eq:games-3}
+                       W(n)\le C_W(a,n)D(7n).
+\end{equation}
+In a weak word group hits by the bin $t\le p^+p^-<2t$ for $t=2^{-k}$ and $k\ge0$, keeping product one at $k=0$. Let $r_\pm$ be the conditional probabilities that the next letter is larger or smaller. Split each bin by the rarer departure direction and its probability bin $v\le \min r_d<2v$, with $v=2^{-j}$ and $j\ge1$. Use a fair next direction at termination. Zero product costs nothing. Apply the constant-overhead marking of Appendix~\ref{app:lower} separately to one group of expected size $M_0$. It used only a lower bound on the product and the bin of the rarer direction. Its emitted expected count is at least $(7/4)vM_0$, each contributing a strict probability product at least $t/(32v)$ on $7n$ letters. This yields
+\[
+ (2t)^a M_0\le(4/7)\,64^a v^{a-1} D(7n).
+\]
+Sum over both directions and all $j\ge1$ to obtain the bound $C_1(a)D(7n)$ for each $k$. Use this through $k_0$. For $k>k_0$ apply the same estimate at $b$ and multiply by $2^{-(k-1)(a-b)}$. Since $D(7n;b)\le7n$, $7n\cdot2^{-k_0(a-b)}\le1$ and $D(7n)\ge1$, the remaining geometric tail gives \eqref{eq:games-3}. This proves finiteness without a time cutoff.
+
+\subsubsection{Bounding the strict length and computing the remaining finite supremum}
+
+At $n$ letters, $D^{[64n^3]}(n)\ge(3/4)D(n)$. In any finite law discard hits with conditional product below $(8n)^{-2}$. Their expected contribution is at most $1/8$, since $a-1/2>1/2$ and the half-power sum is at most $n$ by Cauchy and the two strict record counts. The expected number of remaining hits is at most $8n^2$. Keep the first $64n^3$ such hits. The probability of reaching the cap is at most $1/(8n)$. The original expected future score conditional there is at most $D(n)\le n$, so the extra loss is at most $1/8$. All tests are made at entry, retaining the original filtration, and deletion can only increase the retained strict guarantees. This proves the relative bound because $D(n)\ge1$. Combining it with \eqref{eq:games-2} and \eqref{eq:games-3} proves \eqref{eq:games-1}. Since $1\le P\le7n$, the stated width estimate follows directly.
+
+For clarity, a finite-horizon optimization over trees with arbitrary signals is itself approximable with an explicit finite recursion. For alphabet $N$ let a vector consist of the probabilities $u_j^+,u_j^-$ that the \textbf{entire} word lies strictly above or below $j$, for each $j\in[N]$, and a final coordinate $z$ giving the expected score. Start with the empty-word vector $(\mathbf1,\mathbf1,0)$ and its singleton set $K_0$. From a continuation vector define
+\[
+       F_x(u,z)=
+       \left((1_{x>j}u_j^+,\,1_{x<j}u_j^-)_{j\in[N]},
+                          z+(u_x^+u_x^-)^a\right).
+\]
+Then $K_{t+1}$ is the convex hull of $K_0\cup\bigcup_x F_x(K_t)$, and the maximum of the last coordinate of $K_t$ is $D^{[t]}(N)$. To see this, condition on the first arrival and its information. The continuation law fixes the two probabilities used at that arrival. In the converse construction the choice of a first branch is revealed on entry. A mixture inside its continuation need only be revealed at the next arrival, so no future information is disclosed too early. The sets are compact by induction. Any convex combination in dimension $2N+1$ uses at most $2N+2$ points by successively removing one support point along an affine dependence.
+
+One explicit approximation uses a finite net for the previous set, applies the $F_x$ to its points, then takes combinations of at most $2N+2$ points with weights on a mesh $1/B$, clamping the approximate $z$-coordinate to $[0,N]$ at each step (which cannot increase sup-norm distance to $K_t\subseteq[0,1]^{2N}\times[0,N]$). Rounding all but a largest weight down and adding the remainder to it changes the sup norm by at most $2(2N+2)(N+1)/B$, since $z\le N$. The maps have sup-norm Lipschitz constant at most $1+2a$ by the product derivative bound on $[0,1]^2$. Thus for mesh arithmetic the per-step errors obey
+\[
+     e_{t+1}\le(1+2a)e_t+2(2N+2)(N+1)/B+\varepsilon_0.
+\]
+The last term allows evaluating each power to additive accuracy $\varepsilon_0$, with probabilities retained exactly. For rational $a$ this can be done by integer powers and bisection, including zero by continuity. Taking $B$ sufficiently large and $\varepsilon_0$ small gives arbitrary absolute error in $P$. Logarithms may likewise be enclosed by convergent series with remainder. In the ceiling defining $k_0$ an integer upper bound within two suffices. The approximation and \eqref{eq:games-1} compute $d_a$, although the cost of this recursion can be enormous.
+
+Let $a(s)$ be an increasing function of $s$; for $s_*$ it is $a(s)=1+s/2$. Then $s\mapsto d_{a(s)}-s$ is strictly decreasing, with decrease at least the increment of $s$. Thus a value enclosure straddling zero already bounds root error by its width. Otherwise bisection is possible. The endpoint $a=1$ in the binary equation can be avoided by using positive trial $s$ only. This computes $s_*$ and $g_*$ to any accuracy. For rational $r\ge1$ the choice $a(s)=1+s/(2r)$ computes in the same way the least $s$ that Lemma~\ref{lem:transfers}(a) can use. The method yields no finite equality test at a critical exponent.

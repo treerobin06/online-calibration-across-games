@@ -1,9 +1,31 @@
 {
-  "job": "verified-run",
-  "verdict": "OBSTRUCTION_THEOREM",
-  "nonstat_gaussian_can_beat_gG": false,
-  "nonstat_gaussian_can_beat_gG_scope": "Uniform all-events Gaussian comparison of GAUSSIAN_PROOF.md (8)-(9) plus its normalized initial budget. Unrestricted first-crossing-only Gaussian method: unknown.",
+  "all_cut_LMIs": 114,
+  "byte_identical_optimized": true,
+  "gG_exact_enclosure": [
+    "0.590509704658592",
+    "0.590509704658594"
+  ],
+  "gaussian_cut_radius": "22103/122103",
+  "gaussian_exact_R2": {
+    "16": "4508396849/500000000",
+    "32": "85748221/5000000",
+    "4": "1794787/800000",
+    "64": "32171339209/1000000000",
+    "8": "144911039/31250000"
+  },
+  "gaussian_q": "122103/100000",
+  "negative_controls": 20,
+  "new_bound_on_g_star": null,
   "nongaussian_small_n_findings": {
+    "achieves_uniform_integrated_p_gt_half": [
+      false,
+      false
+    ],
+    "explanation": "Atom at top support, or shared radial tail, respectively. No tested improvement; arbitrary non-Gaussian potentials remain open.",
+    "laws": [
+      "Independent sign dimers r=1/5",
+      "Independent sign dimers times a common independent Pareto(3) radius"
+    ],
     "n": [
       4,
       5,
@@ -35,77 +57,51 @@
       31,
       32
     ],
-    "laws": [
-      "Independent sign dimers r=1/5",
-      "Independent sign dimers times a common independent Pareto(3) radius"
-    ],
-    "sign_point_pmax": "1-log_4(6/5)",
-    "achieves_uniform_integrated_p_gt_half": [
-      false,
-      false
-    ],
-    "explanation": "Atom at top support, or shared radial tail, respectively. No tested improvement; arbitrary non-Gaussian potentials remain open.",
     "q_grid": [
       {
-        "q": 1.01,
+        "H_G": 0.49684836547479916,
         "p_needed": 0.9901960784313726,
         "p_point_max": 0.868482797083103,
         "point_test": false,
-        "H_G": 0.49684836547479916
+        "q": 1.01
       },
       {
-        "q": 1.1,
+        "H_G": 0.4710227301641438,
         "p_needed": 0.9166666666666666,
         "p_point_max": 0.868482797083103,
         "point_test": false,
-        "H_G": 0.4710227301641438
+        "q": 1.1
       },
       {
-        "q": 1.22103,
+        "H_G": 0.4420603501903237,
         "p_needed": 0.8467262111146554,
         "p_point_max": 0.868482797083103,
         "point_test": true,
-        "H_G": 0.4420603501903237
+        "q": 1.22103
       },
       {
-        "q": 1.3,
+        "H_G": 0.4258757566828431,
         "p_needed": 0.8125,
         "p_point_max": 0.868482797083103,
         "point_test": true,
-        "H_G": 0.4258757566828431
+        "q": 1.3
       },
       {
-        "q": 1.5,
+        "H_G": 0.3918265520306073,
         "p_needed": 0.75,
         "p_point_max": 0.868482797083103,
         "point_test": true,
-        "H_G": 0.3918265520306073
+        "q": 1.5
       }
-    ]
+    ],
+    "sign_point_pmax": "1-log_4(6/5)"
   },
-  "summary": "For arbitrary finite PSD increment covariances, uniform all-events Gaussian cut comparison plus the normalized range/linear accounting cannot beat H_G(q). Neither a lower bound on word-tree pressure nor a no-go for restricted first-crossing inequalities.",
-  "gaussian_q": "122103/100000",
-  "gaussian_cut_radius": "22103/122103",
+  "nonstat_gaussian_can_beat_gG": false,
+  "nonstat_gaussian_can_beat_gG_scope": "Uniform all-events Gaussian comparison of GAUSSIAN_PROOF.md (8)-(9) plus its normalized initial budget. Unrestricted first-crossing-only Gaussian method: unknown.",
   "normalized_diameter_lower_bound": "R^2 >= ((1-rho)/(9*(1+rho)*2^(1+alpha)))*(tr(T)/m)*m^(1-alpha); alpha=2*asin(rho)/pi",
-  "gG_exact_enclosure": [
-    "0.590509704658592",
-    "0.590509704658594"
-  ],
-  "new_bound_on_g_star": null,
-  "gaussian_exact_R2": {
-    "4": "1794787/800000",
-    "8": "144911039/31250000",
-    "16": "4508396849/500000000",
-    "32": "85748221/5000000",
-    "64": "32171339209/1000000000"
-  },
-  "all_cut_LMIs": 114,
-  "negative_controls": 20,
-  "byte_identical_optimized": true,
-  "verify_rc": 0,
-  "verify_log_sha256": "3bc6ce26c61f8285e5f3d47d8fe276f7a3b77f66817763223fcbeb30881146c9",
   "proof_sha256": "022f3acc3340241ecf4f41daf0a760c9c12371441fba121357041840b86aeccb",
-  "host": "yao-gpu01",
-  "device": "yao-gpu01-jujube-15-fetes-icloud",
-  "workspace": "<repo-relative>"
+  "summary": "For arbitrary finite PSD increment covariances, uniform all-events Gaussian cut comparison plus the normalized range/linear accounting cannot beat H_G(q). Neither a lower bound on word-tree pressure nor a no-go for restricted first-crossing inequalities.",
+  "verdict": "OBSTRUCTION_THEOREM",
+  "verify_log_sha256": "3bc6ce26c61f8285e5f3d47d8fe276f7a3b77f66817763223fcbeb30881146c9",
+  "verify_rc": 0
 }

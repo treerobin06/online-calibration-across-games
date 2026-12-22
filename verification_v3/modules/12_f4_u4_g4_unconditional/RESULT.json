@@ -1,0 +1,47 @@
+{
+  "all_horizon_proof": "mathematical derivation, not machine-checked",
+  "checked_inputs": "SOURCE_SHA256SUMS",
+  "finite": {
+    "T7": {
+      "F_upper": "12902585923/8000000000",
+      "V_lower": "1.6803848",
+      "strings": 128
+    },
+    "T8": {
+      "F_upper": "1405834217/800000000",
+      "V_lower": "1.8270874",
+      "strings": 256
+    },
+    "digits": "two exact O fractions, eight outward interval endpoints matched",
+    "source": "arXiv:2612.26869v1, PDF page 89, Appendix E"
+  },
+  "generated_private_artifacts_only": true,
+  "identical_output": true,
+  "inputs_closed": {
+    "all_horizon_filler": "section 2",
+    "critical_point_upper": "section 5",
+    "gain_over_384": "section 3",
+    "good_group_sum": "section 1",
+    "reflected_pair": "section 2"
+  },
+  "next_headroom": "NEXT_HEADROOM.md",
+  "normal_rc": 0,
+  "numeric_corollary": {
+    "input": "supplied W17 strict g lower bound; numerical witness not recomputed",
+    "less_than": "2.678814",
+    "strict_upper": "111791569387321/41731742120121"
+  },
+  "optimized_rc": 0,
+  "os": "Linux",
+  "proof_sha256": "406bbeb2904ceb47ce72f9436b7746813080c990f72d4c7c25433697f0814c59",
+  "ratio_exponent": "5-4*g_*",
+  "report_sha256": "87082882a1248dfc10b2d02a775ad2dcf8dd3e17e2c1e07191cbd05c9899b4f2",
+  "status": "PASS",
+  "stronger_bounds_proved": false,
+  "summary": "Five P1-1 inputs derived, critical V/F exponent 5-4g_* < 2.678814. No stronger claimed exponent. Appendix E T=7,8 digits checked; independent fractional policies exhaustively verified.",
+  "track": "s4_u_g4_unconditional",
+  "true_horizon_reroot": "section 4",
+  "verifier": "Python Fraction / integers; optional independent LP discovery not trusted",
+  "verifier_sha256": "b3b9c32a9524963c1cbee62deab79d11fafaeab968e91ddc43285c18297cbc63",
+  "verify_stdout_sha256": "21165b9c9a58a2b4edb649834f2240ccd33921f56b4382b5a36d55a525fd7c9d"
+}

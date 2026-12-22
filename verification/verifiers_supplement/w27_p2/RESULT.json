@@ -128,7 +128,7 @@
     ],
     "cold_worktree_commit": "94daf69b0e00774b7e7edb132cef44339851b271"
   },
-  "host": "yao-gpu01",
+  "host": "compute-node",
   "files": [
     "PROOFS.md",
     "REPORT.md",

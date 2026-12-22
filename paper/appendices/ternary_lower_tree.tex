@@ -1,0 +1,258 @@
+\section{The Ternary Lower Bound}\label{app:ternary-lower}
+This appendix proves Theorem~\ref{thm:multiclass_lower}(b).
+The schedule and its accounting are those of Sections~\ref{app:classes-lower-sec2} and~\ref{app:classes-lower-sec3}, which allow fractional forecasts; what remains is to build good words.
+Two method-level ceilings showing that product-witness trees and radial-digit words stop at $0.6497$ and $0.6488$ are proved in the companion technical report (Section~9).
+
+\subsection{Statement of the results}
+Let $F_T^{(3)}\le B_T^{(3)}=O_T^{(3)}\le V_T^{(3)}$ be the four values for three outcomes, as in~\eqref{eq:pr-hierarchy}.
+
+\begin{theorem}[Ternary lower bound]\label{app:tree-main}
+There is an absolute constant $c>0$ such that, for every integer $T\geq1$,
+\begin{equation}\label{eq:tree-2}
+ F_T^{(3)}\geq cT^{649127/1000000}.
+\end{equation}
+Moreover
+\begin{equation}\label{eq:tree-3}
+ \liminf_{T\to\infty}\frac{\log F_T^{(3)}}{\log T}
+ \geq \frac{1622818057}{2500000000}=0.6491272228.
+\end{equation}
+For each $T$ one oblivious law of label strings forces the bound. The law can be taken invariant under permutations of the three labels, even when the random permutation is disclosed before the first round.
+\end{theorem}
+No constant is claimed at the exponent $1622818057/2500000000$ itself.
+The last sentence of the theorem holds because a forecaster who knows the permutation can undo it, at the same cost.
+
+
+\subsection{Words, guards, and distinct ranks}
+A finite random word on ordered ranks has an entry history at every reached letter, including that letter.  A two-sided guard $g$ means that, conditionally on every such history, the probability that all later letters lie strictly on a prescribed side is at least $g$, separately for the two sides; an empty suffix passes both tests.  Entry-measurable deletions preserve this property when the original trace through the retained letter is retained.
+
+\begin{lemma}[counting by a tilted type law]\label{app:tree-count}
+Suppose a word has expected length $F_0>0$, expected entry count $F_0P_i$ of each finite type $i$, and two conditional guard lower bounds $g_{i,+},g_{i,-}>0$.  For a probability law $Q$ supported on positive $P_i$, set
+\[
+ D=\sum_iQ_i\log_2(Q_i/P_i),\qquad
+ R_\pm=\sum_iQ_i\log_2(1/g_{i,\pm}).
+\]
+After independent recursive substitution to depth $k$, retain type lists for which the three empirical averages of these displayed costs are at most their $Q$ means plus $\varepsilon$.  For all sufficiently large $k$ the retained mean count is at least
+\begin{equation}\label{eq:tree-5}
+ \frac12\,2^{k(\log_2F_0-D-\varepsilon)},\qquad
+ \text{and each directional guard is at least }2^{-k(\max(R_+,R_-)+\varepsilon)}.
+\end{equation}
+If every seed realization has distinct ranks, the retained construction does too.
+\end{lemma}
+
+\begin{proof}
+This is proved in Section~\ref{app:classes-lower-sec4-1}, here with logarithms in base two.  The first divergence of two retained paths gives strict order, so distinct ranks are preserved.
+\end{proof}
+
+A bounded-continuation fact will be used twice.  If a distinct-rank word has mean at least $4m$, some deterministic reached prefix has conditional probability at least $1/2$ of another $m$ letters.  Otherwise the tail probabilities at multiples of $m$ would be bounded by $2^{-j}$, giving mean at most $2m$.  Rerooting there and retaining the next $m$ letters gives mean at least $m/2$, while preserving guards and distinctness.
+
+We also use the spreading construction of Sections~\ref{app:classes-lower-sec4-2} and~\ref{app:classes-lower-sec4-3}.  If seed types on $N$ ranks satisfy
+\[
+ \liminf\frac{\log_2F_0-D}{\log_2N}\geq a>1,
+ \qquad \limsup\frac{\max(R_+,R_-)}{\log_2N}\leq r,
+\]
+then finite words exist with alphabet size $n$, maximum length $H$, mean $\mu$, per-rank cap $m$, and guard $\rho$ such that
+\begin{equation}\label{eq:tree-6}
+ \frac{(\log_2H,\log_2\mu,\log_2m,-\log_2\rho)}{\log_2n}\longrightarrow(a,a,a-1,r).
+\end{equation}
+If the seed has repeats and its log mean, alphabet, and guard costs have rates $W<R$ and $S$, pad the alphabet to rate $R$, thin entries to rate $W$, and cap the seed at $B$ leaves as in Section~\ref{app:classes-lower-sec4-2}.  Substitute it $t$ times with the random offsets of Section~\ref{app:classes-lower-sec4-3}.  Since $W<R$, a large seed has $B/(2N_1)\leq1/2$, so a given leaf has at most $B\sum_{j<t}(B/(2N_1))^j\leq2B$ expected earlier coincidences.  Mark each leaf with probability $1/(4B)$, and keep a marked leaf if no earlier marked leaf has its rank.  Conditional on a specified marked leaf, the expected number of earlier marked collisions is at most $1/2$, so retention is at least $1/(8B)$.  Repeating the capped seed makes this fixed factor negligible and yields distinct ranks with the same limiting rates.  For interval letters, retain the same four empirical tests, including minus log interval length.  If every retained interval has length at least $\eta$, rank it by the first grid point in its interior on a grid of mesh at most $\eta/2$.  A successful right (left) event gives strict right (left) order at first divergence.  This latent grid is selected before play and assigns no forecast label.
+
+\subsection{The complete 49-state variable-jump vertical tree}
+Put
+\[
+ \mathcal I=\{-24,-23,\ldots,24\},\quad h=\frac1{80},\quad
+ p_i(s)=\frac12+sih\quad(s\in\{-1,+1\}),
+\]
+\begin{equation}\label{eq:tree-7}
+ j(i)=\begin{cases}2,&|i|\leq8,\\3,&|i|>8,\end{cases}\qquad
+ \lambda=\frac{11}{50},\qquad c'=\frac6{80}.
+\end{equation}
+A state-$i$ block of height zero emits its assigned closed interval, returns sign $s$ with probability $p_i(s)$, and uses that interval as anchor.  At positive height, run a fresh state-zero block in the middle interval of relative width $\lambda$ of the parent $[a,b]$.  Let $T$ be its returned sign and $[l,r]$ its anchor.  If $T=+1$ allocate the right flank $[r,b]$; if $T=-1$ allocate the left flank $[a,l]$.  Set
+\begin{equation}\label{eq:tree-8}
+ m=i+Tj(i),\qquad v=\max(-24,\min(24,m)),\qquad
+ A=1-\frac{|m-v|}{40-24}.
+\end{equation}
+With probability $A$, run a fresh state-$v$ block in the allocated flank and use its returned sign and anchor as the parent output.  With probability $1-A$, emit no flank, return $T$, and use the midpoint of the singleton flank as anchor.  Thus the exact branch probabilities are the fair center probability $1/2$ for each sign, the activation probabilities $A$ and $1-A$, and the terminal probabilities $p_i(+1),p_i(-1)$.  All coins, interval choices, categorical outcomes, and the entire tree are sampled on an infinite private tape before the first forecast.  No branch is selected from a forecast or from a revealed current outcome.
+
+\begin{lemma}[return law and product witness]\label{app:tree-return}
+For every completed central trace, the conditional returned sign has mean $2mh$ before clipping and $2vh$ after clipping with activation.  Averaging over activation gives mean $2mh$, and averaging over the fair center gives the terminal law $p_i$.  A directional witness of sign $s$ costs at the leaf at least $p_i(s)\geq1/5$; in a flank it inherits the child witness; in a center it requires a child witness of sign $s$, hence $T=s$.  Conditional on that central trace, the additional chance that the parent output equals $s$ is
+\begin{equation}\label{eq:tree-9}
+ \gamma_i(s)=\frac12+(si+j(i))h.
+\end{equation}
+The product of these factors is a sufficient-event probability conditional on the full entry history, for either direction.
+\end{lemma}
+
+\begin{proof}
+The activation identity is
+\[
+ A\,vh+(1-A)\,T/2=mh.
+\]
+The center is fair and independent of the fresh flank.  If the central witness has sign $s$, every allocated flank and its final anchor lie on the $s$ side, even when activation is skipped.  At a first divergence the strict interval order is therefore inherited.  This proves the witness product without conditioning on the current forecast.
+\end{proof}
+
+For completeness, the spatial calculation is as follows.  Normalize a parent to $[0,1]$.  For an anchor with endpoints $L,R$ set $U=L+R-1$ and $W=R-L$.  For the center suffix $C$, put $Z=TU_C+W_C$ and $J=(1-\lambda Z)/2$, the fractional flank length.  The parent satisfies
+\begin{equation}\label{eq:tree-10}
+ U=T(1-J)+JU_F,\qquad W=JW_F.
+\end{equation}
+Reflection makes the law of $J$ conditional on $T$ independent of $T$.  Induction gives $\mathbb EU=0$, $0\leq\mathbb E[US]\leq c'$ for the returned sign $S$, $0\leq\mathbb EZ\leq c'+o(1)$, and $\mathbb EZ^2\leq m_n+o(1)$, where $m_n$ is the maximum second moment of $U$ at height $n$.  For $m=\limsup m_n\leq1$,
+\begin{equation}\label{eq:tree-11}
+ 3m\leq1+2\lambda c'+\lambda^2(m+m^2).
+\end{equation}
+Starting at $M_0=(1+2\lambda c')/(3-2\lambda^2)$ and iterating
+\[
+ M_{k+1}=\frac{1+2\lambda c'+\lambda^2(M_k+M_k^2)}3
+\]
+three times gives $m\leq M_3$.  Since $|Z|\leq1$,
+\[
+ -\ln(1-\lambda Z)\leq\lambda Z+[-\ln(1-\lambda)-\lambda]Z^2,
+\]
+so the flank charge is at most
+\begin{equation}\label{eq:tree-12}
+ F'=1+\frac{\lambda c'+[-\ln(1-\lambda)-\lambda]M_3}{\ln2}+o(1).
+\end{equation}
+At a center the charge is $-\log_2\lambda$.  The bounded terminal error is $o(d)$ along a depth-$d$ path.
+
+The two exact $25$-entry folded path-tilt rows (integer arrays divided by $10^6$ for $|i|=0,\ldots,24$) are tabulated in the companion technical report (Section~12) and verified verbatim in \path{verification_occam/fractional_ternary_lb/verify_v52_f3a.py} and \path{verification_v3/modules/verify_s23_k3_lb.py}. At state $i$, let $z_i$ be the center entry, $o_i$ the outward entry, and $u_i=1-z_i-o_i$ the inward entry.  At zero the two flank entries coincide.  The expected child counts are $b_0=1$ and $b_{\pm}=A_{\pm}/2$, with folded transitions moving to $|v|$ and the center resetting to zero.  The center has positive probability in every state, hence the transition matrix has one closed communicating class.  Let $\pi$ solve $\pi P=\pi$, $\sum_i\pi_i=1$, and split nonzero folded masses equally between signs.  The per-digit charges are
+\begin{equation}\label{eq:tree-13}
+ w=\mathbb E_\pi\sum_aQ_a\log_2(b_a/Q_a),\quad
+ R=\mathbb E_\pi[-z_i\log_2\lambda+(1-z_i)F'],\quad
+ S=-\frac12\mathbb E_\pi z_i\log_2\bigl[(1/2+j(i)h)^2-(ih)^2\bigr].
+\end{equation}
+The reflection symmetry equalizes the two directional costs.  Lemma~\ref{app:tree-count} applied with the complete entry history as the type gives distinct-rank interval words with normalized visit and guard coordinates $(w/(R+S),S/(R+S))$.  Smaller $w$ and larger charges remain certified; independent products concatenate costs in bits, so their attainable points include chords.
+
+\subsection{A quintic potential for the horizontal walk}
+Let $U,V$ be independent unit-sign walks, with the upper path later tilted and the lower path fair.  Define
+\[
+ A_j=\{V_i\leq U_i:1\leq i\leq j\},\quad R_j=2+U_j-V_j,\quad
+ M_\ell=\mathbb E_V[\mathbf1_{A_j}R_j^\ell]\quad(0\leq\ell\leq3).
+\]
+Put $P=M_0$, $b=P/M_1$, $u=M_1^2/(PM_2)$, $v=M_2/(bM_3)$, and $x=M_3M_1/M_2^2=u/v$.  For an upper step $e=\pm1$,
+\begin{equation}\label{eq:tree-14}
+ M'_1=M_1+eP,\quad M'_2=M_2+2eM_1+2P,\quad
+ M'_3=M_3+3eM_2+6M_1+4eP.
+\end{equation}
+The surviving law of $N=R_j/2$ is log-concave with no internal gaps.  Adjacent addition, shift and truncation preserve this property.  Its tail ratios are nonincreasing, hence $\mathbb E[N(N+1)]\leq2(\mathbb EN)^2$ and $1/2\leq u\leq1$.  With $s=(u^{-1}-1)^{1/2}$, the following interval holds up to an additive $O(b)$ at either endpoint:
+\begin{equation}\label{eq:tree-15}
+0\leq s\leq1,\qquad
+\frac1{1-(29/100)s^2}\leq x\leq
+\frac{1+3s^2+2s^3}{(1+s^2)^2}.
+\end{equation}
+To prove \eqref{eq:tree-15}, pass to a continuous variable: given $N=n$, let $W$ have density $e^{-w}w^{n-1}/(n-1)!$ on $w>0$.  Its first three moments are $\mathbb EN$, $\mathbb EN(N+1)$, and $\mathbb EN(N+1)(N+2)$, so $u$ and $x$ change by $O(b)$.  The density of $W$ is $f(w)=e^{-w}\sum_{j\geq0}p_{j+1}w^j/j!$ with $p_n=\Pr(N=n)$, and it is log-concave.  Indeed, if $D=j$ has probability proportional to the $j$th summand, then $w^2(\log f)''=\operatorname{Var}D-\mathbb ED$, and $\operatorname{Var}D\leq\mathbb ED$ because the likelihood ratio of the size-biased law of $D$ to the law of $D+1$ is proportional to $p_{j+1}/p_j$, which decreases.  Compare $f$ with the truncated exponential density proportional to $e^{-ay}$ on an interval $[0,y_0]$, $a$ real, of the same mean and variance.  The difference has the sign pattern $-,+,-,+$ or a part of it, so $f$ has the larger third moment.  After scaling $y_0=1$, the lower inequality is the exact exponential-family test
+\[
+(1+29/100)A_1^2A_3-A_1A_2^2-(29/100)A_0A_2A_3\geq0,
+\]
+where $A_j=\int_0^1y^je^{-ay}\,dy$.  Replacing $a$ by $\pm w$ and multiplying by the positive factors $e^{3w}w^8$ or $w^8$ yields integer Taylor coefficients zero below degree eight and positive through degree $48$; thereafter each potentially negative term grows by at most $2(n+1)/(n-4)<3$, while the positive leading term dominates.  This is an exact all-real-parameter proof.
+
+For the upper inequality compare $f$ with the exponential density of the same mean and variance, translated to start one standard deviation below the mean.  The sign pattern is now $+,-,+,-$, so the centered third moment of $W$ is at most twice the cube of its standard deviation.
+
+Tilt upper signs by $Q(e\mid U_{0:j})=(1+e\theta b)/2$ with $\theta=3/4$.  Set $S=M_2/M_1$, $J=M_3/M_1$.
+
+\emph{The size of $b$.}  Write $b_j$ for $b$ at time $j$.  Drawing the signs with the same uniform variables, $U$ dominates a fair walk, so a Chernoff bound gives $U_j\geq-B_j$, $B_j=\sqrt{12j\log(j+2)}$, off an event of probability at most $(j+2)^{-6}$.  Fix such a $U$.  Given $V_j=i$, the probability of $A_j$ does not increase with $i$: put the positive steps of $V$ at the first $(j+i)/2$ places of a uniform permutation, and a larger endpoint raises the whole path.  So under survival $V_j$ lies stochastically below a fair endpoint conditioned on $V_j\leq U_j$.  Put $k=\lfloor j/(100B_j)\rfloor$.  Among the $2k$ attainable endpoints from $U_j$ downward, each step down multiplies the fair mass by at least $1-4B_j/j$ for large $j$, so the lower $k$ carry at least half the mass of the upper $k$, and $R_j\geq2k$ has probability at least $1/3$.  Hence $1/b_j\geq2k/3$, that is, $b_j=O(\sqrt{\log(j+2)/(j+1)})$ off the exceptional event, where still $b_j\leq1/2$.  In particular $\sum_j\mathbb Eb_j^3<\infty$ and $\sum_{j<N}\mathbb Eb_j=O(\sqrt{N\log(N+2)})$.
+
+\emph{Drifts.}  Taylor expansion of \eqref{eq:tree-14}, with a summable $O(b^3)$ remainder, gives conditional drifts of $\log M_1,\log S,\log J$ equal to $b^2$ times
+\begin{equation}\label{eq:tree-16}
+ \theta-\frac12,\qquad
+ F=(2+2\theta)u-2u^2-\theta+\frac12,\qquad
+ G=(6u+3\theta)v-\frac92v^2-\theta+\frac12.
+\end{equation}
+Since $1\leq F\leq1+\theta^2/2$ and $S(N)\leq2N+2$, telescoping yields $K_N=\sum_{j<N}\mathbb E b_j^2=O(\log(N+2))$.  Moreover
+\begin{equation}\label{eq:tree-17}
+ \mathbb E\log S(N)=\frac12\log N+o(\log N).
+\end{equation}
+The lower bound follows from $S(N)\geq1/b_N$ and the estimate on $b_j$.  For the upper bound, $\log M_1(N)$ is a martingale with second moment $O(K_N)$ plus a drift that is nonnegative up to a summable error, so $\mathbb E(-\log M_1(N))_+=o(\log N)$; and $\mathbb E|U_N|\leq\sqrt N+\theta\sum_{j<N}\mathbb Eb_j=O(\sqrt{N\log(N+2)})$.  Lower paths with $|V_N|\leq B_N$ have gap at most $\bar R=2+|U_N|+B_N$, and the others contribute at most one to $M_2$ for large $N$.  Hence $S(N)\leq\bar R+1/M_1(N)$, so $\log S(N)\leq\log\bar R+\log2+(-\log M_1(N))_+$, and $\mathbb E\log\bar R\leq\log\mathbb E\bar R\leq\frac12\log N+o(\log N)$ by Jensen's inequality.
+
+The correction potential is the quintic polynomial defined by $Y=4x-5$, $Z=4u-3$ and
+\[
+10^6\phi(x,u)=\sum_{j=0}^{5}\sum_{i=0}^{5-j}A_{ji}Y^iZ^j,
+\]
+whose rows, in increasing $j$ and then increasing $i$, are
+\[
+\begin{gathered}
+(0,-18643,-7261,1642,841,1181),\quad (2549,3528,-505,-101,2484),\\
+(-2593,-6349,231,1501),\quad (-2351,1820,-1670),\quad (3118,373),\quad (391).
+\end{gathered}
+\]
+With the logarithmic derivatives $D_x=x\,\partial/\partial x$, $D_u=u\,\partial/\partial u$ and with $A=3v+1-4u$, $B=2(1-u)$, throughout the closed region in \eqref{eq:tree-15} (without its $O(b)$ tolerance),
+\[
+D_u\phi>0,
+\]
+\begin{equation}\label{eq:tree-18}
+F+(G-2F)D_x\phi+(\theta-1/2-F)D_u\phi
++\frac12(A^2D_x^2\phi+2AB D_xD_u\phi+B^2D_u^2\phi)
+>f_0=\frac{124747}{100000}.
+\end{equation}
+For an exact proof, parameterize the region by $s,t\in[0,1]$, $a=1+s^2$, $b_0=1-(29/100)s^2$, $D=a^2b_0$, $U=ab_0$, and
+\[
+ X=(1-t)a^2+t b_0(1+3s^2+2s^3),\quad u=U/D,\quad x=X/D,\quad v=U/X.
+\]
+After multiplication by the positive denominators, the first difference is a polynomial of bidegree $(28,4)$ and the second one of bidegree $(52,7)$.  Bernstein subdivision gives respectively seven positive terminal squares at maximum depth two and sixteen at maximum depth three.  This proves \eqref{eq:tree-18} over the full interval.
+
+At a killing step first update $u$ with the old $P$, obtaining $\widetilde u$, and then multiply by $P/P'\geq1$.  The segment from $(x',\widetilde u)$ to $(x',u')$ stays within $O(b)$ of \eqref{eq:tree-15}, and $D_u\phi>0$ makes the actual correction nonnegative for small $b$; the bounded remaining range contributes only $O(b^3)$.  Thus the true drift of $\log S+\phi$ is at least $f_0b^2-O(b^3)$.  Since $\phi$ is bounded, telescoping and \eqref{eq:tree-17} show that every subsequential limit $K$ of $K_N/\log N$ satisfies
+\begin{equation}\label{eq:tree-19}
+ K_0=\frac1{2+\theta^2}=\frac{16}{41}\leq K\leq
+ K_1=\frac1{2f_0}=\frac{50000}{124747}.
+\end{equation}
+Along a subsequence with this limit,
+\begin{equation}\label{eq:tree-20}
+ \frac{D(Q\Vert\mathrm{fair})}{\log N}\to\frac12\theta^2K,\qquad
+ \frac{\mathbb E_Q[-\log P_N]}{\log N}\to\frac12-(\theta-1/2)K.
+\end{equation}
+
+\subsection{From the horizontal walk to finite words}
+Start at a peak on the integer line with independent fair exterior slopes, and let $a_1,a_2,\ldots$ be the slopes read outward from the peak in a given direction.  Lower a visited peak by two and slide uphill in a fresh fair direction to the next peak.  A right move of distance $i$ has probability $2^{-i}$; the same statement holds on the left by reflection.  For a fixed direction, the probability of reaching distance $R$ before a nonpositive position is
+\begin{equation}\label{eq:tree-21}
+ \frac12\Pr\left(\sum_{j=1}^i\zeta_j\leq\sum_{j=1}^ia_j\quad(1\leq i<R)\right),
+\end{equation}
+where the $\zeta_j$ are fresh fair signs.  This is Lemma~\ref{app:memory-excursion}.  The difference walk has steps $-1,0,1$ with probabilities $1/4,1/2,1/4$; reflection at $-1$ gives survival probability at most $1/\sqrt R$.
+
+For $m'\geq2$, run $(m')^2$ entries, start a new segment at the first entry displaced by at least $m'$ from the start of the current one, and let $L_0$ be the number of segments.  In a segment use the $N=2m'-1$ relative ranks, and let the type of an entry be its two outward slope strings of length $N$.  Reaching distance $2m'$ ends the segment, so \eqref{eq:tree-21} with $R=2m'$ bounds both guards from below.  Section~\ref{app:memory-sec2-3}, with $m=m'$ and $H_0=(m')^2$, gives
+\begin{equation}\label{eq:tree-22}
+ \mathbb E L_0\leq1+O((m')^2(1+\log m')(m')^{-3/2}).
+\end{equation}
+Mixing segment starts and slope windows gives one finite word whose mean is $(m')^2/\mathbb EL_0$ and whose type law is the sum of deterministic-time type laws divided by $\mathbb EL_0$.  Two independent copies, tilted as in \eqref{eq:tree-20}, and the spreading construction therefore produce horizontal words with
+\begin{equation}\label{eq:tree-23}
+ a=\frac32-\theta^2K,\qquad r=\frac12-(\theta-\frac12)K,\qquad e=1+r.
+\end{equation}
+The actual schedule still uses fair direction coins; the tilt is only a change of measure in the counting lemma.
+
+\subsection{The transfer at exact prices}\label{app:tree-transfer}
+Take a horizontal word on $n$ ranks with at most $m$ visits per rank, mean $\mu$, maximum length $H$, and guard $\rho$.  Take an independent vertical word on $P_y$ ranks, distinct on every path, with at most $m$ letters, mean at least $m/2$, and guard $\tau$.  Run the recursive schedule of Section~\ref{app:classes-lower-sec2} with $K=3$ and $\delta=\min\{\rho/(2n),\tau/(2P_y)\}$, and omit a child when the vertical word of its rank is exhausted.  This decision is known at arrival, so the guards are preserved.  If $a_j$ is the expected number of ranks with at least $j$ visits and $b_j$ is the probability that a vertical word has at least $j$ letters, then both sequences decrease and the mean number of children is
+\begin{equation}\label{eq:tree-24}
+ \bar\mu=\sum_{j=1}^ma_jb_j\geq\frac1m\sum_{j=1}^ma_j\sum_{j=1}^mb_j\geq\frac\mu2 .
+\end{equation}
+The accounting of Sections~\ref{app:classes-lower-sec2} and~\ref{app:classes-lower-sec3}, with $\bar\mu$ in place of $\mu$ and $\nu=\tau$, bounds the expected cost $C$ of every fractional forecaster:
+\begin{equation}\label{eq:tree-29}
+ C\geq\frac{\delta}{30720(D+1)}
+       \left(\frac{\bar\mu\tau^2}{\delta}\right)^D
+ \qquad\text{whenever}\qquad T\geq2\left(\frac{H\tau^2}{\delta^2}\right)^D .
+\end{equation}
+
+\subsection{Exact endpoint arithmetic and all horizons}
+All numerical logarithms are directed rational bounds.  For $1\leq x\leq2$ use the first twenty terms of
+\[
+ \log x=2\sum_{j\geq0}\frac{z^{2j+1}}{2j+1},\qquad z=\frac{x-1}{x+1},
+\]
+whose omitted tail is at most $2z^{41}/[41(1-z^2)]$, and restore binary shifts.  Round individual binary logarithms outward at $10^{-14}$ and final per-digit visit, space, and guard charges outward at $10^{-12}$.  The two rows in \eqref{eq:tree-13}, in units of $10^{-12}$, are
+\begin{equation}\label{eq:tree-30}
+\begin{array}{c|rrr}
+\toprule
+\text{row}&\text{visit lower}&\text{space upper}&\text{guard upper}\\
+\midrule
+1&218162683573&1078979219346&33636807474\\
+2&222998487403&1080131644240&34582260713\\
+\bottomrule
+\end{array}
+\end{equation}
+Let $s(z)$ be the chord between the resulting normalized rows.  At $K_0=16/41$ and $K_1=50000/124747$, the corresponding $z=(a-1)/e$ values are $1/5$ and $68497/349241$.  Both lie on the chord.  With $U=a/e-2s(z)$, the directed floors of $10^{10}(1+U)/(2+U)$ are $6492479112$ and $6491272228$.  Clearing the positive denominator $e$ leaves affine functions of $K$, so the same lower comparison holds throughout the interval \eqref{eq:tree-19}.
+
+Use $e\log_2n$ units of vertical combined budget for the horizontal seed.  The needed count has logarithm $(a-1+o(1))\log_2n$, while the guard uses at most $(s(z)+o(1))e\log_2n$ and the combined charge is at most $(1+o(1))e\log_2n$.  The constant factor $4m$ and any $o(\log n)$ shortage are covered by $o(\log n)$ copies of the distinct three-rank word consisting of the middle rank followed by a uniformly selected extreme.  Bounded continuation then gives $-\log_2\tau/(e\log_2n)\to s_0\leq s(z)$, while $-\log_2\delta/\log_2n\to e$ and $\log_2\bar\mu/\log_2n\to a$.
+
+For fixed seeds choose the greatest affordable integer $D$ in \eqref{eq:tree-29}.  Its loss relative to
+\[
+\log(T/2)/\log(H\tau^2/\delta^2)
+\]
+is less than one for all sufficiently large $T$.  Enlarging the finite seeds makes the power before the factor $D+1$ tend to
+\begin{equation}\label{eq:tree-31}
+ \frac{1+a/e-2s_0}{2+a/e-2s_0}\geq\frac{1+U}{2+U}.
+\end{equation}
+Every strictly interior power is obtained by fixed finite seeds and a single constant for all sufficiently large horizons.  Smaller horizons are handled at the end of Section~\ref{app:classes-lower-sec3-3}.  This proves \eqref{eq:tree-2}.  Taking the supremum of interior powers, rather than claiming endpoint uniformity, gives \eqref{eq:tree-3}.
+

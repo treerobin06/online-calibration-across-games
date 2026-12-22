@@ -1,0 +1,11 @@
+{
+  "baseline": "46/81",
+  "capacities": 300,
+  "coupon_checks": 76050,
+  "dyadic_shapes": 2600,
+  "module": "v55_k3_r32_push_below_0565",
+  "negative_controls": 39,
+  "pure_power": "5677/10000",
+  "status": "PROMOTE_L1",
+  "upper_limsup": "11462/20193"
+}

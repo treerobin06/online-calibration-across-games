@@ -39,8 +39,7 @@ that fact to arbitrary local insertion events.
 
 ## Reproduction and provenance
 
-Dedicated Devices environment: yao-gpu01-apostle-annal-9e-icloud; uname
-hostname: yao-gpu01. All generated files and the isolated local Git work
+hostname: compute-node. All generated files and the isolated local Git work
 tree are inside
 `<repo-relative>`.
 The directory was empty at entry and contained no SPEC.md. No other

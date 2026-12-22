@@ -1,0 +1,317 @@
+\section{Multiclass Precursors, Ledger Walls, and 49-State Tilt Tables}\label{sec:comp-multiclass-ext}
+This section archives the coupled-grid precursor for $K$ outcomes ($2q=K-2+2H$, superseded by the Sperner rectangular-cell theorem of Appendix~\ref{app:multiclass_upper}), the Gaussian-only ternary ledger instance ($0.706410$) and ledger walls ($\gfMultKThreeOldLedgerWallFrac$ and $\gfMultKThreeScalarWall$), and the full $25$-entry integer path-tilt arrays used in the 49-state ternary lower bound (Appendix~\ref{app:ternary-lower}).
+
+\subsection{Coupled-grid precursor for \texorpdfstring{$K$}{K} outcomes (superseded by Sperner rectangular cells)}\label{comp:cells-coupled}
+\begin{theorem}[Simultaneous signed offsets and one-coordinate corrections]\label{app:cells-thm-simultaneous}
+Define $H=H(K)$ and $q$ by
+\begin{equation}
+0<H\le\tfrac12,\qquad q=\tfrac{K-2}{2}+H,\qquad
+  \cos(\pi H)=1-1/q.\label{app:cells-eq-1}
+\end{equation}
+Then $q\ge1$ and
+\begin{equation}
+V_T^{(K)}\le C_K\,T^{1-1/(K+H)}
+                    (\log(2T))^{2/(K+H)} .\label{app:cells-eq-2}
+\end{equation}
+In particular $V_T^{(3)}\le C_3 T^{5/7}(\log(2T))^{4/7}$. All constants in the forecasting bound may depend on $K$, uniformly over horizons and opponents.
+\end{theorem}
+
+Indeed the left side of the cosine equation decreases strictly on $[0,1/2]$ and the right side increases strictly. At zero the difference is positive and at $1/2$ it is nonpositive, with equality exactly when $K=3$. At a root the cosine is nonnegative, giving $q\ge1$. In particular $H<1/2$ for every $K\ge4$. Thus $H=H_q$ for the function
+\begin{equation}
+H_q=\tfrac12-\pi^{-1}\arcsin(1-1/q),\qquad q\ge1.\label{comp:cells-eq-3}
+\end{equation}
+
+\textbf{Proof map.} Section~\ref{app:cells-sec3} turns the pressure bound into a deterministic choice of signs. Sections~\ref{app:cells-sec4}--\ref{app:cells-sec6} give the transfer. Each placement chooses all $d$ price offsets simultaneously. A correction targets only one coordinate. Its displacement there pays for the other $d-1$ coordinates, including corrections that start a new terminal excursion. We use the observed balances, with a one-sided drift on every non-targeted update. This reduces the stochastic charge to order $n\log(2T)$ per visited ledger of mesh $1/n$. Sections~\ref{app:cells-sec8}--\ref{app:cells-sec12} prove the second theorem using rectangular cells, variable correction distances and a price for opening a ledger. Section~\ref{app:cells-sec13} computes the roots.
+
+Logarithms are natural unless the base is displayed. We use finite minimax in the following form. If for each mixture over columns some row of a finite payoff matrix has average at most $b$, a mixture over rows has every column payoff at most $b$. To see this, let $C$ be the compact convex hull of the row vectors and $D=(-\infty,b]^m$ for $m$ columns. If disjoint, choose $a\in C$ minimizing the squared distance to $D$ and set $z_j=(a_j-b)_+$. Differentiating the squared distance $\sum_j(x_j-b)_+^2$ along segments in $C$ gives $z\cdot(x-a)\ge0$ for all $x\in C$. But $z\ne0$, $z\ge0$ and $z\cdot a=b\sum z_j+\|z\|_2^2$, contradicting the premise for column weights proportional to $z$.
+
+\subsection{A deterministic sign board}\label{app:cells-sec3}
+
+At each request for a rank in $[N]$ write one sign. A plus survives through a prefix if all subsequent requests of that prefix are strictly larger, a minus if all are strictly smaller. This convention erases both signs on equality. For
+\[
+\beta=1/(2q),\qquad g=1-\beta,\qquad H=H_q,
+\]
+there is a deterministic rule with at most
+\begin{equation}
+C_q N^{H\beta}v^g\label{app:cells-eq-12}
+\end{equation}
+survivors at every prefix of length $v$ (zero for $v=0$).
+
+First fix a positive budget $m$. For any distribution of words of length at most $m$, a deterministic prefix policy choosing the cheaper sign under that law has expected total price at most
+\[
+\E\sum\min(a,b)\le\E\sum\sqrt{ab}
+ \le(\E\sum1)^{1-\beta}(\E\sum(ab)^q)^\beta
+ \le m^g N^{H\beta}.
+\]
+H\"{o}lder uses reach weights. The sign cannot influence the input law in this matrix game. Rows are deterministic prefix policies and columns are words, including all truncations. Finite minimax gives one mixed policy with the bound on every fixed word. For each input prefix, compute the marginal sign under this mixture run on that prefix. Write the majority sign, with a fixed tie convention. If it survives on a given word then the mixture's probability of a surviving sign at this position is at least $1/2$, since the suffix test for that sign uses the word alone. Thus the deterministic price is at most twice the mixed bound on each word. This is a pointwise statement and also holds on words generated adaptively.
+
+Restart the policy on request numbers $2^r,\ldots,2^{r+1}-1$ with budget $2^r$ for $r\ge0$. A survivor from an earlier phase survived its end. Sum the bounds over begun phases, using $\sum_{r\le\lfloor\log_2v\rfloor}2^{rg}\le v^g/(1-2^{-g})$. This proves \eqref{app:cells-eq-12} for all prefixes, including singleton alphabets.
+
+\subsection{A coupled grid on the simplex}\label{app:cells-sec4}
+
+Use \eqref{app:cells-eq-1} throughout Sections~\ref{app:cells-sec4}--\ref{app:cells-sec6}. In particular
+\begin{equation}
+2q=d-1+2H,\qquad 2q+2-H=K+H.\label{app:cells-eq-13}
+\end{equation}
+Let $L=\lceil\log_2(2T)\rceil$, and take $M$ to be the largest power of two at most $(T/L^2)^{1/(K+H)}$. We first treat $T$ sufficiently large depending only on $K$, so $M$ exists and
+\[
+n_0=2^{\lceil(\log_2 M)/2\rceil}\ge4dK,\qquad n_0<M.
+\]
+We have $\sqrt M\le n_0<2\sqrt M$ and $M^{K+H}L^2\le T$. Levels $n=n_0,2n_0,\ldots,M$ have width $h_n=1/n$. Level $M$ consists of leaves. At the other levels define the integer capacity, displacement in cells and color spacing
+\begin{equation}
+C_n=M n L,\qquad D_n=4d M/n,\qquad B_n=8d M/n .\label{app:cells-eq-14}
+\end{equation}
+
+\subsubsection{One transition for a candidate}\label{app:cells-sec4-2}
+
+For a fixed past and $x$ preview the following deterministic transition.
+
+\begin{enumerate}
+\item \textbf{Correction first.} Look at all used internal ledgers of this chart at all levels and all $j\in I_k$. A pair $(a,j)$ is eligible when $Z_{a,j}>1$, every other nonpivot coordinate of $x$ is in the corresponding cell of $a$, and
+   \[
+\sigma_j(x_j-p_j)\le-D_n/n .
+\]
+   If any pair qualifies, choose the first in a fixed total order and reuse $a$, targeting $j$. There is no placement, count change or board write.
+\item \textbf{Placement.} If none qualifies, descend the nested cells of $x$ from $n_0$. Skip each internal cell with $C_n$ previous direct placements, counted across all its signs. Stop at the first unsaturated cell or a leaf. A leaf uses its own single ledger. At an internal cell let $l$ be the new one-based ordinal of direct placements. For each $j\in I_k$ make one request on the board indexed by
+   \[
+(k,n,j,i_{-j},i_j\bmod B_n,l).
+\]
+   Here $i_{-j}$ consists of all other nonpivot cell indices. The board has $N_n=\lceil n/B_n\rceil$ ranks. Request $1+\lfloor i_j/B_n\rfloor$ and take its sign from \eqref{app:cells-eq-12}. The $d$ signs together select \eqref{app:cells-eq-15}. Count this placement once.
+\end{enumerate}
+
+Previews do not change the state. The selected transition is executed once and its outcome updates all coordinates on that ledger. In particular the other coordinates of a correction do receive the real outcome. The words fed to individual boards need not be independent.
+
+\subsubsection{How many ledgers are used?}\label{app:cells-sec4-3}
+
+Let $A_n$ count all ledgers used at level $n$, and $P_n$ the number of direct placements there, including leaf placements. Write $R_n$ for the number of corrections at $n$, with $R_M=0$. Thus $\sum_n(P_n+R_n)=T$. A root cell has at most $2^d$ ledgers. A used nonroot cell has a saturated parent with $C_{n/2}$ disjointly counted placements. Each such parent can have at most $2^d$ children each with at most $2^d$ ledgers. Corrections use old ledgers only. Hence
+\[
+A_{n_0}\le K2^d n_0^d,\qquad
+ A_n\le 4^d P_{n/2}/C_{n/2}\quad(n>n_0).
+\]
+This yields a pathwise bound
+\begin{equation}
+\sum_n n L A_n\le K2^d n_0^{d+1} L
+          +\frac{2\cdot4^d}{M}\sum_{n<M}P_n
+       \le C_K\, T/M .\label{app:cells-eq-18}
+\end{equation}
+Indeed $n_0^{d+1}L\le2^{d+1}M^{(d+1)/2}L$, $(d+1)/2\le d+H$, and $T/M\ge M^{d+H}L^2$. This pays for the number of ledgers actually opened, even on highly concentrated inputs.
+
+\subsection{Obtaining one simultaneous forecast}\label{app:cells-sec5}
+
+We construct the candidate selection directly, without observing the opponent's law. Use the finite simplex lattice of denominator $F=8KT^2$. For every potential ledger $a$ of level $n$, each nonpivot coordinate $j$, each starting time $s=1,\ldots,T$, and each signed rate $\eta=\pm1/(2n)$, start one weight at 1. It suffices to list cells attainable in their chart. All chart-cell labels also give a polynomial upper bound on their number since $\sum_{n\le M}n^d$ over the dyadic levels is $O_K(M^d)$. Thus the initial total weight $U_0$ is at most $C_K T M^d$ and at least 1.
+
+On round $t$, with past weights fixed, a candidate $x$ selects a ledger through the preview. For a monitor of $(a,j,s,\eta)$ set $m=1$ if this is ledger $a$ and $t\ge s$, otherwise $m=0$. The multiplier after observing $Y$ is
+\[
+1+\eta m(Y_j-x_j).
+\]
+It is positive. The change of the sum $U$ of weights is $b(x)\cdot(Y-x)$, where $b_j(x)$ sums the old weights times their signed active rates for that coordinate. Hence $\|b(x)\|_\infty\le U/2$. For any opponent mixture with mean $e$ there is a lattice $x$ within $2K/F$ of $e$ in $\ell_1$, by flooring all coordinates and distributing the leftover units. Its average change is at most $KU/F$, regardless of any jumps in $b(x)$. Finite minimax gives a single distribution on candidates with average change at most $KU/F$ against every pure outcome.
+
+Use a fresh private draw from that distribution and commit exactly its one transition. Conditional on the full past, even including past private draws and the opponent's independent random tape, this draw is independent of the simultaneous outcome. The forecaster uses only its own state to select the distribution. Iteration gives
+\[
+\E U_T\le U_0(1+K/F)^T\le U_0 e^{1/(8T)}\le 2U_0 .
+\]
+Markov's inequality gives $U_T\le 2U_0T^2$ except on an event of probability at most $T^{-2}$. Put $W=\log(2U_0T^2)\le C_K L$. For every suffix $s,\ldots,T$, every ledger and each monitored coordinate, let $v$ be the number of its visits in the suffix. The elementary inequality $\log(1+z)\ge z-z^2$ for $|z|\le1/2$ follows by differentiating the difference, which has derivative $z(1+2z)/(1+z)$ and value zero at zero. Applying this to both rates gives on the same event
+\begin{equation}
+\left|\sum_{t\ge s:a_t=a}(Y_{t,j}-x_{t,j})\right|
+                \le \frac{v}{2n}+2n W .\label{app:cells-eq-19}
+\end{equation}
+This holds simultaneously for all deterministic starts, so it also holds for any retrospectively selected terminal stretch. The empty suffix needs no estimate. All randomness in \eqref{app:cells-eq-19} is that of actual play.
+
+\subsection{Paying for every coordinate}\label{app:cells-sec6}
+
+Work on \eqref{app:cells-eq-19} and set $h=1/n$, $E_n=2n W$ for a fixed internal level $n$. For an internal ledger $a$ let $P_a$ count its placements and $R_{a,j}$ its corrections targeting coordinate $j$. Put $R_a=\sum_j R_{a,j}$.
+
+\subsubsection{A bound for the transverse changes}\label{app:cells-sec6-1}
+
+For every $a,j$ one has $Z_{a,j}(T)\ge-E_n$. In fact after the last correction targeting $j$ the balance is positive, since it was above one and a signed increment is at least $-1$. If there was no such correction start at balance zero. In the remaining suffix, placements and corrections targeting other coordinates satisfy \eqref{app:cells-eq-17} for $j$. Except in its clipped case, their signed drift is at least $h$ each. Equation \eqref{app:cells-eq-19} can subtract at most $h/2$ per update and $E_n$ in total beyond that. The clipped case has nonnegative signed increments pathwise.
+
+For the whole horizon the upper side of \eqref{app:cells-eq-19} and the displacement test imply
+\[
+Z_{a,j}(T)\le
+ \tfrac52 h(P_a+R_a-R_{a,j})-(D_n-\tfrac12)h R_{a,j}+E_n .
+\]
+Sum this and the lower bounds over $j$. The coefficient of $hR_a$ on moving it to the left is
+$D_n-1/2-(5/2)(d-1)\ge d M/n$ since $D_n=4dM/n$ and $M/n\ge1$. Consequently
+\[
+(dM/n)\,h R_a\le \tfrac52 d h P_a+2d E_n.
+\]
+Multiplying by $n/(dM)$ gives $h R_a\le 5P_a/(2M)+4n^2 W/M$. Using $n^2/M\le n$, summing ledgers and levels, and using \eqref{app:cells-eq-18} gives
+\begin{equation}
+\sum_{n<M} R_n/n\le C_K T/M .\label{app:cells-eq-20}
+\end{equation}
+All transverse drifts from a correction have size at most $2h$ per coordinate. Equation \eqref{app:cells-eq-20} pays their aggregate, including their per-visit noise allowance from \eqref{app:cells-eq-19}. It does not require that the transverse balances decrease.
+
+\subsubsection{Charging placements to surviving signs}\label{app:cells-sec6-2}
+
+Fix $a,j$. If $Z_{a,j}(T)>1$, take the greatest $s-1\in\{0,\ldots,T-1\}$ with $Z_{a,j}(s-1)\le1$, using zero initial balances. The balance stays above one at every time from $s$ through $T$. A correction targeting $j$ cannot start that stretch, since it needs pre-balance above one. A correction targeting a different coordinate can start it. Let $P^*_{a,j}$ count placements in the stretch, allowing zero. By \eqref{app:cells-eq-19} on the stretch, the upper drift bounds and $D_n>1/2$,
+\[
+Z_{a,j}(T)\le 1+\tfrac52 h(P^*_{a,j}+R_a)+E_n.
+\]
+If $Z_{a,j}(T)\le1$, set $P^*_{a,j}=0$. Combining with the lower bound yields in both cases
+\begin{equation}
+|Z_{a,j}(T)|\le 1+E_n+\tfrac52 h(P^*_{a,j}+R_a).\label{app:cells-eq-21}
+\end{equation}
+
+Every placement counted by $P^*_{a,j}$ has its $j$th mark surviving to the end on its own board. A later equal rank on that board would require the same cell, chart and ordinal, which cannot recur. For a plus at $i_j$, an adverse later rank on the same board would come from $i'_j\le i_j-B_n$, forcing $i_j\ge B_n$, so no clipping occurs. Its candidate satisfies
+\[
+x'_j\le (i_j-B_n+1)/n,\qquad p_j-x'_j\ge (B_n-2)/n\ge D_n/n.
+\]
+For a minus an adverse later rank has $i'_j\ge i_j+B_n$, so
+$x'_j-p_j\ge(B_n-2)/n\ge D_n/n$. The transverse cells and chart agree by the board index. The old signed balance immediately before this alleged later placement is above one. Thus some correction would be compulsory, precluding every placement, even if the selected correction concerned a different ledger. This proves strict survival. The map from charged placement-coordinate pairs to board writes is injective, since each placement writes once on each of its differently indexed coordinate boards.
+
+At a leaf $n=M$, \eqref{app:cells-eq-19} and the rounding error give a per-coordinate upper bound on absolute terminal balance of $3P_a/(2M)+2M W$ for a leaf of $P_a$ visits. Every ledger's pivot balance is the negative sum of its other balances, since the outcome and price each sum to one. Thus the full norm is at most twice the sum of the nonpivot absolute balances. From \eqref{app:cells-eq-18}, \eqref{app:cells-eq-20}, \eqref{app:cells-eq-21} and the merging inequality, it remains to pay
+\begin{equation}
+\sum_{n<M} \frac{1}{n}\sum_b S_{n,b},\label{app:cells-eq-22}
+\end{equation}
+where $b$ indexes the boards at a level and $S_{n,b}$ counts their survivors.
+
+\subsubsection{Summation and the exponent}\label{app:cells-sec6-3}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{app:cells-thm-simultaneous}]
+The number of boards at $n$ is at most
+\[
+Kd\,n^{d-1} B_n C_n =8Kd^2 M^2 L\, n^{d-1}.
+\]
+Empty residues may be counted. Since $n^2/M\ge1$,
+$N_n=\lceil n^2/(8dM)\rceil\le 2 n^2/M$, including the singleton case. The total length of their words is $dP_n$. Apply \eqref{app:cells-eq-12} and H\"{o}lder to their lengths, with the bound interpreted as zero when $P_n=0$. We get
+\begin{equation}
+\frac1n\sum_b S_{n,b}
+ \le C_K \frac1n(n^2/M)^{H\beta}
+            (M^2 L n^{d-1})^\beta P_n^{1-\beta}
+ = C_K (M^{2-H} L)^\beta P_n^{1-\beta} .\label{app:cells-eq-23}
+\end{equation}
+The power of $n$ vanishes because $(d-1+2H)\beta=1$. There are at most $L$ internal levels. A second H\"{o}lder bound makes \eqref{app:cells-eq-22} at most
+\[
+C_K (M^{2-H} L^2)^\beta T^{1-\beta}
+   = C_K\frac{T}{M}\left(\frac{M^{K+H}L^2}{T}\right)^\beta
+   \le C_K T/M ,
+\]
+using \eqref{app:cells-eq-13}. This proves the same bound on $C_T$ on the good event. The score is at most $2T$ on every path, so the exceptional contribution is at most $2/T$. Finally $M>(T/L^2)^{1/(K+H)}/2$ and $L=O(\log(2T))$. For the bounded set of excluded small horizons use a fixed simplex point and increase $C_K$ using $C_T\le2T$. This proves Theorem~\ref{app:cells-thm-simultaneous}.
+\end{proof}
+
+
+\subsection{An instance with Gaussian pairs}\label{app:ledger-examples}
+\begin{corollary}\label{app:ledger-mainthm}
+There are constants $C,C'$ such that for all $T\ge1$
+\[
+ V_T^{(3)}\le C\,T^{240609/340609}(1+\log(2T))^8,\qquad
+ V_T^{(3)}\le C'\,T^{\gfMultKThreeOldPureFrac},\qquad \gfMultKThreeOldPureFrac<0.706410 .
+\]
+\end{corollary}
+\begin{proof}
+Take $h=4061/10000$ and
+\[
+ q=\frac{141}{100},\quad a=\frac{301}{250},\quad a'=\frac{611}{500},\quad
+ b'=\frac{47}{25},\quad r=\frac54,\qquad
+\begin{array}{c|ccc}
+ y&d&e&g\\\midrule
+ 0&493/500&493/500&2\\
+ 1/5&1&163/200&183/100\\
+ 29/50&49/40&14/25&79/50\\
+ 18/25&43/25&43/25&43/25
+\end{array}
+\]
+(L1) is Theorem~\ref{thm:gaussian}, because for all three pairs
+$\cos^2(\pi h)<(1-1/\alpha)(1-1/\gamma)$; this is a rational check using
+$\pi>314159/100000$ and the alternating cosine polynomial through degree twelve.
+(L2) is read off, and in (L3) the last quantity is $61/50000$.
+For (L4) use $(P_f^{\rm own},P_l^{\rm own})$ on the first interval,
+$(P_f^{\rm wide},P_l^{\rm own})$ on the second, and
+$(P_f^{\rm wide},P_l^{\rm full})$ on the third.  The smallest differences between
+the budget exponent $2-t_0+y$ and the payment exponents are
+\[
+\begin{array}{c|cc|cc|cc}
+\text{interval}&\multicolumn{2}{c|}{1}&\multicolumn{2}{c|}{2}&\multicolumn{2}{c}{3}\\
+ y&0&1/5&1/5&29/50&29/50&18/25\\\midrule
+\text{smallest slack}&\frac{3}{10000}&\frac{11483}{1000000}&\frac{11483}{1000000}&\frac{17589}{2000000}&\frac{17589}{2000000}&\frac{287}{62500}
+\end{array}
+\]
+and the two conditions for $v>u^Y$ hold with slacks $17787/62500$ and $287/62500$.
+These are $2\cdot(20+17+17)+2=110$ comparisons of rationals.
+The same $110$ comparisons, the angle conditions, and (L3) also hold at $h_0=40609/100000<h$, with smallest slack $27/100000$.
+Theorem~\ref{thm:ternary_ledger} at $h_0$ gives the first bound, and since $1-1/(3+h_0)<1-1/(3+h)=\gfMultKThreeOldPureFrac$, the logarithms are absorbed in the second.
+\end{proof}
+
+\subsection{Limits of the ledger}\label{app:ledger-wall}
+The following statements limit proofs of this kind.
+They say nothing about the game itself.
+Call a pair $(\alpha,\gamma)$ \emph{Gaussian at $h$} if $(1-1/\alpha)(1-1/\gamma)>\cos^2(\pi h)$, which is the condition under which Theorem~\ref{thm:gaussian} supplies (L1).
+
+\begin{proposition}[Walls of the ternary ledger]\label{app:ledger-wallthm}
+Suppose that an admissible schedule for $h$ exists.
+\begin{enumerate}[label=(\alph*)]
+\item If $d_0\ge1$ and $(q,q)$ is Gaussian at $h$, then $h>2/5$. The exponent is then larger than $1-1/(3+\frac25)=\gfMultKThreeOldLedgerWallFrac=0.70588\ldots$
+\item If $(q,q)$ is Gaussian at $h$, then $h>1/3$, whatever the first row is. The exponent is then larger than $1-1/(3+\frac13)=\gfMultKThreeScalarWall$.
+\item If $(a,2)$ is Gaussian at $h$, then $h>1/3$ as well, whatever the pair $(q,q)$ is.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+At $y=0$ the placement payment of the first coordinate has exponent $cd_0$ or, in the wide form, $c$, and the wide form requires $d_0\le1$.
+So (L4) gives in both cases
+\begin{equation}\label{eq:ledger-first-row}
+ 2-t_0-cd_0=2(1+h-q)+(1-h)(1-d_0)>0 .
+\end{equation}
+If $d_0\ge1$ this gives $q<1+h$; in general $d_0>0$ gives $q<(3+h)/2$.
+The pair $(q,q)$ is Gaussian at $h$ exactly when $q>1/(1-\cos\pi h)$, and this lower bound decreases in $h$ while the two upper bounds increase.
+At $h=2/5$ we have $\cos(2\pi/5)=(\sqrt5-1)/4>2/7$, so the lower bound exceeds $7/5=1+h$; this proves (a).
+At $h=1/3$ the lower bound is $2>5/3=(3+h)/2$; this proves (b).
+
+For (c) use two more payments at $y=0$.
+The exponent $2-g_0+cd_0$ of~\eqref{eq:ternary-42} gives $g_0>t_0+cd_0$, and the exponent of $W_f^*$ is at least $2-d_0+a-2q+cg_0$, which gives $a<1+h+d_0-cg_0$.
+Together,
+\[
+ a<1+h+(1-c^2)d_0-ct_0 .
+\]
+Since $q>1$ we have $t_0>1-h=c$, and~\eqref{eq:ledger-first-row} says that $d_0<(2-t_0)/c$.
+The right side decreases in $t_0$ after this substitution, so
+\[
+ a<(2-c)+(1-c^2)\,\frac{2-c}c-c^2=(2-c)\Bigl(1+\frac1c-c\Bigr)-c^2 .
+\]
+This decreases in $c$ and equals $2$ at $c=\frac23$.
+So $a<2$ if $h\le1/3$, while $(1-1/a)\cdot\frac12>\cos^2(\pi h)\ge\frac14$ forces $a>2$.
+\end{proof}
+
+Numerically the two sides of (b) meet near $h=0.3669$, that is at the exponent $\gfMultKThreeOwnLedgerNum$.
+The schedule of Corollary~\ref{app:ledger-mainthm} is not subject to (a), because its first row has $d_0=493/500$; this is what permits $q=1.41>1+h=1.4061$.
+The slack $2(1+h-q)+(1-h)(1-d_0)$ equals $2573/5000000$ there.
+In Appendix~\ref{app:sharpened-upper-bounds} the pair $(q,q)$ is not Gaussian, so (a) and (b) do not apply, and the exponent $\gfMultKThreePureFrac=0.70596\ldots$ obtained there is still a little above $\gfMultKThreeOldLedgerWallFrac$.
+Part (c) does apply: to certify an exponent $\gfMultKThreeScalarWall$ or less, this ledger needs a pressure bound for an asymmetric pair $(a,2)$ that no Gaussian path gives.
+
+
+\subsection{Exact 49-state folded path-tilt arrays}\label{comp:49state-arrays}
+The two exact path-tilt rows used below are supplied here as integer arrays divided by $10^6$.  For folded indices $i=0,\ldots,24$, the first row has center entries
+\[
+\begin{array}{rrrrrrr}
+35364&35353&35321&35266&35189&35088&34960\\
+34805&34620&38991&38755&38487&38184&37838\\
+37454&37030&36553&36030&35460&34824&34132\\
+33385&32555&31659&30698
+\end{array}
+\]
+and outward entries
+\[
+\begin{array}{rrrrrrr}
+482318&480128&477949&475783&473631&471497&469383\\
+467294&465236&451164&447998&444775&441476&438144\\
+434731&431211&427644&423960&420123&416219&412140\\
+407829&403418&398731&393672
+\end{array}.
+\]
+The second row has center entries
+\[
+\begin{array}{rrrrrrr}
+36358&36346&36315&36259&36182&36079&35952\\
+35794&35608&40060&39824&39557&39252&38906\\
+38524&38099&37623&37101&36530&35894&35202\\
+34452&33619&32719&31752
+\end{array}
+\]
+and outward entries
+\[
+\begin{array}{rrrrrrr}
+481821&479646&477481&475333&473195&471081&468982\\
+466918&464878&450829&447655&444430&441120&437782\\
+434366&430837&427264&423577&419730&415820&411739\\
+407420&403004&398320&393256
+\end{array}.
+\]

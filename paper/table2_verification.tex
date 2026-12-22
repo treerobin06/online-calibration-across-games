@@ -1,20 +1,20 @@
-\begin{table}[t]
-\caption{\textbf{Three-tier verification scope across Lean~4.19.0 and exact-rational verifiers.}
-Tier~I checks $\gfLeanTheorems$ theorems across $\gfLeanModules$ modules ($\gfLeanWarnings$ warnings, $0$ \texttt{sorry}, standard axioms only); Tier~III pairs analytic proofs with 19 read-only pure-\texttt{Fraction} verifiers (\texttt{0 float}, \texttt{0 assert}, \texttt{-B == -B -O}; full map in Appendix~\ref{app:roadmap}).}\label{tab:verification_scope}
+\begin{table}[!ht]
+\caption{\textbf{The trust contract: which statement rests on what.}
+The Lean~4.19.0 library holds $\gfLeanTheorems$ theorems in $\gfLeanModules$ modules (counted in the compiled environment; about $2{,}100$ are stated in the source files), and the unified suite adds $\gfLeanUnifiedModules$ modules with $\gfLeanUnifiedTheorems$ audited theorems.
+The library builds with $\gfLeanWarnings$ warnings; neither contains \texttt{sorry}, and both use only the axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+Table~\ref{tab:app_replay_map} lists the files.}\label{tab:verification_scope}
 \centering
 \footnotesize
-{\setlength{\tabcolsep}{2.2pt}%
-\begin{tabularx}{\columnwidth}{@{}P{.20\columnwidth}P{.50\columnwidth}Y@{}}
+{\setlength{\tabcolsep}{3.5pt}%
+\begin{tabularx}{\textwidth}{@{}P{.13\textwidth}P{.585\textwidth}Y@{}}
 \toprule
-Tier & Certified claim & Scope (Audit) \\
+Tier & Statements & What the reader has to trust \\
 \midrule
-\rowhl \textbf{I: Lean} & \best{$g_*{\le}g_G{<}\gfGGShortFrac{<}\tfrac{3}{5}$}; $M_1{<}\sqrt{n}$; 4 games & Uncond.\ ($0$ \texttt{sorry}) \\
-\textbf{I: Lean} & $V_T{=}o(F_T^{(3)})$; \texttt{M\_SELF}; walls; floor & Uncond.\ (std.\ ax.) \\
-\textbf{II: Cond.} & Hidden-OU $g_* > .580276$ & Given bridge \\
-\rowhl \textbf{III: Frac} & \best{$g_{\mathrm{NG}}{<}\gfNGGHiDec{<}g_G$} & Non-Gauss.\ (App.~\ref{app:roadmap}) \\
-\textbf{III: Frac} & $g_*{>}\gfLBGOutSeven$; $V_T/F_T{=}O(L^{5-4g_*})$ & Lower, $T{\le}8$ (\texttt{Frac}) \\
-\textbf{III: Frac} & $K{\ge}3$ ($r{=}1$): $.648210$, $.710296$, $\tfrac{13}{16}$ & Offs./Spern.\ (\texttt{Frac}) \\
-\textbf{III: Frac} & $(K,r)$ cliff $\Theta(T^{1/r})$; 11 walls & All 19 suites (\texttt{PASS}) \\
+\rowhl \textbf{I}\enspace Lean~4 & \best{$V_T\le C\,T^{g_*}L^{2-g_*}$ and $g_*<\gfGGShortFrac<3/5$} (Theorems~\ref{thm:common} and~\ref{thm:gaussian}); $F_T\le B_T=O_T\le V_T$; $M_1(n)\le\sqrt n$ and both bounds of Theorem~\ref{thm:heat_valley}; $F_T^{(3)}\ge2^{-19}T^{5/8}$, hence $V_T=o(F_T^{(3)})$ (Theorem~\ref{thm:multiclass_lower}(a)); wall~6 and the closing inequality of wall~1 (companion technical report, Section~7) & The Lean kernel, Mathlib, and that the formal statements say what the text says \\
+\mbox{\textbf{I-core}\enspace Lean~4} & Finite arithmetic over $\mathbb Q$: tilt algebra for the slice bound $\gfSliceTiltFreeLoFrac$, the exact two-round identities for $K\ge2$ (companion technical report, Sections~2 and~5), and comparisons between records proved elsewhere & The same for the arithmetic; the analysis and the games around it are Tier~III \\
+\textbf{II}\enspace Lean~4 & The common exponent of Theorem~\ref{thm:common}, given its lower bound on $F_T$; $g_*>0.580276$, given a continuum comparison and bounds on its two integrals (unused) & The same, plus the stated hypotheses \\
+\midrule
+\textbf{III}\enspace Proof & \best{$g_*\le\gfPVGFrac<\gfPVShortDec$} (Theorems~\ref{thm:master} and~\ref{thm:poisson_valley}) and $g_*>\gfLBGOutSeven$ (Theorem~\ref{thm:lower5coord}); the law~\eqref{eq:gaussian_pair} for all powers and the digits in~\eqref{eq:gG}; the lower bound on $F_T$ in Theorem~\ref{thm:common}, hence the common exponent; Theorems~\ref{thm:families}, \ref{thm:multiclass_upper}, \ref{thm:multiclass_lower}(b)--(c), \ref{thm:three_exponents}, and~\ref{thm:outer_lr}; the short games, the bounds on bits and time, and the remaining obstructions (companion technical report) & The written proofs; programs recheck the finite inequalities, and a few short games have separate certificates \\
 \bottomrule
 \end{tabularx}}
 \end{table}

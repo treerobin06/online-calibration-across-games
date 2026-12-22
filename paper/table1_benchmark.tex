@@ -1,21 +1,25 @@
-\begin{table*}[t]
-\caption{\textbf{Excursion accounting collapses the binary bracket below $3/5$, and nonlinear transport improves on $g_G$.}
-Outward-rounded endpoints (Tier~I Lean~4 $g_G < \gfGGHiDec$; Tier~III $g_{\mathrm{NG}} < \gfNGGHiDec < 0.5905097 < g_G$; $V_T/F_T = O(L^{5-4g_*}) = o(L^{\gfRatioPolylogHiDec})$; $g_3 \ge \gfMultKThreeLowerFrac$, $g_K \ge 2/3$ for $K\ge 4$) and 6-decimal outward widths from exact endpoints; Dai--Fishelson prove the upper end only. Shading marks our bound, \best{bold} best, \second{underline} runner-up; $^{\dagger}$upgrades \citet{noarov}.}\label{tab:master_benchmark}
+\begin{table}[!b]
+\caption{\textbf{Sequential calibration from 1998 to 2026.}
+The binary column brackets the growth exponent $g_*$ of cumulative $\ell_1$ error, with endpoints rounded outward and widths computed from exact values.
+Rows marked $\uparrow$ or $\downarrow$ prove only the lower or only the upper end; the other end is the best bound known at the time.
+\emph{Poly-bit} gives the exponent reached with polynomially many bit operations, and the last column brackets the ternary exponent in the same score.
+Shading marks this work, \best{bold} the strongest entry, and \second{underline} the runner-up where comparable.
+$^{\dagger}$Our upper bound inserted into \citet[Thm.~1.1, Cor.~2.11]{noarov}, whose algorithm needs $O(\log(2t))$ time in round~$t$. $^{\ddagger}$Classical grid-rounding corollary of the same approach for three outcomes.}\label{tab:master_benchmark}
 \centering
 \footnotesize
-{\setlength{\tabcolsep}{2.0pt}%
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllrccl@{}}
+{\setlength{\tabcolsep}{1.4pt}%
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcllcll@{}}
 \toprule
-Source & Scope & Binary $g_*$ bracket & Width & $<3/5$? & Poly-bit & $K=3$ multiclass \\
+Source & Games & Binary exponent & Width & $<3/5$? & Poly-bit & Ternary \\
 \midrule
-Foster--Vohra '98 & $O,V$ & $[1/2,\, 2/3]$ & 0.166667 & No & \na{} & $3/4$ \\
-Qiao--Valiant '21 & $V$ lower & $[0.528,\, 2/3]$ & 0.138667 & Open (\S4) & \na{} & \na{} \\
-Dagan et al.\ '25 & $O,V$ & $[0.54389,\, 2/3-\varepsilon]$ & $<$0.122777 & No & \na{} & \na{} \\
-Dai--Fishelson '26 & $V$ upper & $[0.54389,\, 0.662942288]$ & 0.119053 & No & \na{} & \na{} \\
-Chen '26 & $O,V$ & $[1387/2500,\, 40/61]$ & 0.100938 & No & \na{} & \na{} \\
-Zou '26 & $O,V$ unif. & $(\gfZouLoOutSix,\, 3000/4703]$ & 0.066744 & No & $500/779$ & \na{} \\
-Noarov '26 & $O,V$ rev. & $(\gfNoarovLoOutSix,\, 200/329]$ & \second{0.027823} & No & \second{$200/329$} & \na{} \\
-\rowhl\textbf{This work} & $\mathbf{F{\le}B{=}O{\le}V}$ & $\mathbf{(\gfLBGOutSeven,\, g_{\mathrm{NG}}]}$ & $\mathbf{<\gfWidthOut}$ & \best{Yes} & $\mathbf{<\gfGGShortFrac}^{\dagger}$ & $\mathbf{[\gfMultKThreeLowerOutSix,\, \gfMultKThreeThmThreeOut)}$ \\
+Foster--Vohra \citeyearpar{foster} & $O,V$ & $[1/2,\,2/3]$ & $0.166667$ & No & \na{} & $\le 3/4^{\ddagger}$ \\
+Qiao--Valiant \citeyearpar{qv} & $V^{\uparrow}$ & $[0.528,\,2/3]$ & $0.138667$ & Open (\S4) & \na{} & \na{} \\
+Dagan et al.\ \citeyearpar{dagan} & $O,V$ & $[0.54389,\,2/3-\varepsilon]$ & $<0.122777$ & No & \na{} & \na{} \\
+Dai--Fishelson \citeyearpar{dai} & $V^{\downarrow}$ & $[0.54389,\,0.662942288]$ & $0.119053$ & No & \na{} & \na{} \\
+Chen \citeyearpar{chen} & $O,V$ & $[1387/2500,\,40/61]$ & $0.100938$ & No & \na{} & \na{} \\
+Zou \citeyearpar{zou} & $O,V$ & $(\gfZouLoOutSix,\,3000/4703]$ & $0.066744$ & No & $500/779$ & \na{} \\
+Noarov \citeyearpar{noarov} & $O,V$ & $(\gfNoarovLoOutSix,\,200/329]$ & \second{$0.027823$} & No & \second{$200/329$} & \na{} \\
+\rowhl\textbf{This work} & $\boldsymbol{F,B,O,V}$ & $\boldsymbol{(\gfLBGOutSeven,\,\gfPVGOutSix]}$ & \best{$\boldsymbol{<\gfWidthOut}$} & \best{Yes} & \best{$\boldsymbol{\gfPVShortFrac}$}$^{\dagger}$ & \best{$\boldsymbol{[\gfMultKThreeLowerAllH,\,\gfMultKThreePureOut)}$} \\
 \bottomrule
 \end{tabular*}}
-\end{table*}
+\end{table}
