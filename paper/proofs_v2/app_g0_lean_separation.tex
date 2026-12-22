@@ -1,0 +1,54 @@
+\subsection{Unconditional Lean~4 Ternary Separation (\texorpdfstring{$F_T^{(3)} \ge 2^{-19}T^{5/8}$}{FT(3) >= 2(-19) T(5/8)}) and \texttt{M\_SELF} Amplification}\label{app:lean_separation}
+Before presenting the first-split repair construction (Section~\ref{app:g_mc_s1}), we record the elementary square-sweep proof of $F_T^{(3)} \ge 2^{-19}T^{5/8}$, which is unconditionally kernel-checked in Lean~4.19.0 (\path{OneExponent/MulticlassSeparation.lean}) and yields $V_T = o(F_T^{(3)})$ directly from Theorem~\ref{thm:gaussian}.
+
+Let $f_t(p)$ denote the predictable mass assigned to exact price $p$ on the three-outcome simplex $\Delta_3$.
+Point forecasts have unit mass at one price.
+The score is $C_T=\sum_p\|B_p(T)\|_1$ for $B_p(t)=\sum_{s\le t} f_s(p)(e_{Y_s}-p)$.
+Fractional strategies use finite supports at outcome prefixes; after fixing a private tape the finite observation tree uses finitely many prices in total.
+
+\begin{proposition}[Elementary $T^{5/8}$ ternary lower bound; Lean-checked]\label{prop:square_sweep}
+For every $T\ge 1$, there exists one oblivious law on ternary strings such that every fractional or point strategy has $\E C_T\ge 2^{-19}T^{5/8}$, even knowing the law.
+In particular, $F_T^{(3)} \ge 2^{-19}T^{5/8}$ for every $T \ge 1$, whence $V_T = o(F_T^{(3)})$ by Theorem~\ref{thm:gaussian}.
+\end{proposition}
+
+\begin{proof}
+Write $b=\lfloor T^{1/8}\rfloor$, $n=b^2$, $L=b^6$, $h=1/(16n)$.
+Divide the increasing list $0,\dots,n-1$ into $b$ successive rows of $b$ cells.
+At cell $j$ generate $L$ independent trials with law
+\[
+ x_j=1/8+(2j+1)/(8n),\qquad q_j=(x_j,1/2-x_j,1/2).
+\]
+Visit rows in increasing order, but cells inside each row in decreasing order.
+An independent $1/b$ coin after each cell can end that row; another independent $1/b$ coin after each row can end the board.
+A boundary forces local termination regardless of the corresponding coin (sample dummy coins there too).
+Active play uses at most $nL\le T$ trials, and the expected number of visited cells is $\bigl(b[1-(1-1/b)^b]\bigr)^2\ge n/4$.
+Choose the padding mode independently with equal probabilities: in \emph{drift mode}, choose a fair sign $D$ and fill to $T$ with class~$1$ for $D=+$ and class~$2$ for $D=-$; in \emph{noise mode}, fill with independent trials of law $(1/4,1/4,1/2)$.
+The whole string can be sampled in advance, and the active history has the same law in both modes.
+
+\paragraph{First-coordinate protection.}
+At entry to cell $j$, its inner-stop coin designates an event $G_j^+$ of probability $1/b$ on which every later cell has larger index, and its row's outer-stop coin designates $G_j^-$ of probability $1/b$ on which every later cell has smaller index.
+Neither event depends on outcomes or actions inside the current block.
+Put $D_*=\E\sum_{\text{active }t,p}f_t(p)|x_{j(t)}-p_1|$.
+Fix $p$, let $B,B'$ be its first-coordinate balances just before and after a visited block, and let $d=+$ if $x_j\ge p_1$, else $d=-$.
+For $U=(dB')_+-(dB)_+$, the identity $U-\frac12(|B'|-|B|)=\frac12 d(B'-B)$ implies $\E\sum_{j,p}U\ge D_*/2$.
+In drift mode collect $U$ only on $G_j^d\cap\{D=d\}$ (conditional selection probability $1/(2b)$ even given the observed block).
+Conditioning on the complete latent schedule, its coins, and $D$, from each price's first collected block onward all remaining active means satisfy $D(x_\ell-p_1)\ge0$, so $(DB)_+$ has nonnegative conditional expected increment through padding.
+Telescoping yields $\E[C_T\mid\mathrm{drift}]\ge D_* /(4b)$.
+
+\paragraph{Transverse noise.}
+The price sets $P_j=\{p:|p_1-x_j|<h\}$ are pairwise disjoint.
+In noise mode set $A_{j,t}=\sum_{p\in P_j}f_t(p)$ and $M_j(t)=\sum_{s\le t}A_{j,s}(\one_{Y_s=3}-1/2)$, which are martingales conditional on the schedule through time $T$.
+Let $X_j$ be the change of $M_j$ on cell $j$'s block $J_j$ (zero if unvisited) and $m_j=\E\sum_{t\in J_j}A_{j,t}$.
+Conditional Jensen and summing the third-coordinate ledger over $P_j$ yield $\sum_j\E|X_j|\le 2\sum_j\E|M_j(T)|\le 4\E[C_T\mid\mathrm{noise}]$.
+Orthogonality and Cauchy--Schwarz give $\E X_j^2=\frac14\E\sum_{J_j}A_{j,t}^2\ge m_j^2/(4L)$, while the fourth-moment recursion gives $\E X_j^4\le (3L^2-2L)/16$.
+Hence $\E|X_j|\ge (\E X_j^2)^{3/2}/(\E X_j^4)^{1/2}\ge m_j^3/(2\sqrt3\,L^{5/2})$.
+
+\paragraph{Balancing the two cases.}
+Expected active mass is at least $nL/4$.
+If off-cell mass is at least $nL/8$ in expectation, drift mode gives $\E C_T\ge \frac{hnL}{64\,b}=b^5/1024$.
+Otherwise $\sum_jm_j\ge nL/8$, and Jensen with the noise bound gives $\E C_T\ge n\sqrt L/(8192\sqrt3)>b^5/16384$.
+Since $b\ge T^{1/8}/2$ for $T\ge 2^8$ (and small $T$ is immediate from $F_T^{(3)}\ge 1/2$), $F_T^{(3)}\ge 2^{-19}T^{5/8}$ follows for every $T\ge 1$.
+\end{proof}
+
+\paragraph{Self-contained Lean amplification (\texttt{M\_SELF}).}
+In \path{OneExponent/MulticlassSelfContained.lean}, iterating the self-contained protected-block recursion with zero external knot tables unconditionally proves $g_{\mathrm{self}}(3) = \gfMSelfKThreeFrac > \gfMSelfKThreeOutSix$ and crosses $2/3$ at $K=65{,}537$; Section~\ref{app:g_mc_s1} below improves this to $g_3 \ge \gfMultKThreeLowerFrac > 0.648 > 9/14$ and $K \ge 4 \implies g_K \ge 2/3$ via first-split repair.

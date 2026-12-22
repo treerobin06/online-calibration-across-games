@@ -1,4 +1,6 @@
+% CRAFT_STYLE_CANON_VERSION: craft-v6-20261220
 % Shared publication TikZ style (SSOT alongside paper_plot_style.py & paper_table_style.tex).
+% Safe for acmart, ICML, NeurIPS, KDD, PVLDB, ACL, Overleaf, and arXiv (standard TikZ + xcolor only).
 % Placement: copy alongside main.tex and \input{paper_tikz_style} AFTER all \usepackage, right before \input{paper_table_style}.
 % Theme: default neutral (double-blind safe); for arXiv/CR green, call \usetikztheme{green}\usetbltheme{green} right after \begin{document}.
 % All helpers use \providecommand / tk-prefixed styles so existing paper macros never clash.
@@ -7,6 +9,8 @@
 \RequirePackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,fit,calc,decorations.pathreplacing}
 
+% Nominal TikZ header/label and math subscript sizes (Craft-V6 Opus floor: >= 7.0pt printed text, >= 6.8pt math subscripts)
+% Craft-V6 rules: (1) trace ONE self-consistent worked example across all zones; (2) no right KPI card column or heavy dark marketing cards (omit KPIs or place <=2 in a pale bottom strip); (3) sync \caption and \Description whenever revising example numbers.
 \DeclareMathSizes{8.0}{8.0}{6.8}{6.8}
 \DeclareMathSizes{7.0}{7.0}{6.8}{6.8}
 \providecommand{\tikzhdr}{\fontsize{8.0pt}{9.4pt}\selectfont}
@@ -122,8 +126,9 @@
   tkarraux/.style={-{Stealth[length=4.0pt,width=2.9pt]}, line width=0.85pt, color=tkAuxDeep},
   tkarrdash/.style={-{Stealth[length=3.8pt,width=2.8pt]}, line width=0.70pt, dashed, color=tkMuted},
   tklbl/.style={font=\tikzsm, text=tkInk, inner sep=1.2pt, fill=white, rounded corners=1.2pt},
+  % Concrete Running Example instance chip (Craft-V5: crisp white fill + hairline border for named semantic examples like Health/Law/Myths or SQL rows)
   tkexample/.style={draw=tkBorder, fill=white, rounded corners=1.5pt, line width=0.55pt, inner xsep=3.0pt, inner ysep=1.6pt, font=\tikzsm, text=tkInk, align=center},
-  % Legacy compatibility aliases
+  % Legacy S4/S16 compatibility aliases ONLY (DEPRECATED — blocked by pdf-craft-audit --gate on new/revised TikZ)
   tkcanvas/.style={draw=tkBorder, fill=tkSlateTint, rounded corners=3.5pt, line width=0.6pt},
   tkshadow/.style={fill=black!6, rounded corners=3pt, draw=none},
   tkcard/.style={draw=tkHero!75!black, fill=white, rounded corners=2.4pt, line width=0.70pt, align=center},

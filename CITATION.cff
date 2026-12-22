@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "If you use this preprint, Lean 4 formalization, or certificate verifiers, please cite it as below."
-title: "Online Calibration Across Games and Dimensions"
-version: "v1.0-preprint-20261221"
-doi: "10.5281/zenodo.25493449"
-date-released: "2026-12-21"
+message: "If you use this preprint, Lean 4 formalization, or exact-rational verifiers, please cite it as below."
+title: "Online Calibration Below the Square-Root Barrier Across Games and Dimensions"
+version: "v2.0-preprint-20261222"
+doi: "10.5281/zenodo.25493448"
+date-released: "2026-12-22"
 url: "https://github.com/treerobin06/online-calibration-across-games"
 repository-code: "https://github.com/treerobin06/online-calibration-across-games"
 license: "MIT"
@@ -27,5 +27,6 @@ keywords:
   - sequential calibration
   - online learning
   - minimax theory
+  - fractional Gaussian noise
   - formal verification
   - Lean 4

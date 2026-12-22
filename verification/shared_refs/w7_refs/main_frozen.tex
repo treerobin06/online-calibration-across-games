@@ -1,0 +1,1250 @@
+\documentclass{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfobjcompresslevel=0
+\usepackage{microtype,booktabs,array}
+\usepackage[hyperfootnotes=false]{hyperref}
+\usepackage{icml2027}
+\usepackage{amsmath,amssymb,amsthm}
+\hypersetup{pdfauthor={Anonymous Authors},pdftitle={One Exponent for Binary Online Calibration}}
+\icmltitlerunning{One Exponent for Binary Online Calibration}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\lead}[1]{\par\noindent\textbf{#1}\enspace}
+\begin{document}
+\raggedbottom
+\twocolumn[
+\icmltitle{One Exponent for Binary Online Calibration}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Author}{anon.email@domain.com}
+\icmlkeywords{sequential calibration, online learning, minimax theory}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+\begin{abstract}
+Can an opponent who observes past forecasts increase the power of the horizon in binary calibration error?
+We show that the answer is no for simultaneous play and cumulative exact-price error.
+Four games, from fractional accounting to adaptive point forecasting, have one exponent.
+It is determined by a test on finite random words: at each arrival multiply the two conditional probabilities that the remaining symbols all lie strictly on one side.
+A finite violation forces a lower bound at every sufficiently large horizon.
+Conversely, a hidden ordering of exit histories converts the same test into a forecasting guarantee.
+A multitype construction and a signed entropy bound give a common exponent above $0.5725458>4/7$ and below $8/13$. Both certificates are printed in full.
+\end{abstract}
+
+\section{Introduction}
+Predict $1/2$ twice and observe $0,1$: the two entries in that price bucket cancel. Change the second price to $1/2+\delta$ for arbitrarily small $\delta>0$ and the cost jumps from zero to $1-\delta$. Can an opponent exploit past prices to frustrate this cancellation? We find a common growth power
+\[
+ \frac47<\frac{822947}{1437347}<g\le\frac{15999}{25999}<\frac8{13}<\frac58
+\]
+even when the opponent can adapt. The key is a different threshold $s_*<3/5$ for ordered sequences.
+
+For a known horizon $T$, a forecaster announces $p_t\in[0,1]$ while an opponent simultaneously selects $y_t\in\{0,1\}$. The objective is to minimize the expectation of
+\[
+ C_T=\sum_p\left|\sum_{t:p_t=p}(y_t-p)\right|.
+\]
+The outer sum ranges over distinct announcements, not intervals. In particular, rounding a nearby pair to a common grid point does not approximate this objective uniformly.
+
+\lead{Which game?}
+The opponent might fix the string before play, or choose its next bit after observing all earlier realized prices and outcomes. The forecaster might know the law of the string, or only know that the string is fixed. The forecaster might even be allowed to distribute fractions of one round across buckets instead of sampling a single price. These distinctions affect the constraints on a legal policy. We compare all four at the same scale without identifying their finite values.
+
+\lead{What changes?}
+The asymptotic question goes back to \citet{foster}. Sidestepping \citep{qv} and sign preservation with reuse led to a lower bound of order $T^{0.54389}$ \citep{dagan}. More recently, \citet[Table~1]{chen} reports a lower exponent $0.5548$ and an adaptive upper exponent $0.655738$. Theorem~15 there separates two reductions, not the powers of the two games. Our argument uses a different quantity on both sides. It charges an arrival by its prospects in \emph{both} directions before the suffix is known. This preserves the information needed to price a surviving forecast as well as the information needed to force one.
+
+\lead{An example of the difficulty.}
+Consider many returns to the same part of the price range before the mean moves elsewhere. A forecaster would like to pay once for opening the bucket, not once per visit. The last visit is not generally recognizable when it occurs. A lower-bound construction faces the reverse problem: a block may appear useful only after later choices are revealed. Selecting that block retrospectively need not give the conditional probabilities used to analyze it.
+
+Our test uses only the information available on entry. The upper proof hides a random direction when summarizing the end of a run. The lower proof selects visits before inspecting their continuations. These two choices let the same finite inequality control the cost of forecasting and the cost that can be forced against any forecaster.
+
+\clearpage
+\section{The variational functional \texorpdfstring{$D_s$}{Ds} and Theorem 1}
+
+\lead{Information and values.}
+Private random tapes are independent. Past outcomes and the forecaster's own history are available to the forecaster. We use four cumulative minimax costs.
+\begin{itemize}
+\item $F_T$: at every outcome prefix choose a deterministic finite distribution $z_t$. Against the worst string the cost is $\sum_p|\sum_t z_t(p)(y_t-p)|$. The distribution itself enters the ledger.
+\item $B_T$: maximize over presampled string laws the minimum expected $C_T$ of a point forecaster told the law but not the draw.
+\item $O_T$: minimize over private randomized point policies the maximum expected $C_T$ over fixed strings.
+\item $V_T$: as for $O_T$, but the opponent can condition on all past prices and outcomes. The current price is hidden until both choices are made.
+\end{itemize}
+For example, a predictable mixture of past-dependent strategies in the third game must still account for the actual sampled bucket. Taking the expectation inside the absolute value would change the game.
+
+\lead{A word carries a filtration.}
+Consider any finite probability tree of arrivals on the ordered alphabet $[N]=\{1,\ldots,N\}$. At a reached vertex $v$, the current symbol $x_v$ and entry history are observed. Each history refines all earlier entries. Extra signals, repeated symbols, early termination and empty words are allowed. Private continuation draws are not automatically entry signals. Let $q_v$ be the reach probability and put
+\[
+ \begin{aligned}
+ p_v^+&=\Pr(\text{all later symbols exceed }x_v\mid v),\\
+ p_v^-&=\Pr(\text{all later symbols are below }x_v\mid v).
+ \end{aligned}
+\]
+An empty suffix succeeds twice. For $s\in[0,1]$, set
+\[
+ a=1+s/2,\; Z_s=\sum_v q_v(p_v^+p_v^-)^a,
+ \; D_s(N)=\sup Z_s .
+\]
+The supremum ranges over all such trees, with no common length bound. We call $Z_s$ the pressure. Define
+\[
+ \begin{aligned}
+ s_*&=\min\{s:\ \forall N\ge2,\ D_s(N)\le N^s\},\\
+ g(s)&=(1+s)/(2+s),\qquad g=g(s_*).
+ \end{aligned}
+\]
+There are at most $N$ strict suffix minima on any realization. Thus $s=1$ passes, and continuity of each finite test makes the minimum well defined.
+
+\lead{Theorem 1 (common power).}
+Write $L=1+\lceil\log_2 T\rceil$, $\ell=1+\log_2 L$. For every fixed $\varepsilon>0$ and all sufficiently large $T$,
+\[
+ \begin{aligned}
+ \frac{c_\varepsilon T^g}{L^3\ell^{3+\varepsilon}}
+ &\le F_T\le B_T=O_T\le V_T\\
+ &\le C T^g L^{2-g}.
+ \end{aligned}
+\]
+Moreover $g>g(s)$ if and only if some finite word law has $Z_s>N^s$. A single such law forces a strictly larger exponent than $g(s)$ at all large horizons.
+
+\lead{Why $B_T=O_T$ is legitimate here.}
+Against strings, condition on a forecaster's tape. The tree uses finitely many distinct prices. Round each distinct price once, sharing its rounding across all nodes with that price, to adjacent fractions with denominator at most $T$. Preserve the original internal decisions. Each bucket with $k$ ones in $j$ visits costs $|k-jp|$, affine on the rounding gap; merging collisions can only help. The finite dictionary therefore suffices for minimax against strings.
+
+Taking the unconditional price marginals at each string prefix of a mixed tree and applying Jensen gives a fractional policy. An adaptive opponent could instead react to the rounded prices, so this argument is not used for $V_T$.
+
+\lead{A three-letter check.}
+Emit $2$, then $1$ or $3$ with equal probabilities. At the first arrival the product is $1/4$; at the last it is one. Thus $Z_0=5/4>1$. Disclosing the final draw at the first arrival would make its product zero. The two trees have exactly the same distribution of symbol sequences. This is why the variational problem specifies when signals arrive.
+
+\lead{Why an exact threshold?}
+Replacing each outer arrival by an independent inner word in lexicographic order multiplies the two lower guarantees for each direction. It follows that $D_s(NM)\ge D_s(N)D_s(M)$. Hence the limit $d(s)=\lim_N\log_N D_s(N)$ equals the supremum over $N\ge2$. Interpolating with the record count gives, for $s<t$,
+\[
+ D_t(N)\le D_s(N)\le
+ N^{(t-s)/(1+t)}D_t(N)^{(1+s)/(1+t)} .
+\]
+The function $d$ is nonincreasing and continuous, with unique fixed point $s_*$. In particular the upper implication can use $D_{s_*}(N)\le N^{s_*}$ with no exponent slack. The lower implication has to work harder: a supremum need not be attained by a word of a useful size.
+
+Appendix A proves these facts and the finite game comparison. Sections 3 and 4 describe the two transfers; Sections 5 and 6 test the same functional from opposite directions.
+
+\clearpage
+\section{Upper implication: pricing a surviving bucket}
+
+Suppose $s=s_*$ and $a=1+s/2>1$. We want a forecaster against an adaptive opponent. With a prior on its pure policies the next conditional mean is available, but requesting a fresh price near that mean on every round could leave many uncancelled buckets. We first count what it costs to open a bucket and keep it exposed. Appendix B proves the bounds in this section.
+
+\subsection{From weak to strict records}
+A sequence of interval requests naturally gives weak comparisons: later requests can return to the same interval. To see how strict pressure can pay for them, take a random word with no equal neighbors and length at most $m$. Write $w^\pm$ for conditional probabilities of weak suffix records. Let $D$ be the sign of the next move, fair if there is no move, and set $r_d=\Pr(D=d\mid\text{entry})$, $b=\min_d r_d$.
+
+Mark this arrival with probability $b/r_D$, skipping it if $b=0$. Reveal the mark, not $D$ or the coin. Among marked arrivals the next direction is fair and weak success on side $d$ has probability at least $w^d/(4r_d)$. Earlier lookaheads are resolved by the next entry. This is a change of law for a proof, not an online instruction to inspect the future.
+
+For each letter record the signed length of its current run of equal marked departure signs. Emit this coordinate with the letter \emph{before} updating. On weak success, any later marked return moves strictly along the recorded direction. The probability of a specified length-$K$ chain is at most $2^{-K}$ even when returns depend on past signs. Stopping before overflow with $K=1+\lceil\log_2(4m^2)\rceil$ gives
+\[
+ \E\sum_i(w_i^+w_i^-)^a
+ \le 16^a D_s\big(N(2K+1)\big)+1 .
+\]
+The extra alphabet factor is logarithmic in the number of requests, not in the depth of an unbounded law.
+
+\lead{Why a rare departure is affordable.}
+The mark costs a factor $2b$, but conditioning on it increases the guaranteed success probability in the rarer direction. Specifically
+\[
+ 2b\left(\frac{w^+w^-}{16r_+r_-}\right)^a
+ \ge 16^{-a}(w^+w^-)^a .
+\]
+Here $r_+r_-=b(1-b)$ and $a\ge1$. This cancellation would not follow from keeping only the expected count of one-sided records.
+
+\subsection{Paying once for an opening}
+Use dyadic intervals from width one down to $\Delta=2^{-\lceil(\log_2 T)/2\rceil}$. A request names a finest cell. Put unit mass fractionally on signed intervals containing it. For width $h$ and index $j$, positive survival means that every later index at this resolution is at least $j-3$; for negative survival the bound is at most $j+3$.
+
+Pay $h$ per surviving unit. For each signed label pay in addition $\gamma/h$ times the largest mass placed on it at a time when either direction survives. An opponent can realize this maximum by placing a single hidden coupon with the full request word. Under a law on these decorated words, finite minimax reduces the fractional problem to the cheapest conditional unit price
+\[
+ r=\min_{h,d}\{h\Pr(S_d\mid H)
+       +(\gamma/h)\Pr(Q_{h,d}\mid H)\}.
+\]
+Here $H$ is the observable request prefix; $S_d$ is survival at that width and $Q_{h,d}$ is a coupon now. The two coarsest coupons pay the total expected excess of $r$ above one. Truncate to $R=\min(1,r)$ and put aside hits below $4\Delta$.
+
+At any other hit choose the finest width $h$ with both survival probabilities at least $R/(2h)$. The coarsest qualifies, but the finest cannot. At width $h/2$ a predictably chosen sign must therefore have coupon probability at least $Rh/(4\gamma)$.
+
+\lead{Why eight colors?}
+At each chosen width sort requests by index modulo eight, preserving time order within a color. Collapse successive equal indices into runs. Distinct indices of one color differ by at least eight, so the three-cell buffer cannot hide a wrong-direction move even on the finer half-cells. In particular, for a hit $i$ of the run both conditional weak probabilities $P_{i,d}$ in the compressed sequence exceed or equal $R_i/(2h)$.
+
+A finer coupon requires at least one of these two weak successes. There can be at most four such coupons in the entire run: two half-cells times two labels. This bound has no factor for the number of returns or possible prices. It is the reason to charge a maximum rather than a sum for openings.
+
+\lead{Why the choice of scale is observable.}
+For a decorated-word law the prefix determines every conditional survival and coupon probability. Select the first failing sign at the finer width by a fixed rule. Its survival charge is below $R/2$, while every option costs at least $R$ before truncation. Thus its coupon charge alone is at least $R/2$. This reasoning uses neither the future coupon location nor the end of the current run.
+
+The sign may change from hit to hit. Bounding the run by four coupons remains valid because the cap applies to signed labels, not to intervals of time over which a sign stays preferable.
+
+\clearpage
+\subsection{A rank that conceals the direction}
+
+The coupon argument still leaves a filtration problem. A run may be long, and its final return need not be a stopping time. Let $E_d$ denote its weak success on side $d$, and let $M_d=\max_i P_{i,d}$ over its hits. Multiplying the finer coupon bound by $4\gamma R_i^{1+s}/h$ and summing yields, conditionally at run entry,
+\[
+ \E\sum_i R_i^{2+s}
+ \le C\gamma h^s\,\E\!\left[
+ \sum_{d}1_{E_d}\min(M_+,M_-)^{1+s}\right].
+\]
+The maxima can depend on information collected after entry. Bounding their product by separate unconditional expectations would lose the common word test.
+
+At exit, meaning the first differing selected hit or news of termination, put $U_d=\Pr(E_d\mid\text{exit})$. The maxima are then known, so $U_d$ can replace the indicators in the expectation. Let $f_d$ be the decreasing rearrangement of $U_d$ given entry. The first crossing of a threshold for $P_{i,d}$ bounds the decreasing rearrangement of $M_d$ by the Hardy average
+\[
+ {\cal H}f_d(x)=\frac1x\int_0^x f_d(u)\,du .
+\]
+Integrate level sets and use the Hardy inequality. The last expectation is bounded by
+\[
+ 2\left(\frac{a}{a-1}\right)^a
+       \int_0^1(f_+f_-)^a\,dx .
+\]
+The strict inequality $a>1$ is essential here.
+
+To realize the integral, choose a hidden fair direction and rank the actual exit atom by its $U_d$ for that direction. Randomize uniformly within the atom's probability interval. Reveal only the cell of the common refinement of the two sorts. Either sort produces uniform rank, so the hidden sign remains fair. On each side conditional success is at least $f_d/2$. Earlier signals use exits no later than this entry. Thus the weak-word comparison applies to these new histories.
+
+Summing over colors and dyadic widths, then applying H\"older, gives a worst-case fractional charge
+\[
+ J_\gamma\le 4T\Delta+2\gamma+
+ C T^g(\gamma L^{1+s})^{1/(2+s)}.
+\]
+Only the request sequence is visible to the resulting policy. Neither coupons nor exit ranks appear at deployment.
+
+\lead{Where the exponent enters.}
+At width $h$ the strict-word estimate bounds the integral sum by a constant times $h^{-s}L^s$. This cancels the $h^s$ in the coupon charge. Across $O(L)$ levels we get $\E\sum_i R_i^{2+s}\lesssim\gamma L^{1+s}$ on the retained hits. Passing to total cost contributes
+\[
+ T^{1-1/(2+s)}=T^{(1+s)/(2+s)}.
+\]
+The price $\gamma$ will be of order $L^2$, so its logarithmic effect after taking the root is $(3+s)/(2+s)=2-g$.
+
+\subsection{Returning to point forecasts}
+
+Write $D$ for twice the level count and $\Gamma=8L$. Start with $\gamma=2D\Gamma$. Discard probabilities below $1/(2D)$ and normalize. A deterministic choice minimizing total exponential debt keeps every label count on every interval within an additive logarithm of four times its fractional mass there. Surviving placements form a suffix for each signed label. Charging the one opening to a retained fractional mass gives
+\[
+ J^{\rm pure}_\Gamma\le 4J_\gamma+O(L^2)
+       =O(T^g L^{2-g}).
+\]
+
+Given an opponent prior, compute its next conditional mean $e$. At interval $[x,x+h)$ offer the prices $x-h$ and $x+2h$, clipped into $[0,1]$ and labeled separately. Before issuing a request, try to reuse a price with signed balance above one for which the conditional signed drift is at most $-h$. If none exists, request the finest cell of $e$.
+
+For a terminal balance above one consider its last stretch above that threshold. It starts with a placement. A later request outside the buffer would have triggered reuse instead. Hence its placements survive, and an exponential bound over all deterministic intervals pays a single logarithmic opening charge. In the bound for each sign we mask opposite-sign removals predictably; none occurs on the stretch being charged.
+
+Finally, the finite price grid was chosen before the prior. Minimax over full policies removes the prior, not by assuming a known distribution at prediction time. This proves the adaptive upper implication. The number of histories in the minimax step can be enormous.
+
+\lead{Two different randomizations.}
+For debt control, a label with fractional mass $\lambda$ is chosen with probability at most $2\lambda$ in an auxiliary lottery. With indicator $I$ and increment $I-4\lambda$, the exponential multiplier has mean at most
+\[
+ e^{-4\lambda}\big(1+2\lambda(e^{1}-1)\big)\le1 .
+\]
+A supported choice minimizing total updated exponential debt thus gives a \emph{deterministic} request table. This does not purify the final forecast strategy. Against the adaptive opponent the mixture from the last minimax step still uses private randomness.
+
+\clearpage
+\section{Lower implication: one violation covers all large horizons}
+
+A finite pressure violation can be small. The lower transfer must amplify it without assuming that high-value arrivals are mutually exclusive, or that the length of the sequence is known in advance. We give the construction first with a strict violation, then explain how to avoid an exponent loss at the limiting threshold. Details are in Appendix C.
+
+\subsection{Turning a protected direction into cost}
+Suppose a presampled word makes $K\le N$ visits to means in $[1/4,3/4]$. At each arrival, with conditional probability at least $\xi$ in either specified direction, every later mean is at distance at least $1/(2m)$ on that side. Spend $m^2$ independent Bernoulli outcomes at each mean and fill the remaining rounds with repetitions of one independent fair bit. For $T\ge Nm^2$ this forces
+\[
+                     F_T\ge \xi m\,\E K/384 .
+\]
+Why does later cancellation not remove the cost? At a price near the mean, charge the positive part of the balance on the side of the observed increment. Far away, use the side of the predictable drift. Charge only if the suffix stays on that side and the fill agrees. A charged near block must precede a suffix of favorable far blocks. Telescoping on this suffix bounds total expected charges by the terminal norm. Either enough mass is far to give drift, or the noise left at near prices has expected size proportional to $m$. The argument works with fractional assignments.
+
+\subsection{A counting law, not a visit law}
+Fix $Z=Z_s>n^s$ and $a=1+s/2$. On positive contributors use natural logarithms and write
+\[
+ \begin{aligned}
+ f_i&=(p_i^+p_i^-)^a/Z,\qquad \pi_i=q_if_i,\\
+ b&=\E_\pi[-\log(p_i^+p_i^-)],\quad H=\log Z+ab .
+ \end{aligned}
+\]
+The $\pi_i$ sum to one, whereas $\sum_i q_i$ can be large. Recursively substitute independent copies, reflecting each new invocation with a fair coin. The expected weighted count of addresses at depth $k$, with weight $\prod_i f_i$ along an address, is exactly the product counting law. Reflection balances the two directional log costs.
+
+For small fixed $\epsilon>0$ keep the first $N=\lfloor e^{(H-\epsilon)k}\rfloor$ addresses with weight at most $e^{-(H-\epsilon)k}$ and both success products at least $\xi=e^{-(b/2+\epsilon)k}$. These filters are measurable on entry. The weak law gives expected uncapped qualifying weight at least $1/2$ eventually. A second moment bound gives expected capped count $\Omega(N)$: for a pair of addresses condition only when the later sibling is entered. The earlier weight is known and the new subtree has conditional expected relative weight one. Conditioning on its completed report instead would invalidate the calculation.
+
+Use $m=n^k$ positions and take
+\[
+ k=\left\lfloor\frac{\log T}{2\log n+H-\epsilon}\right\rfloor .
+\]
+The forced power is at least
+\[
+ \frac{\log n+H-b/2-2\epsilon}{2\log n+H-\epsilon}>g(s).
+\]
+Indeed, at zero slack the numerator minus $g(s)$ times the denominator is $(\log Z-s\log n)/(2+s)>0$. The floor costs a constant for this fixed word. The construction therefore works for every large $T$, not just a subsequence.
+
+\lead{Why reflection matters.}
+Without reflection, the two log costs could have very different means. A block needs a guarantee on the worse side, not just a large product. Independent reflection sends either log cost to each physical side with probability $1/2$, giving mean $b/2$ for both. It preserves the address weight and the size of the alphabet; this is what makes the two simultaneous filters typical.
+
+Likewise the cap is on the number of qualifying arrivals already reached. Had we selected a uniformly random subset of a fixed size from the completed sequence, the inclusion of the current address could reveal its future count and bias the two probabilities.
+
+\subsection{What if no finite word attains the limit?}
+At $s=s_*$ write $e_r=2^{-sr}D_s(2^r)$. The fixed point gives $\log_2 e_r=o(r)$. For any $L$ there is a scale $r\ge L$ with $e_{r-j}\le2e_r$ for all $0\le j\le L$; otherwise descending in steps of at most $L$ would force exponential decay.
+
+At this scale we group hits by the first binary prefix where the inverse success cost crosses a budget threshold. A tilted continuation controls the pressure in each run. A second selection by the rarer departure direction gives uniform tail bounds. Matching a type to its reflected copy and capping on entry produces gain $\gtrsim T_0^g/L^3$ with $T/\mathrm{poly}(L)\le T_0\le T$. Filling the unused budget by two applications of already established word guarantees yields the lower logarithms in Theorem 1. No quantitative bound on the first favorable $r$ is required.
+
+\clearpage
+\section{Theorem G and the lower certificate}
+
+How can a finite test capture a long history of dependent returns? Allocate each child a subinterval. After it finishes, let it return a bit indicating a protected side, together with a report of how much space on that side is free. Later children may use this report. The parent need not reserve mutually disjoint intervals before it sees any returns.
+
+\subsection{A local expansion condition}
+There are finitely many active types and their reflections. Every active call returns either side with probability at least $p_0>0$ given entry. At depth zero it first reserves a fraction $\chi>0$ of its interval and emits its midpoint. At larger depth it executes a finite ordered sequence of child calls.
+
+Before active child $e$ runs, its relative width $w_e$, oriented type and two positive factors $h_{e,L},h_{e,R}$ are fixed. Widths and factors are bounded away from zero. After any completed child history returning side $d$, the conditional probability of protecting that child and returning $d$ must be at least $h_{e,d}$ on the histories requiring protection. All later midpoints must then lie beyond the protected interior on that side. This promise must hold given the \emph{completed report}, not just the child's marginal bit.
+
+\lead{Theorem G.}
+With the interface of Appendix D, put $\Lambda_e=h_{e,L}h_{e,R}$. A finite strict violation at $s$ exists exactly when some such system admits positive weights $v$ and $r>1$ with
+\[
+ \E\left[\sum_{e}w_e^s\Lambda_e^{1+s/2}v_{\mathrm{type}(e)}
+           \,\middle|\,\text{entry of type }u\right]\ge r v_u .
+\]
+The sum counts reached active children, not alternatives in a probability distribution. A lower matrix with $Mv\ge rv$ suffices.
+
+To see sufficiency, iterate the inequality for $k$ levels. Path products of widths and protection factors carry expected powered mass at least $r^k v_{\rm root}/v_{\max}$. Group leaves by dyadic bins of the two products. At most $O(k^2)$ bins are possible; fix one by expected mass before drawing the tree. On a grid fine enough to separate protected midpoints, the selected leaves form a word. Even if we forget all but its symbols, conditional Cauchy--Schwarz preserves the product guarantee within the bin. Exponential growth beats the bin count.
+
+Conversely, tensor a violating word until its normalized pressure exceeds $4^{1+s/2}$. Use each hit's grid cell as a child interval. A fresh fair parent bit agrees with a specified child return with probability $1/2$; require also strict suffix success in that direction. This gives a one-type system, even though it need not have the special report format below.
+
+\subsection{A quantitative lift}
+Twelve states share one 39-slot tree (Appendix D). Branches are chosen by actual child returns. Conditional means and a common positive semidefinite second-moment bound certify report geometry. To bound a concave width power from below, interpolate by a quadratic tangent at one support point and exact at the other. Simply substituting the mean width would give the wrong direction.
+
+The moment calculation uses one common matrix for the old cuts $X$. If $Z\succeq\E XX^\top$ and the new cut has conditional mean $A^\top X$ and variance at most $\nu(B^\top X)^2$, the augmented bound is
+\[
+ \begin{pmatrix}
+ Z&ZA\\ A^\top Z&A^\top ZA+\nu B^\top ZB
+ \end{pmatrix}.
+\]
+The difference from the true second moment is a lifted positive semidefinite difference plus a nonnegative correction at the new diagonal. This controls squared distances without subtracting independent upper bounds. Both the mean and the variance comparison hold conditionally along the chosen branch.
+
+At $s_0=347/1024$, the row checks give
+\[
+ M_{s_0}v\ge L_0v,\qquad L_0=1.0006869 .
+\]
+On the 12 states reachable from state 12 put expected mass $\Lambda_e v_{\rm child}/v_u$ on each reached active child. Its total $A$ is below $3/2$. For $x=w_e^{s_0}\Lambda_e^{s_0/2}$ the first moment is at least $L_0$. Jensen on this powered variable with $m=600$ yields
+\[
+ \int x^{1+1/m}\ge L_0^{1+1/m}A^{-1/m}>1+10^{-5}.
+\]
+The left side is precisely the expansion at $s_0(1+1/m)$, not a proxy for a branching rate.
+
+For a check without logarithms, expand $L_0^{m+1}$ about one. Keeping terms through degree eight already exceeds $1.51086$. Multiplication by $1-m10^{-5}$ leaves more than $3/2$. The discarded terms are positive.
+
+\lead{Theorem 2 (strict lower endpoint).}
+Theorem G therefore implies
+\[
+ s_*>\frac{208547}{614400},\qquad
+ g>\frac{822947}{1437347}>\frac47.
+\]
+Appendix D verifies the conditioning, geometry, row arithmetic and finite extraction bound. The tree size is an existence bound, not a practical enumeration.
+
+\clearpage
+\section{Upper certificate: Theorem 3$'$}
+\lead{Theorem 3$'$.}
+For $\sigma=5999/10000$ and every $N\ge2$, $D_\sigma(N)\le N^\sigma$. We outline the proof using base-two logarithms; Appendices E and F give the details.
+
+\lead{Pay only for the suffix.}
+Choose marker $I=v$ proportionally to its contribution to $Z=Z_\sigma$, choose a fair direction and draw a terminal path $L$ conditioned on entry and success in that direction. Under this law $Q$, let $c$ be the expected negative log of the chosen success probability and $\beta=1+\sigma$. The chain rule gives
+\[
+                    \log Z\le H_Q(I\mid L)-\beta c .
+\]
+Track masses $w$ by marker symbol and sign relative to physical reach. Insert mass $m_v=Q(I=v)/q_v$ equally in both signs, obtaining $\widehat w$. For the next array $w'$ the physical conditional mean is $\widehat w$. Write $\mathcal H$ for mass times entropy of the symbol, forgetting sign. By data processing the entropy drops satisfy
+\[
+ \sum_v q_v[\mathcal H(\widehat w)-\E_v\mathcal H(w')]\le c.
+\]
+The sum starts only at each marker's insertion. A marker must be the last occurrence of its symbol, so terminal expected entropy equals $H_Q(I\mid L)$ and expected mass is one. These are (1)--(3) of Appendix E.
+
+\lead{Two cones.}
+Every positive marker lies weakly left of every negative marker. Split a block into three ordered children. Only the pivot child can contain both signs. Up to reflection the pivot is first or middle. Write $a,b$ for its sign masses, $t=a+b$ and $c,d$ for the two other masses in order. In these local coordinates $c$ denotes a mass. With $h$ the homogeneous entropy of child totals, a local potential $F$ meets three inequalities:
+\begin{itemize}
+\item $F\ge h$ on one-sign blocks;
+\item $G=F+\beta h$ is concave on each cone;
+\item adding equal signs at the pivot has derivative at most $\sigma\log 3+(E(y)-R_i(x))/2$, with $x,y$ the child and parent plus fractions, $R_i$ a pivot correction and $E$ the average over three orientations.
+\end{itemize}
+The formulas agree on shared faces. Posterior supports only shrink, so Jensen uses a common pivot and needs no concavity across pivots.
+
+For example, on the unit simplex write
+\[
+ \rho=(1+36t)(1+36c)(1+36d),\qquad
+ F=\frac{V_i}{10^{10}\rho} .
+\]
+Here $V_i$ is a degree-ten Bernstein polynomial, extended with the quotient by perspective to arbitrary mass. The denominator depends on child totals, not on the choice of pivot. On the shared face one checks equality of the numerators coefficient by coefficient. Curvature is verified by a cleared determinant and two minors at an interior point. The corrections $R_i$ have degree fourteen and
+\[
+ E(x)=\tfrac13[R_0(x)+R_1(x)+R_0(1-x)] .
+\]
+In this notation the third child uses the reflected outer correction. These identities avoid a separate inequality for every ordering of zero-mass children.
+
+\lead{Removing orientation costs.}
+Set $J=1+\lceil\log_3 N\rceil$. Embed positions $x-1+\theta$ in a tree of height $J$ with $\theta$ uniform on $\{0,\ldots,3^{J-1}-1\}$. Conditional on the low digits fixing the child contents, the next digit below the root is uniform. Thus the expected corrections telescope except for bounded endpoint terms. The parent masses need not be independent of that digit.
+
+At termination the mixed blocks form one chain. Splitting only along it gives at most $1+2J$ cells. Concavity and vertex nonnegativity imply $F\ge-\beta h$ on this chain. Elsewhere pure domination holds. Summing the posterior and insertion bounds cancels $\beta c$, giving
+\[
+ \log Z\le\sigma J\log 3+O(1)+(1+\beta)\log(1+2J).
+\]
+Apply this inequality to $r$ independent lexicographic layers with pressure at least $Z^r$ on $N^r$ letters. Divide by $r$ and let $r$ grow. The overhead vanishes, proving the theorem.
+
+\lead{How the tilt closes.}
+For a fixed shift, let $\mathcal F_\theta$ sum the local potentials. Its posterior change in expectation is bounded by $\beta$ times the entropy drop. After averaging shifts, the insertion change is bounded by the new mass times $\sigma J\log 3+O(1)$. Summed over physical reaches, new mass totals one. The terminal comparison loses at most $(1+\beta)\log(1+2J)$ in expectation. Thus the only information cost entering with a positive sign is $\beta c$, exactly the amount subtracted in the initial tilt.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Test of $D_s$ & Lower & Upper\\
+\midrule
+Object & 12 states & 2 numerators\\
+Check & 468 slots & 602 controls\\
+Witness & $Mv>v$ & 6,826 leaves\\
+Conclusion & one violation & all laws pass\\
+\bottomrule
+\end{tabular}
+\end{center}
+The upper leaves cover continuous domains, not a sample of forecast trees. Both tests concern the same conditional suffix functional.
+
+\clearpage
+\section{Exact bracket, boundaries, and related work}
+
+\subsection{Two thresholds, not two games}
+Combining Theorems 1, 2 and 3$'$ gives
+\[
+ \begin{aligned}
+ \frac{208547}{614400}&<s_*\le\frac{5999}{10000}<\frac35,\\
+ \frac47<\frac{822947}{1437347}&<g\le\frac{15999}{25999}<\frac8{13}<\frac58 .
+ \end{aligned}
+\]
+Conservative outward enclosures are $[0.3394319,0.5999]$ for $s_*$ and $[0.5725458,0.6153699]$ for $g$. The exact $g$ interval has width below $0.042825$, a $57.57\%$ reduction (rounded) from \citet[Table~1]{chen}'s $[0.5548,0.655738]$. It is $s_*$, not necessarily $g$, that lies below $3/5$.
+
+The margin is small but strict:
+\[
+ \frac8{13}-\frac{15999}{25999}=\frac5{337987}.
+\]
+The upper implication of Theorem 1 (Appendix B) therefore gives
+\[
+ \frac{V_T}{T^{8/13}}\le C L^{2-g}T^{-5/337987}\longrightarrow0 .
+\]
+In particular $V_T=o(T^{8/13})$ with no further assumption. The logarithm matters: this limit gives no useful finite crossover by itself. Even ignoring $C$, a factor of two from the power difference alone requires more than $67{,}000$ doublings of the horizon.
+
+\subsection{Adaptation versus computation}
+The calibration criterion of \citet{foster} aggregates outcomes at identical forecasts. The sidestepping construction of \citet{qv} gave a lower exponent of $0.528$ and asked whether adaptivity changes the error. \citet{dagan} developed reductions through sign preservation with reuse; recursive labeling further sharpened estimates \citep{dai}. The separated Bernoulli blocks in our lower proof continue this line of work. Our new requirement is that the upper and lower transfers use exactly the same conditional product at the same power.
+
+\citet[Theorem~14 and Table~1]{chen} gives the adaptive upper exponent $0.655738$. The gap of at least $5.8\cdot10^{-4}$ in Theorem~15 there concerns the exponents obtained by particular reductions from sign preservation with reuse. It does not force a gap between the games. Indeed the algebraic substitution $d'=2s/(1+s)$ gives
+\[
+                   \frac{2}{4-d'}=\frac{1+s}{2+s},
+\]
+but does not identify the two variational problems. A word in our comparison may carry new information on entry and have random length. Each hit contributes even if there are later hits. The ranking argument pays for both directions without revealing which direction was ranked.
+
+This answers the exponent question under simultaneous play. It does not prove that adaptation is free in leading constants or logarithmic factors. Nor does an existential minimax policy settle the algorithmic question. \citet{zhang} gives an efficient randomized forecast with error $O(T^{2/3-\epsilon})$; no comparable running-time guarantee follows from our proof. The $\Theta(\sqrt T)$ rate for smooth calibration \citep{ji} concerns a different metric: nearby prices there need not generate the discontinuity in the opening example.
+
+\lead{What a finite witness buys.}
+The two endpoints use different quantifiers. To improve the lower endpoint it suffices to exhibit more pressure at a single alphabet size, even if constructing a word at that size takes far longer than forecasting at ordinary horizons. The upper argument has to preclude every such example. Its finite checks certify continuous inequalities because the checked coefficients bound whole cells.
+
+An upper exponent for a practical forecaster would require a further ingredient: an efficient way to compute or replace the request policy and remove the prior. Bounding the number of prices alone does not bound the size of the history table. Conversely, making the matrix computation for the lower witness faster would not reduce the horizon implicit in the tensor construction.
+
+\subsection{Limits of the certificates}
+Rational dictionaries miss the five-round adaptive value $V_5\in\mathbb Q(\sqrt{6312385})\setminus\mathbb Q$. A local dual bound $\sigma>0.597195$ applies only to a specified one-layer potential family (Appendix F). Protocols with random disclosure or a finite private tape require separate analysis. In particular we do not give the opponent the current realized price.
+
+The arithmetic is small on both sides, but its meaning differs. The lower witness reuses 39 slots across 12 states. Their 468 local checks describe a word far too large to list. The upper witness instead describes functions on a continuum: its 602 controls are coefficients, not observations. Neither conclusion is an extrapolation from small horizons. For example, $g>4/7$ means the minimax cost eventually dominates $T^{4/7}$ even after the losses in Theorem 1. It gives no such comparison at five rounds.
+
+The remaining gap is a concrete question about finite laws. For any proposed $s$, one legal arrival tree with $Z_s>N^s$ rules it out as an upper endpoint. Failure to find such a tree does not certify the opposite inequality. That direction must control arbitrary lengths, histories and alphabet sizes, as the entropy argument does here.
+
+\clearpage
+\section*{Impact Statement}
+This work studies worst-case guarantees for probabilistic forecasts of binary outcomes.
+The bounds do not certify the accuracy or fairness of a forecasting system on a particular population.
+
+\section*{AI Disclosure Statement}
+% [HUMAN_SIGNOFF_REQUIRED_BEFORE_SUBMISSION]
+We used generative AI tools to assist with language editing, coding, and mathematical/experimental analysis. The authors take full responsibility for the accuracy, originality, and integrity of all content in this paper.
+
+\bibliographystyle{icml2027}
+\bibliography{refs}
+\clearpage
+\onecolumn
+\appendix
+
+
+\clearpage
+\section{Game comparison and the scalar threshold}
+A prediction $p_t\in[0,1]$ and binary outcome $y_t$ are chosen simultaneously; past prices and outcomes are public in the adaptive game. The horizon is known, private tapes are independent, and the cost is the expected cumulative norm
+\[
+ C_T=\sum_{p}\left|\sum_{t:p_t=p}(y_t-p)\right|.
+\]
+The equality defining a bucket is literal. Let $F$ denote deterministic fractional forecasts (distributions with finite support, an update of $z_t(p)(y_t-p)$ to each bucket, adversarial string), $B$ the largest best-response value against a known presampled string law, $O$ the randomized point forecast value against an unknown fixed string, and $V$ the adaptive simultaneous value. For $B$ only the law, not its future draws, is known. These four formulations have three potentially distinct values.
+
+Use the strict word probabilities and $D_s(n)$ from Appendix D, with $a=1+s/2$. Put $L=1+\lceil\log_2 T\rceil$, $\ell=1+\log_2 L$. The single exponent variable is
+\[
+ d(s)=\lim_n\log_n D_s(n),\quad d(s_*)=s_*,\quad
+ g=g(s_*),\qquad g(s)=(1+s)/(2+s).
+\]
+\textbf{Theorem 1.} For every fixed $\varepsilon>0$ and all sufficiently large $T$,
+\[
+ \frac{c_\varepsilon T^g}{L^3\ell^{3+\varepsilon}}\le
+ F_T\le B_T=O_T\le V_T\le C T^g L^{2-g}.
+\]
+Moreover $g>g(s)$ iff there is a finite strict violation $Z_s>n^s$. This is equality of exponents, neither equality of finite values nor of leading constants. The term ``finite word'' always includes its arrival filtration, not a deterministic sequence whose suffix is known in advance.
+
+\textbf{Game comparison.} A point policy on a fixed tape induces a finite tree indexed by past outcomes. Round each distinct price once per tree to the two bracketing fractions $k/j$ with $1\le j\le T$, preserving its mean. Internally keep the old tree. On each string, every original contribution $|k-jp|$ is affine on each gap. Expected cost cannot rise, since collisions only decrease the norm. Minimax on the finite dictionary gives $B=O$. Do not apply this reduction against adaptive opponents. At every fixed-string prefix, the unconditional marginal prices of an optimal mixed finite tree give a fractional policy; Jensen on each entire string gives $F\le O$. The inequality $O\le V$ is by inclusion.
+
+\textbf{Scalar limit.} Independent lexicographic substitution of a fresh inner word at each outer hit gives $D_s(nm)\ge D_s(n)D_s(m)$. Advance the outer generator even on empty emissions, using original entry histories as signals. Products of directional successes suffice at the first differing digit. Monotonicity and powers of a fixed alphabet below an arbitrary growing alphabet give $d(s)=\sup_{n\ge2}\log_nD_s(n)$. On each path there are at most $n$ strict suffix records per direction. Cauchy thus bounds the expected sum of $\sqrt{p_i^+p_i^-}$ by $n$. For $s<t$, H\"older interpolation gives
+\[
+ 1\le D_t(n)\le D_s(n)\le n^{(t-s)/(1+t)}D_t(n)^{(1+s)/(1+t)}.
+\]
+Hence $d$ is nonincreasing and 1-Lipschitz. It crosses the identity uniquely. Emit 2, then equiprobably 1 or 3; $Z_0=5/4$, so $s_*>0$. Strict violation at $s$ is equivalent to $s<s_*$. Finite strict violations persist under rational perturbations on positive support. The upper and lower implications below identify this threshold with the calibration power without assuming existence of that power.
+
+
+\clearpage
+\section{Upper implication at the critical exponent}
+
+
+Here $s=s_*$, $a>1$. This proof uses only bounded request words; it needs no infinite-length comparison theorem.
+
+\textbf{Balanced one-step censoring.} In a word of length at most $m$ without equal neighbors let $w_i^\pm$ be weak suffix probabilities. At a hit let $D$ be the direction of the next step, fair on termination, with probabilities $r_d$ and $b=\min r_d$. If $b=0$ the product vanishes. Otherwise mark with probability $b/r_D$, using an independent coin. Expose the mark and original arrival information, but \textbf{hide the next direction and the coin}. Only one step is consulted, so previous lookaheads are known by this entry and old coins give no additional future information. This operation constructs a comparison law and is not a forecasting action. The mark has probability $2b$, the next direction is fair conditional on it, and conditional weak success on side $d$ is at least $w_i^d/(4r_d)$: only termination can lose a factor two before selection.
+
+For each letter maintain the signed length of the latest same-sign run of its marked departures, starting at zero. Emit the pair of the letter and this coordinate \textbf{before} updating it. On weak success all subsequent marked returns of that letter move strictly in the desired direction, because every intervening same-letter departure leading to a return is on that side. Stop output before a coordinate exceeds range $[-K,K]$, $K=1+\lceil\log_2(4m^2)\rceil$. A chain of $K$ specified marked directions has probability at most $2^{-K}$ conditional on its first marked arrival, even if later returns depend on prior signs. A union bound costs at most $2m^2 2^{-K}\le1$ in expected input score. Since $r_+r_-=b(1-b)\le b$, each eligible hit produces expected pressure at least $16^{-a}(w_i^+w_i^-)^a$. Therefore
+\[
+ \mathbb E\sum_i(w_i^+w_i^-)^a\le16^a D_s(n(2K+1))+1.                       \tag{U1}
+\]
+
+\textbf{A priced coupon game.} Use dyadic cells of widths $1,\ldots,\Delta=2^{-\lceil(\log_2T)/2\rceil}$, half open except at the right edge. On each of at most $T$ requests for a finest cell, choose fractional masses $\lambda$ on containing intervals and signs. For interval index $j$ at width $h$, positive survival requires all later indices at this scale to be at least $j-3$, negative survival at most $j+3$. Pay $h\lambda$ for directional survival and for each signed label $\gamma/h$ times the maximum mass placed when either sign survives. The maximum is equivalent to placing \textbf{at most one coupon per signed label}, hidden with the complete future request word. Finite minimax (marginals of mixed prefix policies are allowed) reduces the bound to arbitrary laws on decorated words. With information only through the current request, the cheapest unit cost is
+\[
+ r=\min_{I,d}\{h\,\Pr(S_d\mid{\rm prefix})+\gamma\Pr(\text{coupon now}\mid{\rm prefix})/h\}.
+\]
+Put $R=\min(1,r)$. The coarsest two coupons bound the expected total excess above 1 by $2\gamma$. Requests with $R<4\Delta$ cost at most $4T\Delta$ after truncation. Else take the finest $h$ where both survival probabilities are at least $R/(2h)$. The coarsest qualifies, the finest cannot. A predictably chosen finer sign has coupon probability at least $Rh/(4\gamma)$.
+
+At each $h$ and each index residue \textbf{modulo eight}, retain these requests and compress successive equal indices into runs. At a hit $i$ in a run let $P_{i,d}$ be its weak directional probabilities in this run sequence, given the full request prefix. Separation by eight outstrips the three-cell buffer, also on the finer half-cells, hence $P_{i,d}\ge R_i/(2h)$. Any actual finer coupon in that run implies weak survival in at least one direction. There are at most four such coupons (two half-cells, two signs), not four per return or cost bin. With $E_d$ the run weak success event and $M_d=\max_i P_{i,d}$, conditioning on run entry and multiplying the coupon bound by $4\gamma R_i^{1+s}/h$ before taking expectations proves
+\[
+ \mathbb E\sum_{i\text{ in run}}R_i^{2+s}
+ \le C\gamma h^s\,\mathbb E[(1_{E_+}+1_{E_-})\min(M_+,M_-)^{1+s}].                \tag{U2}
+\]
+All expectations here are conditional at the entry, never at an unobserved last return.
+
+\subsection*{Hidden rank and maximal bound} At exit (first differing selected hit, or learning there is none), write $U_d=\Pr(E_d\mid{\rm exit})$. The run maxima are then known. For the decreasing rearrangements $f_d$ of $U_d$ conditional on entry, $M_d^*(x)\le\mathcal H f_d(x)=x^{-1}\int_0^x f_d$. Indeed stop at the first threshold crossing of probability $y\ge x$; the conditional mean on that event cannot exceed the mean over the largest $y$ fraction. Products are bounded by integrals of products of decreasing rearrangements, by integrating intersection probabilities of level sets. Replacing indicators by $U_d$ in (U2) gives an upper bound for the last expectation:
+\[
+ \int_0^1(f_++f_-)\min(\mathcal H f_+,\mathcal H f_-)^{1+s}
+ \le2\int_0^1(\mathcal H f_+\mathcal H f_-)^a
+ \le2(a/(a-1))^a\int_0^1(f_+f_-)^a . \tag{U3}
+\]
+For the first step in (U3) use $u v^{1+s}\le(uv)^a$ if $u\ge v$. For the second, averages of two decreasing functions have product at most the average of their product (integrate paired differences); the Hardy inequality follows by integration by parts on $(\int_0^x f)^a x^{-a}$ and H\"older. The boundary at zero vanishes for bounded $f$.
+
+To realize this integral in a weak run word, independently choose a fair direction. Rank the actual exit atom according to its conditional $U_d$ in that direction, breaking ties by fixed atom order. Draw uniformly in its probability interval and expose only the cell of the common refinement of the two sorts, not the direction. This is a finite randomized signal. Both ranks are uniform before the signal, so the direction remains fair, and conditional success on each side is at least $f_d/2$. Earlier ranks depend on exits no later than this entry. No later exit is exposed. Equation (U1) with $m\le T$ and $n=1/h$ thus bounds the sum of the integrals in expectation by $O(h^{-s}L^s)$. Summing (U2) over colors and depths and applying H\"older gives a deterministic fractional request policy with worst charge
+\[
+ J_\gamma\le4T\Delta+2\gamma+C T^g(\gamma L^{1+s})^{1/(2+s)}. \tag{U4}
+\]
+
+\subsection*{Pure request policy} To round (U4), let $D$ be twice the number of levels, $M<4/\Delta$ the number of labels. Set $\Gamma=8L,\gamma=2D\Gamma$. At each hit discard coordinates below $1/(2D)$ and normalize, so selection probabilities are at most twice the original masses. For every label update debt $d\leftarrow\max(0,d+1_{\rm chosen}-4\lambda)$, starting at zero. Under the normalized lottery the expected pre-reflection exponential multiplier is at most $e^{-4\lambda}(1+2\lambda(e-1))\le1$. Reflection adds at most one. Choose a supported option minimizing the sum of exponentials. The sum is at most $M(T+1)$, so every interval count for this label is at most four times its fractional mass plus $\log(M(T+1))$. For a fixed signed label surviving placements form a suffix of its hits. Summed over widths the surcharge is $O(L^2)$, and an opening in the pure policy has fractional mass at least $1/(2D)$. Hence $J_\Gamma^{\rm pure}\le4J_\gamma+O(L^2)=O(T^g L^{2-g})$.
+
+\subsection*{Real forecasts} Against any prior on pure adaptive opponents use its conditional mean $e$. Interval $[x,x+h)$ offers separately labeled prices $\max(0,x-h)$ and $\min(1,x+2h)$. First reuse any label with signed balance $\sigma B>1$ and $\sigma(e-p)\le-h$, by fixed priority, without issuing a request. Otherwise request the finest cell of $e$ and use the pure table. For a label and sign let $X$ be the signed increment (zero when unused); charge $c=3h$ on matching placements and zero otherwise. \textbf{Predictably set both variables to zero on opposite-sign removals.} Then $\mathbb E[e^{h(X-c)}\mid{\rm past}]\le1$ by the range-one exponential bound, since expected matching drift is at most $2h$, opposing drift at most $-h$ unless clipping makes the increment nonpositive. The same estimate holds for correctly signed removals. Union over deterministic intervals, labels and signs bounds the signed sum by the charge sum plus $\log(4MT^3)/h$, except with probability $1/T$. A final stretch with signed balance above one starts with a placement, cannot contain a masked removal and all its placements survive for the terminal sign (a subsequent out-of-buffer request would have been preempted by a removal). Its crossing pays the one opening. Summing, the cost is $O(M+J_\Gamma^{\rm pure})$ in expectation, including failures. The public grid is independent of the prior. Finite minimax over full policies removes the prior; opponent randomization is a mixture of pure policies on the finite histories. This proves the asserted upper bound without a practical preprocessing claim.
+
+
+\clearpage
+
+\section{From one violation to all large horizons}
+
+
+\textbf{Separated-block lemma.} A presampled generator has $K\le N$ means in $[1/4,3/4]$, and conditional on each arrival each direction has probability at least $\xi$ of all later means being at least $1/(2m)$ away on that side. For $T\ge Nm^2$ it forces expected cost at least $\xi m\,\mathbb E K/384$, even for fractional assignments. Generate $m^2$ independent Bernoulli trials of the current mean $\nu$ at each visit and fill unused rounds by repeating one independent fair bit. This randomness is independent of the generator. Freeze any forecast tape. For a price with pre/post balances $B,B'$ write $e=B'-B$. At a near price $|p-\nu|\le1/(12m)$ choose $d=\mathrm{sign}(e)$ (positive ties); at a far price use $d=\mathrm{sign}(\nu-p)$. Put $U=(dB')_+-(dB)_+$, so $2U=|B'|-|B|+de$.
+
+Charge $U$ only for directional success and matching fill sign. Near prices have $U\ge0$ pointwise. At far prices $d$ is fixed before the visit and conditional expected $U$ is nonnegative by predictable drift and convexity. Given entry and past, the future generator is independent of block noise; expected charges are at least $\xi/2$ times expected $U$. Conversely fix the entire sequence of means and the fill sign. Charged far blocks lie in the final suffix of far blocks on the fill side; uncharged increments of the fill-side positive part there have nonnegative expectation. At most one near block can charge and it must immediately precede that suffix. Its charge is bounded by the corresponding positive part at suffix entry. The fill never decreases this part. Telescoping shows that all charges together cost at most expected terminal norm.
+
+If the conditional expected fraction of far mass is $a_0$, far drift contributes at least $ma_0/12$. The centred total noise has variance $v\ge3m^2/16$ and fourth moment $\le3v^2$ (the Bernoulli fourth cumulant is nonpositive in this mean range), hence mean absolute size at least $\sqrt{v/3}\ge m/4$. Far-centred noise costs at most $m\sqrt{a_0}/2$ by predictable orthogonality and fractional mass squared $\le$ mass; near drift loses at most $m(1-a_0)/12$. For $a_0\ge1/8$ use far drift alone. Otherwise the bound for $\mathbb E\sum de$ is $m(1/6-\sqrt{a_0}/2+a_0/6)\ge m/96$. Sum the identities for $2U$ and telescope absolute changes nonnegatively. This proves the lemma.
+
+\textbf{Counting law and chronological second moment.} For any $Z=Z_s>n^s$, define at an arrival $i$ of reach probability $q_i$
+\[
+ f_i=(p_i^+p_i^-)^a/Z,\quad \pi_i=q_if_i,\qquad
+ b=\mathbb E_\pi[-\log(p_i^+p_i^-)],\quad H=\log Z+a b .
+\]
+Insert independent reflected copies to depth $k$, tossing a fair reflection at each fresh invocation; omit emissions of zero-weight nodes but advance the latent law. A leaf has weight $F=\prod f_i$, and lower directional guarantees are products of local probabilities with orientations translated. Expected weighted counts agree with the independent product counting law of $\pi$ and fair reflections because $\sum q_i f_i=1$. These are counting probabilities, not mutually exclusive physical visit probabilities.
+
+To bound the second moment of total weight, each prefix of length $j$ has weight at most $Z^{-j}$. Order pairs by actual visit time. After $j$ common levels there are at most $m_0$ later siblings at the first differing invocation, where $m_0$ is the maximal original word length. At each such later sibling's \textbf{entry}, earlier weights and its own prefix are known. Its expected descendant weight equals its prefix weight by the independent fresh-copy identity, at most $Z^{-j-1}$. Missing siblings contribute zero. Sum over reached earlier addresses and $j$ to bound the off-diagonal by $2m_0/(Z-1)$; the diagonal is at most one. This uses no conditioning on a future report. The same order of conditioning permits coupled rows without independent siblings if their entry promises hold.
+
+For fixed small $\epsilon>0$ retain the first $N=\lfloor e^{(H-\epsilon)k}\rfloor$ addresses whose weights are at most $e^{-(H-\epsilon)k}$ and whose two guaranteed products are at least $\xi=e^{-(b/2+\epsilon)k}$. These choices use only entry data; by the weak law under $\pi$ their expected uncapped weight is at least $1/2$ eventually. The second moment and Cauchy give probability bounded below of weight at least $1/4$, hence expected capped count $\Omega(N)$. On $m=n^k$ positions place means at $1/4+i/(2m)$. Use $k=\lfloor\log T/(2\log n+H-\epsilon)\rfloor$. The block lemma gives power
+\[
+ \frac{\log n+H-b/2-2\epsilon}{2\log n+H-\epsilon}>g(s),
+\]
+because at zero slack the numerator minus $g(s)$ times the denominator is $(\log Z-s\log n)/(2+s)>0$. This is an all-large-horizons lower bound. In particular strict violations from the typed theorem feed this single argument; they do not require a second binary-game transfer.
+
+\subsection*{Fitting every horizon at the critical power}
+
+Use $s=s_*>0$, $a=1+s/2>1$, $g=(1+s)/(2+s)$, $L=1+\lceil\log_2 T\rceil$, $\ell=1+\log_2 L$. All statements of order below have constants independent of $T$. A useful strict word on $d$ letters has length $K\le b$, uniform directional guarantee $\eta$ on arrival, budget $d^2 b$, and gain $d\eta\,\mathbb E K$. The separated-block lemma divides the gain by 384 to lower-bound $F_T$. Independent lexicographic substitution multiplies budgets and at least multiplies gains: inner calls are fresh and the outer generator advances even when a call is empty. No claim is conditioned on a future count.
+
+\subsection*{A favorable scale exists without any quantitative modulus}
+
+Write $e_r=2^{-sr}D_s(2^r)\le1$. The fixed-point limit gives $\log_2 e_r=o(r)$, which suffices. Fix $L$ and suppose every integer $r\ge L$ has $e_{r-j}>2e_r$ for some $1\le j\le L$. Starting at $r=mL$ and descending to below $L$ then forces at least $m$ doublings. But $2^m e_{mL}>1$ for large $m$ with $L$ fixed. Hence some $r\ge L$ satisfies
+\[
+ D_s(2^{r-j})\le2\cdot2^{-sj} D_s(2^r),\qquad 0\le j\le L.        \tag{S1}
+\]
+Set $N=2^r$ and take a finite law on $[N]$ of pressure at least $D_s(N)/2$. Its length may depend arbitrarily on $N$. All claims below hold for this finite law; in particular no census proportional to $\log N$ can be charged to the budget.
+
+\subsection*{A weighted first-hit bound}
+
+At each positive-product arrival let $P_{k}^\pm$ be the conditional probabilities of weak success for the length-$k$ binary prefix of the letter (write letters as $0,\ldots,N-1$). These events contain the corresponding strict successes. Put $G_k=2^{(2+s)k}/(P_k^+P_k^-)^a$. Starting from $G_0=1$, let $j+1$ be the first depth with $G_{j+1}\ge U=\sqrt T/1024$. For large $T$, $j+1\le L\le r$ since $G_L\ge 2^{(2+s)L}$. Bin $P_j^+,P_j^-$ with lower dyadic endpoints $A,B$ in half-open doubling intervals (use endpoint 1 for probability 1), and set
+\[
+ n=2^j,\quad P=AB=2^{-h},\qquad R=n^s/P^a,\quad H=n^2R,\quad
+ \omega=(H/U)^{(a-1)/a}.
+\]
+Here $H\le 4^a U\le8U$ by the pre-crossing test. A class is $(j,h)$ and its types are the imbalances $A=2^{-u}, B=2^{-(h-u)}$. There are $O(L)$ possible types since $P^{-a}\le8U$. At depth $j$ a run is a maximal contiguous string with the same prefix. Count one representative per run containing this class, at the first such hit. Write $N_{jh}$ for its random number of representatives. Each class is tested against the original law using only information available at the hit.
+
+\textbf{Inner tilt lemma.} Within a run on an alphabet block of width $m$ letters, consider designated hits with both weak block probabilities in fixed factor-two bins with lower endpoints $p,q$. Conditional on the first designated arrival, expected total original strict pressure of those hits is at most $C_a(pq)^a D_s(m)$. Indeed reweight the entire remaining continuation by the mean-one density $(1_{E_+}/P_+ +1_{E_-}/P_-)/2$, where $E_d$ is the weak block event at that first hit and $P_d$ its conditional probability. The events may overlap. At each later designated arrival within that same run (including the first), the original weak block events have not changed; the conditional density lies in $[1/2,2]$. A global strict success implies the corresponding block event and strictly ordered inner digits up to run exit. Thus under the tilt the conditional strict success probability among retained inner digits is at least the original global probability divided by $4P_d$. Sum over the tilted outputs retaining their original prefixes. Their tilted pressure is at most $D_s(m)$, which proves the claim. All classifications remain functions computed under the original law.
+
+\textbf{Weighted representative lemma.} Conditional on any reached representative, expected total original pressure of all class hits in its run is at most
+\[
+ C_a\omega P^a D_s(N/n).                                                        \tag{S2}
+\]
+First fix a type $u$ and condition at its first occurrence. Bin the two child probabilities at depth $j+1$ with endpoints $Ax,By$. Since these events imply the parent ones, $x,y$ are positive dyadics at most 2. Crossing implies
+\[
+ xy\le X=(2^{2+s}H/U)^{1/a}.
+\]
+In each child run observe the first hit in the given type and child bins. Among left-child runs, their weak negative successes are disjoint: a later right-child run destroys such a success for every earlier left run. Each success implies the parent's negative event at the first occurrence of this type. Each has conditional probability at least $By$, while the parent event has probability at most $2B$. The expected count is at most $2/y$ by the tower property. The right-child count is similarly at most $2/x$. Apply the inner tilt lemma at each child representative with $m=N/(2n)$ and bound $D_s(m)\le D_s(N/n)$. The dyadic sum obeys
+\[
+ \sum_{x,y\le2,\ xy\le X}(xy)^a(1/x+1/y)\le C_a X^{a-1}.
+\]
+For $x^ay^{a-1}$ sum first over $y$ using the geometric tail up to $X/x$, then sum $x$; reflect for the other term. This is why $a>1$ matters.
+
+For a representative of type $u_0$, the probability of later reaching type $u$ within that parent run is at most $\min(1,2^{1-|u-u_0|})$: one side's weak probability must have risen by the reciprocal factor, and its conditional probability is that of one and the same event throughout the run. Apply the tower property at first reaching $u$, using the minus side when $u>u_0$, plus otherwise. Summing this geometric bound proves (S2). In particular no extra factor equal to the number of imbalance types appears here.
+
+Summing (S2) over representatives, using (S1), all positive-product hits and the original pressure lower bound gives
+\[
+ c_a\ \le\ \sum_{j,h}\omega\,\mathbb E N_{jh}/R.                                \tag{S3}
+\]
+
+\subsection*{A second weighted choice, including a uniform tail estimate}
+
+For a fixed class consider the full run word of depth-$j$ prefixes. For a run with a representative observe it at that hit. Otherwise observe it when the run ends; this may reveal the first hit of the next run but never a later prefix than the next observation. The two weak probabilities at a representative are exactly $P_j^\pm$. Adjacent run letters differ. At each representative let $r_d$ be the conditional next-direction probabilities, using a fair sign when the word ends. Split representatives by rarer direction $d$ (fixed ties) and the dyadic bin $[b,2b)$ of $\min r_d>0$. The latter is positive since both weak probabilities are positive and $P_j^d\le2r_d$. Let $m_{jhbd}$ be the expected group count.
+
+\textbf{Constant alphabet overhead for a group.} Mark only members of that group by the balanced next-direction rule of Appendix B. Keep all previous marks as history but hide the direction at the marked arrival; previous lookaheads concern only already observed run steps. Maintain each letter's signed same-sign run length on \textbf{all} its marked departures. Emit the letter with the pre-update coordinate only in $[-3,3]$; if the coordinate overflows, skip this output but still update the coordinate. The expected number skipped is at most one eighth of the expected number marked: associate each skip with the first of the four preceding marks of that letter. This map is injective in each realization. Given a marked start, the probability of four consecutive equal departures of that letter including the start is at most $2\cdot2^{-4}$ by conditional fairness, even if no next mark exists. Skipping depends only on the earlier departures. Weak successes give strict successes on every later emitted return, including across skipped marks.
+
+Reflect if necessary so the rarer direction is plus. A retained mark of type $u$ has strict guarantees $A/(8b)$ and $B/4$, by the conditional marking bounds. The strict word on $7n$ letters has expected count at least $(7/4)b\,m_{jhbd}$. Write $R'=R b^a$ and $H'=n^2R'$. The critical upper bound $D_s(7n)\le(7n)^s$ therefore gives the \textbf{uniform} estimate
+\[
+ m_{jhbd}\le C_a R b^{a-1}.                                                      \tag{S4}
+\]
+This counting argument is applied separately to each group. It does not assert constant-loss conversion for heterogeneous pressure in arbitrary weak words.
+
+\textbf{Discarding tails without a jump lemma.} Insert $\mathbb E N_{jh}=\sum_{b,d}m_{jhbd}$ into (S3). Choose constant $D$ with $D(a-1)/a>2$. For each $j$, $H$ increases geometrically with $h$ up to $8U$, so $\sum_h\omega=O_a(1)$. Also $\sum_b b^{a-1}=O_a(1)$. By (S4) all groups with $H<U L^{-D}$ or $b<L^{-D}$ have total contribution $O_a(L^{1-D(a-1)/a}+L^{1-D(a-1)})=o(1)$. The remaining weights $\omega b^{a-1}$ sum to $O_a(L)$. Thus there is a group with
+\[
+ m_{jhbd}\ge c_a R b^{a-1}/L,\qquad U L^{-D(1+a)}\le H'\le8U.
+\]
+Its strict word has type counts $Z_u$ with $\sum_u\mathbb E Z_u\ge c_a R'/L$. Because $A\le2r_+\le4b$, $P/b\le4$ and $R'=n^s/(P/b)^a\ge c_a n^s$. Hence $R'\ge c'_a (H')^{s/(2+s)}$, growing faster than any power of $L$. We did not need to truncate the original alphabet or reveal a hidden run length. This is the step that removes dependence on a preliminary polynomial-rate estimate for $D_s$.
+
+\subsection*{Match imbalances; cap before the future is seen}
+
+At each output of type $u$ substitute an independent reflected copy of that strict word, emitting only type $u$ in the copy. Selection is known upon arrival. The independent outer process continues whether or not the inner copy emits. At each emitted pair both directional probabilities are at least $\xi=P/(32b)$ by the product rule, since the two types match and the second orientation is reversed. For the length $Z$ on $(7n)^2$ letters,
+\[
+ \mathbb E Z=\sum_u(\mathbb E Z_u)^2\ge c_a (R')^2/L^3.
+\]
+This Cauchy step is the only cost of the remaining $O(L)$ imbalances.
+
+At a reached arrival, the conditional future is a strict word with the same uniform guarantee. Therefore its expected length is at most $D_s((7n)^2)/\xi^{2a}\le C_a(R')^2$. For the second moment count ordered chronological pairs: condition at the earlier visit and sum the conditional future counts. This gives $\mathbb E Z^2\le(1+C_a (R')^2)\mathbb E Z$. Let $b_0=\lfloor(R')^2\rfloor$. Retaining the first $b_0$ leaves the guarantees valid. Cauchy gives
+\[
+ \mathbb E\min(Z,b_0)\ge
+ \frac{(\mathbb E Z)^2}{\mathbb E Z+\mathbb E Z^2/b_0}\ge c_a\mathbb E Z.
+\]
+With $T_0=(7n)^4 b_0\asymp(H')^2$ we have $T/\mathrm{poly}(L)\le T_0\le T$ since $7^4(8/1024)^2<1$. The gain is at least $c_a T_0^g/L^3$ by the exact identity $n^2(P/b)(R')^2=(n^2 R')^{2g}$.
+
+\subsection*{Three uses of an established bound, not circular recursion}
+
+First the constructed main word alone has budget at most $T$ and gain at least $cT^g/L^C$ for some fixed $C$, since $T_0\ge T/\mathrm{poly}(L)$. Reduce $c$ for small horizons using one letter. Set $V_{\rm fill}=\lfloor T/T_0\rfloor\le\mathrm{poly}(L)$. Substitute a fresh copy of this \textbf{already proved} weaker word at horizon $V_{\rm fill}$ into each retained output of the main word. Because $V_{\rm fill}T_0\ge T/2$ and $\log_2(2V_{\rm fill})=O(\ell)$, the resulting universal guarantee is $c'T^g/(L^3\ell^C)$. Finally substitute that proved guarantee as the filler at $V_{\rm fill}$. The denominator is now $O(L^3\ell^3(1+\log_2\ell)^C)=O_\varepsilon(L^3\ell^{3+\varepsilon})$. Applying the block lemma once at the very end proves the lower half of Theorem 1. At no step is a bound on calibration itself taken to imply existence of a word.
+
+
+\clearpage
+\section{The multitype return test and its finite witness}
+\subsection*{From local expansion to an ordinary word}
+Use the strict suffix functional of Appendix A. Set $a=1+s/2$ for $0\le s\le1$. Each of finitely many active types has an interval, possibly reflected, and returns a bit (0 left, 1 right), with fixed type probabilities bounded below by $p_0>0$ given its full entry history. Reflection swaps sides. At depth zero, \emph{before} drawing the bit, reserve a subinterval of relative length at least $\chi>0$ and emit its midpoint. At positive depth run a finite sequence of children in order with one less depth. Silent auxiliaries have zero weight and emit nothing. At each fixed depth the law must be a finite probability tree.
+
+For each reached active child $e$, its type, orientation, relative width $w_e\in[w_0,1]$ and protection factors $h_{e,d}\in[h_0,1]$ are fixed by child entry, with uniform $w_0,h_0>0$. After \emph{any completed} child history returning $d$, on histories carrying protection, the conditional probability of a parent return $d$ protecting this child is at least $h_{e,d}$ in parent coordinates. Protection means every midpoint emitted inside any later sibling subtree lies beyond each protected reserved interior on side $d$, and the parent carries all those protections onward. A leaf carries the protection for its own returned side. Translate directions through reflections at every step.
+
+\lead{Theorem G.}
+A strict violation $D_s(n)>n^s$ for some $n$ exists iff such a system has positive weights $v_u$ (unchanged by reflection) and $r>1$ satisfying, at every positive-depth entry of type $u$, with $\Lambda_e=h_{e,0}h_{e,1}$,
+\[
+ \mathbb E\left[\sum_{e\ {\rm active}}w_e^s\Lambda_e^a v_{\mathrm{type}(e)}\mid{\rm entry}\right]\ge r v_u . \tag{G}
+\]
+The forward construction of a word needs no extra arrival signals. The converse concerns the interface, not the affine format below.
+
+\lead{Lemma G1 (path mass).}
+At depth $k$ let $W_\ell,B_\ell$ be products of $w_e,\Lambda_e$ down to each reached leaf. Then $\mathbb E\sum_\ell W_\ell^sB_\ell^a\ge r^k v_{\rm root}/v_{\max}$. Indeed, retain the leaf weight in the sum, giving equality to the starting weight at depth zero. Apply induction at each reached child's entry and sum by (G); divide by $v_{\max}$. No future reach is assumed.
+
+\lead{Lemma G2 (physical sides).}
+Given full leaf entry, the two directional events that all later midpoints are on that side at distance at least $\chi W_\ell/2$ have lower guarantees with product $p_0^2 B_\ell$. Require first the indicated leaf bit. At each ancestor condition \emph{after} the child completes; the event so far is measurable there. Iterated expectation multiplies $p_0$ by the corresponding $h_{e,d}$, all known at leaf entry. Every later midpoint diverges at one such ancestor. Reflections just permute the factors.
+
+\lead{Lemma G3 (extraction without hidden signals).}
+Fix bins $2^{-i-1}<W_\ell\le2^{-i}$ and $2^{-j-1}<B_\ell\le2^{-j}$ in advance. Keep only those emissions, never changing latent generation. Use $n=\lceil(8/\chi)2^i\rceil$ equal contiguous cells of $[0,1]$, including 1 in the last. For the expected G1 mass $M_{ij}$ in this pair,
+\[
+ Z_s/n^s\ge p_0^{2a}M_{ij}/(2^a(9/\chi)^s). \tag{G3}
+\]
+Indeed cell width is smaller than the guaranteed separation. A reached word prefix partitions into full last-entry histories since selection is entry-measurable. Conditional on this prefix the guarantees $X,Y$ give $p^+p^-\ge\mathbb E X\,\mathbb E Y\ge(\mathbb E\sqrt{XY})^2\ge p_0^2 2^{-j-1}$. Each retained hit contributes at most $2^{-is-ja}$ to path mass. Use $n\le(9/\chi)2^i$. The best pair by \emph{expected} mass loses only $O((1+k)^2)$ by the uniform lower bounds, so exponential growth proves sufficiency.
+\clearpage
+\subsection*{Continuation and the common tree}
+\lead{Converse.}
+Given $Z_s>n^s$, tensor independent words lexicographically as in Appendix E until $(Z_s/n^s)^m>4^a$. In a one-type row each reached hit of this product law calls a fair child on its cell of width $n^{-m}$; zero-product hits may be silent, without changing the generator. Draw an independent fair parent bit. Protect if it agrees with the child bit and the rest of the word is strictly on that side. Given the completed child this costs exactly $p_i^d/2$ in continuation probability, by fresh randomness. Later cells are wholly on that side; all protections propagate. At depth zero reserve the whole interval. By finiteness positive factors have a uniform lower bound. With unit weight the left side of (G) is at least $(Z_s/n^s)^m/4^a>1$.
+
+\lead{G4. The exact probability tree.}
+Here state $u=1,\ldots,12$ has left probability $u/24$. The common tree below starts at slot 2. Read five records across each line (four on the last tree line). A Tree record is $(i,b_0,b_1,L,H)$: after slot $i$ take child pointer $b_d$ for the actual slot bit $d$, terminating with bit $d$ if $b_d=d$. Otherwise follow that later slot. Verify one parent for each nonroot and reachability. Each Ends record starts with a terminal $(i,d)$ and continues with the increasing list of protected slots \emph{through the repeated $i$ inclusive}. Verify exact coverage, one record per terminal, with all listed slots on its path taking bit $d$.
+
+For example the first Tree record sends bit 0 to slot 3 and bit 1 to slot 4, using boundaries 0 and 1. The first Ends record protects slots 2, 3, 5 and 9 on a left termination at 9. The next record ends at 12 on bit 1 and protects 3, 6 and 12, not 2. No path or protection list depends on the state.
+
+The two Pay lines for each state on the last page give the 40 positive terminal weights in Ends order. Normalize separately by final bit to totals $u/24$ and $1-u/24$. Sum terminal flows through each slot $i$ to get reach $q_i$ and conditional left fraction $e_i$. For $h_{i,d}$ divide the protected flow listing $i$ with final bit $d$ by the entire flow through branch $(i,d)$.
+
+The Mix integers in slot order are $t_i=\lfloor24e_i\rfloor$. Use children with indices $t_i,t_i+1$, taking the latter with probability $24e_i-t_i$. Index $j$ has left probability $j/24$, folded state $\min(j,24-j)$ and reflection iff $j>12$; state 0 is silent with deterministic unreflected bit 1. Draw after fixing the slot width. \textbf{The child's own bit selects the branch.} Since that conditional probability is fixed for every entry, subsequent branch probabilities do not bias past reports. Thus $h_{i,d}$ holds even given the completed report; it is not just a marginal guarantee.
+Base lists state count, probability denominator, slot count, cut and moment denominators, the exponent in $1-\rho$, the pair for $s_0$, the Jensen parameter $m$, the pair for $L_0$, the exponent in $D$ and the depth exponent, in that order.
+{\fontsize{8.8}{12}\selectfont\begin{verbatim}
+Base 12 24 39 4096 1000000 20 347 1024 600 10006869 10000000 112 24
+Tree  2 3 4 0 1        3 5 6 0 2        4 7 8 2 1        5 9 10 0 3       6 11 12 3 1
+Tree  7 13 14 0 4      8 15 16 4 1      9 0 17 0 5       10 18 19 5 3     11 20 21 3 6
+Tree  12 22 1 6 1      13 0 23 0 7      14 24 25 7 4     15 26 27 4 8     16 28 1 8 1
+Tree  17 0 1 9 1       18 0 29 0 10     19 30 1 10 1     20 0 31 0 11     21 32 1 11 1
+Tree  22 0 1 0 12      23 33 1 13 1     24 0 34 0 14     25 35 1 14 1     26 0 36 0 15
+Tree  27 37 1 15 1     28 0 1 0 16      29 0 1 18 1      30 0 38 0 19     31 0 1 20 1
+Tree  32 0 1 0 21      33 0 1 0 23      34 39 1 24 1     35 0 1 0 25      36 40 1 26 1
+Tree  37 0 1 0 27      38 0 1 30 1      39 0 1 0 34      40 0 1 0 36
+Ends  9 0 2 3 5 9       12 1 3 6 12       13 0 4 7 13       16 1 2 4 8 16     17 0 17
+Ends  17 1 9 17         18 0 2 3 10 18    19 1 5 10 19      20 0 6 11 20      21 1 3 11 21
+Ends  22 0 12 22        22 1 22           23 1 13 23        24 0 4 14 24      25 1 7 14 25
+Ends  26 0 8 15 26      27 1 2 4 15 27    28 0 16 28        28 1 28           29 0 29
+Ends  29 1 18 29        30 0 19 30        31 0 31           31 1 20 31        32 0 21 32
+Ends  32 1 32           33 0 23 33        33 1 33           34 1 24 34        35 0 25 35
+Ends  35 1 35           36 1 26 36        37 0 27 37        37 1 37           38 0 38
+Ends  38 1 30 38        39 0 34 39        39 1 39           40 0 36 40        40 1 40
+\end{verbatim}}
+\clearpage
+\subsection*{Report promises at every depth}
+\lead{G5. Geometry and stopping.}
+Take cuts 0 and 1 constant. For a slot use its named ancestor or boundary cuts $L,H$ and fractions $f<g'$ of denominator 4096 from the state table. Offer $[x,y]$ with $x=L+f(H-L)$ and $y=L+g'(H-L)$. The new cut is $x+(y-x)R$ on return 0 and $y-(y-x)R$ on return 1. The report $R$ is a free fraction at that end, disjoint from protected interiors. On a protected path require each later interval to be wholly on that side of the earlier cut. All these inequalities and $0\le L\le H\le1$ hold at every corner of the unit cube of preceding reports (9,084 slot corners, 744 distinct slot-predecessor obligations). They hold throughout by separate affinity: each new report multiplies only earlier coordinates.
+
+Each width is positive and below one at the all-zero report corner (bit 1 then uses $y$). At most seven slots occur on a path, so that width is at least $2^{-84}$. Reports are capped by $\rho=1-2^{-20}$, so this corner has interpolation weight at least $2^{-120}$. Hence $w_e\ge2^{-204}$. On termination the raw report is the distance from the final cut to the returned boundary. It is safe for the last child and every earlier protected child, since the last interval lies wholly on the required side. Shrinking this report is safe too.
+
+\lead{G6. Conditional moments and the PSD check.}
+Given bit $d$ the promise is $0\le R\le\rho$, $\mathbb E R=m_d$, $\mathbb E R^2\le z_d$, with $0<m_d<\rho$, $m_d^2<z_d<m_d$. At depth zero reserve $[m_0,m_0+1/16]$ then report $m_d$: every row has $m_0+m_1<15/16$. A silent child reports $\rho$ exactly. On branch $d$ mix the oriented promises using posterior weights $\lambda_{ij} b_d(j/24)/b_d(e_i)$ for the lottery masses $\lambda_{ij}$, where $b_0(p)=p,b_1(p)=1-p$; swap moment indices on reflection. These weights are independent of earlier reports by G4.
+
+For earlier cuts $X$ maintain exact means and $Z\succeq\mathbb E XX^\top$, starting at equality for constants. Write the next cut as $(1-F)L+FH$. Obtain the conditional mean $q$ and variance bound $\nu$ of $F$ by affine transformation of the posterior moments. With $A^\top X=(1-q)L+qH$, $B^\top X=H-L$, update
+\[
+ Z'=\begin{pmatrix}Z&ZA\\ A^\top Z&A^\top ZA+\nu B^\top ZB\end{pmatrix}.
+\]
+The PSD error is the old error lifted by $[I;A^\top]$ plus a nonnegative last diagonal correction, because the conditional mean is exact. Equivalently update squared distances in this \emph{one} matrix via
+\[
+ D_{Y,K}=(1-q)D_{L,K}+qD_{H,K}-(q(1-q)-\nu)D_{H,L},\quad
+ D_{U,V}=(e_U-e_V)^\top Z(e_U-e_V),
+\]
+where $Y$ is the new cut, $K$ any earlier cut and the $e_U$ here denote coordinate vectors. The squared distance to the returned boundary bounds the raw second moment. Average over terminals given final bit $d$ to get raw mean $a_d$ and second bound $b'_d$. The checks $\rho a_d>m_d$ and $z_d a_d^2>m_d^2 b'_d$ justify multiplying the raw report by $m_d/a_d$. This closes finite induction, without a stationarity assumption.
+
+\lead{G7. Lower bounds for concave powers.}
+Set $s_0=347/1024$. For a width $w\ge l$ with corner minimum $l$, mean $\mu$ and second bound $M$ from G6, put $V=M-\mu^2$. If $\mu=l$ or $V=0$ use the constant. Otherwise set $b=\mu+V/(\mu-l)$ and $\pi=V/(V+(\mu-l)^2)$. Then
+\[
+ \mathbb E w^{s_0}\ge\pi l^{s_0}+(1-\pi)b^{s_0}.
+\]
+The quadratic matching at $l$ and tangent at $b$ lies below the power by the remainder $(x-l)(x-b)^2 f'''(\xi)/6\ge0$; regularize by $f(x)=(x+\epsilon)^{s_0}$ and take a limit at zero. Its quadratic coefficient is nonpositive, so using $M$ lowers its expectation; the two atoms match the specified moments even if $b>1$.
+\clearpage
+\subsection*{Theorem 2 as a single matrix inequality}
+\lead{Backward bound (G7 continued).}
+Eliminate the latest cut in the linear expression for the width. Given the earlier cuts, the power now has form $(A+B R)^{s_0}$ with argument nonnegative on $[0,1]$. For $B\ge0$ apply the same comparison in $R$ with posterior moments $m,z$; use atoms $0,z/m$ with mass $m^2/z$ at the latter. For $B<0$ use $1-R$ instead: in the original coordinates use atoms $(m-z)/(1-m),1$ with mass $(1-m)/(1-(m-z)/(1-m))$ at the former. Use a point mass for zero variance. The sign follows from the cut coefficient and branch, since $H-L\ge0$. Only later \emph{reference atoms}, never earlier latent reports, affect that coefficient; at zero span either sign works. Skip zero coefficients and zero masses. Nonnegative weights permit iteration to the constant cuts (7,068 terminal evaluations). Use the larger of this and the direct bound separately at each slot.
+
+With $L_i$ the resulting conditional lower bound for the width power and $v_0=0$, the test is
+\[
+ (M_{s_0}v)_u=\sum_i q_i\Lambda_i^{1+s_0/2}L_i\sum_j\lambda_{ij}v_{\min(j,24-j)}
+ \ \ge\ L_0v_u,\qquad L_0=1.0006869 . \tag{M}
+\]
+Here the subscript 0 designates the common lower ratio, not a slot. There is no extra factor $e_i(1-e_i)$. For $D=2^{112}$ set $x_0=\lfloor Dx\rfloor$, $y=D$. For $x^{s_0}$ (respectively $x^{s_0/2}$) take the eight base-four digits of 22208 (respectively 11104), low first, since the common denominator is $4^8$. For digit $d$ set $y=\lfloor(yx_0^d D^{3-d})^{1/4}\rfloor$ via two integer square roots. Then $y/D$ bounds the power from below by monotonicity. Round each direct two-point average, each backward average and each slot contribution \emph{after dividing by $v_u$} down to multiples of $1/D$; use exact rationals otherwise.
+
+All 12 rows are reachable from 12. The smallest certified ratio, at row 7, is
+\[
+ \frac{2597931983206391719222129115521803}{2596148429267413814265248164610048}.
+\]
+The separate minima of $\rho a_d-m_d$ and $z_d-m_d^2 b'_d/a_d^2$ floored in units of $10^{-15}$ are $8{,}604{,}929{,}910$ and $2{,}253{,}759{,}008$.
+
+\subsection*{A free exponent increase by weighted Jensen}
+Put expected mass $\Lambda_i v_{\rm child}/v_u$ on each reached active child. Its total $A$ is at most $1.499148475298<3/2$ by summing the row without width or extra protection powers. For $x=w_i^{s_0}\Lambda_i^{s_0/2}$, (M) gives $\int x\ge L_0$ for each entry, even if the report law changes with depth. With $m=600$ Jensen on this powered variable gives
+\[
+ \int x^{1+1/m}\ge L_0^{1+1/m}A^{-1/m}>1+10^{-5}.
+\]
+Indeed the degree-eight partial binomial sum for $L_0^{601}$ exceeds $1.51086929$ and still exceeds $3/2$ after multiplication by $1-m10^{-5}$. Use $(1+10^{-5})^m\le(1-m10^{-5})^{-1}$. This is (G) at $s_1=s_0(1+1/m)$, so
+\[
+ \boxed{s_*>\frac{208547}{614400},\qquad g(s_*)>\frac{822947}{1437347}>0.5725458.}
+\]
+\lead{A finite witness.}
+The checks give $\Lambda_i\ge2^{-20}$ and $v_{\max}/v_{12}<2$. For $k=2^{24}$,
+\[
+ \binom{k}{32}10^{-160}>2(204k+1)(20k+1)\cdot144\cdot24^3\cdot4.
+\]
+This covers the vector ratio, bin count and constants in (G3) for $p_0=1/24$, $\chi=1/16$. Thus a strict word exists with at most $2^{204k+7}$ letters in its alphabet and length at most $7^k$. Apply Appendix C to that ordinary word; no enumeration or materialization of this tree is claimed.
+\clearpage
+\subsection*{Complete state table for the lower endpoint}
+Each Row gives $u,v_u$, then $m_0,m_1,z_0,z_1$ in millionths, then seven numerator pairs for $(f,g')$ in slots 2 through 8. Slots 9 through 40 use $(0,4096)$ on the same grid. Mix and the two Pay lines follow G4. For instance, row 7 has weight totals $10000,10000$; the terminal flows through the root's left branch give $e_2=(7\cdot3880+17\cdot3686)/240000=44911/120000$. Thus the root mixes indices 8 and 9 with probability $4911/5000$ on 9, on the interval $[1999,2385]/4096$.
+{\fontsize{7.4}{9.35}\selectfont\begin{verbatim}
+Row 1 79906 44234 766343 5778 718979 2212 2553 3402 4096 0 742 2631 3475 676 1478 2978 3664 400 986
+Mix 10 18 6 7 16 8 19 0 20 14 14 0 10 17 16 0 0 8 0 12 4 0 0 13 0 17 3 0 8 0 5 12 0 4 0 3 0 11 12
+Pay  45 140 113 228 40 1013 85 237 156 149 904 177 605 238 281 195 255 2107 460 38
+Pay  2080 1072 31 453 826 127 47 2 437 1612 267 2449 2398 544 3 93 41 2 48 2
+
+Row 2 174275 43352 306666 6099 172835 2336 2659 3513 4096 0 834 2616 3473 873 1750 2741 3525 721 1496
+Mix 8 10 7 1 13 1 17 1 8 8 10 2 9 11 11 0 2 5 2 6 4 2 2 5 2 9 4 0 7 0 6 12 0 7 0 5 0 8 9
+Pay  99 464 159 725 53 127 647 775 569 547 721 327 143 867 1003 1460 1124 1229 558 14
+Pay  484 845 14 369 576 157 90 7 810 1040 229 1447 1565 540 4 156 19 3 27 4
+
+Row 3 241672 51012 284518 7837 152302 2378 2706 3422 4096 0 901 2303 3280 938 1813 2572 3436 740 1463
+Mix 8 8 7 2 13 2 15 3 8 9 11 3 8 10 13 1 4 5 3 7 6 1 3 7 3 10 5 0 9 0 7 16 0 7 0 5 0 13 13
+Pay  122 583 228 812 47 114 555 642 671 546 864 370 214 934 940 1278 1034 1400 760 19
+Pay  353 622 10 478 628 180 66 4 661 961 275 1246 1530 656 3 124 26 3 34 4
+
+Row 4 299514 59072 264786 10006 134965 2313 2633 3415 4096 0 1032 2080 3107 1083 2000 2335 3238 1388 2375
+Mix 7 9 6 1 14 1 17 4 7 10 11 4 8 11 13 2 6 5 5 7 6 2 5 7 5 8 5 0 12 0 10 19 0 10 0 7 0 13 14
+Pay  92 464 159 718 53 81 593 618 595 514 670 326 139 983 903 2286 1413 1238 743 13
+Pay  286 517 7 450 462 129 79 4 586 855 239 1732 1366 547 2 102 14 2 15 2
+
+Row 5 347859 67531 253300 12613 124330 2296 2638 3312 4096 0 1111 2042 3147 1235 2234 2360 3256 1090 2052
+Mix 8 9 7 2 14 2 16 5 8 10 12 5 9 11 13 2 7 6 7 7 8 3 6 7 6 10 8 0 14 0 11 20 0 11 0 9 0 15 15
+Pay  151 517 209 786 70 129 689 687 769 577 702 361 182 1111 936 1841 1207 1205 634 15
+Pay  359 544 8 485 455 120 84 4 705 889 234 1448 1229 539 1 86 13 2 13 2
+
+Row 6 388430 74425 242547 14892 114225 2236 2566 3245 4096 0 1034 1925 3065 958 2001 2334 3284 1027 2167
+Mix 8 9 8 3 13 3 16 6 8 11 12 5 9 12 14 3 9 6 7 7 10 4 7 8 7 10 9 0 16 0 13 21 0 13 0 10 0 17 14
+Pay  173 678 265 787 86 144 661 697 806 547 871 406 277 943 936 1807 1012 1240 689 38
+Pay  354 574 6 536 444 125 152 5 622 912 257 1436 994 392 1 95 15 2 9 2
+
+Row 7 424389 86905 189383 20099 75184 1999 2385 3254 4096 0 1097 2020 3171 866 1733 2046 3093 1067 2050
+Mix 8 11 8 3 13 4 17 5 8 9 12 5 9 11 14 5 8 9 7 10 10 4 8 9 8 10 9 3 15 2 13 22 2 13 0 11 0 22 16
+Pay  261 556 298 705 164 256 589 909 443 531 731 356 295 838 959 1560 1229 999 576 196
+Pay  404 883 109 320 502 173 168 6 504 815 240 1273 1262 520 2 181 165 4 15 3
+
+Row 8 452284 95798 175298 23633 66327 1967 2348 3292 4096 0 1078 1896 3053 947 1903 2056 3211 1239 2327
+Mix 9 12 8 4 14 6 17 7 7 10 13 6 8 11 14 4 9 9 9 10 11 5 10 8 9 10 11 3 16 2 14 23 2 16 0 12 0 23 17
+Pay  307 524 459 645 155 295 721 1082 583 634 733 367 441 737 921 1553 1233 828 489 168
+Pay  421 920 121 425 566 170 227 3 451 737 184 1080 1044 442 1 189 126 1 11 2
+
+Row 9 473814 107332 150067 28361 51881 1980 2340 3183 4096 0 1000 2108 3240 1023 2028 2009 3098 874 1780
+Mix 12 11 11 4 15 5 15 7 9 11 14 7 10 10 15 5 9 9 10 10 13 5 10 9 9 12 11 4 18 3 16 23 3 16 2 13 0 23 20
+Pay  406 625 371 544 246 444 750 1152 817 778 790 401 405 843 981 831 832 763 458 260
+Pay  594 1028 144 600 618 185 221 2 590 778 233 611 809 347 1 205 194 1 127 11
+
+Row 10 488741 114320 143505 32584 47669 2043 2401 3091 4096 0 984 1965 3188 991 1999 2100 3127 731 1574
+Mix 13 11 10 5 16 5 15 8 9 11 14 7 10 10 15 6 10 10 11 11 14 6 10 10 9 12 12 5 18 4 15 23 4 17 3 14 0 23 22
+Pay  572 686 337 490 333 578 893 1353 969 966 785 400 419 719 738 665 618 742 449 220
+Pay  597 1071 191 681 763 273 229 1 506 619 182 582 638 274 1 201 141 1 111 4
+
+Row 11 497553 123527 140063 37457 45942 1898 2229 3157 4096 0 864 2031 3180 1015 2058 1923 3104 937 1947
+Mix 12 11 10 5 15 5 18 8 10 11 15 9 10 12 16 8 10 11 12 11 14 7 11 10 10 13 13 6 18 4 17 23 5 17 4 16 0 23 23
+Pay  456 579 425 446 304 514 784 1097 912 836 713 362 424 717 901 1090 922 615 372 232
+Pay  588 869 152 643 627 177 206 1 480 675 191 908 859 363 1 193 149 1 214 1
+
+Row 12 500000 136755 131938 43605 41226 1868 2183 3106 4096 0 982 2241 3165 897 1996 2066 3084 935 2018
+Mix 12 10 11 6 18 6 17 7 11 13 15 8 11 13 15 9 10 12 10 13 16 8 12 12 11 12 14 7 20 6 18 23 6 19 4 16 0 23 23
+Pay  350 506 455 403 315 525 740 889 1044 883 597 298 605 799 928 981 760 503 302 345
+Pay  691 741 309 926 783 261 302 1 599 735 193 818 636 262 2 146 199 1 162 2
+\end{verbatim}}
+
+\clearpage
+\section{Signed markers and a randomly shifted hierarchy}
+\textbf{Statement.} Let \(\sigma=\frac{5999}{10000}\). For the strict ordered-word pressure of Appendix A,
+\[
+                 D_\sigma(N)\le N^\sigma \qquad (N\ge 2).
+\]
+Thus \(s_*\le \sigma\) and, by the scalar identity in Theorem 1, \(g\le (1+\sigma)/(2+\sigma)=\frac{15999}{25999}\).
+The pressure bound is proved below without assuming any lower-bound grammar. The calibration corollary invokes exactly Appendices A and B, not equality of finite game values. All logs below are base two except \(\ln\).
+
+\subsection*{The entropy budget is paid after each arrival}
+
+A finite law is a finite tree of arrival histories: arrival \(v\) reveals the current symbol \(x_v\in[N]\) and all its arrival information. This information refines the previous arrivals. There may be private future randomness, repeated symbols, entry signals, and a random length. Use the tree of these histories, not one that prematurely reveals unobserved random tapes. An edge goes to the next such arrival or a terminal leaf; include a dummy start and an explicit terminal transition even if deterministic. Under the physical law \(\mu\) let \(q_v\) be the reach probability, and \(p_v^d\) the conditional probability of \(A_v^d\): every later symbol is strictly larger (\(d=+\)), or strictly smaller (\(d=-\)). Both events hold on an empty suffix.
+
+Set \(\beta=1+\sigma\), \(Z=\sum_v q_v(p_v^+p_v^-)^{1+\sigma/2}\). If \(Z=0\) there is nothing to prove. On the positive summands define an auxiliary law \(Q\):
+\par\noindent choose marker \(I=v\) with probability \(\nu_v=q_v(p_v^+p_v^-)^{1+\sigma/2}/Z\);
+\par\noindent choose its sign \(\delta\) fairly;
+\par\noindent draw terminal history \(\mathsf{Y}\) from \(\mu\) conditioned on reaching \(v\) and satisfying \(A_v^\delta\).
+
+This tilting is a proof device, not a strategy. Write
+\[
+ b=\sum_v\nu_v\log(1/q_v),\qquad c=\tfrac12\sum_v\nu_v\log(1/(p_v^+p_v^-)).
+\]
+The normalization gives \(\log Z=H_Q(I)-b-(2+\sigma)c\). By the chain rule for relative entropy,
+\[
+ I_Q(I;\mathsf{Y})\ \le\ I_Q(I,\delta;\mathsf{Y})\ \le\
+ D_{\rm KL}(Q_{I,\delta,\mathsf{Y}}\,\|\,Q_{I,\delta}\otimes\mu_{\mathsf{Y}})=b+c.
+\]
+Consequently
+\[
+                   \log Z\le H_Q(I\mid \mathsf{Y})-\beta c.                       \tag{1}
+\]
+
+For nonnegative weights of sum \(T\), put \(h(w)=\sum_i w_i\log(T/w_i)\), using zero for zero terms. For a signed array \(w\) of \emph{nonnegative} masses, let \(\mathcal H(w)=h((w_{x,+}+w_{x,-})_x)\). In particular this forgets the sign, and both functions have degree one.
+
+Just before the insertion at \(v\), let \(w_{x,d}\) be \(Q\)-mass of histories through \(v\) with a marker strictly \textbf{earlier} on that path at symbol \(x\) and sign \(d\), divided by \(q_v\). Such a plus marker has \(x<x_v\); a minus marker has \(x>x_v\). Insert \(m_v=\nu_v/q_v\) at \(j=x_v\), half in each sign, obtaining \(\widehat w\) (put \(\nu_v=0\) outside its support and skip zero-reach vertices). Write \(w'\) for the next pre-insertion array, or the corresponding full terminal array. With respect to the physical next-edge kernel \(\pi_v\),
+\[
+ \mathbb E_{\pi_v}w'=\widehat w,\quad
+ \Delta_v=\mathcal H(\widehat w)-\mathbb E_{\pi_v}\mathcal H(w')\ge0,\qquad
+                 \sum_v q_v \Delta_v\le c.                                    \tag{2}
+\]
+
+Here is the last inequality in detail. Index the already inserted marker/sign pairs by \(u=(i,d)\), giving them masses \(\alpha_u=Q(I=i,\delta=d,\mathsf{Y}\text{ through }v)/q_v\). Given each positive pair, let \(K_u\) be its conditional next-edge kernel at \(v\). The edge-\(e\) array has pair masses \(\alpha_u K_u(e)/\pi_v(e)\), grouped by symbol and sign. Thus \(\Delta_v\) is \(\sum\alpha_u\) times the mutual information between \textbf{symbol} and edge under the normalized mixture. If this sum is zero the statement is trivial. By data processing and the KL mixture identity it is at most \(\sum_u\alpha_u D_{\rm KL}(K_u\|\pi_v)\). Explicitly, for \(A=\sum_u\alpha_u>0\) and \(P(U=u,E=e)=\alpha_u K_u(e)/A\), the identity is
+\[
+ \sum_u\alpha_u D_{\mathrm{KL}}(K_u\|\pi_v)
+ = A I_P(U;E)+ A D_{\mathrm{KL}}(P_E\|\pi_v).
+\]
+Here \(U\) names a pair and \(E\) names a next edge, not a correction function. The second term is nonnegative, so no equality \(P_E=\pi_v\) is needed and a marginal mismatch cannot invalidate the budget. Multiplying by \(q_v\) and summing charges each pair only from its insertion onwards. Its cumulative conditional KL by the chain rule is \(\log(1/p_i^d)\), the KL of the physical suffix conditioned on \(A_i^d\) relative to the same suffix given entry. No prefix cost is charged again. Averaging these costs gives \(c\).
+
+Given \(\mathsf{Y}\), each possible marker symbol determines its arrival: it must be the last occurrence of that symbol by strictness. The two signs at the last arrival are not counted twice. By homogeneity,
+\[
+ \mathbb E_\mu\mathcal H(w_{\mathsf{Y}})=H_Q(I\mid \mathsf{Y}),\qquad \mathbb E_\mu |w_{\mathsf{Y}}|=\sum_v q_vm_v=1.        \tag{3}
+\]
+Here \(|w|\) is total mass, and all earlier plus symbols are to the left of all earlier minus symbols. More precisely every positive plus coordinate is \(\le\) every positive minus coordinate, with equality allowed for the newly inserted or last symbol. These are the only order facts needed below.
+
+\subsection*{Two local cones, and the three inequalities to certify}
+
+Split an ordered interval into three consecutive children. For an ordered signed array choose a \textbf{pivot} child: all children before it are plus-only, all after it minus-only. Empty children are allowed. Record four masses:
+\par\noindent pivot first (cone 0): \(a,b\) are plus and minus in the first child; \(c,d\) the totals in the second and third;
+\par\noindent pivot middle (cone 1): \(a,b\) are plus and minus in the middle child; \(c\) is the total in the first, \(d\) in the third;
+\par\noindent pivot last: reflect the order and interchange the signs, then use cone 0.
+
+In this and later local formulas \(a,b,c,d\) are coordinates, not information costs. Write \(z=(a,b,c,d)\), \(t=a+b\), \(T=t+c+d\). For a fixed positive integer \(f=36\), let
+\[
+ \rho(z)=(T+f t)(T+f c)(T+f d),\qquad P_i(z)=\frac{V_i(z)}{\mathfrak d\,\rho(z)}
+ \quad (T>0).
+\]
+The \(V_i\) are homogeneous degree-\(n\) polynomials with integer Bernstein controls and \(\mathfrak d>0\) their common scale. The denominator is strictly positive for nonzero mass, symmetric in the three child totals and unchanged across a pivot switch. In particular \(P_i\) has homogeneous degree \(n-3\). Define
+\[
+ F(z)=T P_i(z/T), \qquad G(z)=F(z)+\beta h(t,c,d)
+\]
+for the indicated cone \(i\), with both functions zero at the origin. The checked identities
+\[
+ P_1(a,b,c,d)=P_1(b,a,d,c),\qquad P_0(a,0,c,d)=P_1(0,c,a,d)                \tag{4}
+\]
+ensure pivot independence. Indeed the second is the common face for first/middle pivots; reflection gives the other join, and if first and last both work the middle works too. This also makes the potential reflection invariant.
+
+Let \(R_0,R_1\) be degree-\(k\) Bernstein polynomials on the unit interval, with \(R_1(x)=R_1(1-x)\). Define
+\[
+ E(x)=\tfrac13[R_0(x)+R_0(1-x)+R_1(x)],\qquad
+ \mathcal R=\max\{|\text{any control of }R_i|\}.
+\]
+Thus \(E\) is symmetric and \(E,R_i\) have absolute value at most \(\mathcal R\). On \(T=1\) the exact verifier checks:
+
+\par\noindent 1. \textbf{Pure block}: \(P_0(0,b,c,d)\ge h(b,c,d)\).
+\par\noindent 2. \textbf{Posterior concavity}: \(G\) is concave on each individual cone (on the normalized simplex, hence on its nonnegative homogeneous extension by perspective).
+\par\noindent 3. \textbf{Insertion}: with \(a=xt,\ b=(1-x)t,\ y=a+i c\), for all \(0\le x\le1\), \(t,c,d\ge0,\ t+c+d=1\),
+\[
+ (8-2n)P_i+\partial_a P_i+\partial_b P_i+R_i(x)-E(y)
+                          \le 2\sigma\log 3.                               \tag{5}
+\]
+The derivatives here are of the homogeneous degree-\((n-3)\) quotient. The coordinate \(y\) is the node plus fraction in the oriented picture. When the pivot is last, \(E(y)\) is unchanged by reflection and the child term is \(R_0(1-x_{\rm physical})\).
+
+\subsection*{Summation on a randomly shifted hierarchy}
+
+Take height \(J=1+\lceil\log_3 N\rceil\), draw an independent uniform integer shift \(\theta\in\{0,\dots,3^{J-1}-1\}\), and put symbol \(x\) at position \(x-1+\theta\) in \([0,3^J)\). Recursively trisect into equal consecutive parts down to positions. Unused positions are empty. Write \(\mathcal{F}_\theta,\mathcal{G}_\theta\) for sums of the local \(F,G\) over the internal nodes. By the entropy chain rule,
+\[
+                 \mathcal{G}_\theta=\mathcal{F}_\theta+\beta\mathcal H.              \tag{6}
+\]
+
+\textbf{Posterior transitions.} At the physical transition after insertion at \(j\), every posterior array is supported on the current augmented support: a zero coordinate has zero expectation and cannot turn positive. In each ternary node we can therefore use one common pivot for the current array and all its posteriors. In nodes containing \(j\), the child containing \(j\) works. Aggregation within this fixed cone is linear. Jensen on each cone, (2), and (6) imply
+\[
+ \mathbb E_{\pi_v}\mathcal{F}_\theta(w')\le \mathcal{F}_\theta(\widehat w)+\beta \Delta_v.           \tag{7}
+\]
+No claim of concavity across a change of pivot is needed.
+
+\textbf{Cost of insertion.} Add mass \(r\) in equal signs at \(j\), continuously from \(0\) to \(m_v\). For \(r>0\) at each node on its path the pivot child has positive mass. The derivative per unit added of \(T P_i(z/T)\) is
+\((4-n)P_i+\tfrac12(\partial_a P_i+\partial_b P_i)\), evaluated at normalized coordinates. This follows by differentiation and Euler's identity. Thus (5) bounds it by \(\sigma\log 3+[E(y)-R_i(x)]/2\).
+
+For clarity index blocks along the path by their width \(3^l,\ 0\le l\le J\); let \(X_l\) be the \textbf{physical} plus fraction there. The term from level \(l\ge1\) is \(E(X_l)-C_l\), where \(C_l\) equals \(R_0(X_{l-1}), R_1(X_{l-1}), R_0(1-X_{l-1})\) according as the child is first, middle, last. Fix the physical array and \(r>0\) throughout this calculation. For \(l<J\), condition on the residue of \(j-1+\theta\) modulo \(3^{l-1}\). This determines exactly which symbols belong to its width-\(3^{l-1}\) block: a symbol at offset \(d'\) belongs iff \(0\le \text{residue}+d'<3^{l-1}\). Thus \(X_{l-1}\) is fixed, and the next digit is uniform on three values. In particular
+\[
+                         \mathbb{E}_\theta C_l=\mathbb{E}_\theta E(X_{l-1}) \quad(l<J).
+\]
+We do \textbf{not} assume independence of the child digit and parent masses, nor uniformity of the top digit. The sum over \(l<J\) telescopes in expectation to \(\mathbb{E}_\theta[E(X_{J-1})-E(X_0)]\). The top contributes at most \(2\mathcal R\); the total is at most \(4\mathcal R\). The integration step is legitimate even at first occupancy: on a fixed cone the local \(F\) is one-homogeneous with a bounded zero-homogeneous gradient (the normalized denominator stays positive), so the mean value theorem gives a Lipschitz bound, and a newly occupied block contributes exactly \(r F(1/2,1/2,0,0)\). Continuity at \(r=0\) (including newly occupied blocks) and integration now give
+\[
+ \mathbb{E}_\theta[\mathcal{F}_\theta(\widehat w)-\mathcal{F}_\theta(w)]\le m_v(\sigma J\log 3+2\mathcal R).     \tag{8}
+\]
+
+\textbf{Terminal comparison.} On a one-sign block, choose the outer pivot at the appropriate end. The pure-block inequality and reflection give \(F\ge h(t,c,d)\). In either cone every simplex vertex is one-sign, hence \(G\ge0\) there and throughout by concavity. In a mixed block we at least have \(F\ge-\beta h(t,c,d)\). The internal nodes containing both signs form one nested chain, since two disjoint mixed blocks would put a minus strictly before a plus. The child entropies of this chain sum to the entropy of the partition obtained by splitting only the chain's nodes, by the chain rule. It has at most \(1+2J\) cells. Consequently, pointwise,
+\[
+       \mathcal{F}_\theta(w_{\mathsf{Y}})\ge\mathcal H(w_{\mathsf{Y}})-(1+\beta)|w_{\mathsf{Y}}|\log(1+2J).       \tag{9}
+\]
+This bound also covers a terminal marker with both signs on a single position.
+
+\textbf{Removing the overhead.} Starting at zero, sum (7)--(8) with physical reach weights and average the independent shift. By (2)--(3), the expected terminal potential is at most \(\sigma J\log 3+2\mathcal R+\beta c\). Using (1), (3) and (9) gives the length-free bound
+\[
+                       \log Z\le \sigma J\log 3+2\mathcal R+(1+\beta)\log(1+2J).     \tag{10}
+\]
+For any fixed finite word law, substitute fresh independent copies lexicographically at each hit, retaining the entry filtration of each running copy. The outer generator advances even on an empty inner word. At an inner hit, directional success in both the inner suffix and the outer suffix suffices for success of the combined word: compare the first differing digit. Conditional probabilities of those two events multiply because the fresh copy is independent of all outer continuation draws given the outer arrival history. Summing over reached hits gives pressure at least the product of pressures, without a conditioning on later hits. Thus \(r\) layers have alphabet \(N^r\) and pressure at least \(Z^r\). Apply (10) with \(J_r=1+\lceil r\log_3 N\rceil\), divide by \(r\), and let \(r\to\infty\). This proves \(\log Z\le\sigma\log N\) for the original law, hence the statement by taking the supremum.
+
+
+The power implication uses no further premise. Since \(8/13-15999/25999=5/337987>0\), Theorem 1's upper implication (Appendix B) gives \(V_T=o(T^{8/13})\). For any \(s\ge\sigma\) in the test range, monotonicity also excludes strict expansion under the full hypotheses of Theorem G.
+
+
+\section{Exact finite verification of the continuous assertions}
+The only proof data are integers. Here \(n=10\), \(k=14\), \(\mathfrak d=10^{10}\), and the fixed denominator parameter is \(f=36\). The printed tables give 602 control integers: 607 integers in all, including five parameters (two degrees, the scale and the numerator and denominator of the exponent). The two arrays have \(2\binom{13}3=572\) entries and the two gauges add \(2(14+1)=30\). After identifying equal controls there are 389 free coefficients: \(286-66\) unconstrained outer entries, \((286+6)/2\) middle orbits, 15 outer and 8 middle gauge entries. In ascending lexicographic order of the nonnegative four-tuples \(|p|=n\) the former give
+\[
+ V_i(z)=\sum_{|p|=n}W_{i,p}\binom{n}{p}z^p,\qquad
+ R_i(x)=\mathfrak d^{-1}\sum_{j=0}^k r_{i,j}\binom{k}{j}x^j(1-x)^{k-j}.
+\]
+The entries of \(3 \mathfrak d E\) are \(e_j=r_{0,j}+r_{0,k-j}+r_{1,j}\). The tables explicitly duplicate all join and reflection data so that (4) and middle-gauge symmetry are verified as identities, not guessed by interpolation.
+
+\subsection*{Subdivision rule and logarithms}
+
+Bernstein basis functions are nonnegative and sum to one on the simplex, and similarly for tensor products. Positive lower controls suffice. To bisect an edge between barycentric axes \(a,b\), group controls with all other indices fixed. For each line with \(i_a+i_b=m\), list entries in increasing order of \(i_a=0,\ldots,m\). Repeatedly replace neighbors by their midpoint, rounding \textbf{down}. The successive leftmost and reversed rightmost values give valid lower controls on the two halves. This is the binomial expansion after replacing one endpoint by the midpoint: at step \(j\) each unrounded entry is the binomial average of its \(j+1\) original neighbors. The two halves cover the entire parent, including the seam. The same rule splits one factor of a tensor product, fixing all other indices. Edge scores only choose the next cut. No failing net survives a cutoff: all terminal cells must pass a strict coefficient test.
+
+For \(1\le u\le2\), let \(v=(u-1)/(u+1)\) and \(\ell(u)=2\sum_{j=1,3,\ldots,23} v^j/j\). By the positive series for \(2\operatorname{atanh}v\),
+\[
+ \ell(u)\le\ln u\le\ell(u)+\frac{2v^{25}}{25(1-v^2)}.
+\]
+The right bound at 2 is verified below \(u_2 = 693148/10^6\). Thus \(L_3=1+\ell(3/2)/u_2\le\log 3\). For \(0<p\le1\) choose the least nonnegative \(j\) with \(2^jp\ge1\); \(j-\ell(2^jp)/u_2\) is an upper bound on \(-\log p\).
+
+\subsection*{Pure-block inequality}
+
+Start on the triangular face \(a=0\). On any subtriangle with centroid \(u\) all three centroid entries are positive because the triangle is full dimensional. The entropy tangent (equivalently KL nonnegativity) gives
+\[
+                     h(b,c,d)\le-\sum_j (b,c,d)_j\log u_j .
+\]
+On the face we must prove \(V_0\ge \mathfrak d \rho h\). Write \(A_0=2^{60}\). At local triangle vertices \(\zeta_j\), round the upper rational tangent costs \textbf{up} after multiplication by \(\mathfrak d A_0/n\); call these integers \(C_j\). Use degree \(n-1\) for the elevated face of \(\rho\) and subdivide its \textbf{negative} controls scaled by \(A_0(n-1)!\), thus rounding the positive denominator up. Denote the resulting nonnegative upper controls by \(B_p\) (the code stores their negatives). For each degree-\(n\) index \(p\), the product of the linear tangent and the degree-\((n-1)\) net gives the upper control
+\[
+                    \sum_{j:p_j>0}p_j C_j B_{p-e_j}
+\]
+for \(\mathfrak d \rho\) times the tangent at scale \(A_0^2(n-1)!\), by the Bernstein product rule. Subtract this from the lower controls of \(V_0\) at that same scale. Every coefficient must be positive, or else bisect both nets and recompute the tangent on each child. There is no logarithm of a zero boundary coordinate.
+
+\subsection*{Posterior concavity}
+
+Use \(b=1-a-c-d\), so the tangent derivatives \(\partial_j^*\) are in the directions \(e_j-e_b\) for \(j=a,c,d\). In this subsection \(\nabla\) and subscripts denote these normalized derivatives. Set
+\[
+ W=-\mathfrak d \rho^3\nabla^2 P_i=(W_{ij})_{1\le i,j\le3},
+ \quad \lambda=\lfloor \mathfrak d (1+\sigma)/u_2\rfloor,\quad \tau=\lambda\rho^3.
+\]
+The matrix indices follow the tangent order above; write \(W_{\rm last}\) for the last diagonal entry. With \(V=V_i\) the quotient rule gives the degree-\(m=n+4\) polynomial entries
+\[
+ W_{jl}=-V_{jl}\rho^2+\rho(V_j\rho_l+V_l\rho_j+V\rho_{jl})-2V\rho_j\rho_l.
+\]
+On the open simplex
+\[
+ -\mathfrak d \rho^3\nabla^2 G\succeq M=W+\tau
+ \begin{pmatrix}0&0&0\\0&1/c+1/t&1/t\\0&1/t&1/d+1/t\end{pmatrix}.
+\]
+The displayed entropy matrix is positive semidefinite and \(\lambda\le \mathfrak d\beta/\ln2\). The verifier forms the polynomial
+\[
+ \begin{aligned}tcd\det M&=tcd\det W+\tau^2 W_{11}\\ &\quad+
+ \tau\{d(t+c)(W_{11}W_{\rm last}-W_{13}^2)\}\\ &\quad+\tau\{c(t+d)(W_{11}W_{22}-W_{12}^2)-2cd(W_{11}W_{23}-W_{12}W_{13})\}.\end{aligned}                      \tag{11}
+\]
+The quadratic term in \(\tau\) uses \(t+c+d=1\). Homogenize the terms linear and quadratic in \(\tau\) by powers \(m-8\) and \(2m-15\) of the coordinate sum. The resulting degree is \(3m+3\). To reduce it to \(3m-9\), divide out \(\rho^4\) by twelve exact linear divisions. Each uses a variable with coefficient one and verifies zero remainder; no symbolic divisibility hypothesis is needed. The removed factor is positive. A remaining monomial coefficient at index \(p\), multiplied by \(\prod_j p_j!\), is the corresponding Bernstein control times the common factorial \((3m-9)!\). Subdivision verifies strict positivity.
+
+At the barycentre the leading minors of orders 1 and 2 are checked with common scale \(4^m\): the second diagonal receives \(6\lambda\rho(1,1,1,1)^3 4^{m-9}\). Thus \(M\) is positive definite there and, by continuity and its nonvanishing determinant, throughout the connected interior. The normalized function is concave there. Continuity extends concavity to the boundary, then perspective extends it to the cone. No inverse of a vanishing coordinate is evaluated on a boundary.
+
+\subsection*{Insertion}
+
+Here \(\partial=\partial_a+\partial_b\) acts on homogeneous representatives, not on the preceding tangent coordinates. Multiply the residual in (5) by the positive \(\rho^2\). Its lower polynomial prior to subtracting the pivot gauge is
+\[
+ \rho^2[2\sigma L_3+E(a+i c)] +
+     \mathfrak d^{-1}\{(2n-8)V_i\rho+V_i\partial\rho-\rho\partial V_i\}.
+\]
+Use degree \(\ell=k+6\), raising lower degrees by multiplying by the appropriate power of the coordinate sum. Grouping coordinates gives the degree-\(k\) control \(e_{p_a+i p_c}\) for \(3 \mathfrak d E\). With \(\Lambda=\ell!\), round \(2\sigma L_3\cdot3 \mathfrak d \Lambda\) down to an integer and form the power coefficients at scale \(3 \mathfrak d \Lambda\). Multiply each coefficient at \(p\) by \(\prod_j p_j!\) to get lower Bernstein controls \(C_p\) at scale \(3 \mathfrak d \Lambda^2\). Rounding the constant down is safe since it is multiplied by \(\rho^2\ge0\).
+
+Substitute \(a=xt,\ b=(1-x)t\). For triangle index \((u,v,w)\), \(u+v+w=\ell\), the \(x\)-polynomial initially has degree \(u\). Elevate it to \(\ell\) by multiplying by \([x+(1-x)]^{\ell-u}\). Let \(\mathcal{B}_{uvw}\) be the degree-\(\ell\) triangle control of \(\rho^2\) times \(\Lambda\). This is obtained by setting \(a=0,b=t\), since \(\rho\) depends only on the three child totals. Elevate the \(x\)-gauge separately: let \(\mathcal A_j=\sum_r\binom kr\binom6{j-r}r_{i,r}\). The complete lower tensor control at \(x\)-index \(j\), after subtracting \(\rho^2 R_i(x)\) at the same scale, is
+\[
+ \frac{\sum_r C_{r,u-r,v,w}\binom ur\binom{\ell-u}{j-r} -3 \Lambda \mathcal{B}_{uvw} \mathcal A_j}
+      {\binom \ell j}.
+\]
+Out-of-range binomials vanish. Round down after an extra positive factor \(2^{55}\). Subdivision on the product of the interval and the full triangle proves positivity, including \(t=0\), where \(x\) would otherwise be undefined.
+
+\textbf{Independent algebra checks.} Besides the covers, the checker evaluates the second directional derivative along \((2,-1,3,-4)\) by differentiating monomials directly at two positive points per cone, and compares to the formed Hessian. It also compares (11) after exact division to the direct matrix determinant there. At \(x=1/4,(t,c,d)=(1/2,1/4,1/4)\) per cone it evaluates the insertion quotient derivative in the direction \((1,1,0,0)\) and the two univariate gauges directly, then checks that the tensor evaluation is lower by less than one last-place unit of the extra integer scale. These are consistency checks, not a substitute for the covers.
+
+\textbf{Near-endpoint negative control.} Keep the entire certificate fixed except for \(\sigma'=2999/5000\), just \(1/10000\) lower. In cone 0 take \(x=31/32,\ (t,c,d)=(33,21,10)/64\); equivalently \(z=(1023,33,672,320)/2048\). At this point the left side of (5) is unchanged and the checker verifies its excess over \(2\sigma'\log 3\) is greater than \(38/10^6\). The excess is approximately \(3.833\times 10^{-5}\). For that rejection, use the \textbf{upper} bound \(\log 3\le 1+[\ell(3/2)+(1/5)^{25}/12]/\ell(2)\) from the logarithmic bounds above. Thus the actual inequality fails, not merely its rounded sufficient test. This excludes the unchanged potential at that parameter; it is \textbf{not} a lower bound on \(s_*\).
+
+The checks prove all three continuous claims, not just finite samples. Numerical optimization proposed the coefficients. Neither that search, its stopping condition nor a floating tolerance enters the proof. The single rational witness, identities and covering algorithm suffice. \(\square\)
+
+
+\subsection*{How tight is this particular potential?}
+As numerical diagnostics, adversarial minimization places the narrowest pure-block slack in a valley \emph{near} the \(b\)-vertex (about \(4.30\times10^{-5}\)), and a narrow insertion slack on the middle cone's symmetric slice \(x=1/2,\ c=d\) (about \(8.74\times10^{-5}\) in (5)). The pure vertex itself gives \(0.0042566\) to the shown precision, not the valley minimum. The pure inequality is independent of the exponent. For insertion, subtracting the diagnostic slack divided by \(2\log_2 3\) gives a fixed-potential threshold estimate near \(0.59987\). These locations and values are not certified global minimizers. The exact conclusions are feasibility at \(0.5999\) and failure of the unchanged controls at \(0.5998\), not an optimality claim.
+
+\subsection*{Assertion-to-inequality map}
+The labels in the first column refer to the integer verifier. The last column distinguishes a logical obligation from a numerical cross-check. The triangular and tensor covers include all boundaries.
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.245\linewidth}>{\raggedright\arraybackslash}p{.53\linewidth}>{\raggedright\arraybackslash}p{.165\linewidth}@{}}
+\toprule
+Assertion or stage & Mathematical object & Role\\
+\midrule
+\texttt{unique}, \texttt{noninteger}, \texttt{read} & No duplicate keys; integer lists have lengths \(286,286,15,15\), positive scale, reduced exponent and admissible degrees. & Input definition\\
+\texttt{gauge}, \texttt{mirror}, \texttt{join} & Palindrome of \(R_1\); equality of reflected middle controls and all outer/middle face controls in (4). & Pivot consistency\\
+\texttt{log enclosure}, \texttt{bits} & Positive series with tail; use \(u_2\) for tangent costs, insertion constant and curvature bound. & Rounding direction\\
+\texttt{net}, \texttt{split}, \texttt{certify} & Each line system partitions the controls. Both child simplices are retained. Accept only positive lower controls; unresolved or negative vertex means rejection. & Coverage\\
+\texttt{pure vertex}, \texttt{pure} & Preliminary vertex sign; entropy tangent times the upper denominator subtracted from lower numerator on every subtriangle. & Pure domination\\
+\texttt{central inertia} & The first two leading minors are positive at the barycentre. & Fixes inertia\\
+\texttt{factor remainder}, \texttt{residue}, \texttt{homogeneous} & Twelve exact divisions in (11); degree \(3m-9\). & Cleared determinant\\
+\texttt{curvature} & Two tetrahedral covers for the divided determinant; continuity and perspective. & Cone concavity\\
+\texttt{slope}, \texttt{insertion} & Positive lower residual for (5) over the interval times the full triangle in both cones. & Insertion bound\\
+\texttt{midpoint trace} & One tensor slice at \(d=1,x=1/2\), used to detect altered gauges before subdivision. & Sanity only\\
+\texttt{jet}, \texttt{expansion}, \texttt{tensor} & Direct checks at normalized \((1,2,3,4),(37,3,4,5)\) for curvature and \((1,3,2,2)\) for insertion. & Sanity only\\
+\texttt{negatives} & Eight modified inputs must fail for the prescribed mathematical reason, not a digest mismatch. & Regression only\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection*{Reproducing the cover and the eight rejections}
+The direction used for each cut affects cost but not validity. For the pure triangle choose the edge maximizing \(\sum_j(V_{a,j}-V_{b,j})^2/\sum_l V_{l,j}\) in vertex coordinates at a common scale. For other nets take the first index \(p\) of minimum control \(m_0\) in the enumerated order. Among allowed edges with \(p_a p_b>0\), maximize \(p_a p_b\max(1,m_-+m_+-2m_0)\), with \(m_\pm\) the controls one step to either side. Enumerate simplex tuples lexicographically, tensor interval index first, with the first edge winning ties. If no such edge exists the failing coefficient is a vertex. Reject unresolved splits at depth 65 for pure blocks and 128 otherwise, or after 500,000 terminal cells of that cover. No such cutoff is reached by the supplied data.
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Cover & Accepted cells & Max depth & Parameter domain\\
+\midrule
+Pure entropy & 2,811 & 23 & Triangle\\
+Outer insertion & 430 & 18 & Interval times triangle\\
+Outer curvature & 1,254 & 25 & Tetrahedron\\
+Middle insertion & 469 & 17 & Interval times triangle\\
+Middle curvature & 1,862 & 25 & Tetrahedron\\
+\midrule
+Total & 6,826 & 25 & All five covers required\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The following edits are applied separately and reverted after each test. All eight are rejected. The midpoint trace is a nonessential sanity gate for the two gauge edits; the full insertion cover, not that trace, proves (5).
+\begin{center}
+\begin{tabular}{@{}llp{.49\linewidth}l@{}}
+\toprule
+No. & Target & Change in integer coordinates & Rejection\\
+\midrule
+1 & Middle & Add one at \((1,2,n-3,0)\). & Mirror\\
+2 & Outer & Add one at \((0,0,0,n)\). & Join\\
+3 & Pure & Set outer \((0,n,0,0)\) to \(-\mathfrak d\). & Pure vertex\\
+4 & Outer gauge & Add \(10^4\mathfrak d\) at \(k/2\). & Midpoint trace\\
+5 & Middle gauge & Add \(10^4\mathfrak d\) at \(k/2\). & Midpoint trace\\
+6 & Outer Hessian & Add \(10^4\mathfrak d\,p_b(p_b-1)\) at each index \(p\). & Central inertia\\
+7 & Middle Hessian & Subtract \(10^4\mathfrak d\,p_a p_b\) at each index \(p\). & Central inertia\\
+8 & Exponent & Replace \(\sigma\) by \(2999/5000\); check the exact point above. & Insertion\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Scope of the local dual bound}
+For the ternary, one-layer class with numerator degree at most ten, gauge degree at most fourteen, the symmetric product denominator with factor 36 and no additional interaction, the reported local obstruction is
+\[
+                  0.597195099282<\sigma_{\min}\le0.5999 .
+\]
+The lower comparison uses 702 test atoms on 389 free controls. Pure values, insertion derivatives and directional curvatures each impose a linear inequality \(a\cdot w\le r+s\sigma\) in the controls. After clearing an overall scale, let a positive combination give right side \(r_0+s_0\sigma\) and residual vector \(C\). For total integer weight \(B\), downward coefficient rounding and a priori caps \(K_j\) on gauge-normalized controls give the necessary condition
+\[
+                 -\sum_j(|C_j|+B)K_j\le r_0+s_0\sigma .
+\]
+Merely seeing a small residual would not suffice. This restricted comparison does not rule out other degrees, denominators, arities or multilevel potentials. It is not a lower bound on \(s_*\) and is not needed for the bracket.
+
+\clearpage
+\subsection*{Finite-horizon algebra: separate boundary facts}
+Two finite calculations concern unrestricted real prices. They are recorded for scope, not used as lemmas in Theorem 1 or the endpoint certificates.
+\[
+ V_5=\frac{150355421391646127017-7839042574940151\sqrt{6312385}}
+ {88548137135958320912}\ \in\mathbb Q(\sqrt{6312385})\setminus\mathbb Q .
+\]
+Indeed \(2512^2<6312385<2513^2\). The three-round fractional optimum \(F_3\) has degree 32 and its unique distribution tree uses eleven prices. It lies strictly between \(927334759960289736618699/10^{24}\) and the next multiple of \(10^{-24}\). For a compact specification of this algebraic number set
+\[
+ \begin{aligned}
+ H(t)&=288t^8+80t^7-2072t^6-8948t^5-17799t^4-20418t^3-5529t^2+5952t+2278,\\
+ D(t)&=2(1+t)^2(4+8t-t^2),\quad X=(5+2t+2t^2)/D(t),\quad U=(1+t)(1+3t+4t^2)/D(t),\\
+ Z_z&=3/2-2U-X-U^2/(4X)-z,\\
+ B_z(u)&=Xu^4+(2X-U)u^3+(X+3U-1)u^2+(3U-1/2+Z_z)u+Z_z .
+ \end{aligned}
+\]
+Take the primitive part with positive leading coefficient of
+\(\operatorname{Res}_t(H,\operatorname{disc}_u(4XD(t)^2 B_z(u)))\).
+The degree checks for \(H\) and the resulting polynomial use reduction modulo 11: at degree \(m\in\{8,32\}\), test \(z^{11^m}=z\) modulo the polynomial and coprimality with \(z^{11^{m/2}}-z\). A fixed finite rational dictionary would give a rational finite linear-program value, so it cannot realize these exact values. This does not contradict Appendix A, which rounds only against fixed strings for the point-forecast comparison. Neither these algebraic notes nor the local dual comparison is a claim that the two pressure verifiers also certify those separate computations.
+
+\subsection*{Integer data for the upper endpoint}
+For direct reconstruction, the next tables list the complete integer arrays. Each sequence is read left to right and then top to bottom. For each numerator take \(p_a=0,\ldots,10\), then \(p_b=0,\ldots,10-p_a\), then \(p_c=0,\ldots,10-p_a-p_b\), with \(p_d\) the remainder. The gauges have increasing \(j\). Together with \((n,k,\mathfrak d,\sigma)=(10,14,10^{10},5999/10000)\) these determine the upper proof. Appendix D prints the lower witness separately. The following line gives $n,k,\mathfrak d$, the numerator and denominator of $\sigma$, and $f$.
+\begin{verbatim}
+Data 10 14 10000000000 5999 10000 36
+\end{verbatim}
+
+\clearpage
+\subsection*{Outer pivot: numerator controls and direction correction}
+\(V_0\): 286 Bernstein controls
+{\fontsize{8}{10}\selectfont\begin{verbatim}
+   219382808125  1153677151887  2789757274486  3142585557228  5683494257246  3643493151506
+  5684512169089  3258283463721  2299654449313   674979647966    78018600725  1124961403995
+  6415647637971 14667969093570 18409065334413 25821845945298 21896235597574 21362695259256
+ 11732205486898  4620426840510   517041747118  2433580098053 13908635507572 29045668405065
+ 36070056055319 46566500959524 34910724124224 30509960171990 11171981028104  1810162361579
+  3262880016136 19048745258296 40302845246222 49670209265976 49820092543000 38893616033467
+ 18218392605920  3045549522379  4324476805012 21220328360829 39619693474478 49844374303295
+ 44451340200371 22094613569769  4028148167095  3905506831044 22601577886602 44399463849845
+ 44590030522557 23990256438252  4323224449102  4262628561490 18192577956982 28333568715257
+ 17074536331840  4319684537246  2951399851205 12858166328163 11531450896771  3074229744781
+  2006227127853  3312715184493  2049520484843   361222828603   376155866164     1574948011
+   812926942555  4577000639718 10986001331084 15855364037266 18603781338220 19585081285705
+ 14876756139791 10534770413583  1895100132588   177121043697  1616250009387  9340740391476
+ 20790420163188 25890481369935 33968796699422 24746021162525 18998236333752  6054078599517
+   740081931901  2385956875887 13502398640367 28376764176124 36978504662593 35183114880680
+ 29710355360686 10391994925884  1680780726196  3408225068898 19901996898940 35455841554042
+ 43082835260686 36650996780684 18758683439847  2985015249632  3393663939497 16337465895946
+ 36919787565895 37496460882400 18358540650788  3396360128655  3651049067315 18077417432295
+ 27993112763317 18406881044058  3891285819213  2793902635602 12550517160012 10643281008139
+  2878904879773  2015598227032  3814710438773  2050836520798   458397549077   473141240390
+    24192915812   562683505969  2361709503036  8608915831347 12712994205665 14764788919452
+ 10501458627374  6871173492742 -1486504847399  -893529927108  1609151207989  9628662186923
+ 16222874939115 25962224604862 24881316194774 19165047882448  4465142357624   418516965750
+  2115613574035 14175908348134 28356956995198 28334084047971 23889682712714 10524059368498
+  1414191135058  3136618557956 13975645305999 30313697759202 34307723185645 16540530875440
+  2757175525013  2725372093548 14841096410894 24584759051281 13868301160259  2916901493857
+  2712978331011 12903059905255 11882127885901  2843093757803  1948307241166  3858931606439
+  1964508147654   559462591922   575080570597    46095059270   462685855801  2909672641044
+  2833769984201 12547519966475  7455499867608  3694468127857 -4830148802505 -1058500772082
+  1180017841717  8401290374178 16017765497331 14524635798556 15644501627950  3407749809464
+  -118064077690  2133772132752 10893017104697 23787448509955 21731216282386  9407721242231
+  1523541256042  2362242844559 11211156194277 23212273828666 14419611818833  2096029654446
+  2213783616798 12523766281494  9223682438724  2552623850998  1962471133194  4546937139979
+  1944911478874   649002552848   662590400264    70549415885   -82453098026   -76857284101
+   966157520445   245866346895  1651108628598 -5216727537658 -2342532105342  1187734817399
+  7245079479313 13785679725896 10479246195015  2720022541353   206312154282  1885417285700
+  8434451518688 18659496454118 10222130863191  1111837929878  1710046594100 10516198840836
+  9213675330015  2180406157865  1863003920115  4676818500588  1800461321334   739777990133
+   757184807951    87552064795   281537449661   939334055244   731418416118  -607008479688
+ -5774241447702 -1172258105824  1062882455700  5080450969295 10369196186726  4369568747037
+  -239415891182  1095616817581  9023748953180  8432946270502  1490522958275  1798457874837
+  4868337460753  1630941616421   805850014489   838982061931   121393763010   -82453098026
+   479630213907   207163406099 -2092016882280 -1949562758559  1041865143007  6695053615354
+  5589333992138   805559929200  1372142396144  4939263576455  1446873564253   941009711538
+   934220192815   125505956017   462685855801  2490399858960   731618457362  -227547582938
+   822489921123  4439465623164   778860517604   960247944162   965960996598   170556814142
+   562683505969  3207690488548   129648067770  1063787296741  1100711449669   170242788144
+   812926942555   815015957808   211467463116   219382808125
+\end{verbatim}}
+\(R_0\): 15 gauge integers
+{\fontsize{8}{10}\selectfont\begin{verbatim}
+     4720638514    15441771336     6537037624    11783916858     7049754493     6932156900
+     5494623540     2082824781     1636335856     -546577108    -5622210837    -4702595522
+   -10730875118   -12529220391   -17600642968
+\end{verbatim}}
+\clearpage
+\subsection*{Middle pivot: numerator controls and direction correction}
+\(V_1\): 286 Bernstein controls
+{\fontsize{8}{10}\selectfont\begin{verbatim}
+   219382808125   812926942555   562683505969   462685855801   -82453098026   281537449661
+   -82453098026   462685855801   562683505969   812926942555   219382808125  1153677151887
+  4577000639718  2361709503036  2909672641044   -76857284101   939334055244   479630213907
+  2490399858960  3207690488548   815015957808  2789757274486 10986001331084  8608915831347
+  2833769984201   966157520445   731418416118   207163406099   731618457362   129648067770
+  3142585557228 15855364037266 12712994205665 12547519966475   245866346895  -607008479688
+ -2092016882280  -227547582938  5683494257246 18603781338220 14764788919452  7455499867608
+  1651108628598 -5774241447702 -1949562758559  3643493151506 19585081285705 10501458627374
+  3694468127857 -5216727537658 -1172258105824  5684512169089 14876756139791  6871173492742
+ -4830148802505 -2342532105342  3258283463721 10534770413583 -1486504847399 -1058500772082
+  2299654449313  1895100132588  -893529927108   674979647966   177121043697    78018600725
+   815015957808  3207690488548  2490399858960   479630213907   939334055244   -76857284101
+  2909672641044  2361709503036  4577000639718  1153677151887  1575716785240  6785841628267
+  6905458187446  4041655731737 10626314176920  4041655731737  6905458187446  6785841628267
+  1575716785240  2777237342633 10324124958017 10282487585383 11442166739146  6019038189541
+  8181813231267  6041716355142  1225327097800  2861933129471 18525549208868 17475418501476
+ 12276182792354  8344040658174  2144226594601   497989242283  4924077321462 13266421120095
+ 11603441731401 11961468777440  2695589003510    14781391833  3644975814532 19932286955516
+ 11324367498821  1100250978242  -405398467838  3395740601019 12372894949857  2567345620645
+   -94863344654  3243328557222  3709279181387   -69625713599   700397966892   511941980641
+   137248896850   129648067770   731618457362   207163406099   731418416118   966157520445
+  2833769984201  8608915831347 10986001331084  2789757274486  1225327097800  6041716355142
+  8181813231267  6019038189541 11442166739146 10282487585383 10324124958017  2777237342633
+  1943411749552  7546666247861 15252372341466  8532129136856 15252372341466  7546666247861
+  1943411749552  3230748460524 16279439046117 10846759469624 14664490607637 10018032318229
+  1041521198263  1835044166514 14019233010458 18806718599513  5285261206043  1517802533858
+  5046048475845 15518870605511  5798020857356   476499713001   989724449441  4581134925757
+   629447673205  1364233591604   928613079719    53554898072  -227547582938 -2092016882280
+  -607008479688   245866346895 12547519966475 12712994205665 15855364037266  3142585557228
+   497989242283  2144226594601  8344040658174 12276182792354 17475418501476 18525549208868
+  2861933129471  1041521198263 10018032318229 14664490607637 10846759469624 16279439046117
+  3230748460524  2675303302802 11221972042853 24100993395713 11221972042853  2675303302802
+  1699880169936 11932043053619  8806771231713   515117322317  2402951780372  7196656149293
+  1772254950089   282697938016  1096455100507   252265926679 -1949562758559 -5774241447702
+  1651108628598  7455499867608 14764788919452 18603781338220  5683494257246    14781391833
+  2695589003510 11961468777440 11603441731401 13266421120095  4924077321462  1517802533858
+  5285261206043 18806718599513 14019233010458  1835044166514   515117322317  8806771231713
+ 11932043053619  1699880169936  3246936512365  2513317835899  3246936512365  1839155304961
+    10301447390  -102050652197 -1172258105824 -5216727537658  3694468127857 10501458627374
+ 19585081285705  3643493151506  -405398467838  1100250978242 11324367498821 19932286955516
+  3644975814532   476499713001  5798020857356 15518870605511  5046048475845  1772254950089
+  7196656149293  2402951780372    10301447390  1839155304961   421720371904 -2342532105342
+ -4830148802505  6871173492742 14876756139791  5684512169089   -94863344654  2567345620645
+ 12372894949857  3395740601019   629447673205  4581134925757   989724449441  1096455100507
+   282697938016  -102050652197 -1058500772082 -1486504847399 10534770413583  3258283463721
+   -69625713599  3709279181387  3243328557222   928613079719  1364233591604   252265926679
+  -893529927108  1895100132588  2299654449313   511941980641   700397966892    53554898072
+   177121043697   674979647966   137248896850    78018600725
+\end{verbatim}}
+\(R_1\): 15 gauge integers
+{\fontsize{8}{10}\selectfont\begin{verbatim}
+    -8430373161    -3745035581    -4779832794     2521633561    -2436886230     2340320990
+     3695863048     1158789801     3695863048     2340320990    -2436886230     2521633561
+    -4779832794    -3745035581    -8430373161
+\end{verbatim}}
+
+\end{document}

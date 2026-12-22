@@ -170,10 +170,7 @@ prices. In each branch require
  (1-q)w_0+qw_1\ge w,\qquad
  P_{j-1}(b-p e_p,w_0),\quad P_{j-1}(b+(1-p)e_p,w_1).
 \]
-Keep the same tag for both successors. A formally fresh tag at
-an endpoint collision can only increase terminal cost under the
-same continuation, by the triangle inequality. True coincidences
-are checked as reuses. Reflection permits the root test at \(q=1/2\)
+Keep the same tag for both successors. True coincidences with existing prices are checked explicitly as reuses. On each closed fresh-price interval, the formally fresh tag matches the actual game on the interior and extends continuously to any colliding endpoint (where the reuse check governs the actual game). Reflection permits the root test at \(q=1/2\)
 on \(p\in[0,1/2]\). These formulas involve only polynomial inequalities
 after splitting the terminal signs. The lower certificate gives
 \(P_5(0,v_*)\). We detail the arithmetic of the cover because the
@@ -198,7 +195,7 @@ one endpoint's cost and the other endpoint's probability.
 Four two-step rows discard a nearly balanced account with two
 opposite outcomes at a half-price perturbation \(\delta\), deducting
 \(2|\delta|\) by reverse triangle inequality. For the remaining
-positive account at \(x\le7/26\), take \(q=3/5\).
+single-visit positive account (balance \(1-x\), two rounds left) at \(x\le7/26\), take \(q=3/5\).
 After reuse choose \((1+x)/2\). After a new \(z\) choose
 \((x+z)/2\) following zero and \(3/4\) following one.
 Checking the old tags and the two endpoint prices on each side
@@ -248,4 +245,4 @@ vertices, starting at zero. Permute the class labels uniformly.
 \end{array}
 \]
 The first row always repeats the uniform price.
-Dividing the two values gives \(\GFBThreeVThreeRatio\).
+Dividing the two values gives $1350/1391$.

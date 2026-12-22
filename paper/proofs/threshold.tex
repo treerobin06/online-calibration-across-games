@@ -76,19 +76,20 @@ H\"older interpolation gives
 \[
  1\le D_t(n)\le D_s(n)\le n^{(t-s)/(1+t)}D_t(n)^{(1+s)/(1+t)}.
 \]
-Hence $d$ is nonincreasing and 1-Lipschitz. It crosses the identity uniquely. For the hidden coin in Figure~\ref{fig:transfer}, $Z_0=5/4$, so $s_*>0$. Revealing the coin at entry instead gives $Z_0=1$ from the empty suffix alone. Strict violation at $s$ is equivalent to $s<s_*$. Finite strict violations persist under rational perturbations on positive support. The upper and lower implications below identify this threshold with the calibration power without assuming existence of that power.
+Hence $d$ is nonincreasing and 1-Lipschitz. It crosses the identity uniquely. For the hidden coin in Figure~\ref{fig:hero_mechanism}a, $Z_0=5/4$, so $s_*>0$. Revealing the coin at entry instead gives $Z_0=1$ from the empty suffix alone. Strict violation at $s$ is equivalent to $s<s_*$. Finite strict violations persist under rational perturbations on positive support. The upper and lower implications below identify this threshold with the calibration power without assuming existence of that power.
 
 \textbf{Reading the exponent intervals.}
-Figure~\ref{fig:bracket} shows the running bounds on the exponent of cumulative error.
+Figure~\ref{fig:bracket_and_alpha}a shows the running bounds on the exponent of cumulative error.
 For the first intervals we use the classical endpoints $1/2$ and $2/3$ \citep{foster}, the adaptive lower exponent $0.528$ \citep{qv} and the oblivious lower exponent $0.54389$ \citep{dagan}.
 The unspecified strict upper savings of \citet{dagan} and \citet{zhang} are qualitative on this scale.
 The next explicit upper exponent is $0.662942288$ \citep{dai}.
-For the last three intervals we compute widths before rounding,
-\[
+For the last four intervals we compute widths before rounding,
+\begin{gather*}
  w_C=\frac{40}{61}-\frac{1387}{2500},\qquad
- w_Z=\frac{3000}{4703}-0.5711468219,\qquad
- w=\gUpper-\gLower .
-\]
+ w_Z=\frac{3000}{4703}-0.5711468219,\\
+ w_N=\frac{200}{329}-0.58008,\qquad
+ w=g_G-\gfLBGFrac < \gfWidthOut .
+\end{gather*}
 The relative change against a reference width $w_{\mathrm{ref}}$ is $(w/w_{\mathrm{ref}}-1)\cdot100\%$.
 The endpoint convention does not affect this length.
 
@@ -131,12 +132,12 @@ Bin these two posteriors at the individual hits with dyadic lower endpoints $u,v
 \]
 in the strict problem. In the weak problem replace $D(m)$ by $W(m)$. Use the two-event density tilt of Appendix~\ref{app:lower}. The density at every selected later hit lies in $[1/2,2]$, and each tilted probability of the required inner success is at least the original one divided by $8u$ or $8v$. Here keep \textbf{all remaining inner letters from that first hit to the end of the run}, using just the selected scores for the lower comparison. This preserves the no-equal-neighbors rule in the weak case.
 
-The sum of $(uv)^a$ over reached bins is at most $(M_+M_-)^a/(1-2^{-a})^2$. To pay for this product let $f_d$ be the decreasing rearrangements of the exit posteriors, and $p_d(S)$ the rank-signal probabilities from Appendix~\ref{app:upper}. Rearrangement, the first-crossing maximal estimate, the product of averages inequality, and Hardy's inequality give
+The sum of $(uv)^a$ over reached bins is at most $(M_+M_-)^a/(1-2^{-a})^2$. To pay for this product let $f_d$ be the decreasing rearrangements of the exit posteriors, and $p_d(I)$ the rank-signal probabilities from Appendix~\ref{app:upper}. Rearrangement, the first-crossing maximal estimate, the product of averages inequality, and Hardy's inequality give
 \[
  \mathbb E(M_+M_-)^a
  \le \int_0^1(\mathcal H f_+\,\mathcal H f_-)^a
  \le (a/(a-1))^a \int_0^1(f_+f_-)^a
- \le 4^a(a/(a-1))^a\mathbb E(p_+(S)p_-(S))^a.
+ \le 4^a(a/(a-1))^a\mathbb E(p_+(I)p_-(I))^a.
 \]
 The last step is the same finite rank signal with a hidden uniform direction. At every next run entry all previous signals depended only on revealed information and independent coins. Thus the outer comparison is a single weak word with no equal adjacent letters. Summing the bounds over all runs proves (N2). A sum over the length of the original word or its number of filtration atoms would not give this conclusion.
 
@@ -164,10 +165,10 @@ For clarity, a finite-horizon optimization over trees with arbitrary signals is 
 \]
 Then $K_{t+1}$ is the convex hull of $K_0\cup\bigcup_x F_x(K_t)$, and the maximum of the last coordinate of $K_t$ is $D^{[t]}(N)$. To see this, condition on the first arrival and its information. The continuation law fixes the two probabilities used at that arrival. In the converse construction the choice of a first branch is revealed on entry. A mixture inside its continuation need only be revealed at the next arrival, so no future information is disclosed too early. The sets are compact by induction. Any convex combination in dimension $2N+1$ uses at most $2N+2$ points by successively removing one support point along an affine dependence.
 
-One explicit approximation uses a finite net for the previous set, applies the $F_x$ to its points, then takes combinations of at most $2N+2$ points with weights on a mesh $1/B$. Rounding all but a largest weight down and adding the remainder to it changes the sup norm by at most $2(2N+2)(N+1)/B$, since $z\le N$. The maps have sup-norm Lipschitz constant at most $1+2a$ by the product derivative bound on $[0,1]^2$. Thus for mesh arithmetic the per-step errors obey
+One explicit approximation uses a finite net for the previous set, applies the $F_x$ to its points, then takes combinations of at most $2N+2$ points with weights on a mesh $1/B$, clamping the approximate $z$-coordinate to $[0,N]$ at each step (which cannot increase sup-norm distance to $K_t\subseteq[0,1]^{2N}\times[0,N]$). Rounding all but a largest weight down and adding the remainder to it changes the sup norm by at most $2(2N+2)(N+1)/B$, since $z\le N$. The maps have sup-norm Lipschitz constant at most $1+2a$ by the product derivative bound on $[0,1]^2$. Thus for mesh arithmetic the per-step errors obey
 \[
      e_{t+1}\le(1+2a)e_t+2(2N+2)(N+1)/B+\varepsilon_0.
 \]
 The last term allows evaluating each power to additive accuracy $\varepsilon_0$, with probabilities retained exactly. For rational $a$ this can be done by integer powers and bisection, including zero by continuity. Taking $B$ sufficiently large and $\varepsilon_0$ small gives arbitrary absolute error in $P$. Logarithms may likewise be enclosed by convergent series with remainder. In the ceiling defining $k_0$ an integer upper bound within two suffices. The approximation and (N1) compute $d_a$, although the cost of this recursion can be enormous.
 
-For the fixed-point formulas the function $s\mapsto d_{a(s)}-s$ is strictly decreasing with decrease at least the increment of $s$ wherever $a(s)$ increases. Thus a value enclosure straddling zero already bounds root error by its width. Otherwise bisection is possible. The endpoint $a=1$ in the binary equation can be avoided by using positive trial $s$ only. This proves effective approximability of the variational parameters for rational $r$ in their stated ranges, including the lower parameters used below. It yields no finite equality test at a critical exponent.
+For the fixed-point formulas the function $s\mapsto d_{a(s)}-s$ is strictly decreasing with decrease at least the increment of $s$ wherever $a(s)$ increases. Thus a value enclosure straddling zero already bounds root error by its width. Otherwise bisection is possible. The endpoint $a=1$ in the binary equation can be avoided by using positive trial $s$ only. This proves effective approximability of the variational parameters for rational outer-norm exponents $r\ge1$ in their stated ranges (Appendix~\ref{app:outer_lr}), including the lower parameters used below. It yields no finite equality test at a critical exponent.

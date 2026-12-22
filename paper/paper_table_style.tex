@@ -1,8 +1,12 @@
+% CRAFT_STYLE_CANON_VERSION: craft-v6-20261220
+% Shared publication table style — Craft-V6 Best-Paper Pure-Black Native Serif Standard (2026-12-20).
 % Empirically calibrated on 100 tables from 210 local Award/Oral/Flagship PDFs (93% pure-black native serif:
 % LinLibertineT 53% + Times/NimbusRom 34%; median 8.0pt; 52% bold focal; 17% single soft tint; 3% colored nums).
+% Safe for acmart, ICML, NeurIPS, KDD, PVLDB, ACL, Overleaf, and arXiv (booktabs + xcolor/colortbl only).
 % Copy alongside manuscript .tex and \input{paper_table_style} as the LAST line of the preamble (after every \usepackage).
 % Default theme = neutral (double-blind safe); switch via \usetbltheme{green} for arXiv named / Camera-Ready.
 % All helpers use \providecommand so existing paper macros never clash.
+% Craft-V6 Anti-Waste Layout & Type-Scale Iron Law (2026-12-21): NEVER put a narrow/medium table (<76% \textwidth) solo in table*
 % wasting lateral white margins (put narrow tables in single-column table at canonical ~8pt/\small or pair side-by-side in 0.485\textwidth
 % minipage); NEVER stretch a 3-6 row mini-table across table*+tabularx{\linewidth} creating >65pt column canyons; and NEVER game width
 % gates by inflating table* to \normalsize/\tabcolsep>4.5pt or crushing single-column tables <7.1pt/\scriptsize (keep ONE uniform scale!).
@@ -25,7 +29,9 @@
   \tblspacing
 \fi
 
+% Opt-in compact float spacing helper (Craft-V5: official venue spacing is the default baseline;
 % call \compactspacesetup manually ONLY if a paper overflows under official defaults AND caption/prose cuts are exhausted;
+% NEVER alter display-math skips or abuse figure/table spacing on ACL/ICML).
 \providecommand{\compactspacesetup}{%
   \setlength{\textfloatsep}{8pt plus 2pt minus 2pt}%
   \setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}%
@@ -35,7 +41,9 @@
   \setlength{\abovecaptionskip}{4pt}%
   \setlength{\belowcaptionskip}{0pt}%
 }
+% Craft-V5: NOT applied by default — official venue spacing preserves Best-Paper breathing room and zero ACL desk-reject risk.
 
+% Best-Paper Calibrated Pure-Black + Single Soft Tint (pure #000000 body/numeral ink; zero gray washout).
 % Principle: 95%+ crisp #000000 native venue serif (Times for ICML/NeurIPS, Libertine for KDD/SIGMOD/PVLDB; NEVER thin sans-serif tables).
 % Reserve AT MOST ONE unbroken full-width soft blue spotlight (\rowhl) + crisp black \best/\second (optional \gain on headline row).
 \definecolor{tblheroneutral}{HTML}{123C7A} % Deep authoritative navy for rare focal \gain accents
@@ -72,6 +80,7 @@
 \providecommand{\ph}{\hphantom{0}}
 \providecommand{\na}{\textcolor{tblmuted}{\textemdash}}
 
+% Best-Paper Table Iron Rules (Craft-V6 · 2026-12-20):
 % 1) Pure-black #000000 native venue serif tabular lining numerals (Times for ICML/NeurIPS; Libertine for KDD/SIGMOD/PVLDB).
 % 2) Official venue default spacing baseline (Tree 2026-12-20): NEVER reverse-widen \textfloatsep/\dbltextfloatsep/\floatsep/\abovedisplayskip/\parskip or stack \arraystretch>1.05 on top of .35ex strut or pad \tabcolsep>6pt. Prefer \footnotesize for dense tables, 1-col `table` for <=5-6 cols, and 92-100% \linewidth fill for `table*` (NO wasted side whitespace, NO low-entropy filler tables!).
 % 3) Column symmetry & fixed-width discipline: NEVER leave 75% of rows blank for sparse 3-row [lo, hi] CI brackets (run CIs symmetrically on all rows or summarize tight bounds in flush `threeparttable` Note + Appendix). Restrict equal fixed-width `p{}`/`x{}` columns ONLY to homogeneous same-unit accuracy columns; use natural `r` columns for heterogeneous systems tables and never repeat unit/parameter tokens (e.g. `m=`) in every row when already in the header.

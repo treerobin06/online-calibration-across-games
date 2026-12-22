@@ -192,7 +192,7 @@ theorem frank_wolfe_step_identity (η L : ℝ) (t : ℕ) :
   field_simp
   ring
 
-theorem frank_wolfe_rate {H : ℕ → ℝ} (η L : ℝ) (hη : 0 ≤ η) (hL : 0 ≤ L)
+theorem frank_wolfe_rate {H : ℕ → ℝ} (η L : ℝ) (_hη : 0 ≤ η) (hL : 0 ≤ L)
     (h₀ : H 1 ≤ 2 * η + 8 * L / 3)
     (hrec : ∀ t : ℕ, 1 ≤ t →
       H (t + 1) ≤ (1 - 2 / ((t : ℝ) + 2)) * H t +
@@ -242,8 +242,8 @@ theorem frank_wolfe_rate {H : ℕ → ℝ} (η L : ℝ) (hη : 0 ≤ η) (hL : 0
                 2 * L * (2 / ((t : ℝ) + 2)) ^ 2 := by
               gcongr
             _ = _ := frank_wolfe_step_identity η L t
-        convert hstep.trans halg using 1 <;>
-          norm_num [Nat.cast_add, Nat.cast_one] <;> ring
+        convert hstep.trans halg using 1
+        norm_num [Nat.cast_add, Nat.cast_one]; ring
 
 /-! ## Entropy/log-sum-exp and dyadic band bookkeeping -/
 
@@ -286,7 +286,6 @@ theorem weighted_geometric_sum {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (n : ℕ)
   have heq : (r ^ n - 1) / (r - 1) = (1 - r ^ n) / (1 - r) := by
     rw [show r - 1 = -(1 - r) by ring]
     rw [div_neg]
-    congr 1
     ring
   rw [heq]
   apply (div_le_div_iff_of_pos_right hd).2
@@ -429,7 +428,7 @@ theorem exists_near_max {ι : Type*} [DecidableEq ι] (s : Finset ι) (hne : s.N
     ∃ i ∈ s, ∀ j ∈ s, v j ≤ v i + ε := by
   classical
   induction s using Finset.induction_on with
-  | empty => exact False.elim (by simpa using hne)
+  | empty => exact False.elim (by simp at hne)
   | @insert a s ha ih =>
       by_cases hs : s.Nonempty
       · obtain ⟨i, hi, hmax⟩ := ih hs

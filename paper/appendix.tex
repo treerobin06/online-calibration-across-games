@@ -1,73 +1,56 @@
-Table~\ref{tab:scope} covers \path{lean4/} and \path{certificates/}. The supplement gives commands and input hashes.
+The appendix is organized into eleven appendices grouped into eight thematic parts backing every theorem, obstruction, and verification claim in the main paper:
+\begin{itemize}
+\item \textbf{Appendix~\ref{app:roadmap}:} Formalization, Trust Boundary, and Exact-Rational Reproduction Roadmap (Lean~4.19.0 80-module release + pure-\texttt{Fraction} verifiers).
+\item \textbf{Appendices~\ref{app:games}--\ref{app:finite}:} Four-Game Equivalence, Computability of $s_*$, Upper and Lower Transfers, and Exact Short Games (Theorem~\ref{thm:common}, Proposition~\ref{prop:finite}).
+\item \textbf{Appendix~\ref{app:gaussian}:} Alphabet-Space Excursion-Cut Lemma, Catalan Heat, Peak-Flip Valley, and Fractional Gaussian Proof of $g_* \le g_G < \gfGGHiDec < 3/5$ (Lemma~\ref{lem:excursion_cut}, Theorems~\ref{thm:heat_valley}--\ref{thm:gaussian}).
+\item \textbf{Appendix~\ref{app:obstructions}:} Eight Method-Level Obstructions and Finite Fenchel--Bellman Duality (Table~\ref{tab:obstructions}).
+\item \textbf{Appendix~\ref{app:lower5coord}:} Five-Coordinate Conditional-OU Rayleigh Lower Bound ($g_* > \gfLBGFrac > \gfLBGOutSeven$) and Conditional-OU Method Ceiling ($0.5804$) (Theorem~\ref{thm:lower5coord}).
+\item \textbf{Appendix~\ref{app:multiclass_upper}:} Multiclass Upper Bounds Below $H=1/2$ via Simultaneous Offsets and Rectangular-Cell Sperner Accounting (Theorem~\ref{thm:multiclass_upper}, Table~\ref{tab:multiclass_rates}).
+\item \textbf{Appendix~\ref{app:multiclass_lower}:} Lean-Checked $F_T^{(3)} \ge 2^{-19}T^{5/8}$ Separation, \texttt{M\_SELF}, and First-Split Repair Multiclass Lower Bounds ($g_3 \ge \gfMultKThreeLowerFrac > 0.648 > 9/14$, $K \ge 4 \implies g_K \ge 2/3$, $K \ge 87$ uniform $2^{-20}$) (Theorem~\ref{thm:multiclass_lower}).
+\item \textbf{Appendix~\ref{app:outer_lr}:} Binary Outer-$\ell_r$ Universal Law ($\cos(\pi s_r) = s_r/(2r+s_r)$, $u(2) < \gfBinaryLTwoOutSix$), $r>1$ Four-Game Shatter ($F_{T,r}=0$), and Outward-Rounded $D_0(n)$ Table (Theorem~\ref{thm:outer_lr}).
+\end{itemize}
+
+\section{Formalization, Trust Boundary, and Reproduction Roadmap}\label{app:roadmap}
+
+Table~\ref{tab:verification_scope} in the main text summarizes our three-tier trust boundary; Table~\ref{tab:app_replay_map} maps every theorem and obstruction to its Lean~4.19.0 module or read-only pure-\texttt{Fraction} verifier in the supplementary archive (\path{lean4/} and \path{verification/}).
 
 \begin{table}[!ht]
 \centering
-\caption{\textbf{Verification roadmap.} Wall times include startup and loading. Binary continuum, return, cyclic, cone and envelope checks use Linux Python~3.14. Other scripts use Python~3.12. Daggers mark recorded native runs. Shading marks the uniform binary upper bound.}\label{tab:scope}
+\caption{\textbf{Artifact and replay map for \path{lean4/} and \path{verification/}.}
+All Lean~4.19.0 modules compile cleanly under Lean~4.19.0 + Mathlib with \texttt{0} warnings, \texttt{0} \texttt{sorry}, \texttt{0} \texttt{native\_decide}, and standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). All Python verifiers use exact integer/\texttt{Fraction} arithmetic (\texttt{0 float}, \texttt{0 assert}) and match bit-for-bit under \texttt{python3 -B} and \texttt{python3 -B -O}.}\label{tab:app_replay_map}
 \footnotesize
-\begin{tabularx}{\linewidth}{@{}P{.127\linewidth}P{.300\linewidth}P{.247\linewidth}Y@{}}
+{\setlength{\tabcolsep}{2.8pt}%
+\begin{tabularx}{\linewidth}{@{}P{.18\linewidth}P{.26\linewidth}P{.24\linewidth}Y@{}}
 \toprule
-\textbf{Result, folder} & \textbf{Certificate or proof} & \textbf{Verifier} & \textbf{Replay Scope \& Runtime}\\
+\textbf{Result} & \textbf{Lean module / verifier} & \textbf{Trust tier} & \textbf{Certified scope} \\
 \midrule
-Lean~4.19.0 & \path{OneExponent/} & \path{VerifyAxioms.lean} & \GFLeanTheoremCount{} indexed entries (408 binary core, 266 v2 extensions).\\
-Thm.~\ref{thm:common} & Appendices A--C, \path{CleanRatio.lean} & Analysis and Lean & Transfers in the paper, asymptotic ratio in Lean given both bounds.\\
-Thm.~\ref{thm:enclosure} & Appendix~\ref{app:compute} and following sections & Analytic & Computability by finite search.\\
-Prop.~\ref{prop:finite}\newline\path{games} & \path{RESULT.json} & \path{verify_finite_sep.py} & $B_3,B_5$ and algebra, 1.03 s.\\
-Prop.~\ref{prop:finite}\newline\path{binary} & \path{certlib/certificates/} with \path{F3.json}, \path{F3_EXACT.json}, \path{A5.json} & \path{verify_f3v5.py} & $F_3,V_5$ including continuum and 17 mutations, 67.69 s.\\
-Prop.~\ref{prop:finite}\newline\path{binary} & Nine prices in Appendix~\ref{app:vfive} & \path{verify_grid.py} & Separate $V_5$ upper check, 0.74 s.\\
-Prop.~\ref{prop:finite}\newline\path{ternary} & \path{finite.json} and rational inputs in Appendix D & \path{finite_verify.py} & $V_3(3)=214/75$ and $B_3(3)=36/13$, 1.78 s.\\
+\rowhl Thm.~\ref{thm:gaussian} ($g_G < 3/5$) & \path{OneExponent/GaussianSec3Complete.lean} & Tier~I (Lean~4) & Unconditional $M_q(n) \le n^{H_q}$ and $g_* \le g_G < \gfGGShortFrac < 3/5$. \\
+Thm.~\ref{thm:heat_valley} (Heat/Valley) & \path{HeatThreeFifths.lean}, \path{ValleyLowerHalf.lean} & Tier~I (Lean~4) & Exact Catalan $M_1(n) < \sqrt{n}$, valley match, $M_1(3)=5/4$. \\
+Thm.~\ref{thm:common} (4 games) & \path{MainEquivalence.lean} + 9 frozen core & Tier~I (Lean~4) & $F_T \le B_T = O_T \le V_T$, fixed point $s_*$, transfers. \\
+Thm.~\ref{thm:multiclass_lower}(a) & \path{MulticlassSeparation.lean}, \path{MulticlassSelfContained.lean} & Tier~I (Lean~4) & $F_T^{(3)} \ge 2^{-19}T^{5/8}$, $V_T = o(F_T^{(3)})$, \texttt{M\_SELF} $g_{\mathrm{self}}(3)=\gfMSelfKThreeFrac$. \\
+Walls \& \texttt{L\_C1} & \path{UniversalWall0605.lean}, \path{FiniteNoGo73.lean}, \path{V2LowerWitness.lean} & Tier~I (Lean~4) & Wall $g > \gfWallThreshold$, Fekete $n\le \gfFiniteNoGoMaxN$ no-go, Lean word floor $\gfLBLeanWord$. \\
+Hidden-OU module & \path{V2LowerOU0580276.lean}, \path{TSRWContinuumBridge.lean} & Tier~II (Cond.\ Lean) & Exact rational arithmetic given \texttt{TSRWContinuumBridge} (superseded by Thm.~\ref{thm:lower5coord}). \\
 \midrule
-Thm.~\ref{thm:enclosure}\newline\path{returns} & \path{lower_cert.json} & \path{verify_lower.py} & 192 states, strict rows and finite extraction, 109.15 s.\\
-\rowhl Thm.~\ref{thm:enclosure}\newline\path{board} & \path{inputs/best.json} & \path{inputs/verify_upper.py} & Seven covers, \GFUpperLeaves{} leaves, 555.03 s$^\dagger$.\\
-Thm.~\ref{thm:construct}(a)\newline\path{board} & \path{compiler_certificate.json}, \path{inputs/best.json}, \path{inputs/census13.json} & \path{verify_c16_1.py} & Seven covers plus four at the sharper price, 492.66 s$^\dagger$. Transfer alone, 3.19 s.\\
-Thm.~\ref{thm:construct}(a)\newline\path{board} & \path{board_api.py} and the inputs listed above & \path{test_board_api.py} & Board decisions and invalid inputs, 1.48 s.\\
-Thms.~\ref{thm:enclosure}--\ref{thm:construct}\newline\path{board} & Rates in the verifier & \path{verify_rebalance.py} & Two scale balances, 0.05 s.\\
-Sec.~\ref{sec:algorithm}\newline\path{powers} & \path{word_rows_r10_1b.json}, \path{RESULT.json} & \path{verify_r10_1b.py} & Outer word inequalities and rates, 0.15 s.\\
-Thm.~\ref{thm:construct}(b) & \path{MulticlassSeparation.lean} & Lean kernel & $F_3(T)\ge 2^{-19}T^{5/8}$ for all $T\ge1$.\\
-Thm.~\ref{thm:construct}(b)\newline\path{ternary} & \path{sweep.json} & \path{sweep_verify.py} & Square constants and finite guard tests, 0.68 s.\\
-Thm.~\ref{thm:construct}(b)\newline\path{multiclass} & \path{RESULT.json}, \path{certificates/zou_left_knot.txt} & \path{verify_k15.py} with \path{certificates/}\newline\path{zou_table_check.py} & Dimension arithmetic and optional table, 19.26 s.\\
-\midrule
-Prop.~\ref{prop:walls}\newline\path{cyclic} & \path{certificate.json}, \path{extra_certificates.json} & \path{verify_extra.py} & Fixed profiles, 26.62 s.\\
-Prop.~\ref{prop:walls}\newline\path{cone} & \path{PROOF_INDEX.json}, \path{proof/M32.lower.json.gz}, \path{proof/reference_upper.json}, \path{M32.improved.json} & \path{verify_o16_4.py} & Four duals at mass 32 and 20 mutations, 11.39 s. See Appendix~\ref{app:cone} for the template.\\
-Prop.~\ref{prop:walls}\newline\path{share} & \path{convex_wall_50.json} & \path{verify_o16_1b.py} & Unmarked share, 0.34 s.\\
-Prop.~\ref{prop:walls}\newline\path{envelope} & \path{dual_B6144.json} & \path{dual_gap.py} (\path{rangecheck}) & $155{,}713{,}536$ boxes through $N=527$, 134.84 s.\\
+Thm.~\ref{thm:lower5coord} (5-coord) & \path{verify_breakthrough.py} & Tier~III (\texttt{Fraction}) & $g_* > \tfrac{24216785303321}{41731742120121} > \gfLBGOutSeven$ ($10{,}491$ terms) + OU ceiling $0.5804$. \\
+Thm.~\ref{thm:multiclass_upper} ($K\ge 3$ up.) & \path{verify_multiclass_new.py} & Tier~III (\texttt{Fraction}) & Part~(a) ($5/7$) and Part~(b) ($<0.710296$, $13/16$ exact at $K=5$). \\
+Thm.~\ref{thm:multiclass_lower}(b) ($K\ge 3$ lo.) & \path{verify_k3_lower_new.py} & Tier~III (\texttt{Fraction}) & $g_3 \ge \gfMultKThreeLowerFrac > 0.648 > 9/14$, $g_{K\ge 4} \ge 2/3$, $K\ge 87$ uniform $2^{-20}$. \\
+Thm.~\ref{thm:outer_lr} (Outer-$\ell_r$) & \path{verify_outer_lr.py} & Tier~III (\texttt{Fraction}) & $\cos(\pi s_r) = s_r/(2r+s_r)$, $u(2) < \gfBinaryLTwoOutSix$, $F_{T,r}=0$. \\
+Table~\ref{tab:obstructions} (8 walls) & \path{verify_all_v2.py} + \path{./run_all.sh} & Tier~III (\texttt{Fraction}) & Non-stat.\ PSD Gram ($114$ LMIs), Schilder, 2D cut, Sperner ${\approx}0.710295$, finite dual. \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}}
 \end{table}
 
-\paragraph{Trust boundary.}
-Lean~4.19.0 checks Theorem~\ref{thm:construct}(b)'s elementary bound end to end via
-\texttt{ternary\_\allowbreak five\_\allowbreak eighths\_\allowbreak lower (T : Nat) (hT : 1 <= T) : 2\^{}(-19) * T\^{}(5/8) <= F3 T}
-and derives $V_T=o(F_3(T))$ via \texttt{binary\_\allowbreak vs\_\allowbreak ternary\_\allowbreak separation} from the explicit premises
-\texttt{UpperBound sStar} and $g(s_*)\le\GFgHiFrac$.
-The paper supplies these premises, both transfers for Theorem~\ref{thm:common},
-and the lower violation and upper pass for the enclosure.
-
-The \GFLeanTheoremCount{} indexed declarations include one trace predicate.
-With two additional trace lemmas, the kernel checks 675 public theorems without admissions or custom axioms.
-The binary core covers $B_T=O_T$, the game ordering, pressure fixed point,
-request rounding and separated blocks.
-
-The extensions cover simplex comparisons, outer-$\ell_r$ scaling, bisection,
-the Ma\~n\'e and M2 obstructions, the strict-board Frank--Wolfe recurrence,
-log-sum-exp bounds and geometric sums.
-They check the rational endpoints, retuning, rate comparisons and the ratio
-$\GFBThreeVThreeRatio$ of the two ternary values.
-
-Standalone Python verifiers check every branch for $V_3(3)\le 214/75$ and
-$B_3(3)\le 36/13$, the matching lower bounds and the large certificates
-\path{lower_cert.json}, \path{best.json}, \path{A5.json}, \path{M32.lower.json.gz}
-and \path{dual_B6144.json} outside Lean. They use integer or rational arithmetic
-and rigorous transcendental enclosures. The two native runs use C++20 for integer
-subdivision. The second repeats all seven tests of the first.
-The LP complexity and general dimension transfers remain analytic.
+\paragraph{One-command replay.}
+From the supplementary archive root:
+(1)~in \path{lean4/}, run \path{./verify.sh} (which runs \texttt{lake build}, \path{AuditAllDecls.lean}, and \path{VerifyAxioms.lean} over all \gfLeanTheorems{} theorems and \gfLeanModules{} modules with \texttt{0} warnings and standard axioms only);
+(2)~in \path{verification/}, run \path{./run_all.sh} (which runs \path{verifiers/verify_all_v2.py} \texttt{--run-subverifiers} \path{verifiers/} and all five supplementary verifiers under \path{verifiers_supplement/}, identical under \texttt{-B} and \texttt{-B -O}).
 
 \input{proofs/threshold}
 \input{proofs/upper}
 \input{proofs/lower}
 \input{proofs/finite}
-\input{proofs/witness}
-\input{proofs/entropy}
-\input{proofs/algorithm}
-\input{proofs/outer}
-\input{proofs/dimension}
-\input{proofs/obstructions}
+\input{proofs_v2/app_c_gaussian}
+\input{proofs_v2/app_d_obstructions}
+\input{proofs_v2/app_e_lower5coord}
+\input{proofs_v2/app_f_multiclass_upper}
+\input{proofs_v2/app_g_multiclass_lower_and_outer}

@@ -1,0 +1,653 @@
+\section{Alphabet-Space Excursion Accounting, Catalan Heat, Peak-Flip Valley, and Fractional Gaussian Upper Bound}\label{app:gaussian}
+\subsection{General Alphabet-Space Excursion-Cut and Insertion Lemma}\label{app:gauss_cut}
+For a finite probability tree on \([n]\), write \(a_v,b_v\) for the
+conditional probabilities that every later letter is, respectively,
+strictly greater or strictly less than the current one, given its entire
+entry history. Both include the empty suffix. Write \(r_v\) for its reach
+probability, and
+\[
+\begin{gathered}
+ Z_s=\sum_v r_v(a_v b_v)^{1+s/2},\\
+ M_q(n)=\sup\sum_v r_v(a_v b_v)^q,\qquad D_s(n)=M_{1+s/2}(n).
+\end{gathered}
+\]
+The supremum is over all such trees. The auxiliary path below is indexed by
+letters, not by time in the tree, and is independent of the tree.
+
+\paragraph{A deterministic accounting inequality.}
+
+For \(n\ge3\), let \(X_1,\ldots,X_{n-1}\) be real, integrable auxiliary
+increments, each centered, with \(\mathbb E (X_i)_+=c>0\) independent of
+\(i\). Write \(S_1=0,\ S_j=\sum_{i<j}X_i\). Average over the auxiliary
+law and integrate a vertical shift \(w\) against Lebesgue measure on the
+line. Set \(Y_j=w+S_j\). A positive run means a maximal nonempty interval
+of consecutive letters with \(Y_j>0\). A completed run has a nonpositive
+neighbor on both sides in \([n]\).
+
+A column \(i\in\{2,\ldots,n-1\}\) has a threshold \(t_i\in[0,\infty]\).
+A finite threshold blocks heights \(Y_i\ge t_i\) within a positive run.
+Initially no column blocks anything. Let \(C\) be the integrated expected
+number of completed runs meeting no block. Define
+\[
+ P=(n-2)c-C .
+\]
+The integrated expected number of runs starting at any particular
+interior \(i\) is \(\mathbb E (X_{i-1})_+=c\), and for a run ending there it
+is \(\mathbb E(-X_i)_+=c\). This proves finiteness. With empty barriers
+the difference between the count of these starts and the count of
+completed runs is at most one, and can be nonzero only where the path
+takes both positive and nonpositive values. Thus initially
+\begin{equation}\label{app:c_range}
+ 0\le P_0\le \mathbb E(\max S_j-\min S_j).
+\end{equation}
+
+Give the finite thresholds signs ordered with every plus strictly to the
+left of every minus. A plus bills the integrated mass of runs in which it
+is the \emph{first} block from the left and there is a nonpositive neighbor
+preceding the run. A minus bills the last block from the left and requires
+a nonpositive neighbor following the run. The sum of bills is at most
+\(P\). Indeed, cut between columns \(k,k+1\), with \(1\le k\le n-1\),
+separating the signs. Pointwise count interior starts at or left of \(k\)
+and interior ends to its right. Each plus bill uses a distinct start
+and each minus bill a distinct end. An unblocked completed run uses at
+least one of these two resources, disjoint from all bills. A run with
+both a plus and a minus bill uses two resources. Integrating gives
+\(C+\text{bills}\le(n-2)c\). This proof includes either empty side.
+
+At a free column \(i\) and a fixed height \(y>0\), express all heights as
+\(y+S_j-S_i\). Let \(E_L(y)\) mean that walking left from \(i\) one reaches
+a nonpositive height before leaving the alphabet, with no block on
+the intervening positive segment. Define \(E_R(y)\) in reverse. These
+are events of \((X_j)_{j<i}\) and \((X_j)_{j\ge i}\), respectively. Write
+\[
+\begin{alignedat}{2}
+ f(y)&=\Pr(E_L(y)), &\qquad h(y)&=\Pr(E_R(y)),\\
+ A(t)&=\int_t^\infty f(y)\,dy, & B(t)&=\int_t^\infty h(y)\,dy .
+\end{alignedat}
+\]
+These integrals are finite by the start and end bounds. Both are
+continuous in \(t\ge0\), tend to zero, and \(A(0),B(0)\ge c\) by an
+immediate nonpositive neighbor. Inserting the threshold \(t\) at \(i\)
+bills \(A(t)\) if plus, \(B(t)\) if minus. Its increase in \(P\) is
+exactly
+\begin{equation}\label{app:c_insertion_cost}
+ J(t)=\int_t^\infty\Pr(E_L(y)\cap E_R(y))\,dy .
+\end{equation}
+In fact exactly the previous unblocked completed runs crossing \(i\)
+at heights at least \(t\) disappear. For each sample the change of
+variable \(y=w+S_i\) is a translation of Lebesgue measure. Tonelli applies
+to all the nonnegative counts and integrals. Removing thresholds can
+only decrease \(P\).
+
+\paragraph{A general word bound from the insertion estimate.}
+
+Suppose the auxiliary law satisfies, for every free column and all
+fixed configurations and thresholds,
+\begin{equation}\label{app:c_insertion_assumption}
+ J(t)\le C_0(A(t)B(t))^p,\qquad 1/2<p\le1,
+\end{equation}
+with \(c,C_0,p\) uniform in \(n\). Put \(Q=p/(2p-1)\). For every
+\(q\ge Q\) and every \(\lambda\in(0,2c]\) satisfying
+\(C_0\lambda^{2p-1}<2\), we claim that
+\begin{equation}\label{app:c_sharp_insertion}
+ M_q(n)\le q+\frac{P_0}{2\lambda-C_0\lambda^{2p}}.
+\end{equation}
+Here \(P_0\) is the budget of the empty configuration.
+
+Follow a path of the \emph{original} tree. At each reached letter erase every
+earlier plus unless strictly smaller than the current letter and every
+earlier minus unless strictly larger. At a positive-probability entry
+let \(d\) be the chance of immediate termination, and \(u,v\) the chances
+of a nonempty strictly higher or strictly lower suffix. Thus
+\(d+u+v\le1\) and \(ab=(d+u)(d+v)\le d+uv\).
+Write \(x=uv\). If \(x=0\) do nothing. Otherwise the column is interior
+and free. Choose the threshold at entry by
+\[
+ \sqrt{A(t)B(t)}=\lambda x^{1/(2(2p-1))}.
+\]
+Indeed \(u+v\le1\) gives \(x\le1/4\), and \(2p-1\le1\) gives
+\[
+ \lambda x^{1/[2(2p-1)]}\le\lambda/2\le c\le\sqrt{A(0)B(0)} .
+\]
+The right-hand side of the threshold equation is positive; continuity
+and decay at infinity therefore give the required \(t\). An insertion
+costs at most \(C_0\lambda^{2p}x^Q\).
+Label the threshold plus if the next letter is larger, minus if smaller,
+and discard it on equality or termination. This bookkeeping does not
+modify what the generator sees. All thresholds used for its calculation
+are fixed by the current history and the word law.
+
+The labels stay ordered. While a plus at \(i\) survives, every later letter
+is strictly greater than \(i\). All earlier blocks to its left were plus,
+stay present, and no block to its left can be added. Consequently its
+left bill is frozen at the value calculated at insertion. The reflected
+argument applies to a minus. Terminal survival therefore pays, in
+conditional expectation at the entry,
+\[
+ u A(t)+v B(t)\ge 2\sqrt{xA(t)B(t)}=2\lambda x^Q.
+\]
+The cut inequality bounds the total terminal bill on every path by
+\[
+ P_0+C_0\lambda^{2p}\sum x^Q.
+\]
+Summing the conditional payments and taking expectations yields
+\[
+ (2\lambda-C_0\lambda^{2p})\mathbb E\sum x^Q\le P_0.
+\]
+The coefficient is positive by the assumed strict inequality.
+For any \(q\ge Q\), the derivative
+bound for \(z^q\) on \([0,1]\) gives
+\((ab)^q\le x^q+qd\le x^Q+qd\), and \(\mathbb E\sum d\le1\). This proves
+\eqref{app:c_sharp_insertion}. In particular, if \(C_0\lambda^{2p-1}\le1\)
+then \(2\lambda-C_0\lambda^{2p}\ge\lambda\), so
+\begin{equation}\label{app:c_word_bound}
+                         M_q(n)\le q+P_0/\lambda.
+\end{equation}
+All sums over tree entries are finite. This argument needs neither
+a length cap nor an assumption on the entry signals.
+
+\subsection{Two-Sided Killed-Walk Potential and Catalan Heat Bound (\texorpdfstring{$q = 1$}{q = 1})}\label{app:heat}
+\paragraph{Finite-alphabet bound.}
+
+Write \(c_m=4^{-m}\binom{2m}{m}\). Every finite probability tree on
+\([n]\), with arbitrary entry signals, repeated ranks and optional stopping,
+satisfies, for \(n\ge2\) and \(m=n-2\),
+\[
+ Z_0\le \frac23(2m+3)c_{m+1}=\frac23(2n-1)c_{n-1}<\sqrt n .
+\]
+In particular \(D_0(n)\le\sqrt n\) directly. For \(n=3\) the
+upper bound is \(\frac23\cdot 5\cdot\frac38=\frac54\), attained by
+the \(H=1\) tree in Section~\ref{app:valley}.
+We use strict comparisons in both directions.
+
+\paragraph{One spatial chain.}
+
+There is one column for each interior letter. Heights are in \((0,\infty)\)
+with Lebesgue measure. Use the symmetric substochastic transition
+\[
+ K(s,t)=\tfrac12 e^{-|s-t|},\qquad h(t)=\tfrac12 e^{-t},\qquad K1=1-h.
+\]
+The density injected or absorbed in a column is \(h\), of mass \(1/2\).
+A barrier at that column passes heights below its threshold and deletes
+the tail. Write \(B_i=1_{(0,t_i)}\) for this multiplier, with \(t_i\in[0,\infty]\), initially \(t_i=\infty\). Set
+\[
+ L_i=h+K(B_{i-1}L_{i-1}),\qquad R_i=h+K(B_{i+1}R_{i+1}),
+\]
+starting with \(L_1=R_m=h\). These incoming densities are bounded by one
+by induction and are integrable since the total injection is finite.
+For any such density \(f\),
+\[
+ f(t)\le\overline f(t):=\int_t^\infty f(u)\,du .
+\]
+Indeed the inequality holds for \(h\), and for each kernel column
+\(K(s,\cdot)\) since \(K(s,t+v)\ge e^{-v}K(s,t)\) for \(v\ge0\).
+All integrals here are nonnegative or finite sums of finite integrals.
+
+Count the mass \(C\) of completed paths, injected at some \(i\) and
+absorbed at some \(j\ge i\) after passing all barriers from \(i\) to
+\(j\), inclusive. The weight of such a path is the product of its
+initial and final \(h\), all intervening \(K\)'s and all visited \(B\)'s,
+integrated over its heights. Paths of one column are included. Put
+\[
+ P=m/2-C,\qquad C=\sum_{i=1}^m\int h B_i L_i .
+\]
+Removing a barrier can only decrease \(P\). Inserting one on a free
+column with threshold \(t\) increases \(P\) by exactly the mass of
+completed paths through its deleted heights,
+\begin{equation}\label{app:c_heat_insert}
+ \int_t^\infty L_i R_i
+ \le \tfrac12\int_t^\infty (L_i\overline R_i+\overline L_i R_i)
+ =\tfrac12\overline L_i(t)\overline R_i(t).
+\end{equation}
+The factorization follows by splitting each completed path at the one
+height in that column, with no barrier factor there before insertion.
+
+\paragraph{Payment at a cut.}
+
+Label every live barrier either plus or minus, all plus barriers strictly
+left of all minus barriers. A plus barrier bills its left incoming tail
+\(\overline L_i(t_i)\), a minus barrier its right incoming tail
+\(\overline R_i(t_i)\). Their total bill is at most \(P\).
+
+To verify this, cut between columns \(k\) and \(k+1\) separating signs.
+Let \(U=B_kL_k\), \(V=B_{k+1}R_{k+1}\), using zero on an empty side.
+The injections in the left part equal completed paths wholly there,
+its plus bills and the spill \(\int KU\). This follows by summing the
+left-to-right recursion, since at each step the post-barrier mass splits
+into absorption against \(h\) and transport by \(K\). The reverse
+identity in the right part uses symmetry, with spill \(\int KV\).
+Completed paths crossing the cut weigh \(\langle V,KU\rangle\).
+Hence \(P\) minus both sets of bills equals
+\[
+ \int KU+\int KV-\langle V,KU\rangle\ge0
+\]
+because \(V\le1\). This includes either end cut and the empty chain.
+
+\paragraph{From a law to a changing array.}
+
+Ignore zero-probability entries. At a reached letter \(x\), erase each earlier plus unless it is strictly
+below \(x\), and each earlier minus unless strictly above \(x\).
+If \(d\) is the immediate stop probability, write \(u,v\) for the
+conditional probabilities of \emph{nonempty} strictly higher and strictly
+lower suffixes. Thus
+\[
+ ab=(d+u)(d+v)\le d+uv,\qquad d+u+v\le1.
+\]
+When \(uv>0\) the letter is interior and its column is free. Choose
+\(t\) with \(\overline L_i(t)\overline R_i(t)=uv\), possible by
+continuity, decay at infinity and the two injections of mass \(1/2\).
+Insert the barrier. Label it plus if the next letter is higher, minus
+if lower, and discard it immediately in case of equality or termination.
+The geometry and threshold were fixed at entry, before this lookahead.
+No barrier is needed when \(uv=0\).
+
+The motion preserves the cut property. As long as a plus barrier at
+\(x\) lives, all later letters exceed \(x\). Earlier plus barriers
+to its left therefore persist and no new barrier is inserted to its
+left. Its left incoming density never changes. The reversed statement
+holds for a minus. Thus its actual surviving bill has conditional
+expectation
+\[
+ u\overline L_i(t)+v\overline R_i(t)\ge2uv
+\]
+at insertion, by the product equation. A barrier survives exactly on the
+corresponding nonempty strict event. This accounting uses a branch label
+for the proof only. The tree and its entry information are unchanged.
+
+On each path the final bill is at most the final \(P\), hence at most
+\(P_0+\tfrac12\sum uv\) by \eqref{app:c_heat_insert}. Taking expectations and using
+\(\mathbb E\sum d\le1\) gives
+\begin{equation}\label{app:c_heat_word}
+ Z_0\le1+\mathbb E\sum uv\le 1+\tfrac23 P_0.
+\end{equation}
+
+\paragraph{The initial budget.}
+
+With no barriers and a fictitious next column,
+\[
+ P_0=\int K L_m=\int L_{m+1}-1/2
+\]
+by the left spill identity, with \(L_0=0\). In the empty chain every bill and \(P_0\) vanish. For \(0<z<1\) put
+\(G=\sum_{j\ge1}z^{j-1} L_j\). The pointwise sum is bounded by
+\(1/(1-z)\) and its integral is finite since \(\int L_j\le j/2\).
+It solves \(G=h/(1-z)+zKG\), uniquely among bounded functions by
+contraction. Writing \(a=\sqrt{1-z}\), direct integration gives
+\[
+ K(e^{-a\cdot})(t)=\frac{e^{-at}}{1-a^2}-\frac{e^{-t}}{2(1-a)},\qquad
+ G(t)=\frac{1-a}{z(1-z)}e^{-at}.
+\]
+Monotone convergence for the nonnegative series yields
+\[
+ \sum_{j\ge1} z^j\int L_j=(1-z)^{-3/2}-(1-z)^{-1}.
+\]
+Consequently \(\int L_j=(2j+1)c_j-1\) by the binomial series and
+\(P_0=(2m+3)c_{m+1}-3/2\), including \(m=0\).
+Substitution in \eqref{app:c_heat_word} proves the theorem. In fact \(c_j\le1/\sqrt{3j+1}\)
+by induction from \(c_{j+1}/c_j=(2j+1)/(2j+2)\), since \((3j+1)(2j+2)^2-(3j+4)(2j+1)^2=j\).
+Thus the displayed bound itself is strictly below \(\sqrt n\) for every
+\(n\ge2\), as \(4(2n-1)^2<9n(3n-2)\). No asymptotic slack is necessary.
+
+\subsection{Explicit Matching Peak-Flip Valley Lower Bound (\texorpdfstring{$q = 1$}{q = 1})}\label{app:valley}
+Let \(H\ge1\) be an integer, \(n=2H+1\), and number the ranks
+\(0,\ldots,2H\), adding one to recover the ranks in \([n]\). There is a
+finite tree with
+\begin{equation}\label{app:c_valley_value}
+ Z_0=\frac12+\frac{2H+1}{2}c_H=\frac12+\frac{2H+1}{2}\binom{2H}{H}4^{-H}.
+\end{equation}
+In particular \(e_1\ge1/2\), where \(e_1\) is the growth exponent
+for \(M_1(n)\). The construction changes the initial condition and
+stopping rule of the slide walk in \citet[\S6.2]{noarov}
+(Algorithm~4 and Lemma~6.4). We give the
+counting argument, including the terminal step, below.
+
+\paragraph{Tree.}
+
+Use the residual height profile \(h_j=\min(j,2H-j)\) and current peak
+\(i=H\). At each step emit the current rank. If \(h_i=0\), stop. Otherwise
+lower \(h_i\) by two, then toss a fresh fair coin and follow the strictly
+ascending slope in the chosen direction to the next peak, allowing an
+endpoint peak. Repeat. Adjacent heights always differ by one, and the
+profile stays at least \(-1\). A peak cannot be negative. Endpoints retain
+height zero. Indeed, after lowering a positive peak the first neighbor
+on either side is higher, so the move is well-defined. A nonterminal
+step reduces \(\sum_j(h_j+1)\) by two, so there is a deterministic finite
+length bound. Only the final letter scores the empty suffix.
+
+\paragraph{Directional probabilities.}
+
+At a nonterminal peak \(i\), put \(d=h_i\). Start an independent simple
+symmetric walk at height \(d\), moving in space one column at a time to
+the right. Let \(G\) be the probability of reaching height zero before
+exceeding the profile, requiring all visited \emph{positive} heights to be at
+most the pre-step \(h_j\). Define \(F\) to the left by reflection. Both
+experiments end by the respective endpoint. A zero of the height walk
+can occur only at an even rank where \(h_j\ge0\).
+
+The conditional chance that every later emitted rank is larger is \(G\).
+Here are details. Its first coin must go right, exactly matching the
+necessary first step down to \(d-1\) of the auxiliary height walk.
+Continue the slide walk fictitiously without stopping until the current
+rank is again \(\le i\), forcing an inward choice at a boundary. In this
+continuation all peaks, including endpoint peaks, may be lowered by two,
+even when nonpositive. Signs on the edges are the successive differences
+of the residual profile. A rightward crossing leaves each crossed edge
+with slope \(+1\), and a leftward crossing leaves slope \(-1\). For any
+interior peak lowered at \(j\), the slope at edge \(j\) increases by two
+and the slope at edge \(j-1\) decreases by two. At endpoints only the
+existing edge changes.
+
+For \(k>i\), let \(N_k\) count visits to \(k\) during this excursion.
+Every prefix before return has \(N_{i+1}\le1\), since the edge from
+\(i\) has slope \(+1\) immediately after departure and can lose at most
+two before the next visit to \(i\). Also \(N_{k+1}\le N_k+1\) by the
+slope constraint, so the return takes finitely many steps. At return
+\(N_{i+1}=1\). More generally, after crossing any edge \((k,k+1)\)
+rightwards, exactly one visit to \(k+1\) must occur before crossing it
+back. By the first crossing back the slope is \(-1\), down from \(+1\) just
+after the outward crossing. Only a departure from \(k+1\) could have
+changed it in the meantime.
+Thus if \(N_k=0\) then every farther count vanishes.
+
+For \(i<k<2H\) with \(N_k>0\), the final slope \(\zeta_k\) on
+\((k,k+1)\) is \(+1\) for a left choice on the last visit to \(k\) and
+\(-1\) for a right choice. Indeed a left choice leaves slope \(+1\),
+and reaching \(k\) or farther again would force another visit to \(k\).
+A right choice forces one more visit to \(k+1\) and a crossing back,
+landing strictly below \(k\), with no later return to \(k\) or farther.
+This proves
+\[
+ N_{k+1}=N_k+\tfrac12(h_{k+1}-h_k-\zeta_k).
+\]
+To justify the fair signs, give each interior site its own independent
+list of departure coins. The recurrence starts with \(N_{i+1}=1\);
+\(N_k\) is known using only lists from smaller sites above \(i\).
+Its last coin, if needed, is therefore a fresh fair sign.
+
+As long as the count has not vanished, put \(y_k=h_k-2N_k+2\). This
+starts at \(d-1\) and has successive increments \(\zeta_k\), through the
+first zero count, which corresponds to \(y_k=h_k+2\). At positive counts
+\(y_k\) is the height immediately before the last departure from \(k\).
+A visit at height zero before the return occurs exactly when the height
+walk hits zero before a vanishing count. In one direction a zero visit
+implies a last height at most zero somewhere, so a unit-step walk from
+\(d-1\) has hit zero. In the other direction a zero last height is itself
+such a visit. A first zero count yields \(h_k+2\ge1\), and at the right
+endpoint a positive count gives \(y_k\le0\). The actual process stops at
+its first zero-height visit, agreeing with the fictitious process up to
+then. This proves the claim, and reflection proves the other conditional
+probability \(F\). Thus the step scores \(FG\).
+
+\paragraph{A discrete count with equality.}
+
+Independently sample unit symmetric slopes between all consecutive
+columns, and sum over \emph{all even integer vertical shifts} at column
+zero with counting measure. Write \(Y_j\) for the resulting height, whose
+parity is that of \(j\). As in Section~\ref{app:gauss_cut}, use maximal
+positive runs with a nonpositive neighbor on either side for completion.
+Each interior odd column has integrated expected start and end count
+\(1/2\) each, and the counts vanish at even columns. Indeed a start
+requires height one and the preceding step up, and for each slope list
+there is exactly one shift giving height one at an odd column. The cut
+budget is therefore \(H/2\) for every cut.
+
+Place a block at a previously lowered peak \(j\) forbidding heights
+strictly above its post-step height. Label it plus on a right move and
+minus on a left move. At the next arrival erase exactly the incompatible
+earlier signs, including a sign at the same rank. There is no block at
+the current peak. All interior local minima of the residual profile
+are marked. Initially there are none. Lowering a peak creates just one
+new minimum there and may destroy neighboring minima. On travelling to
+the next peak any erased earlier mark lies on the new strictly increasing
+slope in the direction of travel or at its final peak, so no current
+minimum is erased. As a result
+\[
+ h_j=\min_{k\ \mathrm{marked\ or\ endpoint}} (h_k+|j-k|).
+\]
+In fact descent from any point ends at such a minimum or endpoint, and
+the reverse inequality follows from the unit slopes.
+
+A completed run is unblocked exactly when \(Y_j\le h_j\) at all its
+positive points. If \(Y_j>h_j\), parity gives an excess of at least two.
+Following a descending slope of the profile to a minimum or endpoint,
+the auxiliary height remains at least two above the profile, hence
+positive. The endpoint is impossible for a completed run. At the
+minimum there is a block. The same reasoning holds on either side of a
+current peak, when inspecting positive points strictly on that side,
+since a descending slope there cannot reach the peak.
+
+Write \(C\) for the integrated expected number of unblocked completed
+runs and \(P=H/2-C\). At a positive peak, lowering its height removes
+exactly the formerly unblocked completed runs through height \(d\)
+there. No other height is newly forbidden by parity. Integrated mass
+at height \(d\) is one and the two halves of the slope list are
+independent, so \(P\) increases by exactly \(FG\). The subsequent
+erasures do not change \(C\), by the profile characterization.
+
+The new plus bill, counting the first block seen from a start on its
+left or at the same column, is exactly \(F\). Only height \(d\) can pay
+it. A higher height is impossible because the descending slope to the
+left would find an earlier block or a positive endpoint, inconsistent
+with a preceding nonpositive neighbor. In the same way a minus bill
+is \(G\). As in Section~\ref{app:gauss_cut}, each bill remains unchanged while its mark
+survives. The conditional expected \emph{terminal} bill of this insertion
+is consequently \(2FG\).
+
+At termination the peak has height zero. Both neighbors that exist
+have height \(-1\), and are marked minima. Every run counted by a start
+on the left of the terminal peak is either blocked there or completed
+before reaching that peak. The corresponding statement holds from the
+right. Since the peak is at an even column there is no start or end
+there. Thus the cut accounting has no surplus even at a terminal endpoint.
+The final \(P\) equals the total bill. Taking expectations shows
+\[
+ 2\mathbb E\sum FG=P_0+\mathbb E\sum FG.
+\]
+
+Initially a completed positive excursion of length \(2k\) between its
+two zero neighbors can start at any of \(H+1-k\) even base positions.
+Its mass is \(4^{-k}\binom{2k-2}{k-1}/k\), by deleting the first and
+last steps and applying reflection to nonnegative unit paths of length
+\(2k-2\). Therefore, with \(c_k=\binom{2k}{k}4^{-k}\),
+\[
+ P_0=\frac H2-\sum_{k=1}^H (H+1-k)\frac{\binom{2k-2}{k-1}}{k4^k}
+ =\frac12\sum_{k=1}^H c_k
+ =\frac{(2H+1)c_H-1}{2}.
+\]
+The summand without the linear factor is \((c_{k-1}-c_k)/2\);
+the last identity telescopes by the ratio of successive \(c_k\).
+Adding the terminal unit proves \eqref{app:c_valley_value}. For \(H\ge1\), the bound
+\(c_H\ge1/(2\sqrt H)\) follows by induction after squaring the ratio.
+Embedding the preceding odd alphabet handles even \(n\) for the
+asymptotic lower bound. No optimality assumption on this family was used.
+
+\subsection{Fractional Gaussian Path, Hardy Phase Cut, and Tensorization}\label{app:gauss_main}
+For every \(q\ge1\) and integer \(n\ge1\),
+\begin{equation}\label{app:c_gaussian_bound}
+ M_q(n)\le n^{H_q},\qquad H_q=\tfrac12-\frac{\arcsin(1-1/q)}{\pi}.
+\end{equation}
+In particular let \(s_G\) be the unique root in \((0,1/2)\) of
+\[
+ \cos(\pi s_G)=s_G/(2+s_G).
+\]
+The sides are strictly decreasing and strictly increasing on this interval,
+with opposite inequalities at the two ends. Define \(g_G=(1+s_G)/(2+s_G)\). Then
+\begin{equation}\label{app:c_gaussian_endpoint}
+\begin{aligned}
+ s_*&\le s_G < 0.442060315901416,\\
+ g_*&\le g_G < \frac{180257539487677}{305257539487677}\\
+    &\hphantom{{}\le g_G} < 0.5905097047 < \frac{59051}{100000}<\frac35.
+\end{aligned}
+\end{equation}
+Here \(s_*\) and \(g_*\) are the thresholds in the word criterion.
+No entropy certificate is used. The auxiliary path on the space of letters
+is independent of the tree. Its spectral density uses a \emph{positive}
+power. In contrast to a phase estimate with the opposite power for a
+lower-bound process, the two half fields here bound the cost of an
+insertion from above.
+
+\paragraph{A fractional Gaussian path.}
+
+Fix \(0<\varepsilon<1/2\), \(H=1/2-\varepsilon\). Use centered Gaussian
+increments with covariance matrix \(T\) given by
+\[
+\begin{gathered}
+ a^T T b=\int \overline{\widehat a(\theta)}\widehat b(\theta)
+                w(\theta)\,\frac{d\theta}{2\pi},\\
+ \widehat a(\theta)=\sum_j a_j e^{ij\theta},\qquad
+ w(\theta)=|1-e^{i\theta}|^{2\varepsilon},\qquad -\pi<\theta\le\pi .
+\end{gathered}
+\]
+The matrix is real and positive definite since \(w>0\) almost everywhere.
+The common variance gives a positive \(c\) independent of \(n\).
+For a sum of \(l\ge1\) consecutive increments the variance is at most
+\[
+ C_\varepsilon\int_0^\pi \min(l^2,\theta^{-2})\theta^{2\varepsilon}\,d\theta\le C'_\varepsilon l^{2H}
+\]
+by the geometric sum and splitting at \(1/l\). The union bound for
+the Gaussian tails of all \(S_j\), integrated above
+\(C_\varepsilon n^H\sqrt{\log(2n)}\), gives
+\begin{equation}\label{app:c_gaussian_budget}
+ P_0\le C'_\varepsilon n^H\sqrt{\log(2n)}.
+\end{equation}
+Equivalently apply the exponential moment bound to the maximum of the
+\(2n\) signed partial sums.
+
+\paragraph{Two sides at a cut.}
+If \(a\) is supported strictly to the left
+of \(b\), then \(\overline{\widehat a}\widehat b\) has only strictly
+positive frequencies. Its integral against \((1-e^{i\theta})^{2\varepsilon}\)
+vanishes. To see this, use \((1-r e^{i\theta})^{2\varepsilon}\) for
+\(0<r<1\), the Taylor series in the unit disk, and bounded convergence
+as \(r\uparrow1\). The ratio of that boundary value to \(w\) has modulus
+one and argument bounded by \(\pi\varepsilon\) away from the zero point.
+For \(|z|=1,\ |\arg z|\le\pi\varepsilon\), one has
+\(|1-z\cos(\pi\varepsilon)|\le\sin(\pi\varepsilon)\). Subtract the
+vanishing integral times \(\cos(\pi\varepsilon)\) and apply
+Cauchy--Schwarz. This gives
+\begin{equation}\label{app:c_phase}
+ |a^T T b|\le \rho\sqrt{a^T T a}\sqrt{b^T T b},\qquad
+ \rho=\sin(\pi\varepsilon)<1 .
+\end{equation}
+Thus after whitening each side separately, the cross covariance has
+operator norm at most \(\rho\).
+
+\paragraph{Gaussian event inequality.}
+Let \(U,V\) be the whitened Gaussian sides. For events \(E,F\) on the
+respective sides,
+\begin{equation}\label{app:c_events}
+ \Pr(U\in E,V\in F)\le[\Pr(U\in E)\Pr(V\in F)]^{1/(1+\rho)}.
+\end{equation}
+Here is a direct proof. For bounded smooth positive functions \(g,k\)
+bounded below by a positive constant and with bounded derivatives, let
+\(r=1+\rho\), and use the standard heat semigroup to form
+\(u(t,x)=(P_{1-t}g^r(x))^{1/r}\), and \(v\) from \(k\). Along a joint
+Brownian motion with constant instantaneous covariance equal to the
+block covariance of \((U,V)\), the drift of \(u\) is \(-(r-1)|\nabla u|^2/(2u)\) by the
+heat equation for \(u^r\). The drift of \(uv\) is bounded above by
+\[
+ -\tfrac{\rho}{2}\left((v/u)|\nabla u|^2+(u/v)|\nabla v|^2\right)
+    +\rho |\nabla u||\nabla v|\le0 .
+\]
+The stochastic integrals have mean zero by bounded derivatives.
+Compare expectations at times zero and one. Heat-smooth the two event
+indicators and add positive constants tending to zero. The events here
+are finite Boolean combinations of affine inequalities, with boundaries
+of Gaussian measure zero. Bounded convergence gives \eqref{app:c_events} for these
+events. The same proof works for arbitrary Borel events by approximation
+in the two marginal Gaussian measures.
+
+\paragraph{Height shifts.}
+Each coordinate vector \(e_j\) satisfies
+\[
+ e_j^T T^{-1} e_j\le C_\varepsilon:=\int w^{-1}\,d\theta/(2\pi)<\infty
+\]
+by \(|a_j|^2\le C_\varepsilon a^T T a\), a weighted Cauchy--Schwarz
+inequality. With height \(y\) fixed at \(i\), raising it by \(b\in[0,1]\)
+and adding \(b\) to \(X_{i-1}\) keeps all heights strictly to the left
+unchanged. Thus the translated Gaussian with mean \(b e_{i-1}\) assigns
+probability \(f(y)\) to \(E_L(y+b)\). For \(0<\delta<1\), H\"older with
+exponents \(1/\delta,1/(1-\delta)\) and the Gaussian likelihood ratio
+give
+\[
+ f(y)\le \exp((1/\delta-1)C_\varepsilon/2) f(y+b)^{1-\delta}.
+\]
+Indeed the \(L^r\) norm of the likelihood ratio for shift \(d\) is
+\(\exp((r-1)d^T T^{-1} d/2)\). Use \(-b e_i\) on the right. Raising
+to power \(1/(1-\delta)\), integrating in \(b\) over a unit interval
+and using monotonicity of the integrated tails proves, for \(y\ge t\)
+with \(y>0\),
+\begin{equation}\label{app:c_height_tails}
+ f(y)\le C_{\varepsilon,\delta} A(t)^{1-\delta},\qquad
+ h(y)\le C_{\varepsilon,\delta} B(t)^{1-\delta}.
+\end{equation}
+This does not require either density to be monotone.
+
+\paragraph{Insertion exponent.}
+Set \(p_0=1/(1+\rho)>1/2\). Combining \eqref{app:c_insertion_cost},
+\eqref{app:c_events}, \eqref{app:c_height_tails} and Cauchy--Schwarz gives
+\[
+\begin{aligned}
+ J(t)&\le\int_t^\infty(fh)^{p_0}\,dy\\
+ &\le C_{\varepsilon,\delta}
+ (AB)^{(1-\delta)(p_0-1/2)}\int_t^\infty\sqrt{fh}\,dy\\
+ &\le C_{\varepsilon,\delta}(AB)^p,\qquad
+ p=\tfrac12+(1-\delta)(p_0-\tfrac12).
+\end{aligned}
+\]
+For any fixed \(q>1/(1-\rho)=p_0/(2p_0-1)\) one can take
+\(\delta>0\) small enough that \(Q=p/(2p-1)\le q\).
+The word bound \eqref{app:c_word_bound} and the budget estimate \eqref{app:c_gaussian_budget} now give \(M_q(n)\le
+C_{q,\varepsilon}n^H\sqrt{\log(2n)}\) uniformly over all finite trees.
+
+\paragraph{Removing constants and taking the boundary.}
+
+At each visited letter of a fixed tree substitute a fresh copy of a
+second tree, ordered lexicographically. Reveal entry histories only
+when each entry is reached, preserving all earlier observations, and
+advance the outer tree even on empty emissions. Conditional on a reached
+inner letter, the conjunction of the corresponding inner and outer
+strict events has probability equal to the product by independence.
+This conjunction suffices for the combined strict event. Summing proves
+\(M_q(nm)\ge M_q(n)M_q(m)\) and a fixed score \(Z\) gives a score at
+least \(Z^k\) on \(n^k\). Take \(k\)-th roots in the preceding bound
+and send \(k\to\infty\) for fixed \(q,\varepsilon,n\). It follows that
+\(M_q(n)\le n^{1/2-\varepsilon}\). For \(q>1\) let \(\varepsilon\)
+increase to \(\arcsin(1-1/q)/\pi\). Constants were removed first and need
+not be uniform in this limit. At \(q=1\) use Section~\ref{app:heat}, or let
+\(q\downarrow1\) for each fixed finite tree and then take the supremum.
+For \(n\in\{1,2\}\) every letter is an endpoint, so the product is
+at most its conditional stopping probability, and a one-letter tree
+attains one. This proves \eqref{app:c_gaussian_bound}. On substituting
+\(q=1+s_G/2\), one has \(1-1/q=s_G/(2+s_G)=\cos(\pi s_G)\).
+Since \(0<s_G<1/2\), the exponent is \(H_q=s_G\). The word criterion
+then yields \(s_*\le s_G\) and \(g_*\le g_G\).
+
+For the strict numerical bounds, set
+\[
+\begin{aligned}
+ s_0&=\frac{55257539487677}{125000000000000}=0.442060315901416,\\
+ L&=\frac{314159265358979323846}{10^{20}} .
+\end{aligned}
+\]
+To verify \(L<\pi\), use Machin's identity and the partial sums
+\[
+ \pi=16\arctan(1/5)-4\arctan(1/239),\qquad
+ A_j(x)=\sum_{k=0}^j \frac{(-1)^k x^{2k+1}}{2k+1}.
+\]
+The alternating series and rational arithmetic give
+\[
+ L<16A_{15}(1/5)-4A_4(1/239)<\pi .
+\]
+With \(t=Ls_0\), monotonicity of cosine and the alternating Taylor
+bound yield the rational test
+\[
+ \cos(\pi s_0)<\cos(t)\le \sum_{k=0}^{12}\frac{(-1)^kt^{2k}}{(2k)!}
+     <\frac{s_0}{2+s_0}.
+\]
+Thus \(s_G<s_0\). Since \((1+s)/(2+s)\) is strictly increasing for
+\(s>0\), substitution and cross multiplication give
+\[
+ g_G<\frac{1+s_0}{2+s_0}
+     =\frac{180257539487677}{305257539487677}<0.590509704658594.
+\]
+The remaining rational comparisons give \eqref{app:c_gaussian_endpoint}.

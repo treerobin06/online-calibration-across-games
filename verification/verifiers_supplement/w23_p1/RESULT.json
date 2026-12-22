@@ -1,0 +1,45 @@
+{
+  "verdict": "STRICT_IMPROVEMENT",
+  "k3_lower_fraction": "842870/1300547",
+  "k3_lower_decimal": "0.648088842617760065572409",
+  "gain_over_mself": "16902065532/762863154337",
+  "gain_over_mself_decimal": "0.022156092018442",
+  "gain_over_9_14": "95257/18207658",
+  "gain_over_81_125": "14443/162568375",
+  "table_comparator": "112349125321/175633644525",
+  "formula_ceiling_no_returns": "9/14",
+  "formula_ceiling_with_current_signed_products": "223/343",
+  "general_k_formula": "g_*(3) >= 842870/1300547; g_*(K) >= 2/3 for 4 <= K <= 86; for K >= 87 let A=K-1, j=floor(log_2(3A)), d'=j+3A/2^j-4 and g_*(K) >= (d'+5)/(d'+10)",
+  "general_k_uniform_constant": "V_K(T) >= 2^-20 T^((log_2(3(K-1)/8)+5)/(log_2(3(K-1)/8)+10)) for K >= 87",
+  "negative_controls_passed": 93,
+  "verification": {
+    "ordered_prefixes": 16383,
+    "excursion_profiles": 8191,
+    "sparse_observable_prefixes": 8132,
+    "projection_cases": 960,
+    "geometry_credits": [
+      16,
+      64,
+      625
+    ],
+    "divergence_cases": {
+      "tested": 232200,
+      "opposing": 28800,
+      "excluded": 25968,
+      "billed": 2832
+    },
+    "normal_optimized_byte_identical": true,
+    "float_literals": 0,
+    "float_calls": 0,
+    "assert_statements": 0,
+    "verifier_write_syscalls": 0
+  },
+  "paper_gates": {
+    "pdf_craft_audit_gate_rc": 0,
+    "latex_overfull_or_undefined": 0,
+    "body_pages": 8,
+    "total_pdf_pages": 24,
+    "figure_geometry_violations": 0
+  },
+  "scope_note": "This is a lower bound on the liminf growth power. The endpoint is not claimed with a uniform multiplicative constant. The 9/14 and 223/343 statements are ceilings for the stated rate formula and code family, not upper bounds on the minimax game."
+}

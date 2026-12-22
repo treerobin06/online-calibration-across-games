@@ -1,0 +1,16 @@
+{
+  "verdict": "OBSTRUCTION_THEOREM",
+  "k3_upper_fraction": "355147632052977/500000000000000",
+  "k3_upper_decimal": "0.710295264105954",
+  "k3_upper_is": "Strict rational upper endpoint for the unchanged W17 exponent, not the transcendental exponent itself.",
+  "gain_over_0710296": "0.000000735894046",
+  "gain_over_0710296_fraction": "367947023/500000000000000",
+  "gain_is": "Difference from the rounded comparator to the retained rational upper endpoint; no new improvement over W17.",
+  "new_gain_over_w17": "0",
+  "general_k_improvements": [],
+  "scalar_h_interval": ["0.451790309585169", "0.451790309585170"],
+  "k3_exponent_interval": ["0.710295264105953", "0.710295264105954"],
+  "saddle_x_interval": ["0.086098068", "0.086098069"],
+  "true_word_obstruction": "J_q(256N) is of order N M_q(N), including aligned joint events on all three lattice directions in one chart.",
+  "certificate_obstruction": "Sharp overhead 2+h and time power 1-1/(3+h) for the positive W17 marginal count / weakest-axis reserve relaxation with W17's scalar envelope. No true minimax lower bound."
+}

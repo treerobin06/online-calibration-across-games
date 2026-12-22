@@ -36,7 +36,7 @@ Insert independent reflected copies to depth $k$, tossing a fair reflection at e
 
 To bound the second moment of total weight, each prefix of length $j$ has weight at most $Z^{-j}$. Order pairs by actual visit time. After $j$ common levels there are at most $m_0$ later siblings at the first differing invocation, where $m_0$ is the maximal original word length. At each such later sibling's \textbf{entry}, earlier weights and its own prefix are known. Its expected descendant weight equals its prefix weight by the independent fresh-copy identity, at most $Z^{-j-1}$. Missing siblings contribute zero. Sum over reached earlier addresses and $j$ to bound the off-diagonal by $2m_0/(Z-1)$; the diagonal is at most one. This uses no conditioning on a future report. The same order of conditioning permits coupled rows without independent siblings if their entry promises hold.
 
-For fixed small $\epsilon>0$ retain the first $N=\lfloor e^{(H-\epsilon)k}\rfloor$ addresses whose weights are at most $e^{-(H-\epsilon)k}$ and whose two guaranteed products are at least $\xi=e^{-(b/2+\epsilon)k}$. These choices use only entry data; by the weak law under $\pi$ their expected uncapped weight is at least $1/2$ eventually. The second moment and Cauchy give probability bounded below of weight at least $1/4$, hence expected capped count $\Omega(N)$. On $m=n^k$ positions place means at $1/4+i/(2m)$. Use $k=\lfloor\log T/(2\log n+H-\epsilon)\rfloor$. The block lemma gives power
+For fixed small $\epsilon>0$ retain the first $\widehat N=\lfloor e^{(H-\epsilon)k}\rfloor$ addresses whose weights are at most $e^{-(H-\epsilon)k}$ and whose two guaranteed products are at least $\xi=e^{-(b/2+\epsilon)k}$. These choices use only entry data; by the weak law under $\pi$ their expected uncapped weight is at least $1/2$ eventually. The second moment and Cauchy give probability bounded below of weight at least $1/4$, hence expected capped count $\Omega(\widehat N)$. On $m=n^k$ positions place means at $1/4+i/(2m)$. Use $k=\lfloor\log T/(2\log n+H-\epsilon)\rfloor$. The block lemma gives power
 \[
  \frac{\log n+H-b/2-2\epsilon}{2\log n+H-\epsilon}>g(s),
 \]
@@ -44,19 +44,19 @@ because at zero slack the numerator minus $g(s)$ times the denominator is $(\log
 
 \subsection{Fitting every horizon at the critical power}
 
-Use $s=s_*>0$, $a=1+s/2>1$, $g=(1+s)/(2+s)$, $L=1+\lceil\log_2 T\rceil$. All statements of order below have constants independent of $T$. A useful strict word on $d$ letters has length $M\le b$, uniform directional guarantee $\eta$ on arrival, budget $d^2 b$, and gain $d\eta\,\mathbb E M$. The separated-block lemma divides the gain by 384 to lower-bound $F_T$. Independent lexicographic substitution multiplies budgets and at least multiplies gains: inner calls are fresh and the outer generator advances even when a call is empty. No claim is conditioned on a future count.
+Use $s=s_*>0$, $a=1+s/2>1$, $g=(1+s)/(2+s)$, $L=1+\lceil\log_2 T\rceil$. All statements of order below have constants independent of $T$. A useful strict word on $d$ letters has length $M\le b$, uniform directional guarantee $\xi$ on arrival, budget $d^2 b$, and gain $d\xi\,\mathbb E M$. The separated-block lemma divides the gain by 384 to lower-bound $F_T$. Independent lexicographic substitution multiplies budgets and at least multiplies gains: inner calls are fresh and the outer generator advances even when a call is empty. No claim is conditioned on a future count.
 
 \subsection{A favorable scale exists without any quantitative modulus}
 
 Write $e_r=2^{-sr}D_s(2^r)\le1$. The fixed-point limit gives $\log_2 e_r=o(r)$, which suffices. Fix $L$ and suppose every integer $r\ge L$ has $e_{r-j}>2e_r$ for some $1\le j\le L$. Starting at $r=mL$ and descending to below $L$ then forces at least $m$ doublings. But $2^m e_{mL}>1$ for large $m$ with $L$ fixed. Hence some $r\ge L$ satisfies
 \[
- D_s(2^{r-j})\le2\cdot2^{-sj} D_s(2^r),\qquad 0\le j\le L.        \tag{C.1}\label{eq:lower-scale}
+ D_s(2^{r-j})\le2\cdot2^{-sj} D_s(2^r),\qquad 0\le j\le L.        \tag{D.1}\label{eq:lower-scale}
 \]
 Set $N=2^r$ and take a finite law on $[N]$ of pressure at least $D_s(N)/2$. Its length may depend arbitrarily on $N$. All claims below hold for this finite law; in particular no census proportional to $\log N$ can be charged to the budget.
 
 \subsection{A weighted first-hit bound}
 
-At each positive-product arrival let $P_{k}^\pm$ be the conditional probabilities of weak success for the length-$k$ binary prefix of the letter (write letters as $0,\ldots,N-1$). These events contain the corresponding strict successes. Put $G_k=2^{(2+s)k}/(P_k^+P_k^-)^a$. Starting from $G_0=1$, let $j+1$ be the first depth with $G_{j+1}\ge U=\sqrt T/1024$. For large $T$, $j+1\le L\le r$ since $G_L\ge 2^{(2+s)L}$. Bin $P_j^+,P_j^-$ with lower dyadic endpoints $A,B$ in half-open doubling intervals (use endpoint 1 for probability 1), and set
+At each positive-product arrival let $P_{k}^\pm$ be the conditional probabilities of weak success for the length-$k$ binary prefix of the letter (write letters as $0,\ldots,N-1$). These events contain the corresponding strict successes. Put $G_k=2^{(2+s)k}/(P_k^+P_k^-)^a$. Starting from $G_0=1$, let $j+1$ be the first depth with $G_{j+1}\ge U=\sqrt T/1024$. For $T$ large enough that $U>1$ and $R'\ge\sqrt2$ below (bounded horizons are handled at the end), $1\le j+1\le L\le r$ since $G_0=1<U<2^{(2+s)L}\le G_L$. Bin $P_j^+,P_j^-$ with lower dyadic endpoints $A,B$ in half-open doubling intervals (use endpoint 1 for probability 1), and set
 \[
  n=2^j,\quad P=AB=2^{-h},\qquad R=n^s/P^a,\quad H=n^2R,\quad
  \omega=(H/U)^{(a-1)/a}.
@@ -67,7 +67,7 @@ Here $H\le 4^a U\le8U$ by the pre-crossing test. A class is $(j,h)$ and its type
 
 \textbf{Weighted representative lemma.} Conditional on any reached representative, expected total original pressure of all class hits in its run is at most
 \[
- C_a\omega P^a D_s(N/n).                                                        \tag{C.2}\label{eq:lower-tilt}
+ C_a\omega P^a D_s(N/n).                                                        \tag{D.2}\label{eq:lower-tilt}
 \]
 First fix a type $u$ and condition at its first occurrence. Bin the two child probabilities at depth $j+1$ with endpoints $Ax,By$. Since these events imply the parent ones, $x,y$ are positive dyadics at most 2. Crossing implies
 \[
@@ -83,7 +83,7 @@ For a representative of type $u_0$, the probability of later reaching type $u$ w
 
 Summing \eqref{eq:lower-tilt} over representatives, using \eqref{eq:lower-scale}, all positive-product hits and the original pressure lower bound gives
 \[
- c_a\ \le\ \sum_{j,h}\omega\,\mathbb E N_{jh}/R.                                \tag{C.3}\label{eq:lower-mass}
+ c_a\ \le\ \sum_{j,h}\omega\,\mathbb E N_{jh}/R.                                \tag{D.3}\label{eq:lower-mass}
 \]
 
 \subsection{A second weighted choice, including a uniform tail estimate}
@@ -94,7 +94,7 @@ For a fixed class consider the full run word of depth-$j$ prefixes. For a run wi
 
 Reflect if necessary so the rarer direction is plus. A retained mark of type $u$ has strict guarantees $A/(8b)$ and $B/4$, by the conditional marking bounds. The strict word on $7n$ letters has expected count at least $(7/4)b\,m_{jhbd}$. Write $R'=R b^a$ and $H'=n^2R'$. The critical upper bound $D_s(7n)\le(7n)^s$ therefore gives the \textbf{uniform} estimate
 \[
- m_{jhbd}\le C_a R b^{a-1}.                                                      \tag{C.4}\label{eq:lower-tail}
+ m_{jhbd}\le C_a R b^{a-1}.                                                      \tag{D.4}\label{eq:lower-tail}
 \]
 This counting argument is applied separately to each group. It does not assert constant-loss conversion for heterogeneous pressure in arbitrary weak words.
 
@@ -130,8 +130,8 @@ For the final choice set
  v_i=1+\log_2(8U/H'_i)=1+\log_2(8U/H_i)+a\log_2(1/b).
 \]
 For any fixed $\nu\ge0$, $\sum_{i\text{ good}}w_i v_i^\nu\le C_\nu L$.
-Indeed, for fixed $j$ the values $r=\log_2(8U/H)$ lie on a shifted lattice of spacing $a$ in $[0,\infty)$, and $t=\log_2(1/b)$ is a nonnegative integer. Up to a constant the summands are
-$2^{-(a-1)r/a-(a-1)t}(1+r+at)^\nu$. Their double sum is bounded uniformly in the shift. Sum over both directions and $O(L)$ levels. The positive lower bound on $\sum w_i k_i$ gives a group with $k_i\ge c_\nu v_i^\nu/L$, since otherwise taking $c_\nu$ small would contradict this lower bound.
+Indeed, for fixed $j$ the values $r=\log_2(8U/H)$ lie on a shifted lattice of spacing $a$ in $[0,\infty)$, and $u_b=\log_2(1/b)$ is a nonnegative integer. Up to a constant the summands are
+$2^{-(a-1)r/a-(a-1)u_b}(1+r+a u_b)^\nu$. Their double sum is bounded uniformly in the shift. Sum over both directions and $O(L)$ levels. The positive lower bound on $\sum w_i k_i$ gives a group with $k_i\ge c_\nu v_i^\nu/L$, since otherwise taking $c_\nu$ small would contradict this lower bound.
 
 Take $\nu=C/2$. Our matched word now has gain at least $c T_0^g v_i^C/L^3$. Put $t=\lfloor T/T_0\rfloor\ge1$. Since $T_0\asymp(H'_i)^2$ and $T=(1024 U)^2$, $1+\lceil\log_2 t\rceil\le C' v_i$, including $H'_i>U$. Substitute independent copies of the preliminary word at horizon $t$ at its emissions. The budget is at most $T$ and $tT_0\ge T/2$. Multiplication of gains yields
 \[

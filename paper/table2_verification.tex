@@ -1,0 +1,32 @@
+\begin{table*}[t]
+\caption{\textbf{Formalization and verification scope across Lean~4.19.0 and exact-rational verifiers.}
+Tier~I kernel theorems use standard axioms only (\gfLeanTheorems{} theorems, \gfLeanModules{} modules, \gfLeanWarnings{} warnings, \texttt{STRICT\_GATE:\ PASS}); shading marks our primary sub-$3/5$ theorem.
+Tier~III uses analytic proofs plus read-only pure-\texttt{Fraction} verifiers.}\label{tab:verification_scope}
+\centering
+\footnotesize
+{\setlength{\tabcolsep}{3.5pt}%
+\begin{tabularx}{\textwidth}{@{}P{.17\textwidth}P{.27\textwidth}lYl@{}}
+\toprule
+Result & Claim & Tier & Kernel / verifier scope & Audit \\
+\midrule
+\tblgrp{5}{Tier I: Unconditional Lean~4.19.0 Kernel Theorems (standard axioms only)} \\
+\subrule
+\rowhl Gaussian upper & \best{$g_* \le g_G < \gfGGShortFrac < 3/5$} & \best{Lean~4} & Gaussian path \& cut (\texttt{gaussian\_g\_lt\_three\_fifths}) & $0$ \texttt{sorry} \\
+Heat, valley, 4g & \best{$M_1(n)<\sqrt{n}$; $F\le B=O\le V$} & \best{Lean~4} & Catalan heat, valley, 9/9 frozen core & \texttt{BAD=0} \\
+Ternary \& \texttt{M\_SELF} & \best{$V_T=o(F_T^{(3)})$; $g_{\mathrm{self}}=\gfMSelfKThreeFrac$} & \best{Lean~4} & Ternary separation \& self-contained amp. & $82/82$ \\
+Word floor \& walls & $F_T\ge c_0 T^{\gfLBLeanWord}$; $>\gfWallThreshold$; $n\le\gfFiniteNoGoMaxN$ & \best{Lean~4} & Word floor, volume wall, Fekete no-go & \texttt{BAD=0} \\
+\subrule
+\tblgrp{5}{Tier II: Conditional Lean~4 Interface (Superseded by Tier III Below)} \\
+\subrule
+Hidden-OU filter & $g_* > 46{,}422{,}081/80{,}000{,}000$ & Cond.\ Lean & Arithmetic given continuum bridge & $16/16$ \\
+\subrule
+\tblgrp{5}{Tier III: Analytic Proofs + Read-Only Pure-\texttt{Fraction} Verifiers (\texttt{0 float}, \texttt{0 assert})} \\
+\subrule
+5-coord Rayleigh & \best{$g_* > \tfrac{24216785303321}{41731742120121} > \gfLBGOutSeven$} & \texttt{Fraction} & Skorokhod + Fatou; $10{,}491$ exact terms & $53+11$ \\
+Multiclass upper & \best{Thm.~\ref{thm:multiclass_upper}: $5/7$, $<0.710296$, $13/16$} & \texttt{Fraction} & Signed offsets \& Sperner cells & $59+12$ \\
+Multiclass lower & \best{$K{=}3$: $\ge\gfMultKThreeLowerFrac$; $K{\ge}4$: $\ge 2/3$} & \texttt{Fraction} & First-split repair; $K\ge 87$ unif.\ $\gfMultKEightySevenConst$ & $93+15$ \\
+Outer-$\ell_r$ \& anytime & \best{$u(2)<\gfBinaryLTwoOutSix$; $F_{T,r}=0$; $O(T^{\gfGGShortFrac})$} & \texttt{Fraction} & $\cos(\pi s_r)=\frac{s_r}{2r+s_r}$; Cor.~\ref{cor:anytime} (\citealp{noarov}) & $45+19$ \\
+Obstructions & Non-stat.\ Gauss.; 2D cut; dual & \texttt{Fraction} & PSD Gram ($114$ LMIs); Sperner ${\approx}0.710295$ & $194+66$ \\
+\bottomrule
+\end{tabularx}}
+\end{table*}

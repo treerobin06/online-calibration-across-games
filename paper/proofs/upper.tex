@@ -1,7 +1,7 @@
 \section{Upper implication at the critical exponent}\label{app:upper}
 
 
-Here $s=s_*$, $a>1$. This proof uses only bounded request words; it needs no infinite-length comparison theorem.
+Fix any $s>0$ with $D_s(N)\le N^s$ for all $N\ge2$, and set $a=1+s/2>1$ and $g=g(s)=(1+s)/(2+s)$ (taken at $s=s_*$ for Theorem~\ref{thm:common}). Hidden constants $C$ and $O(\cdot)$ below depend only on $s$. This proof uses only bounded request words; it needs no infinite-length comparison theorem.
 
 Table~\ref{tab:upper-clock} distinguishes the information in the comparison law from the information a forecasting policy can use.
 
@@ -23,7 +23,7 @@ Forecast & Public history and next mean under the prior & Reuse or placement, la
 \end{tabularx}
 \end{table}
 
-\textbf{Balanced one-step censoring.} In a word of length at most $m$ without equal neighbors let $w_i^\pm$ be weak suffix probabilities. At a hit let $D$ be the direction of the next step, fair on termination, with probabilities $r_d$ and $b=\min r_d$. If $b=0$ the product vanishes. Otherwise mark with probability $b/r_D$, using an independent coin. Expose the mark and original arrival information, but \textbf{hide the next direction and the coin}. Only one step is consulted, so previous lookaheads are known by this entry and old coins give no additional future information. This operation constructs a comparison law and is not a forecasting action. The mark has probability $2b$, the next direction is fair conditional on it, and conditional weak success on side $d$ is at least $w_i^d/(4r_d)$: only termination can lose a factor two before selection.
+\textbf{Balanced one-step censoring.} In a nonempty word of length at most $m\ge1$ without equal neighbors let $w_i^\pm$ be weak suffix probabilities. At a hit let $D$ be the direction of the next step, fair on termination, with probabilities $r_d$ and $b=\min r_d$. If $b=0$ the product vanishes. Otherwise mark with probability $b/r_D$, using an independent coin. Expose the mark and original arrival information, but \textbf{hide the next direction and the coin}. Only one step is consulted, so previous lookaheads are known by this entry and old coins give no additional future information. This operation constructs a comparison law and is not a forecasting action. The mark has probability $2b$, the next direction is fair conditional on it, and conditional weak success on side $d$ is at least $w_i^d/(4r_d)$: only termination can lose a factor two before selection.
 
 For each letter maintain the signed length of the latest same-sign run of its marked departures, starting at zero. Emit the pair of the letter and this coordinate \textbf{before} updating it. For a positive departure the update is $c\leftarrow+1>0\ge c_0$ if the old coordinate $c_0\le0$, and $c\leftarrow c_0+1$ otherwise. For a negative departure it is $c\leftarrow-1<0\le c_0$ if $c_0\ge0$, and $c\leftarrow c_0-1$ otherwise. Even on termination we emit before updating. On weak success all subsequent marked returns of that letter move strictly in the desired direction, because every intervening same-letter departure leading to a return is on that side. Stop output before a coordinate exceeds range $[-J,J]$, $J=1+\lceil\log_2(4m^2)\rceil$. A chain of $J$ specified marked directions has probability at most $2^{-J}$ conditional on its first marked arrival, even if later returns depend on prior signs. A union bound costs at most $2m^2 2^{-J}\le1$ in expected input score. Since $r_+r_-=b(1-b)\le b$, each eligible hit produces expected pressure at least $16^{-a}(w_i^+w_i^-)^a$. Therefore
 \[
@@ -87,5 +87,5 @@ At \(p_+=0\) the first adverse event is empty and a negative balance
 is impossible. At \(p_-=1\) the second adverse event is empty and a
 positive balance is impossible. Thus every possible adverse departure
 has \(\sigma(e_{t'}-p)\le-h\), forcing reuse before the request.
-Its crossing pays the one opening. Summing, the cost is $O(M+J_\Gamma^{\mathrm{pure}})$ in expectation, including failures. The public grid is independent of the prior. Finite minimax over full policies removes the prior; opponent randomization is a mixture of pure policies on the finite histories. This proves the asserted upper bound without a practical preprocessing claim.
+Its crossing pays the one opening. Since $M<4/\Delta\le 8\sqrt T$, one has $\log(4MT^3)<\Gamma=8L$ for all $T\ge1$, so the opening charge $\Gamma/h$ absorbs the deviation term; merging distinct labels that share a numerical price can only reduce $C_T$ by the triangle inequality. Summing, the cost is $O(M+J_\Gamma^{\mathrm{pure}})$ in expectation, including failures. The public grid is independent of the prior. Finite minimax over full policies removes the prior; opponent randomization is a mixture of pure policies on the finite histories. This proves the asserted upper bound without a practical preprocessing claim.
 

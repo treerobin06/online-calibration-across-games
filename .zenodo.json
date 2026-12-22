@@ -1,8 +1,8 @@
 {
-  "title": "Online Calibration Across Games and Dimensions (Preprint v1 + Lean 4.19.0 Formalization & Verification Artifacts)",
+  "title": "Online Calibration Below the Square-Root Barrier Across Games and Dimensions (Preprint v2 + Lean 4.19.0 Formalization & Verification Artifacts)",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "Preprint v1 (December 21, 2026), self-contained LaTeX source, 675-theorem Lean 4.19.0 formal verification library (0 sorry, standard axioms only), and exact-rational certificate verifiers for 'Online Calibration Across Games and Dimensions'. Unifies all four simultaneous binary calibration games (F_T <= B_T = O_T <= V_T) to one computable exponent g = g(s_*) inside (45161895/78716327, 605391/1000000] = (0.57372, 0.605391], provides one prior-free strict-board polynomial-bit rule breaking K/(K+1) for all fixed K >= 3, and proves unconditional binary-vs-ternary dimension separation V_T = o(F_3(T)) via F_3(T) >= 2^{-19} T^{5/8}.",
+  "description": "Preprint v2 (December 22, 2026), self-contained LaTeX source, 80-module / 5,029-theorem Lean 4.19.0 formal verification library (0 warnings, 0 sorry, standard axioms only), and read-only pure-Fraction verification suite for 'Online Calibration Below the Square-Root Barrier Across Games and Dimensions'. Unifies all four simultaneous binary calibration games (F_T <= B_T = O_T <= V_T) to one computable exponent g_* inside (24216785303321/41731742120121, g_G] subset (0.5802965, 0.5905097047) (width < 0.010214), strictly breaking the 3/5 square-root barrier via alphabet-space excursion accounting with fractional Gaussian steps; extends the same cosine pressure relation to multiclass rates O(T^{0.710296}) at K=3 and exact 13/16 at K=5 alongside ternary lower power > 0.648 > 9/14 and K>=4 crossing 2/3; proves binary outer-ell_r shatter F_{T,r}=0 for r>1 and direct u(2) < 1233341/3466682 < 0.355770; and certifies eight method-level obstructions.",
   "creators": [
     {
       "name": "Jiang, Bowen",
@@ -24,6 +24,7 @@
     "sequential calibration",
     "online learning",
     "minimax theory",
+    "fractional Gaussian noise",
     "formal verification",
     "Lean 4"
   ],

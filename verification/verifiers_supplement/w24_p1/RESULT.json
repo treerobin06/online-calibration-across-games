@@ -1,0 +1,405 @@
+{
+  "job": "verified-run",
+  "verdict": "OUTCOME_B_SCOPED_OBSTRUCTION",
+  "outcome_A": false,
+  "calibration_lower_bound": false,
+  "all_joint_mechanisms_excluded": false,
+  "scope": "Crossing-component ledger on the triangular lattice; W17 row-to-global suffix replacement; uniform full-halfplane Gaussian decoupling.",
+  "reference_sha256": "16b9076016c724801ccdb438cb0fb2c9138fdd655174019213b9bfe670abe961",
+  "word": {
+    "M": 8388608,
+    "n_star": 32,
+    "D": 512,
+    "b": 8388608,
+    "step": 4096,
+    "groups": [
+      {
+        "center": [
+          1589248,
+          1589248,
+          5210112
+        ],
+        "guard_barycentric": [
+          "31/64",
+          "33/128",
+          "33/128"
+        ],
+        "branches": [
+          {
+            "weight": "1/2",
+            "letters": [
+              [
+                1585152,
+                1593344,
+                5210112
+              ],
+              [
+                1589248,
+                1585152,
+                5214208
+              ],
+              [
+                1593344,
+                1589248,
+                5206016
+              ]
+            ]
+          },
+          {
+            "weight": "1/2",
+            "letters": [
+              [
+                1593344,
+                1585152,
+                5210112
+              ],
+              [
+                1589248,
+                1593344,
+                5206016
+              ],
+              [
+                1585152,
+                1589248,
+                5214208
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "center": [
+          1605632,
+          1605632,
+          5177344
+        ],
+        "guard_barycentric": [
+          "15/32",
+          "17/64",
+          "17/64"
+        ],
+        "branches": [
+          {
+            "weight": "1/2",
+            "letters": [
+              [
+                1601536,
+                1609728,
+                5177344
+              ],
+              [
+                1605632,
+                1601536,
+                5181440
+              ],
+              [
+                1609728,
+                1605632,
+                5173248
+              ]
+            ]
+          },
+          {
+            "weight": "1/2",
+            "letters": [
+              [
+                1609728,
+                1601536,
+                5177344
+              ],
+              [
+                1605632,
+                1609728,
+                5173248
+              ],
+              [
+                1601536,
+                1605632,
+                5181440
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "center": [
+          1622016,
+          1622016,
+          5144576
+        ],
+        "guard_barycentric": [
+          "29/64",
+          "35/128",
+          "35/128"
+        ],
+        "branches": [
+          {
+            "weight": "1/2",
+            "letters": [
+              [
+                1617920,
+                1626112,
+                5144576
+              ],
+              [
+                1622016,
+                1617920,
+                5148672
+              ],
+              [
+                1626112,
+                1622016,
+                5140480
+              ]
+            ]
+          },
+          {
+            "weight": "1/2",
+            "letters": [
+              [
+                1626112,
+                1617920,
+                5144576
+              ],
+              [
+                1622016,
+                1626112,
+                5140480
+              ],
+              [
+                1617920,
+                1622016,
+                5148672
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "center": [
+          1638400,
+          1638400,
+          5111808
+        ],
+        "guard_barycentric": [
+          "7/16",
+          "9/32",
+          "9/32"
+        ],
+        "branches": [
+          {
+            "weight": "1/2",
+            "letters": [
+              [
+                1634304,
+                1642496,
+                5111808
+              ],
+              [
+                1638400,
+                1634304,
+                5115904
+              ],
+              [
+                1642496,
+                1638400,
+                5107712
+              ]
+            ]
+          },
+          {
+            "weight": "1/2",
+            "letters": [
+              [
+                1642496,
+                1634304,
+                5111808
+              ],
+              [
+                1638400,
+                1642496,
+                5107712
+              ],
+              [
+                1634304,
+                1638400,
+                5115904
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "guards": [
+      [
+        1048576,
+        1048576,
+        6291456
+      ],
+      [
+        3145728,
+        1048576,
+        4194304
+      ],
+      [
+        1048576,
+        3145728,
+        4194304
+      ]
+    ],
+    "q": "2",
+    "expected": {
+      "leaves": 16,
+      "marked_prefixes": 15,
+      "word_length": 19,
+      "axes": 3,
+      "side_prob": "1/2",
+      "global_side_prob": "0",
+      "pressure_each_axis": "1/4",
+      "pressure_three_axes": "3/4",
+      "all_bad_halfspaces": true,
+      "global_slack_radius": 524288
+    }
+  },
+  "gaussian": {
+    "H": "1/3",
+    "tangent": [
+      32,
+      -32,
+      0
+    ],
+    "normal_offset": [
+      1,
+      1,
+      -2
+    ],
+    "separation_over_length_sq": "3/256",
+    "claimed_correlation_lower": "3/4",
+    "w17_rho": "1/2",
+    "q": "2"
+  },
+  "excursion": {
+    "cut_coordinate": 0,
+    "cut_twice": 3145729,
+    "anchors": [
+      [
+        1572864,
+        1572864,
+        5242880
+      ],
+      [
+        1572864,
+        1572872,
+        5242872
+      ],
+      [
+        1572864,
+        1572880,
+        5242864
+      ],
+      [
+        1572864,
+        1572888,
+        5242856
+      ]
+    ],
+    "mate_offset": [
+      1,
+      0,
+      -1
+    ],
+    "exterior_neighbor_offsets": [
+      [
+        -1,
+        0,
+        1
+      ],
+      [
+        -1,
+        1,
+        0
+      ],
+      [
+        0,
+        -1,
+        1
+      ],
+      [
+        0,
+        1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        0
+      ],
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        2,
+        -1,
+        -1
+      ],
+      [
+        2,
+        0,
+        -2
+      ]
+    ],
+    "mate_box": [
+      "-1/4",
+      "1/4"
+    ],
+    "exterior_box": [
+      "-4",
+      "-3"
+    ],
+    "shift_interval": [
+      "1",
+      "2"
+    ],
+    "expected_exterior_per_pair": 8,
+    "expected_crossing_islands": 4,
+    "finite_graph": {
+      "M": 128,
+      "cut_twice": 49,
+      "anchors": [
+        [
+          24,
+          24,
+          80
+        ],
+        [
+          24,
+          32,
+          72
+        ],
+        [
+          24,
+          40,
+          64
+        ],
+        [
+          24,
+          48,
+          56
+        ]
+      ],
+      "pair_height": "0",
+      "background_height": "-7/2",
+      "expected_integrated_crossings": "14",
+      "expected_integrated_merge_defect": "14",
+      "expected_span": "7/2"
+    }
+  },
+  "theorems": {
+    "complete_component_cut_merge": "Isotropic fractional Brownian field on the triangular grid, 0<H<1/2: E integral N and E integral J are both Theta_H(M); E span=O_H(M^H sqrt(log(2M))). On an interval integral J<=span pathwise.",
+    "row_to_global": "For R power-of-two centers and M=512*4096*R, each of three row suffix forks has probabilities (1/2,1/2), global halfspace survival=0 even with slack < M/16. Marked pressure per axis R/4^q.",
+    "gaussian_side_decoupling": "For strict open halfplanes and long parallel increments the correlation tends to one at any fixed H>0, H<1/2. No uniform all-events bound with rho<1.",
+    "calibration_conclusion": "No new upper or lower minimax exponent; retained W17 theorem 3 reference only."
+  }
+}
